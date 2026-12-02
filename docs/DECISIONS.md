@@ -19,6 +19,12 @@
 ## Approved in Phase 0C
 
 - Use Playwright `1.65.1`, pinned exactly with its lockfile in `experiments/001-native-link/tooling/`, only to validate the Link pilot in WebKit. It is not a production dependency. Approved by the Creative Director on December 2, 2026. See the [pilot report](audits/002-native-link-pilot.md).
+- Close Phase 0C as completed and accepted, a successful architecture experiment. Approved by the Creative Director on December 2, 2026, following the independent verification in [audit 005](audits/005-native-link-provenance-verification.md) (commit `836a61ad`).
+  - The native Link pilot validates native HTML, native CSS, and DTCG-derived CSS Custom Properties for the tested PAGE slice.
+  - The forced-colors defect and the token provenance blocker are resolved.
+  - The pilot remains a disposable experiment. It is not a production-ready component, and its builder is not a production token compiler.
+  - The Creative Director explicitly defers the remaining visual, typography, Safari keyboard, assistive technology, forced-colors platform, and validator evidence gaps to appropriate subsequent validation phases. Deferred checks remain open obligations, not waived production requirements.
+  - No subsequent implementation task is authorized.
 
 ## Approved repository workflow
 

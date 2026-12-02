@@ -2,7 +2,7 @@
 
 **Last updated** December 2, 2026
 
-**Phase** 0C — The forced-colors defect and token provenance blocker are resolved for the native Link PAGE pilot. Creative Director acceptance remains open.
+**Phase** 0C — Completed and accepted by the Creative Director as a successful architecture experiment. No subsequent implementation task is authorized.
 
 ## Objectives and completed work
 
@@ -33,6 +33,18 @@ Claude Code then applied the [token provenance correction](audits/002-native-lin
 
 [Audit 005](audits/005-native-link-provenance-verification.md) independently verified `9e7c9fb` against `af4c35e` and closed the audit 004 token provenance blocker. All nine consumed inputs matched their recorded pinned blob IDs, including both compiled helpers. Hidden working-tree edits and active Git replacement refs left both generated outputs byte-identical. Revision and object hash checks rejected the invalid inputs tested. The runtime files were unchanged, and the verification found no remaining technical blocker for the limited pilot within this scope.
 
+### Phase 0C closure
+
+Following the independent verification in audit 005 (commit `836a61ad`), the Creative Director explicitly approved the closure of Phase 0C as a successful architecture experiment. [Decision register](DECISIONS.md#approved-in-phase-0c)
+
+- The native Link pilot validates native HTML, native CSS, and DTCG-derived CSS Custom Properties for the tested PAGE slice.
+- The forced-colors defect and the token provenance blocker are resolved.
+- The pilot remains a disposable experiment. It is not a production-ready component, and its builder is not a production token compiler.
+- The Creative Director explicitly deferred the remaining evidence gaps to appropriate subsequent validation phases: the full PAGE visual comparison, including the Figma Dark hover and focus bindings; Sofia Sans typography rendering; Tab and Shift+Tab in real Safari with link tabbing enabled; screen-reader and other assistive technology checks; real platform forced-colors modes such as Windows Contrast Themes; and the validator gaps recorded in the audits, such as the unasserted meeting edges between wrapped fragments.
+- Deferred checks remain open obligations. They are not waived production requirements.
+
+Audits 000 to 005 are preserved unchanged.
+
 ## Approved and pending decisions
 
 The Creative Director approved native CSS and CSS Custom Properties as the canonical foundation for a framework-independent core. Preserve the approved visual, token, component, and accessibility contracts, including the existing theme and surface concepts. React and TypeScript are reference implementation candidates. CSS Modules are optional. Style Dictionary, Base UI, and React Aria remain candidates. The [beta architecture ADR](adr/ADR-0001-native-css-and-framework-independent-core.md) records the partial supersession of legacy ADR-0005. Production tooling, repository structure, and migration sequence remain open. See the [decision register](DECISIONS.md).
@@ -52,4 +64,4 @@ The workspace is connected to the private GitHub repository [nedyo/iodisui-beta]
 
 ## Next task
 
-The Creative Director decides whether to verify or explicitly defer the open Task 002 evidence for real Safari keyboard navigation and the complete PAGE visual comparison, including Sofia Sans rendering and the Figma Dark hover and focus bindings. Pilot acceptance and Phase 0C closure remain pending that decision and Creative Director approval. Any follow-up implementation or production component work requires separate approval.
+None authorized. Phase 0C is closed, and no subsequent implementation task is authorized. Any follow-up phase, implementation, production component work, or production token compiler work requires separate approval from the Creative Director. The deferred Phase 0C evidence must be verified in the appropriate subsequent validation phases.
