@@ -2,7 +2,7 @@
 
 **Last updated** December 2, 2026
 
-**Phase** 2 — Token and Foundations Infrastructure, approved by the Creative Director. Checkpoint 2A (repository structure and canonical token migration) is complete. Checkpoint 2B is the next pending checkpoint and has not started. Phases 0C and 1B are closed.
+**Phase** 2 — Token and Foundations Infrastructure, approved by the Creative Director. Checkpoints 2A (repository structure and canonical token migration) and 2B (compiler integration and input validation) are complete. 2B awaits independent review. Checkpoint 2C has not started. Phases 0C and 1B are closed.
 
 ## Objectives and completed work
 
@@ -89,6 +89,23 @@ The Creative Director approved Phase 2 on December 2, 2026, replacing the propos
 - **Negative controls.** Run on scratch copies, every one was detected: a changed byte, LF to CRLF conversion, an extra file, a missing file, an altered revision, an altered blob id, an abbreviated pin, a staged blob that differs from the record, and a commit and clone without `-text` under `core.autocrlf=true`. A legacy clone with working-tree and staged edits still verified 22/22, because only Git objects are read.
 - The legacy checkout stayed clean at `8ec83455`. Experiments and audits 000 to 010 are unchanged. No dependency was installed, and no CSS was generated or Figma asset changed.
 
+### Phase 2B compiler integration and input validation
+
+The Creative Director accepted Phase 2A and authorized checkpoint 2B. Claude Code completed it at Beta base `bcea8b1`. [Audit 011](audits/011-phase-2b-compiler-integration.md) records the implementation, which awaits independent review.
+
+- **Compiler.** `tooling/tokens/compile.mjs` reuses the Experiment 002 integration on the full snapshot: the iodis brand, Light and Dark, Default and Compact, six viewport ranges and five surfaces. It produces 205 properties in 19 blocks from 15 Style Dictionary runs. The order is offline provenance verification, then input validation, then Style Dictionary with strict warnings, then owner, name and surface checks, then a staged write of all three files. It reads only `tokens/`, never the legacy repository or Figma. `--out` is required, and `src/tokens/` is refused until 2C.
+- **Surface formatter.** `io/surface-block` replaces the pilot's warning suppression. It writes one validated `var()` per role and the literal `initial` for the page inline weight. Every run keeps `log.warnings: "error"`.
+- **Validation.** `tooling/tokens/validate.mjs` runs before Style Dictionary and has no dependencies. It covers DTCG value forms, typed aliases including shadow layer fields, cycles, and allowed aliases by collection. That includes the ADR-0013 Viewport rule and the ADR-0038 surface table. It also checks mode-file parity, CSS name collisions, segment-prefix conflicts, single owners, ADR-0016 naming, and the ADR-0023 and ADR-0038 export checks.
+- **Evidence.** All 17 inputs pass provenance (20/20 checks offline) and validation. `npm test --prefix tooling/tokens` passes 43/43. 34 negative controls each fail with their specific message before any output. The 9 contract checks cover byte-identical repeated builds, selectors, owners, every Density and Viewport unit, the ADR table literals, the surface rules and `media.css`.
+- **Size.** Integration code is 405 dense lines in three files: 50 in `rules.mjs`, 142 in `validate.mjs` and 213 in `compile.mjs`, against 202 in the pilot and the Audit 008 estimate of 350 to 500.
+- **Dependency.** Style Dictionary `5.8.0` is pinned exactly with its lockfile in `tooling/tokens/`. The lockfile resolves the same 106 packages as the reviewed experiment. A fresh `npm audit` reports the same four moderate findings as Audit 010, with no material change.
+- **Open items.**
+  - The four ADR-0031 Spinner tokens are absent. They are reported, not invented.
+  - The ADR-0038 "foreground role has its pairs" check needs the colour plan.
+  - The stricter-than-ADR alias rules are proposed for review.
+  - `verify-provenance.py` gained a `--tokens` option. Its default behaviour is unchanged.
+  - No canonical token, experiment or earlier audit changed.
+
 ## Approved and pending decisions
 
 The Creative Director approved native CSS and CSS Custom Properties as the canonical foundation for a framework-independent core. Preserve the approved visual, token, component, and accessibility contracts, including the existing theme and surface concepts. React and TypeScript are reference implementation candidates. CSS Modules are optional. Base UI and React Aria remain behavior candidates. Phase 2 approves the token repository structure, tracked generated artifacts and `px` shadow geometry, and authorizes Style Dictionary `5.8.0` for the integration, pending independent review and final production adoption approval. Package boundaries, the wider migration sequence and the workflow for changing canonical inputs remain open. See the [beta architecture ADR](adr/ADR-0001-native-css-and-framework-independent-core.md) and [decision register](DECISIONS.md).
@@ -108,4 +125,4 @@ The workspace is connected to the private GitHub repository [nedyo/iodisui-beta]
 
 ## Next task
 
-Phase 2B, compiler integration and input validation, is the next pending checkpoint. It has not started and begins only on the Creative Director's go-ahead. See the [Phase 2 brief](tasks/004-phase-2-token-foundations.md#checkpoints). Terrazzo evaluation is deferred unless a concrete limitation warrants reconsideration. Production component work requires separate approval. The Audit 010 remaining validation, the npm findings and the deferred Phase 0C evidence remain open.
+Checkpoint 2B awaits independent review of [Audit 011](audits/011-phase-2b-compiler-integration.md). Checkpoint 2C (generated artifacts in `src/tokens/`) has not started and begins only on the Creative Director's go-ahead. See the [Phase 2 brief](tasks/004-phase-2-token-foundations.md#checkpoints). Terrazzo evaluation is deferred unless a concrete limitation warrants reconsideration. Production component work requires separate approval. The Audit 010 remaining validation, the npm findings and the deferred Phase 0C evidence remain open.

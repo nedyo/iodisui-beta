@@ -15,7 +15,7 @@ The [Audit 006 reconciliation](../audits/006-token-pipeline-assessment.md#input-
 ## Directories
 
 - **`tokens/`** holds the canonical DTCG inputs, `provenance.json` and a `.gitattributes` file that disables end-of-line conversion so the bytes match the pinned blobs on every platform.
-- **`tooling/tokens/`** holds the token tooling. It currently contains the provenance reader, the migration script and the verification script. The compiler, validation and tests follow in later checkpoints.
+- **`tooling/tokens/`** holds the token tooling: the provenance reader, migration and verification scripts (2A), and since 2B the compiler (`compile.mjs`), its pinned contracts (`rules.mjs`), input validation (`validate.mjs`), tests (`tests/`) and the exact Style Dictionary `5.8.0` pin (`package.json`, `package-lock.json`). `node_modules/` is ignored.
 - **`src/tokens/`** is reserved for generated artifacts. It is created when the compiler first emits output, not before.
 
 ## Provenance
@@ -34,4 +34,20 @@ Verify against the pinned legacy revision as well:
 python -I tooling/tokens/verify-provenance.py --legacy "E:\Dev Vibe\iodisUI"
 ```
 
-The script exits 1 on any mismatch. The workflow for changing canonical inputs after Phase 2A is unresolved.
+The script exits 1 on any mismatch. `--tokens <dir>` checks a scratch copy instead, without the Git index check. The workflow for changing canonical inputs after Phase 2A is unresolved.
+
+## Compile and test
+
+The compiler verifies provenance offline, validates every input and build run, then runs Style Dictionary. It writes `tokens.css`, `media.css` and `properties.json` only when every step passes. It needs Node 22 or later and Python 3. Until checkpoint 2C, it refuses to write into `src/tokens/`. See [Audit 011](../audits/011-phase-2b-compiler-integration.md).
+
+```powershell
+npm ci --prefix tooling/tokens
+```
+
+```powershell
+node tooling/tokens/compile.mjs --out "$env:TEMP\iodis-tokens"
+```
+
+```powershell
+npm test --prefix tooling/tokens
+```

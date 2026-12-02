@@ -49,6 +49,7 @@ On December 2, 2026 the Creative Director approved Phase 2, Token and Foundation
 - Track generated artifacts in Git once they are implemented.
 - Authorize Style Dictionary `5.8.0` for the upcoming integration, pending independent review and final production adoption approval.
 - Use `px` shadow geometry consistent with legacy ADR-0011.
+- On December 2, 2026 the Creative Director accepted checkpoint 2A and authorized checkpoint 2B. [Audit 011](audits/011-phase-2b-compiler-integration.md) records the implementation, pending independent review.
 - Checkpoint 2A migrated the 17 canonical DTCG inputs from legacy `8ec83455c018ecb914affea4132c95381e7f85e0` byte for byte, read from hash-checked Git objects using the Audit 005 pattern, with recorded provenance and a verification script. Each later checkpoint requires its own start.
 
 ## Approved repository workflow
@@ -60,7 +61,12 @@ On December 2, 2026 the Creative Director approved Phase 2, Token and Foundation
 - Evaluate React Aria and Base UI as headless behavior candidates against iodisUI interaction and accessibility requirements.
 - Use kickstartDS to study deterministic token automation and Google DESIGN.md to evaluate AI-readable design documentation.
 - Consider the shadcn Universal Registry as optional distribution infrastructure.
-- The breakdown of Phase 2 checkpoints 2B to 2E in the [Phase 2 brief](tasks/004-phase-2-token-foundations.md#checkpoints).
+- The breakdown of Phase 2 checkpoints 2C to 2E in the [Phase 2 brief](tasks/004-phase-2-token-foundations.md#checkpoints).
+- Phase 2B conventions, pending review ([Audit 011](audits/011-phase-2b-compiler-integration.md)):
+  - Emit no `$description` CSS comments.
+  - Keep the alias rules for Brand, Semantic and Density, and "only Primitives hold literals". They are taken from the legacy exporter's output and are stricter than the ADR text.
+  - Apply the ADR-0038 allowed-alias rule as written (sets of allowed targets), not as a mapping per role.
+  - Run the offline provenance verification inside every compile, which requires Python 3.
 
 ## Unresolved technical decisions
 

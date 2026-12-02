@@ -7,9 +7,11 @@ Always checks, without the legacy repository:
   - in a Git work tree, every input is tracked and its staged blob id equals the record (no line-ending conversion).
 With --legacy, also re-reads the pinned revision's Git objects (provenance.py) and requires the record and every input
 to match them byte for byte. The legacy repository is only read.
+With --tokens, checks another copy of the directory (the compiler and its tests use this for scratch copies). The Git
+index check then does not apply, because only the canonical tokens/ directory is tracked.
 
 Usage:
-  python -I tooling/tokens/verify-provenance.py [--legacy <legacy-repo-root>]
+  python -I tooling/tokens/verify-provenance.py [--legacy <legacy-repo-root>] [--tokens <directory>]
 Exits 0 when every check passes, 1 otherwise.
 """
 import json
@@ -24,7 +26,8 @@ from provenance import (EXCLUDED, INPUTS, LEGACY_REV, SCHEMA, SOURCE_DIR, Proven
                         git_blob_id, read_legacy, render, sha256)
 
 ROOT = os.path.dirname(os.path.dirname(HERE))
-TOKENS = os.path.join(ROOT, SOURCE_DIR)
+CANONICAL = os.path.join(ROOT, SOURCE_DIR)
+TOKENS = CANONICAL
 RECORD = os.path.join(TOKENS, "provenance.json")
 ALLOWED = set(INPUTS) | {"provenance.json", ".gitattributes"}
 results = []
@@ -95,6 +98,9 @@ def check_files(entries):
 
 
 def check_index(entries):
+    if os.path.normcase(os.path.abspath(TOKENS)) != os.path.normcase(CANONICAL):
+        print("SKIP git index: not the canonical tokens/ directory")
+        return
     r = subprocess.run(["git", "-C", ROOT, "rev-parse", "--show-toplevel"], capture_output=True, text=True)
     if r.returncode or os.path.normcase(os.path.abspath(r.stdout.strip())) != os.path.normcase(ROOT):
         print("SKIP git index: not a Git work tree")
@@ -125,12 +131,15 @@ def check_legacy(legacy):
 
 
 def main():
+    global TOKENS, RECORD
     args = sys.argv[1:]
-    legacy = None
-    if args[:1] == ["--legacy"] and len(args) == 2:
-        legacy = args[1]
-    elif args:
+    opts = dict(zip(args[::2], args[1::2]))
+    if len(args) % 2 or set(opts) - {"--legacy", "--tokens"} or len(opts) * 2 != len(args):
         sys.exit(__doc__)
+    legacy = opts.get("--legacy")
+    if "--tokens" in opts:
+        TOKENS = os.path.abspath(opts["--tokens"])
+        RECORD = os.path.join(TOKENS, "provenance.json")
     entries = check_record()
     check_directory()
     if entries:
