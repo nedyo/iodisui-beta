@@ -2,7 +2,7 @@
 
 **Last updated** December 2, 2026
 
-**Phase** 1A — Read-only token pipeline assessment completed; independent review pending. Phase 0C is closed. No implementation task is authorized.
+**Phase** 1A — Token pipeline assessment independently reviewed. The Creative Director approved the reduced compiler-neutral acceptance fixture scope and pass criteria. Phase 0C is closed. No implementation task is authorized.
 
 ## Objectives and completed work
 
@@ -47,13 +47,13 @@ Audits 000 to 005 are preserved unchanged.
 
 ### Phase 1A token pipeline assessment
 
-Claude Code completed the read-only [token pipeline assessment](audits/006-token-pipeline-assessment.md) against legacy `8ec83455` and beta `44714ae`. Neither repository was modified. The assessment awaits independent review.
+Claude Code completed the read-only [token pipeline assessment](audits/006-token-pipeline-assessment.md) against legacy `8ec83455` and beta `44714ae`. The [independent review and approved acceptance fixture](audits/007-token-pipeline-independent-review.md) record the review against Beta `2e41143` and the same legacy pin.
 
 - The assessment separates design authoring sources from compilation inputs. Authoring sources are Figma variables and effect styles, the Python colour plan and the ADR rules. Canonical compilation inputs are the 17 DTCG JSON files at a pinned legacy revision. The pinned `tokens/` directory holds 19 files: those 17, `contrast-report.md` (validation evidence) and `README.md`.
-- The source of truth is split. The Python colour plan defines Primitives ramps, Brand, Semantic and Surface, and Figma must match it. Density, Viewport, non-ramp primitives and shadow geometry come from Figma only. The colour tiers and contrast report were reproduced offline with zero mismatches. The rest cannot be re-exported without live Figma because the dump is not tracked.
-- The legacy exporter's DTCG, reference, prefix and collision checks, the colour generators, and the pilot's pinned Git-object input reading are reusable. No emitter for the full token set exists. The pilot builder's selectors do not follow legacy ADR-0006, so it cannot serve as the production base.
-- Open gaps: no four-owner classification; single-brand and fixed-mode assumptions; the viewport-to-breakpoint mapping exists only as ADR prose; no recorded CSS rule for shadow units or translucent colours; the ADR-0031 Spinner motion tokens are absent; and four legacy documentation inconsistencies remain.
-- The assessment proposes one disposable experiment: compile the full pinned snapshot for the iodis brand into `tokens.css`, `media.css` and the property list, and check it with an independent resolver in Chromium. It is pending independent review and Creative Director approval, and it is not authorized.
+- The source of truth is split. The Python colour plan defines Primitives ramps, Brand, Semantic and Surface, and Figma must match it. The exporter gets Density, Viewport, non-ramp primitives and shadow geometry from Figma. The colour tiers and all 712 contrast rows were reproduced offline. Re-exporting the remaining inputs requires the source dump or live Figma.
+- All 26 snapshot sets passed the legacy exporter's checks. A same-type cycle also passed, establishing a gap in cycle detection. The review confirmed the need for iodisUI-specific integration and left the underlying engine open. The existing Style Dictionary 5.8.0 smoke test remains prior evidence for alias resolution, layered shadows and alpha serialization.
+- Open gaps include property owner assignment across four global owners and a separate surface owner, single-brand and fixed-mode assumptions, a prose-only viewport mapping, the four missing ADR-0031 Spinner paths, and legacy documentation inconsistencies.
+- The Creative Director approved the reduced fixture scope and pass criteria, including an assessment of the amount, complexity and maintenance burden of iodisUI-specific code, explicit distinction between required contracts and replaceable conventions, and semantically equivalent CSS serialization that preserves computed values and behavior. [Decision register](DECISIONS.md#approved-in-phase-1a)
 
 ## Approved and pending decisions
 
@@ -74,4 +74,4 @@ The workspace is connected to the private GitHub repository [nedyo/iodisui-beta]
 
 ## Next task
 
-None authorized. Phase 0C is closed, and the Phase 1A assessment is complete and awaits independent review. Its [proposed full-snapshot compile experiment](audits/006-token-pipeline-assessment.md#5-smallest-recommended-next-experiment) is pending that review and Creative Director approval. Any follow-up phase, implementation, production component work, or production token compiler work requires separate approval from the Creative Director. The deferred Phase 0C evidence must be verified in the appropriate subsequent validation phases.
+None authorized. The [reduced fixture](audits/007-token-pipeline-independent-review.md#approved-acceptance-fixture) is the next evaluation once implementation is separately authorized. The [full-snapshot compile experiment](audits/006-token-pipeline-assessment.md#5-smallest-recommended-next-experiment) is deferred until a candidate passes the reduced fixture and requires separate Creative Director authorization. Production component work and production token compiler work also require separate approval. The deferred Phase 0C evidence remains open for later validation.

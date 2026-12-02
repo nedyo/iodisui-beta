@@ -26,6 +26,12 @@
   - The Creative Director explicitly defers the remaining visual, typography, Safari keyboard, assistive technology, forced-colors platform, and validator evidence gaps to appropriate subsequent validation phases. Deferred checks remain open obligations, not waived production requirements.
   - No subsequent implementation task is authorized.
 
+## Approved in Phase 1A
+
+- On December 2, 2026, the Creative Director approved the scope and pass criteria of the [compiler-neutral acceptance fixture](audits/007-token-pipeline-independent-review.md#approved-acceptance-fixture) following the [independent review of Audit 006](audits/007-token-pipeline-independent-review.md#independent-review). Implementation requires separate authorization. Compiler selection remains unresolved.
+- Evaluate the amount, complexity and maintenance burden of iodisUI-specific integration code alongside functional results. Distinguish mandatory design and behavioral contracts from replaceable implementation conventions. Accept semantically equivalent CSS serialization when it preserves computed values and behavior.
+- Preserve the [Style Dictionary 5.8.0 smoke test](audits/007-token-pipeline-independent-review.md#prior-evidence) as prior evidence. Defer the full-snapshot compilation experiment until a candidate passes the reduced fixture. The full-snapshot experiment remains a proposal requiring separate authorization.
+
 ## Approved repository workflow
 
 - Synchronize the workspace with the private GitHub repository [nedyo/iodisui-beta](https://github.com/nedyo/iodisui-beta) as `origin`. All agents follow the [repository synchronization rules](../AGENTS.md#repository-synchronization): no force-pushes, no history rewrites, no automatic conflict resolution, and commits limited to authorized, validated, task-related changes.
@@ -35,7 +41,7 @@
 - Evaluate React Aria and Base UI as headless behavior candidates against iodisUI interaction and accessibility requirements.
 - Use kickstartDS to study deterministic token automation and Google DESIGN.md to evaluate AI-readable design documentation.
 - Consider the shadcn Universal Registry as optional distribution infrastructure.
-- Run a disposable compile of the full pinned legacy token snapshot for the iodis brand, checked by an independent resolver in Chromium, before selecting a token compiler. Proposed in the [Phase 1A assessment](audits/006-token-pipeline-assessment.md#5-smallest-recommended-next-experiment). Pending independent review and Creative Director approval.
+- Run a disposable compile of the full pinned legacy token snapshot for the iodis brand, checked by an independent resolver in Chromium. This [Audit 006 proposal](audits/006-token-pipeline-assessment.md#5-smallest-recommended-next-experiment) is deferred under the [Phase 1A decision](#approved-in-phase-1a).
 
 ## Unresolved technical decisions
 
