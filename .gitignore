@@ -1,0 +1,33 @@
+# Local research and licensed reference materials
+/.references/
+
+# Dependencies and package manager caches
+node_modules/
+.npm/
+.pnpm-store/
+
+# Tool caches and generated output
+.cache/
+.turbo/
+.vite/
+.next/
+dist/
+build/
+out/
+coverage/
+*.tsbuildinfo
+*.log
+
+# Local environment and credentials
+.env
+.env.*
+.envrc
+secrets/
+*.key
+*.pem
+*.p12
+*.pfx
+
+# OS metadata
+.DS_Store
+Thumbs.db
