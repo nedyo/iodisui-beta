@@ -2,7 +2,7 @@
 
 **Last updated** December 2, 2026
 
-**Phase** 0C — Completed and accepted by the Creative Director as a successful architecture experiment. No subsequent implementation task is authorized.
+**Phase** 1A — Read-only token pipeline assessment completed. Phase 0C is closed. No implementation task is authorized.
 
 ## Objectives and completed work
 
@@ -45,6 +45,15 @@ Following the independent verification in audit 005 (commit `836a61ad`), the Cre
 
 Audits 000 to 005 are preserved unchanged.
 
+### Phase 1A token pipeline assessment
+
+Claude Code completed the read-only [token pipeline assessment](audits/006-token-pipeline-assessment.md) against legacy `8ec83455` and beta `44714ae`. Neither repository was modified.
+
+- The source of truth is split. The Python colour plan defines Primitives ramps, Brand, Semantic and Surface, and Figma must match it. Density, Viewport, non-ramp primitives and shadow geometry come from Figma only. The colour tiers and contrast report were reproduced offline with zero mismatches. The rest cannot be re-exported without live Figma because the dump is not tracked.
+- The legacy exporter's DTCG, reference, prefix and collision checks, the colour generators, and the pilot's pinned Git-object input reading are reusable. No emitter for the full token set exists. The pilot builder's selectors do not follow legacy ADR-0006, so it cannot serve as the production base.
+- Open gaps: no four-owner classification; single-brand and fixed-mode assumptions; the viewport-to-breakpoint mapping exists only as ADR prose; no recorded CSS rule for shadow units or translucent colours; the ADR-0031 Spinner motion tokens are absent; and four legacy documentation inconsistencies remain.
+- The assessment proposes one disposable experiment: compile the full pinned snapshot for the iodis brand into `tokens.css`, `media.css` and the property list, and check it with an independent resolver in Chromium.
+
 ## Approved and pending decisions
 
 The Creative Director approved native CSS and CSS Custom Properties as the canonical foundation for a framework-independent core. Preserve the approved visual, token, component, and accessibility contracts, including the existing theme and surface concepts. React and TypeScript are reference implementation candidates. CSS Modules are optional. Style Dictionary, Base UI, and React Aria remain candidates. The [beta architecture ADR](adr/ADR-0001-native-css-and-framework-independent-core.md) records the partial supersession of legacy ADR-0005. Production tooling, repository structure, and migration sequence remain open. See the [decision register](DECISIONS.md).
@@ -64,4 +73,4 @@ The workspace is connected to the private GitHub repository [nedyo/iodisui-beta]
 
 ## Next task
 
-None authorized. Phase 0C is closed, and no subsequent implementation task is authorized. Any follow-up phase, implementation, production component work, or production token compiler work requires separate approval from the Creative Director. The deferred Phase 0C evidence must be verified in the appropriate subsequent validation phases.
+None authorized. Phase 0C is closed, and the Phase 1A assessment is complete. Its [proposed full-snapshot compile experiment](audits/006-token-pipeline-assessment.md#5-smallest-recommended-next-experiment) awaits Creative Director approval. Any follow-up phase, implementation, production component work, or production token compiler work requires separate approval from the Creative Director. The deferred Phase 0C evidence must be verified in the appropriate subsequent validation phases.
