@@ -5,12 +5,19 @@
 - Preserve approved iodisUI design decisions and existing assets. Migrate incrementally and validate architectural choices in small working implementations before scaling.
 - Keep the design system core independent of JavaScript and CSS frameworks. iodisUI owns its visual language and component anatomy. External libraries may supply behavior and accessibility.
 - Prefer open standards and target WCAG 2.2 AA. Validate actual component behavior and preserve consistency across Figma, tokens, code, and AI documentation.
-- Use Practical UI as the primary external design reference. The Creative Director retains final authority and must approve significant design and architecture changes.
+- Use the Practical UI Figma Library and public documentation as the primary external design references. Maintain an independent iodisUI `DESIGN.md` from approved design decisions, canonical tokens, and validated component contracts.
+- The Creative Director retains final authority and must approve significant design and architecture changes.
 - Keep Phase 0A to workspace setup, reference acquisition, documentation, and validation. Keep references isolated from production dependencies and prefer deterministic scripts and CI for repeatable operations.
+
+## Approved in Phase 0B
+
+- Preserve all approved visual, token, component, and accessibility contracts. Native CSS and CSS Custom Properties are canonical, and the core remains framework-independent. Preserve the existing theme and surface concepts. See the [beta architecture ADR and partial supersession of legacy ADR-0005](adr/ADR-0001-native-css-and-framework-independent-core.md).
+- Keep React and TypeScript as reference implementation candidates, CSS Modules as an optional implementation detail, and Style Dictionary, Base UI, and React Aria as tooling candidates.
+- Authorize Claude Code to build the [disposable same-tab inline Link pilot](tasks/002-native-link-pilot.md) described in the [Phase 0B audit](audits/001-legacy-architecture-audit.md).
+- Designate iodisUI Beta as the future Figma migration target. Every Figma modification requires an approved implementation task that explicitly targets Beta and follows the [Figma access policies](REFERENCES.md#figma-references-and-migration-target).
 
 ## Proposed directions
 
-- Use native CSS and CSS Custom Properties as the canonical styling foundation.
 - Evaluate React Aria and Base UI as headless behavior candidates against iodisUI interaction and accessibility requirements.
 - Use kickstartDS to study deterministic token automation and Google DESIGN.md to evaluate AI-readable design documentation.
 - Consider the shadcn Universal Registry as optional distribution infrastructure.
@@ -18,6 +25,7 @@
 ## Unresolved technical decisions
 
 - Behavior engine selection and integration boundaries.
+- Selection and scope of a reference implementation.
 - Token compiler, transformations, and generated outputs after reviewing the existing DTCG tokens and semantic naming.
 - Production repository structure, package boundaries, and migration sequence.
 - Figma-to-code mapping and documentation workflows after the legacy audit.

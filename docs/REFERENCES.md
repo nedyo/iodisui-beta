@@ -60,24 +60,26 @@ These are paths relative to `.references/figma-mcp-server-guide/`. They were ide
 | Design system composition in Figma | `skills/figma-generate-design/SKILL.md` |
 | Bringing existing code into Figma | `skills/figma-code-workflows/SKILL.md` |
 
-## Practical UI and iodisUI Figma references
+## Figma references and migration target
 
-The read-only Figma MCP check on December 2, 2026 returned metadata for both nodes listed below. The file keys and node IDs come from the supplied links.
+The read-only Figma MCP check on December 2, 2026 returned metadata for the Practical UI and existing iodisUI nodes. The file keys and entry nodes come from the supplied links. File revisions and Beta access remain unverified.
 
-| Reference and purpose | Source | File key | Entry point | License | Access and adoption status |
+| Reference and purpose | Source | File key | Entry point | License | Access policy |
 | --- | --- | --- | --- | --- | --- |
-| Practical UI design system — primary external design reference | [Figma file](https://www.figma.com/design/D1F7NrNW6RbcVEFlZkRuCD/Practical-UI-design-system?node-id=3831-37803) | `D1F7NrNW6RbcVEFlZkRuCD` | Node `3831:37803` | Practical UI commercial license. The specific license held by the project is unverified. | Read access verified. Licensed design reference for the Creative Director to consult when making iodisUI decisions. |
-| Existing iodisUI Figma library — project reference for approved design decisions and assets | [Figma file](https://www.figma.com/design/O4Zl7Rog77r6MCzweL6z03/iodisUI?node-id=6-11) | `O4Zl7Rog77r6MCzweL6z03` | Node `6:11` | Internal project asset. Distribution terms unverified. | Read access verified. Existing project asset. |
+| Existing iodisUI — legacy reference for approved design decisions and assets | [Figma file](https://www.figma.com/design/O4Zl7Rog77r6MCzweL6z03/iodisUI?node-id=6-11) | `O4Zl7Rog77r6MCzweL6z03` | Node `6:11` | Internal project asset. Distribution terms unverified. | Read-only. Read access verified for the entry node. |
+| Practical UI — primary external design reference | [Figma file](https://www.figma.com/design/D1F7NrNW6RbcVEFlZkRuCD/Practical-UI-design-system?node-id=3831-37803) | `D1F7NrNW6RbcVEFlZkRuCD` | Node `3831:37803` | Practical UI commercial license. The specific license held by the project is unverified. | Read-only. Read access verified for the entry node. |
+| iodisUI Beta — duplicated library and designated future migration target | [Figma file](https://www.figma.com/design/VJL5k5tsvOXUysEA3pgVNC/iodisUI-Beta?node-id=0-1&p=f&t=1BwKblCPyghBUDod-0) | `VJL5k5tsvOXUysEA3pgVNC` | Node `0:1` | Internal project asset. Distribution terms unverified. | Registration only in Phase 0B. Future modifications require an approved implementation task that explicitly targets this file key. |
 
-Both Figma references are remote and have no local copies. Document revisions remain unverified.
+Before any future Figma write, confirm the destination file key against the approved implementation task. Verify component IDs, variable IDs, aliases and what they resolve to, library dependencies, and existing mappings, including Figma-to-code mappings. Treat legacy IDs and mappings as reference evidence until checked against Beta. Phase 0B authorizes registration only. Modification, publication, and synchronization are outside this phase.
 
-### Practical UI documentation and licensed materials
+### Practical UI public documentation
 
 | Reference and purpose | Source and entry point | Local path and version | License | Access and adoption status |
 | --- | --- | --- | --- | --- |
-| Practical UI public documentation — product, design system, and licensing information | [Website](https://www.practical-ui.com/), [FAQ](https://www.practical-ui.com/faq/) | Remote, unpinned web pages | Publicly accessible documentation. Reuse license unverified. | Available. Documentation reference. |
-| Practical UI licensed documents — private design guidance | [Practical UI FAQ](https://www.practical-ui.com/faq/). Files to be supplied by the Creative Director. | `.references/practical-ui/`, ignored by Git. Version pending. | License details pending with supplied materials. | Folder is empty. Licensed `DESIGN.md` and any other materials are pending delivery for design reference. |
+| Practical UI public documentation — product, design system, and licensing information | [Design system](https://www.practical-ui.com/design-system/), [FAQ](https://www.practical-ui.com/faq/) | Remote, unpinned web pages | Publicly accessible documentation. Reuse license unverified. | Available. External design reference alongside the Figma Library. |
+
+Retrieve only the Practical UI Figma nodes relevant to the task. iodisUI will maintain its own independent `DESIGN.md` from approved design decisions, canonical tokens, and validated component contracts.
 
 ## Legacy iodisUI checkout
 
-The likely local source for the legacy architecture audit is `E:\Dev Vibe\iodisUI`. It contains `.git/`, `tokens/`, and `specs/`. The Git root and revision remain unverified after the step 1 access restriction. The official remote and license are unverified. Treat the checkout as the candidate source for auditing existing project assets once access is confirmed.
+The [Phase 0B audit](audits/001-legacy-architecture-audit.md) verified the local Git root at `E:\Dev Vibe\iodisUI`. Approved read-only Git inspection recorded commit `8ec83455c018ecb914affea4132c95381e7f85e0` and a clean `main` two commits ahead of `origin/main`. The audit used this local revision. The official remote and license remain unverified.

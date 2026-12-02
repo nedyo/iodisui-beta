@@ -12,7 +12,7 @@ iodisUI is an independent, design-led, AI-native design system connecting design
 
 3. **Open standards.** Prefer DTCG, standard CSS, semantic HTML, and established accessibility standards.
 
-4. **Native CSS first.** CSS Custom Properties and native CSS are the proposed canonical styling foundation.
+4. **Native CSS first.** Native CSS and CSS Custom Properties are the canonical styling foundation.
 
 5. **Headless engineering.** External libraries may provide behavior and accessibility but must not define visual identity.
 
