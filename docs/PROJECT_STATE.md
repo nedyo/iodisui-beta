@@ -2,7 +2,7 @@
 
 **Last updated** December 2, 2026
 
-**Phase** 0C — The native Link pilot passed independent review conditionally. The review's corrective actions are applied and await targeted Codex verification. The pilot is not accepted, and Creative Director acceptance is pending.
+**Phase** 0C — Targeted verification of the native Link corrections returned a conditional pass. The forced-colors defect is resolved for the PAGE pilot. Legacy token input enforcement and Creative Director acceptance remain open.
 
 ## Objectives and completed work
 
@@ -25,7 +25,9 @@ Claude Code then applied the review's [corrective actions](audits/002-native-lin
 - full-edge band scans with a diagnostic inner colour
 - forced colors in all three engines
 
-Startup, command and run deadlines, dynamic ports, and isolated outputs were added. The token builder now enforces legacy revision `8ec83455`. Chrome 158 passed 146/146 checks and Firefox 161 passed 146/146. WebKit 27.2 passed 142/142, with four Tab outcomes recorded as engine defaults. Nine negative controls, including an unmodified baseline, behaved as expected in every engine. Chromium and Firefox drop the forced-colors shadow themselves, so that control fails only in WebKit. Meeting edges between wrapped fragments are recorded but not asserted. The remaining visual and accessibility evidence gaps stay open.
+Startup, command and run deadlines, dynamic ports, and isolated outputs were added. The token builder checks legacy HEAD against `8ec83455` and uses Git status to check the inputs. Chrome 158 passed 146/146 checks and Firefox 161 passed 146/146. WebKit 27.2 passed 142/142, with four Tab outcomes recorded as engine defaults. The baseline and eight negative controls behaved as expected in every engine. Chromium and Firefox drop the forced-colors shadow themselves, so that control fails only in WebKit. Meeting edges between wrapped fragments are recorded but not asserted. The remaining visual and accessibility evidence gaps stay open.
+
+[Audit 004](audits/004-native-link-corrective-verification.md) independently verified the corrections at `59b300b`, reproduced the three suite totals and the WebKit forced-colors fix and negative control, and confirmed the expected regression failures. The token build reproduced the tracked outputs against the clean pinned checkout. A separate control showed that an input marked `assume-unchanged` can change generated CSS while the evidence still reports the pinned blob. The run deadline worked in all engines, with temporary Chrome files remaining after forced timeout.
 
 ## Approved and pending decisions
 
@@ -46,4 +48,4 @@ The workspace is connected to the private GitHub repository [nedyo/iodisui-beta]
 
 ## Next task
 
-Codex performs targeted independent verification of the [corrective actions](audits/002-native-link-pilot.md#corrective-actions-after-the-independent-review) against the [independent review](audits/003-native-link-independent-review.md#minimum-corrective-actions). The Creative Director then decides on pilot acceptance and on the open evidence gaps. Any follow-up implementation or production component work requires separate approval.
+The Creative Director decides whether to require a corrected token input guard or accept the clean-checkout-only evidence, and whether to verify or defer the open Task 002 evidence. Phase 0C closure and pilot acceptance require that decision. Any follow-up implementation or production component work requires separate approval.
