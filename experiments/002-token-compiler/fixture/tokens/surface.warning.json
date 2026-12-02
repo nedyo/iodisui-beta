@@ -1,0 +1,14 @@
+{
+  "context": {
+    "link": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.status.warning.text}"
+      },
+      "inline-weight": {
+        "$type": "fontWeight",
+        "$value": "{font.weight.semibold}"
+      }
+    }
+  }
+}

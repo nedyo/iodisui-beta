@@ -1,0 +1,12 @@
+{
+  "name": "io-token-compiler-pilot",
+  "private": true,
+  "type": "module",
+  "description": "Disposable Phase 1B experiment: Style Dictionary 5.8.0 against the Audit 007 reduced fixture. Experimental only, not a production dependency.",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "devDependencies": {
+    "style-dictionary": "5.8.0"
+  }
+}

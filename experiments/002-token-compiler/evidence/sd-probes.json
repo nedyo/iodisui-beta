@@ -1,0 +1,68 @@
+{
+  "styleDictionary": "5.8.0",
+  "results": {
+    "1a surface var() to a filtered token, warnings=error": {
+      "ok": false,
+      "error": "⚠️ s While building s, filtered out token references were found; output may be unexpected. Ignore this warning if intentional."
+    },
+    "1b same, warnings=disabled": {
+      "ok": true,
+      "out": {
+        "s": ":root {\n  --io-context-link-default: var(--io-color-text-link-default);\n}\n"
+      }
+    },
+    "1c semantic file without outputReferences resolves Semantic -> Brand -> Primitive to a literal": {
+      "ok": true,
+      "out": {
+        "c": ":root {\n  --io-color-text-link-default: #482ec7;\n}\n"
+      }
+    },
+    "1d outputReferences as a function: false for one token gives its literal": {
+      "ok": true,
+      "out": {
+        "s": ":root {\n  --io-context-link-default: #482ec7;\n}\n"
+      }
+    },
+    "1e CSS name collision in one file, warnings=error": {
+      "ok": false,
+      "error": "⚠️ c While building c, token collisions were found; output may be unexpected. Ignore this warning if intentional."
+    },
+    "1f same, warnings=warn": {
+      "ok": true,
+      "out": {
+        "c": ":root {\n  --io-color-text-link-default: #482ec7;\n  --io-color-text-link-default: #482ec7;\n}\n"
+      }
+    },
+    "1g colliding tokens in two files of one platform, warnings=error": {
+      "ok": true,
+      "out": {
+        "a": ":root {\n  --io-color-text-link-default: #482ec7;\n}\n",
+        "b": ":root {\n  --io-color-text-link-default: #482ec7;\n}\n"
+      }
+    },
+    "1h wrong-type alias (color -> fontWeight) is not checked": {
+      "ok": true,
+      "out": {
+        "c": ":root {\n  --io-color-text-link-default: 600;\n}\n"
+      }
+    },
+    "obs colour source: components [0,0,0] with hex #482EC7": {
+      "ok": true,
+      "out": {
+        "c": ":root {\n  --io-color-text-link-default: #000000;\n}\n"
+      }
+    },
+    "2a css/variables with a nested selector array (0,3,0) inside prefers-color-scheme": {
+      "ok": true,
+      "out": {
+        "c": "@media (prefers-color-scheme: dark) {\n  :root:not([data-brand=\"synthetic\"]):not([data-mode=\"light\"], [data-mode=\"dark\"]) {\n    --io-color-text-link-default: #482ec7;\n  }\n}\n"
+      }
+    },
+    "2b css/variables ignores an unknown colorScheme option (no non-token declarations)": {
+      "ok": true,
+      "out": {
+        "c": ":root {\n  --io-color-text-link-default: #482ec7;\n}\n"
+      }
+    }
+  }
+}

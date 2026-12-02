@@ -1,0 +1,101 @@
+{
+  "baseline": "generated/tokens.css",
+  "results": [
+    {
+      "control": "brand selector overlap",
+      "status": "pass",
+      "exit": 1,
+      "failedChecks": 16,
+      "sample": [
+        "normal: system light, brand synthetic, mode dark, density default -> synthetic/dark/default",
+        "normal: system light, brand synthetic, mode dark, density compact -> synthetic/dark/compact",
+        "normal: system light, brand synthetic, mode dark, density missing -> synthetic/dark/default",
+        "normal: system light, brand synthetic, mode dark, density cozy -> synthetic/dark/default"
+      ]
+    },
+    {
+      "control": "density block without exclusivity",
+      "status": "pass",
+      "exit": 1,
+      "failedChecks": 64,
+      "sample": [
+        "normal: system light, brand iodis, mode light, density compact -> iodis/light/compact",
+        "normal: system light, brand iodis, mode dark, density compact -> iodis/dark/compact",
+        "normal: system light, brand iodis, mode missing, density compact -> iodis/light/compact",
+        "normal: system light, brand iodis, mode sepia, density compact -> iodis/light/compact"
+      ]
+    },
+    {
+      "control": "PAGE inline weight 400",
+      "status": "pass",
+      "exit": 1,
+      "failedChecks": 18,
+      "sample": [
+        "normal: surface page --io-context-link-inline-weight = initial",
+        "normal: surface inheritance in iodis/light/default",
+        "normal: surface inheritance in iodis/light/compact",
+        "normal: surface inheritance in iodis/dark/default"
+      ]
+    },
+    {
+      "control": "overlapping viewport interval",
+      "status": "pass",
+      "exit": 1,
+      "failedChecks": 13,
+      "sample": [
+        "normal: viewport interval sm (40em <= width < 48em) present",
+        "normal: 639px at 16px default font -> base",
+        "normal: 640px at 16px default font -> sm",
+        "normal: 767px at 16px default font -> sm"
+      ]
+    },
+    {
+      "control": "compact gap equals default",
+      "status": "pass",
+      "exit": 1,
+      "failedChecks": 66,
+      "sample": [
+        "normal: plain HTML <link> at 1300px, iodis/dark/compact markup",
+        "normal: system light, brand iodis, mode light, density compact -> iodis/light/compact",
+        "normal: system light, brand iodis, mode dark, density compact -> iodis/dark/compact",
+        "normal: system light, brand iodis, mode missing, density compact -> iodis/light/compact"
+      ]
+    },
+    {
+      "control": "wrong color-scheme",
+      "status": "pass",
+      "exit": 1,
+      "failedChecks": 48,
+      "sample": [
+        "normal: system light, brand iodis, mode dark, density default -> iodis/dark/default",
+        "normal: system light, brand iodis, mode dark, density compact -> iodis/dark/compact",
+        "normal: system light, brand iodis, mode dark, density missing -> iodis/dark/default",
+        "normal: system light, brand iodis, mode dark, density cozy -> iodis/dark/default"
+      ]
+    },
+    {
+      "control": "alpha within one 8-bit step",
+      "status": "pass",
+      "exit": 1,
+      "failedChecks": 128,
+      "sample": [
+        "normal: system light, brand iodis, mode light, density default -> iodis/light/default",
+        "normal: system light, brand iodis, mode light, density compact -> iodis/light/compact",
+        "normal: system light, brand iodis, mode light, density missing -> iodis/light/default",
+        "normal: system light, brand iodis, mode light, density cozy -> iodis/light/default"
+      ]
+    },
+    {
+      "control": "surface var() to a non-emitted property",
+      "status": "pass",
+      "exit": 1,
+      "failedChecks": 18,
+      "sample": [
+        "normal: surface info --io-context-link-default = var(--io-color-status-info-text)",
+        "normal: surface inheritance in iodis/light/default",
+        "normal: surface inheritance in iodis/light/compact",
+        "normal: surface inheritance in iodis/dark/default"
+      ]
+    }
+  ]
+}

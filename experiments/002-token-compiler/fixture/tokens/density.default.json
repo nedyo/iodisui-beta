@@ -1,0 +1,42 @@
+{
+  "space": {
+    "gap": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{primitive.space.8}"
+      }
+    }
+  },
+  "size": {
+    "target": {
+      "min": {
+        "$type": "dimension",
+        "$value": "{primitive.size.24}"
+      }
+    }
+  },
+  "font": {
+    "letter-spacing": {
+      "default": {
+        "$type": "dimension",
+        "$value": "{primitive.font.letter-spacing.0}"
+      }
+    },
+    "family": {
+      "text": {
+        "$type": "fontFamily",
+        "$value": "{primitive.font.family.sans}"
+      }
+    },
+    "weight": {
+      "regular": {
+        "$type": "fontWeight",
+        "$value": "{primitive.font.weight.400}"
+      },
+      "semibold": {
+        "$type": "fontWeight",
+        "$value": "{primitive.font.weight.600}"
+      }
+    }
+  }
+}

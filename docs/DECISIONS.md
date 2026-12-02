@@ -32,6 +32,10 @@
 - Evaluate the amount, complexity and maintenance burden of iodisUI-specific integration code alongside functional results. Distinguish mandatory design and behavioral contracts from replaceable implementation conventions. Accept semantically equivalent CSS serialization when it preserves computed values and behavior.
 - Preserve the [Style Dictionary 5.8.0 smoke test](audits/007-token-pipeline-independent-review.md#prior-evidence) as prior evidence. Defer the full-snapshot compilation experiment until a candidate passes the reduced fixture. The full-snapshot experiment remains a proposal requiring separate authorization.
 
+## Approved in Phase 1B
+
+- On December 2, 2026 the Creative Director authorized [task 003](tasks/003-token-compiler-acceptance-pilot.md): implement the Audit 007 reduced acceptance fixture with Style Dictionary `5.8.0` as the first experimental candidate, based on [Audit 008](audits/008-token-compiler-candidate-evaluation.md). This authorizes an experiment, not production adoption. Style Dictionary is pinned exactly with its lockfile in `experiments/002-token-compiler/` and is an experimental dependency only. The full-snapshot compiler and Terrazzo are out of scope. Results: [Audit 009](audits/009-token-compiler-acceptance-pilot.md), pending independent Codex review and Creative Director approval.
+
 ## Approved repository workflow
 
 - Synchronize the workspace with the private GitHub repository [nedyo/iodisui-beta](https://github.com/nedyo/iodisui-beta) as `origin`. All agents follow the [repository synchronization rules](../AGENTS.md#repository-synchronization): no force-pushes, no history rewrites, no automatic conflict resolution, and commits limited to authorized, validated, task-related changes.
@@ -41,6 +45,7 @@
 - Evaluate React Aria and Base UI as headless behavior candidates against iodisUI interaction and accessibility requirements.
 - Use kickstartDS to study deterministic token automation and Google DESIGN.md to evaluate AI-readable design documentation.
 - Consider the shadcn Universal Registry as optional distribution infrastructure.
+- **Proposed in [Audit 009](audits/009-token-compiler-acceptance-pilot.md):** Style Dictionary `5.8.0` passed the reduced fixture with a maintainable integration layer and can be considered for the full-snapshot experiment. Before that run, port the remaining validation and settle the open questions recorded in Audit 009. Not authorized.
 - Run a disposable compile of the full pinned legacy token snapshot for the iodis brand, checked by an independent resolver in Chromium. This [Audit 006 proposal](audits/006-token-pipeline-assessment.md#5-smallest-recommended-next-experiment) is deferred under the [Phase 1A decision](#approved-in-phase-1a).
 
 ## Unresolved technical decisions

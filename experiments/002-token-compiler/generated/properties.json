@@ -1,0 +1,21 @@
+{
+  "--io-color-shadow-ambient-raised": "color",
+  "--io-color-shadow-key": "color",
+  "--io-color-status-danger-text": "color",
+  "--io-color-status-info-text": "color",
+  "--io-color-status-success-text": "color",
+  "--io-color-status-warning-text": "color",
+  "--io-color-text-link-default": "color",
+  "--io-context-link-default": "surface",
+  "--io-context-link-inline-weight": "surface",
+  "--io-font-family-text": "base",
+  "--io-font-letter-spacing-default": "base",
+  "--io-font-weight-regular": "base",
+  "--io-font-weight-semibold": "base",
+  "--io-grid-columns": "viewport",
+  "--io-grid-gutter": "viewport",
+  "--io-grid-margin": "viewport",
+  "--io-shadow-raised": "color",
+  "--io-size-target-min": "base",
+  "--io-space-gap-sm": "density"
+}

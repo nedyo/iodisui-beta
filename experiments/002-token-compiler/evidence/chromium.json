@@ -1,0 +1,1549 @@
+{
+  "browser": "Chrome/158.0.8127.36",
+  "css": "E:\\Dev Vibe\\iodisUI-beta\\experiments\\002-token-compiler\\generated\\tokens.css",
+  "expected": "expected/expected.json",
+  "legacy_revision": "8ec83455c018ecb914affea4132c95381e7f85e0",
+  "topLevelBlocks": 23,
+  "checks": [
+    {
+      "name": "normal: plain HTML <link> at 1300px, iodis/dark/compact markup",
+      "status": "pass"
+    },
+    {
+      "name": "normal: block count by kind",
+      "status": "pass"
+    },
+    {
+      "name": "normal:  :root defines exactly the base set",
+      "status": "pass"
+    },
+    {
+      "name": "normal:  :root defines exactly the color set",
+      "status": "pass"
+    },
+    {
+      "name": "normal:  :root:not([data-brand=\"synthetic\"])[data-mode=\"light\"] defines exactly the color set",
+      "status": "pass"
+    },
+    {
+      "name": "normal: (prefers-color-scheme: light) :root:not([data-brand=\"synthetic\"]):not([data-mode=\"light\"], [data-mode=\"dark\"]) defines exactly the color set",
+      "status": "pass"
+    },
+    {
+      "name": "normal:  :root:not([data-brand=\"synthetic\"])[data-mode=\"dark\"] defines exactly the color set",
+      "status": "pass"
+    },
+    {
+      "name": "normal: (prefers-color-scheme: dark) :root:not([data-brand=\"synthetic\"]):not([data-mode=\"light\"], [data-mode=\"dark\"]) defines exactly the color set",
+      "status": "pass"
+    },
+    {
+      "name": "normal:  :root[data-brand=\"synthetic\"][data-mode=\"light\"] defines exactly the color set",
+      "status": "pass"
+    },
+    {
+      "name": "normal: (prefers-color-scheme: light) :root[data-brand=\"synthetic\"]:not([data-mode=\"light\"], [data-mode=\"dark\"]) defines exactly the color set",
+      "status": "pass"
+    },
+    {
+      "name": "normal:  :root[data-brand=\"synthetic\"][data-mode=\"dark\"] defines exactly the color set",
+      "status": "pass"
+    },
+    {
+      "name": "normal: (prefers-color-scheme: dark) :root[data-brand=\"synthetic\"]:not([data-mode=\"light\"], [data-mode=\"dark\"]) defines exactly the color set",
+      "status": "pass"
+    },
+    {
+      "name": "normal:  :root:not([data-density=\"compact\"]) defines exactly the density set",
+      "status": "pass"
+    },
+    {
+      "name": "normal:  :root[data-density=\"compact\"] defines exactly the density set",
+      "status": "pass"
+    },
+    {
+      "name": "normal: (width < 40em) :root defines exactly the viewport set",
+      "status": "pass"
+    },
+    {
+      "name": "normal: (40em <= width < 48em) :root defines exactly the viewport set",
+      "status": "pass"
+    },
+    {
+      "name": "normal: (48em <= width < 64em) :root defines exactly the viewport set",
+      "status": "pass"
+    },
+    {
+      "name": "normal: (64em <= width < 80em) :root defines exactly the viewport set",
+      "status": "pass"
+    },
+    {
+      "name": "normal: (80em <= width < 96em) :root defines exactly the viewport set",
+      "status": "pass"
+    },
+    {
+      "name": "normal: (width >= 96em) :root defines exactly the viewport set",
+      "status": "pass"
+    },
+    {
+      "name": "normal:  :root, [data-surface=\"page\"] defines exactly the surface set",
+      "status": "pass"
+    },
+    {
+      "name": "normal:  [data-surface=\"info\"] defines exactly the surface set",
+      "status": "pass"
+    },
+    {
+      "name": "normal:  [data-surface=\"success\"] defines exactly the surface set",
+      "status": "pass"
+    },
+    {
+      "name": "normal:  [data-surface=\"warning\"] defines exactly the surface set",
+      "status": "pass"
+    },
+    {
+      "name": "normal:  [data-surface=\"danger\"] defines exactly the surface set",
+      "status": "pass"
+    },
+    {
+      "name": "normal: surface page --io-context-link-default = var(--io-color-text-link-default)",
+      "status": "pass"
+    },
+    {
+      "name": "normal: surface page --io-context-link-inline-weight = initial",
+      "status": "pass"
+    },
+    {
+      "name": "normal: surface info --io-context-link-default = var(--io-color-status-info-text)",
+      "status": "pass"
+    },
+    {
+      "name": "normal: surface info --io-context-link-inline-weight = var(--io-font-weight-semibold)",
+      "status": "pass"
+    },
+    {
+      "name": "normal: surface success --io-context-link-default = var(--io-color-status-success-text)",
+      "status": "pass"
+    },
+    {
+      "name": "normal: surface success --io-context-link-inline-weight = var(--io-font-weight-semibold)",
+      "status": "pass"
+    },
+    {
+      "name": "normal: surface warning --io-context-link-default = var(--io-color-status-warning-text)",
+      "status": "pass"
+    },
+    {
+      "name": "normal: surface warning --io-context-link-inline-weight = var(--io-font-weight-semibold)",
+      "status": "pass"
+    },
+    {
+      "name": "normal: surface danger --io-context-link-default = var(--io-color-status-danger-text)",
+      "status": "pass"
+    },
+    {
+      "name": "normal: surface danger --io-context-link-inline-weight = var(--io-font-weight-semibold)",
+      "status": "pass"
+    },
+    {
+      "name": "normal: viewport interval base (width < 40em) present",
+      "status": "pass"
+    },
+    {
+      "name": "normal: viewport interval sm (40em <= width < 48em) present",
+      "status": "pass"
+    },
+    {
+      "name": "normal: viewport interval md (48em <= width < 64em) present",
+      "status": "pass"
+    },
+    {
+      "name": "normal: viewport interval lg (64em <= width < 80em) present",
+      "status": "pass"
+    },
+    {
+      "name": "normal: viewport interval xl (80em <= width < 96em) present",
+      "status": "pass"
+    },
+    {
+      "name": "normal: viewport interval 2xl (width >= 96em) present",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand iodis, mode light, density default -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand iodis, mode light, density compact -> iodis/light/compact",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand iodis, mode light, density missing -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand iodis, mode light, density cozy -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand iodis, mode dark, density default -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand iodis, mode dark, density compact -> iodis/dark/compact",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand iodis, mode dark, density missing -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand iodis, mode dark, density cozy -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand iodis, mode missing, density default -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand iodis, mode missing, density compact -> iodis/light/compact",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand iodis, mode missing, density missing -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand iodis, mode missing, density cozy -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand iodis, mode sepia, density default -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand iodis, mode sepia, density compact -> iodis/light/compact",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand iodis, mode sepia, density missing -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand iodis, mode sepia, density cozy -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand synthetic, mode light, density default -> synthetic/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand synthetic, mode light, density compact -> synthetic/light/compact",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand synthetic, mode light, density missing -> synthetic/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand synthetic, mode light, density cozy -> synthetic/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand synthetic, mode dark, density default -> synthetic/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand synthetic, mode dark, density compact -> synthetic/dark/compact",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand synthetic, mode dark, density missing -> synthetic/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand synthetic, mode dark, density cozy -> synthetic/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand synthetic, mode missing, density default -> synthetic/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand synthetic, mode missing, density compact -> synthetic/light/compact",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand synthetic, mode missing, density missing -> synthetic/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand synthetic, mode missing, density cozy -> synthetic/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand synthetic, mode sepia, density default -> synthetic/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand synthetic, mode sepia, density compact -> synthetic/light/compact",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand synthetic, mode sepia, density missing -> synthetic/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand synthetic, mode sepia, density cozy -> synthetic/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand missing, mode light, density default -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand missing, mode light, density compact -> iodis/light/compact",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand missing, mode light, density missing -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand missing, mode light, density cozy -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand missing, mode dark, density default -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand missing, mode dark, density compact -> iodis/dark/compact",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand missing, mode dark, density missing -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand missing, mode dark, density cozy -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand missing, mode missing, density default -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand missing, mode missing, density compact -> iodis/light/compact",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand missing, mode missing, density missing -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand missing, mode missing, density cozy -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand missing, mode sepia, density default -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand missing, mode sepia, density compact -> iodis/light/compact",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand missing, mode sepia, density missing -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand missing, mode sepia, density cozy -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand acme, mode light, density default -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand acme, mode light, density compact -> iodis/light/compact",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand acme, mode light, density missing -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand acme, mode light, density cozy -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand acme, mode dark, density default -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand acme, mode dark, density compact -> iodis/dark/compact",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand acme, mode dark, density missing -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand acme, mode dark, density cozy -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand acme, mode missing, density default -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand acme, mode missing, density compact -> iodis/light/compact",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand acme, mode missing, density missing -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand acme, mode missing, density cozy -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand acme, mode sepia, density default -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand acme, mode sepia, density compact -> iodis/light/compact",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand acme, mode sepia, density missing -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system light, brand acme, mode sepia, density cozy -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand iodis, mode light, density default -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand iodis, mode light, density compact -> iodis/light/compact",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand iodis, mode light, density missing -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand iodis, mode light, density cozy -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand iodis, mode dark, density default -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand iodis, mode dark, density compact -> iodis/dark/compact",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand iodis, mode dark, density missing -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand iodis, mode dark, density cozy -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand iodis, mode missing, density default -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand iodis, mode missing, density compact -> iodis/dark/compact",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand iodis, mode missing, density missing -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand iodis, mode missing, density cozy -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand iodis, mode sepia, density default -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand iodis, mode sepia, density compact -> iodis/dark/compact",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand iodis, mode sepia, density missing -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand iodis, mode sepia, density cozy -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand synthetic, mode light, density default -> synthetic/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand synthetic, mode light, density compact -> synthetic/light/compact",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand synthetic, mode light, density missing -> synthetic/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand synthetic, mode light, density cozy -> synthetic/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand synthetic, mode dark, density default -> synthetic/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand synthetic, mode dark, density compact -> synthetic/dark/compact",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand synthetic, mode dark, density missing -> synthetic/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand synthetic, mode dark, density cozy -> synthetic/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand synthetic, mode missing, density default -> synthetic/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand synthetic, mode missing, density compact -> synthetic/dark/compact",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand synthetic, mode missing, density missing -> synthetic/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand synthetic, mode missing, density cozy -> synthetic/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand synthetic, mode sepia, density default -> synthetic/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand synthetic, mode sepia, density compact -> synthetic/dark/compact",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand synthetic, mode sepia, density missing -> synthetic/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand synthetic, mode sepia, density cozy -> synthetic/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand missing, mode light, density default -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand missing, mode light, density compact -> iodis/light/compact",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand missing, mode light, density missing -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand missing, mode light, density cozy -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand missing, mode dark, density default -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand missing, mode dark, density compact -> iodis/dark/compact",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand missing, mode dark, density missing -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand missing, mode dark, density cozy -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand missing, mode missing, density default -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand missing, mode missing, density compact -> iodis/dark/compact",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand missing, mode missing, density missing -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand missing, mode missing, density cozy -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand missing, mode sepia, density default -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand missing, mode sepia, density compact -> iodis/dark/compact",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand missing, mode sepia, density missing -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand missing, mode sepia, density cozy -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand acme, mode light, density default -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand acme, mode light, density compact -> iodis/light/compact",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand acme, mode light, density missing -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand acme, mode light, density cozy -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand acme, mode dark, density default -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand acme, mode dark, density compact -> iodis/dark/compact",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand acme, mode dark, density missing -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand acme, mode dark, density cozy -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand acme, mode missing, density default -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand acme, mode missing, density compact -> iodis/dark/compact",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand acme, mode missing, density missing -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand acme, mode missing, density cozy -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand acme, mode sepia, density default -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand acme, mode sepia, density compact -> iodis/dark/compact",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand acme, mode sepia, density missing -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: system dark, brand acme, mode sepia, density cozy -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: surface inheritance in iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: surface inheritance in iodis/light/compact",
+      "status": "pass"
+    },
+    {
+      "name": "normal: surface inheritance in iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: surface inheritance in iodis/dark/compact",
+      "status": "pass"
+    },
+    {
+      "name": "normal: surface inheritance in synthetic/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: surface inheritance in synthetic/light/compact",
+      "status": "pass"
+    },
+    {
+      "name": "normal: surface inheritance in synthetic/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "normal: surface inheritance in synthetic/dark/compact",
+      "status": "pass"
+    },
+    {
+      "name": "normal: 320px at 16px default font -> base",
+      "status": "pass"
+    },
+    {
+      "name": "normal: 639px at 16px default font -> base",
+      "status": "pass"
+    },
+    {
+      "name": "normal: 640px at 16px default font -> sm",
+      "status": "pass"
+    },
+    {
+      "name": "normal: 767px at 16px default font -> sm",
+      "status": "pass"
+    },
+    {
+      "name": "normal: 768px at 16px default font -> md",
+      "status": "pass"
+    },
+    {
+      "name": "normal: 1023px at 16px default font -> md",
+      "status": "pass"
+    },
+    {
+      "name": "normal: 1024px at 16px default font -> lg",
+      "status": "pass"
+    },
+    {
+      "name": "normal: 1279px at 16px default font -> lg",
+      "status": "pass"
+    },
+    {
+      "name": "normal: 1280px at 16px default font -> xl",
+      "status": "pass"
+    },
+    {
+      "name": "normal: 1535px at 16px default font -> xl",
+      "status": "pass"
+    },
+    {
+      "name": "normal: 1536px at 16px default font -> 2xl",
+      "status": "pass"
+    },
+    {
+      "name": "normal: 1920px at 16px default font -> 2xl",
+      "status": "pass"
+    },
+    {
+      "name": "normal: 1279px at 32px default font -> base",
+      "status": "pass"
+    },
+    {
+      "name": "normal: 1280px at 32px default font -> sm",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: plain HTML <link> at 1300px, iodis/dark/compact markup",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: block count by kind",
+      "status": "pass"
+    },
+    {
+      "name": "reversed:  [data-surface=\"danger\"] defines exactly the surface set",
+      "status": "pass"
+    },
+    {
+      "name": "reversed:  [data-surface=\"warning\"] defines exactly the surface set",
+      "status": "pass"
+    },
+    {
+      "name": "reversed:  [data-surface=\"success\"] defines exactly the surface set",
+      "status": "pass"
+    },
+    {
+      "name": "reversed:  [data-surface=\"info\"] defines exactly the surface set",
+      "status": "pass"
+    },
+    {
+      "name": "reversed:  :root, [data-surface=\"page\"] defines exactly the surface set",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: (width >= 96em) :root defines exactly the viewport set",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: (80em <= width < 96em) :root defines exactly the viewport set",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: (64em <= width < 80em) :root defines exactly the viewport set",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: (48em <= width < 64em) :root defines exactly the viewport set",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: (40em <= width < 48em) :root defines exactly the viewport set",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: (width < 40em) :root defines exactly the viewport set",
+      "status": "pass"
+    },
+    {
+      "name": "reversed:  :root[data-density=\"compact\"] defines exactly the density set",
+      "status": "pass"
+    },
+    {
+      "name": "reversed:  :root:not([data-density=\"compact\"]) defines exactly the density set",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: (prefers-color-scheme: dark) :root[data-brand=\"synthetic\"]:not([data-mode=\"light\"], [data-mode=\"dark\"]) defines exactly the color set",
+      "status": "pass"
+    },
+    {
+      "name": "reversed:  :root[data-brand=\"synthetic\"][data-mode=\"dark\"] defines exactly the color set",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: (prefers-color-scheme: light) :root[data-brand=\"synthetic\"]:not([data-mode=\"light\"], [data-mode=\"dark\"]) defines exactly the color set",
+      "status": "pass"
+    },
+    {
+      "name": "reversed:  :root[data-brand=\"synthetic\"][data-mode=\"light\"] defines exactly the color set",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: (prefers-color-scheme: dark) :root:not([data-brand=\"synthetic\"]):not([data-mode=\"light\"], [data-mode=\"dark\"]) defines exactly the color set",
+      "status": "pass"
+    },
+    {
+      "name": "reversed:  :root:not([data-brand=\"synthetic\"])[data-mode=\"dark\"] defines exactly the color set",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: (prefers-color-scheme: light) :root:not([data-brand=\"synthetic\"]):not([data-mode=\"light\"], [data-mode=\"dark\"]) defines exactly the color set",
+      "status": "pass"
+    },
+    {
+      "name": "reversed:  :root:not([data-brand=\"synthetic\"])[data-mode=\"light\"] defines exactly the color set",
+      "status": "pass"
+    },
+    {
+      "name": "reversed:  :root defines exactly the color set",
+      "status": "pass"
+    },
+    {
+      "name": "reversed:  :root defines exactly the base set",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: surface page --io-context-link-default = var(--io-color-text-link-default)",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: surface page --io-context-link-inline-weight = initial",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: surface info --io-context-link-default = var(--io-color-status-info-text)",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: surface info --io-context-link-inline-weight = var(--io-font-weight-semibold)",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: surface success --io-context-link-default = var(--io-color-status-success-text)",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: surface success --io-context-link-inline-weight = var(--io-font-weight-semibold)",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: surface warning --io-context-link-default = var(--io-color-status-warning-text)",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: surface warning --io-context-link-inline-weight = var(--io-font-weight-semibold)",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: surface danger --io-context-link-default = var(--io-color-status-danger-text)",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: surface danger --io-context-link-inline-weight = var(--io-font-weight-semibold)",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: viewport interval base (width < 40em) present",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: viewport interval sm (40em <= width < 48em) present",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: viewport interval md (48em <= width < 64em) present",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: viewport interval lg (64em <= width < 80em) present",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: viewport interval xl (80em <= width < 96em) present",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: viewport interval 2xl (width >= 96em) present",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand iodis, mode light, density default -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand iodis, mode light, density compact -> iodis/light/compact",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand iodis, mode light, density missing -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand iodis, mode light, density cozy -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand iodis, mode dark, density default -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand iodis, mode dark, density compact -> iodis/dark/compact",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand iodis, mode dark, density missing -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand iodis, mode dark, density cozy -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand iodis, mode missing, density default -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand iodis, mode missing, density compact -> iodis/light/compact",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand iodis, mode missing, density missing -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand iodis, mode missing, density cozy -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand iodis, mode sepia, density default -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand iodis, mode sepia, density compact -> iodis/light/compact",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand iodis, mode sepia, density missing -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand iodis, mode sepia, density cozy -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand synthetic, mode light, density default -> synthetic/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand synthetic, mode light, density compact -> synthetic/light/compact",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand synthetic, mode light, density missing -> synthetic/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand synthetic, mode light, density cozy -> synthetic/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand synthetic, mode dark, density default -> synthetic/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand synthetic, mode dark, density compact -> synthetic/dark/compact",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand synthetic, mode dark, density missing -> synthetic/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand synthetic, mode dark, density cozy -> synthetic/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand synthetic, mode missing, density default -> synthetic/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand synthetic, mode missing, density compact -> synthetic/light/compact",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand synthetic, mode missing, density missing -> synthetic/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand synthetic, mode missing, density cozy -> synthetic/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand synthetic, mode sepia, density default -> synthetic/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand synthetic, mode sepia, density compact -> synthetic/light/compact",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand synthetic, mode sepia, density missing -> synthetic/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand synthetic, mode sepia, density cozy -> synthetic/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand missing, mode light, density default -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand missing, mode light, density compact -> iodis/light/compact",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand missing, mode light, density missing -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand missing, mode light, density cozy -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand missing, mode dark, density default -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand missing, mode dark, density compact -> iodis/dark/compact",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand missing, mode dark, density missing -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand missing, mode dark, density cozy -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand missing, mode missing, density default -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand missing, mode missing, density compact -> iodis/light/compact",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand missing, mode missing, density missing -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand missing, mode missing, density cozy -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand missing, mode sepia, density default -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand missing, mode sepia, density compact -> iodis/light/compact",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand missing, mode sepia, density missing -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand missing, mode sepia, density cozy -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand acme, mode light, density default -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand acme, mode light, density compact -> iodis/light/compact",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand acme, mode light, density missing -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand acme, mode light, density cozy -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand acme, mode dark, density default -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand acme, mode dark, density compact -> iodis/dark/compact",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand acme, mode dark, density missing -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand acme, mode dark, density cozy -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand acme, mode missing, density default -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand acme, mode missing, density compact -> iodis/light/compact",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand acme, mode missing, density missing -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand acme, mode missing, density cozy -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand acme, mode sepia, density default -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand acme, mode sepia, density compact -> iodis/light/compact",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand acme, mode sepia, density missing -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system light, brand acme, mode sepia, density cozy -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand iodis, mode light, density default -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand iodis, mode light, density compact -> iodis/light/compact",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand iodis, mode light, density missing -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand iodis, mode light, density cozy -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand iodis, mode dark, density default -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand iodis, mode dark, density compact -> iodis/dark/compact",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand iodis, mode dark, density missing -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand iodis, mode dark, density cozy -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand iodis, mode missing, density default -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand iodis, mode missing, density compact -> iodis/dark/compact",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand iodis, mode missing, density missing -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand iodis, mode missing, density cozy -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand iodis, mode sepia, density default -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand iodis, mode sepia, density compact -> iodis/dark/compact",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand iodis, mode sepia, density missing -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand iodis, mode sepia, density cozy -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand synthetic, mode light, density default -> synthetic/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand synthetic, mode light, density compact -> synthetic/light/compact",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand synthetic, mode light, density missing -> synthetic/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand synthetic, mode light, density cozy -> synthetic/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand synthetic, mode dark, density default -> synthetic/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand synthetic, mode dark, density compact -> synthetic/dark/compact",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand synthetic, mode dark, density missing -> synthetic/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand synthetic, mode dark, density cozy -> synthetic/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand synthetic, mode missing, density default -> synthetic/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand synthetic, mode missing, density compact -> synthetic/dark/compact",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand synthetic, mode missing, density missing -> synthetic/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand synthetic, mode missing, density cozy -> synthetic/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand synthetic, mode sepia, density default -> synthetic/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand synthetic, mode sepia, density compact -> synthetic/dark/compact",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand synthetic, mode sepia, density missing -> synthetic/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand synthetic, mode sepia, density cozy -> synthetic/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand missing, mode light, density default -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand missing, mode light, density compact -> iodis/light/compact",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand missing, mode light, density missing -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand missing, mode light, density cozy -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand missing, mode dark, density default -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand missing, mode dark, density compact -> iodis/dark/compact",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand missing, mode dark, density missing -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand missing, mode dark, density cozy -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand missing, mode missing, density default -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand missing, mode missing, density compact -> iodis/dark/compact",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand missing, mode missing, density missing -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand missing, mode missing, density cozy -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand missing, mode sepia, density default -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand missing, mode sepia, density compact -> iodis/dark/compact",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand missing, mode sepia, density missing -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand missing, mode sepia, density cozy -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand acme, mode light, density default -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand acme, mode light, density compact -> iodis/light/compact",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand acme, mode light, density missing -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand acme, mode light, density cozy -> iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand acme, mode dark, density default -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand acme, mode dark, density compact -> iodis/dark/compact",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand acme, mode dark, density missing -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand acme, mode dark, density cozy -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand acme, mode missing, density default -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand acme, mode missing, density compact -> iodis/dark/compact",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand acme, mode missing, density missing -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand acme, mode missing, density cozy -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand acme, mode sepia, density default -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand acme, mode sepia, density compact -> iodis/dark/compact",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand acme, mode sepia, density missing -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: system dark, brand acme, mode sepia, density cozy -> iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: surface inheritance in iodis/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: surface inheritance in iodis/light/compact",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: surface inheritance in iodis/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: surface inheritance in iodis/dark/compact",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: surface inheritance in synthetic/light/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: surface inheritance in synthetic/light/compact",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: surface inheritance in synthetic/dark/default",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: surface inheritance in synthetic/dark/compact",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: 320px at 16px default font -> base",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: 639px at 16px default font -> base",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: 640px at 16px default font -> sm",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: 767px at 16px default font -> sm",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: 768px at 16px default font -> md",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: 1023px at 16px default font -> md",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: 1024px at 16px default font -> lg",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: 1279px at 16px default font -> lg",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: 1280px at 16px default font -> xl",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: 1535px at 16px default font -> xl",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: 1536px at 16px default font -> 2xl",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: 1920px at 16px default font -> 2xl",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: 1279px at 32px default font -> base",
+      "status": "pass"
+    },
+    {
+      "name": "reversed: 1280px at 32px default font -> sm",
+      "status": "pass"
+    },
+    {
+      "name": "reversed rule order gives identical computed results (150 snapshots)",
+      "status": "pass"
+    }
+  ],
+  "sample": {
+    "iodis/light shadow computed": "rgba(12, 12, 16, 0.06) 0px 1px 2px 0px, rgba(12, 12, 16, 0.04) 0px 2px 8px 0px"
+  },
+  "summary": {
+    "total": 383,
+    "passed": 383,
+    "failed": []
+  }
+}

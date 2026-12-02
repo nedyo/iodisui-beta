@@ -1,0 +1,71 @@
+{
+  "color": {
+    "text": {
+      "link": {
+        "default": {
+          "$type": "color",
+          "$value": "{brand.accent.light.11}"
+        }
+      }
+    },
+    "status": {
+      "info": {
+        "text": {
+          "$type": "color",
+          "$value": "{primitive.color.blue.light.11}"
+        }
+      },
+      "success": {
+        "text": {
+          "$type": "color",
+          "$value": "{primitive.color.green.light.11}"
+        }
+      },
+      "warning": {
+        "text": {
+          "$type": "color",
+          "$value": "{primitive.color.amber.light.11}"
+        }
+      },
+      "danger": {
+        "text": {
+          "$type": "color",
+          "$value": "{primitive.color.red.light.11}"
+        }
+      }
+    },
+    "shadow": {
+      "key": {
+        "$type": "color",
+        "$value": "{primitive.color.shadow.light.key}"
+      },
+      "ambient": {
+        "raised": {
+          "$type": "color",
+          "$value": "{primitive.color.shadow.light.ambient.raised}"
+        }
+      }
+    }
+  },
+  "shadow": {
+    "raised": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": "{color.shadow.key}",
+          "offsetX": "{primitive.space.0}",
+          "offsetY": "{primitive.shadow.raised.key.y}",
+          "blur": "{primitive.shadow.raised.key.blur}",
+          "spread": "{primitive.space.0}"
+        },
+        {
+          "color": "{color.shadow.ambient.raised}",
+          "offsetX": "{primitive.space.0}",
+          "offsetY": "{primitive.shadow.raised.ambient.y}",
+          "blur": "{primitive.shadow.raised.ambient.blur}",
+          "spread": "{primitive.space.0}"
+        }
+      ]
+    }
+  }
+}

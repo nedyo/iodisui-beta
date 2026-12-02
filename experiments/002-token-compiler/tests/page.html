@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- Probe page for tests/chromium.mjs. Plain HTML: tokens.css is linked directly, no build step. The harness copies this
+     file next to the tokens.css under test (normal or reversed rule order). Test-only CSS; not component CSS. -->
+<html lang="en" data-brand="iodis" data-mode="dark" data-density="compact">
+<head>
+<meta charset="utf-8">
+<title>Token compiler probe</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+  body { margin: 0; font-size: 16px; }
+  .link { color: var(--io-context-link-default); }
+  .label { font-weight: var(--io-context-link-inline-weight, inherit); } /* ADR-0041 approved fallback */
+  p { font-weight: 500; margin: 0; }
+</style>
+</head>
+<body>
+  <p id="p-root"><a class="link" id="l-root" href="#"><span class="label" id="w-root">root</span></a></p>
+  <div data-surface="info" id="info">
+    <p><a class="link" id="l-info" href="#"><span class="label" id="w-info">info</span></a></p>
+    <div data-surface="page" id="page-in-info">
+      <p><a class="link" id="l-page-in-info" href="#"><span class="label" id="w-page-in-info">page in info</span></a></p>
+      <div data-surface="danger" id="danger-in-page-in-info">
+        <p><a class="link" id="l-danger-in-page-in-info" href="#"><span class="label" id="w-danger-in-page-in-info">danger in page in info</span></a></p>
+      </div>
+    </div>
+    <div data-surface="unknown" id="unknown-in-info">
+      <p><a class="link" id="l-unknown-in-info" href="#"><span class="label" id="w-unknown-in-info">unknown in info</span></a></p>
+    </div>
+  </div>
+  <div data-surface="danger" id="danger-beside-info">
+    <p><a class="link" id="l-danger-beside-info" href="#"><span class="label" id="w-danger-beside-info">danger beside info</span></a></p>
+  </div>
+  <div data-surface="success" id="success">
+    <p><a class="link" id="l-success" href="#"><span class="label" id="w-success">success</span></a></p>
+  </div>
+  <div data-surface="warning" id="warning">
+    <p><a class="link" id="l-warning" href="#"><span class="label" id="w-warning">warning</span></a></p>
+  </div>
+  <div id="probes"></div>
+</body>
+</html>

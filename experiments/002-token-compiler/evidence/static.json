@@ -1,0 +1,75 @@
+{
+  "node": "v24.13.0",
+  "legacy_revision": "8ec83455c018ecb914affea4132c95381e7f85e0",
+  "checks": [
+    {
+      "name": "extract-fixture.py --check reproduces the tracked file(s) from the pinned legacy revision",
+      "status": "pass"
+    },
+    {
+      "name": "expected.py --check reproduces the tracked file(s) from the pinned legacy revision",
+      "status": "pass"
+    },
+    {
+      "name": "two fresh builds succeed",
+      "status": "pass"
+    },
+    {
+      "name": "tokens.css: byte-identical across two runs and equal to generated/tokens.css",
+      "status": "pass"
+    },
+    {
+      "name": "media.css: byte-identical across two runs and equal to generated/media.css",
+      "status": "pass"
+    },
+    {
+      "name": "properties.json: byte-identical across two runs and equal to generated/properties.json",
+      "status": "pass"
+    },
+    {
+      "name": "properties.json equals the independent public names and owners",
+      "status": "pass"
+    },
+    {
+      "name": "media.css holds exactly the five breakpoint aliases",
+      "status": "pass"
+    },
+    {
+      "name": "tokens.css declares exactly the public properties",
+      "status": "pass"
+    },
+    {
+      "name": "tokens.css has no @custom-media, @import or --io-breakpoint- reference",
+      "status": "pass"
+    },
+    {
+      "name": "mutation: missing alias fails before output is written",
+      "status": "pass"
+    },
+    {
+      "name": "mutation: wrong-type alias fails before output is written",
+      "status": "pass"
+    },
+    {
+      "name": "mutation: same-type cycle fails before output is written",
+      "status": "pass"
+    },
+    {
+      "name": "mutation: CSS-name collision fails before output is written",
+      "status": "pass"
+    },
+    {
+      "name": "mutation: segment-prefix conflict fails before output is written",
+      "status": "pass"
+    },
+    {
+      "name": "mutation: path claimed by two owners fails before output is written",
+      "status": "pass"
+    }
+  ],
+  "summary": {
+    "total": 16,
+    "passed": 16,
+    "failed": []
+  }
+}

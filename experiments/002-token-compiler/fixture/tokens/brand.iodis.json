@@ -1,0 +1,18 @@
+{
+  "brand": {
+    "accent": {
+      "dark": {
+        "11": {
+          "$type": "color",
+          "$value": "{primitive.color.violet.dark.11}"
+        }
+      },
+      "light": {
+        "11": {
+          "$type": "color",
+          "$value": "{primitive.color.violet.light.11}"
+        }
+      }
+    }
+  }
+}

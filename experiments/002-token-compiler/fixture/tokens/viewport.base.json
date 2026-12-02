@@ -1,0 +1,16 @@
+{
+  "grid": {
+    "columns": {
+      "$type": "number",
+      "$value": "{primitive.grid.columns.4}"
+    },
+    "gutter": {
+      "$type": "dimension",
+      "$value": "{primitive.space.16}"
+    },
+    "margin": {
+      "$type": "dimension",
+      "$value": "{primitive.space.16}"
+    }
+  }
+}

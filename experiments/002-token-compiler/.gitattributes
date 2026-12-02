@@ -1,0 +1,2 @@
+# Byte-identity checks compare generated, fixture and expected files exactly: keep LF on every platform.
+* text=auto eol=lf

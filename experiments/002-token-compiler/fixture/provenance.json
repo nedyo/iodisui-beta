@@ -1,0 +1,49 @@
+{
+  "legacy_revision": "8ec83455c018ecb914affea4132c95381e7f85e0",
+  "legacy_blobs": {
+    "tokens/brand.iodis.json": "2df1e4a2f594b6d84b2bcfbb07876bafb9ffa6dd",
+    "tokens/density.compact.json": "f180d150ad6fc2923a6051f2fbc2c0d0016baf91",
+    "tokens/density.default.json": "9f08e8a711568a91c18959d81b04cd98c1224909",
+    "tokens/primitives.json": "718c3d18700df18f20603ed273a0c775ab3e531c",
+    "tokens/semantic.dark.json": "115a5c1b764407dc4167e42b7e3d11345d27588b",
+    "tokens/semantic.light.json": "a2aaf4b8e95c22785100f654aeda3f4445a8127a",
+    "tokens/surface.danger.json": "3dbb78917fbe6546ff514d27e1857c42b4f8a970",
+    "tokens/surface.info.json": "678cd46e144dfc7505dec2fe1dcc81c483533099",
+    "tokens/surface.page.json": "adf27dc69a1c2747111b1c14d2c7bfc38a33ed6c",
+    "tokens/surface.success.json": "b33e91184848f2cea1d1b924d7643ce0996b4ad1",
+    "tokens/surface.warning.json": "fd68605ec05103398d313c4a6d00045239e74eef",
+    "tokens/viewport.2xl.json": "4fa42653a47f2d984c8ad858d0bdef4ebe307312",
+    "tokens/viewport.base.json": "92736b90c2b44ee6d82b6c65285c20c7a4edfa0e",
+    "tokens/viewport.lg.json": "2350eb3170d784b3945bb4f7b3335286b08c6f9d",
+    "tokens/viewport.md.json": "dcfe09bdb0ebcaae6ad64dbe1d166944bba5734c",
+    "tokens/viewport.sm.json": "dcfe09bdb0ebcaae6ad64dbe1d166944bba5734c",
+    "tokens/viewport.xl.json": "2350eb3170d784b3945bb4f7b3335286b08c6f9d"
+  },
+  "test_only": {
+    "brand.synthetic.json": "Audit 007 test-only brand: Link accent slots -> primitive gray ramp, same mode and step"
+  },
+  "dropped": [
+    "$description",
+    "$extensions.io.iodis.pairs"
+  ],
+  "counts": {
+    "brand.iodis.json": 2,
+    "brand.synthetic.json": 2,
+    "density.compact.json": 6,
+    "density.default.json": 6,
+    "primitives.json": 34,
+    "semantic.dark.json": 8,
+    "semantic.light.json": 8,
+    "surface.danger.json": 2,
+    "surface.info.json": 2,
+    "surface.page.json": 2,
+    "surface.success.json": 2,
+    "surface.warning.json": 2,
+    "viewport.2xl.json": 3,
+    "viewport.base.json": 3,
+    "viewport.lg.json": 3,
+    "viewport.md.json": 3,
+    "viewport.sm.json": 3,
+    "viewport.xl.json": 3
+  }
+}
