@@ -1,0 +1,74 @@
+# 003 — Native Link independent review
+
+**Verdict** CONDITIONAL PASS. Creative Director acceptance is pending.
+
+Reviewed `deb0b5928d4ea126527fc195666517068c1dccca` on December 2, 2026 against legacy `8ec83455c018ecb914affea4132c95381e7f85e0`.
+
+Native HTML and token-backed CSS demonstrated the same-tab inline Link on PAGE. The pinned WebKit emulator retained the inner shadow under forced colors, contrary to the outer-only contract. The pilot provides sufficient evidence for the narrow architecture experiment. Production readiness, broader surface behavior, and full design parity remain unverified. [Beta ADR-0001](../adr/ADR-0001-native-css-and-framework-independent-core.md#validation-and-scope)
+
+## Acceptance criteria
+
+| Task 002 criterion | Status | Independent assessment |
+| --- | --- | --- |
+| Default, hover and pressed colors, with no press movement | Met | All three suites reproduced. Chromium also passed with active forced independently of hover. |
+| Underline in all states and non-color identification | Met | Source, captures and independent Chromium and WebKit computed checks agree. |
+| Fast color transition | Met | All engines compute `color 120ms cubic-bezier(0.2, 0, 0, 1)`. The ring appears immediately and the color transition is allowed under reduced motion. |
+| Regular and strong PAGE inheritance | Met | 400 and 600 reproduced in both themes. Source contains the literal `initial` and the label's `inherit` fallback. |
+| Two 2px focus bands on wrapped links | Partial | Outer width was 2px at recorded scan points. A diagnostic color confirmed two inner pixels at six Chromium midpoints in both themes. Full edge continuity and closure remain unverified. |
+| Visible outline in forced colors | Met in tested browser configurations | The outline and underline were present in Chromium emulation, Firefox's browser color override and WebKit emulation. Real Windows Contrast Themes remain unverified. |
+| Legacy outer-only ring in forced colors | Failed in the WebKit emulator | The renderer painted the inner shadow in both themes when a diagnostic token distinguished it from PAGE. |
+| Keyboard focus visible and unobscured, Tab and Shift+Tab | Partial | Chromium and Firefox passed. WebKit focused visibly by script, while Tab and Shift+Tab left focus on `BODY`. |
+| Enter, Space and accessible name | Met for tested paths | Enter navigated and Space scrolled. WebKit key activation followed scripted focus. Name evidence varies by driver. |
+| Contrast, 320 CSS px reflow and inline target-size exception | Met | All eight contrast pairs pass. All engines showed 320px root scroll and client widths. Each link has surrounding words in the same paragraph. |
+| Figma comparison of default, hover, pressed and focus | Partial | The captures corroborate the default treatment in both themes and the Light state appearance. Sofia Sans rendering and Figma Dark hover and focus values remain unverified. |
+
+Acceptance criteria source. [Task 002, lines 18–30](../tasks/002-native-link-pilot.md?plain=1#L18)
+
+## Contract fidelity
+
+**Informational — the fixture implements the approved slice.** The inline anchor and label have a real fragment destination, explicit `_self`, and no role or name override. The anchor stays in text flow, with no fill, border or padding. Link ink and the outer ring consume contextual roles. The PAGE aliases resolve through semantic and brand tokens to the approved primitives, and the code-only PAGE weight override is confined to the label. The source implements hover only on hover-capable pointers, pressed at the same color without movement, a label-only underline using the specified font metrics, and the rounded outline and shadow recipe in normal colors. Both clone declarations are present. These match legacy `specs/components/link.md` lines 79–89, 104–126, 128–147 and 153–171, shared rules S2/S4, and ADR-0041 lines 33–48. [HTML](../../experiments/001-native-link/fixture/index.html#L23) · [Component CSS](../../experiments/001-native-link/fixture/link.css#L6) · [PAGE aliases](../../experiments/001-native-link/fixture/tokens.css#L54)
+
+## Evidence integrity
+
+**Non-blocking — the counted checks miss real regressions.** In an isolated Chromium copy, a combined negative control deleted the `:active` color rule, removed the label underline on press and focus in normal colors, made the inner shadow inset, and replaced PAGE's literal `initial` with an unresolved custom property. The suite still returned 76/76 and exit 0. The pointer remains over the link during press, only default and hover get underline assertions in normal colors, the shadow regex accepts `inset`, and matching the two computed paragraph weights cannot distinguish the two fallback causes. The underline pixel heuristic accepts any half-width color row in its search region. The ring heuristic samples side midpoints, allows 1–3px widths and 2–4px starts, and cannot distinguish PAGE from the equal-colored inner band. The font observation always passes. Treat the totals as suite results. [Pixel checks](../../experiments/001-native-link/scripts/validate.mjs#L63) · [State checks](../../experiments/001-native-link/scripts/validate.mjs#L329) · [Ring assertion](../../experiments/001-native-link/scripts/validate.mjs#L374) · [Font observation](../../experiments/001-native-link/scripts/validate.mjs#L426)
+
+**Non-blocking — the token cross-check shares its source and arithmetic.** The builder emits the browser expectation JSON and CSS together, so equality between runtime and that JSON confirms application of the generated values. The builder also imports the same legacy ratio function used to produce the legacy contrast report. That report can catch snapshot drift, but it does not independently validate the calculation. The independently resolved values below agree. Legacy `scripts/export-tokens.py` lines 222–225 and 478–482 identify the report generator. [Browser expectations](../../experiments/001-native-link/scripts/validate.mjs#L25) · [Builder](../../experiments/001-native-link/scripts/build-tokens.py#L172) · [Handoff conclusion](002-native-link-pilot.md#findings-for-review)
+
+## Accessibility
+
+**Blocking for pilot acceptance — WebKit emulation paints the inner shadow.** Playwright 1.65.1 WebKit 27.2 supports `emulateMedia({ forcedColors: "active" })` despite the harness comment. The media query matched and `LinkText`, underline, and the 2px outline were visible for single and wrapped links in both themes. The computed shadow remained. Temporarily setting only the inner token to magenta exposed two painted inner pixels beside each wrapped fragment in both modes. Adding `box-shadow: none` for focused links under the active media query removed those pixels and preserved the outer outline. The unmodified PAGE colors conceal this difference because its inner color equals the background. Chromium emulation and Firefox with `browser.display.document_color_use=2` both suppressed the shadow. The WebKit finding applies to the tested emulator. Legacy Link spec lines 160–168 require the outer band alone under forced colors. [Forced-colors CSS](../../experiments/001-native-link/fixture/link.css#L44) · [WebKit driver](../../experiments/001-native-link/scripts/validate.mjs#L264) · [Original forced-colors assertions](../../experiments/001-native-link/scripts/validate.mjs#L439) · [Mozilla high contrast settings](https://firefox-source-docs.mozilla.org/accessible/ColorsAndHighContrastMode.html)
+
+**Non-blocking — WebKit keyboard and accessibility results need narrower claims.** The harness declares `tabsToLinks: false` up front and excludes the observed Tab outcomes from its pass denominator. Scripted focus verifies the ring and permits Enter and Space checks. Apple documents Option+Tab and a Safari preference that swaps the Tab behavior. The Windows test did not verify either Safari path. Chromium exposes the AX role, name and focusability. Firefox BiDi locates the named role, and WebKit uses Playwright's injected ARIA computation. The comparisons use anchor text content, which is the visible label in this fixture. They do not measure screen-reader speech. [Driver and locators](../../experiments/001-native-link/scripts/validate.mjs#L243) · [WebKit Tab result](../../experiments/001-native-link/evidence/webkit/results.json#L7107) · [Apple Safari keyboard shortcuts](https://support.apple.com/en-us/guide/safari/cpsh003/mac)
+
+**Informational — viewport and inline checks support this fixture.** The unobscured check uses one hit at the first fragment midpoint plus viewport bounds for the link rectangles. It is credible for a plain fixture with no overlays and does not establish full ring clearance or reflow under other zoom or text-spacing conditions. The words outside each link establish the WCAG 2.5.8 inline exception, including when the link wraps. [Hit test](../../experiments/001-native-link/scripts/validate.mjs#L129) · [Reflow assertion](../../experiments/001-native-link/scripts/validate.mjs#L416) · [Fixture paragraphs](../../experiments/001-native-link/fixture/index.html#L23) · [WCAG 2.2, SC 2.5.8](https://www.w3.org/TR/WCAG22/#target-size-minimum)
+
+## Visual fidelity
+
+**Non-blocking — the captures establish partial parity.** The PAGE panels show default underlined links in Light and Dark regular and strong text. The Light component set shows the default, hover, pressed and focused single-line treatment. Exact-color pixels corroborate Light default `#482EC7`, hover/pressed `#201A59` and outer focus `#5A3FF0` in the set and Dark default `#B1B7FE` in the PAGE panel. The reduced docs overview cannot verify Dark hover `#E9EBFE` or Dark focus `#7067FE` and `#0E0E10` as Figma bindings. The pinned DTCG confirms those code values. The width probe found no Sofia Sans in the three engines. Chromium CDP identifies Segoe UI, and the fallback's glyphs, underline position and wrapping differ from Figma, particularly in the WebKit strong sample. The report's `document.fonts.check()` observation does not establish the face used. [Figma PAGE panel](../../experiments/001-native-link/evidence/figma/inline-in-text-default-189-672.png) · [Figma Light set](../../experiments/001-native-link/evidence/figma/link-set-188-119.png) · [Figma docs overview](../../experiments/001-native-link/evidence/figma/link-docs-189-36-overview.png) · [Font evidence](../../experiments/001-native-link/evidence/chromium/results.json#L3099)
+
+## Independent contrast recalculation
+
+Resolved the roles from six pinned legacy DTCG blobs and applied WCAG sRGB relative luminance with a separate script. All eight agree to two decimals with legacy `tokens/contrast-report.md` at lines 48, 53, 144–145, 267, 272 and 363–364. Default link versus surrounding text was 2.32:1 in Light and 1.61:1 in Dark, so the underline is material. [Resolved fixture evidence](../../experiments/001-native-link/evidence/tokens.resolved.json) · [WCAG relative luminance](https://www.w3.org/TR/WCAG22/#dfn-relative-luminance)
+
+| Mode | Pair | Colors | Ratio | Minimum |
+| --- | --- | --- | ---: | ---: |
+| Light | Default / PAGE | `#482EC7` / `#FFFFFF` | 8.43:1 | 4.5:1 |
+| Light | Hover or pressed / PAGE | `#201A59` / `#FFFFFF` | 15.52:1 | 4.5:1 |
+| Light | Outer focus / PAGE | `#5A3FF0` / `#FFFFFF` | 6.17:1 | 3:1 |
+| Light | Outer focus / inner focus | `#5A3FF0` / `#FFFFFF` | 6.17:1 | 3:1 |
+| Dark | Default / PAGE | `#B1B7FE` / `#0E0E10` | 10.17:1 | 4.5:1 |
+| Dark | Hover or pressed / PAGE | `#E9EBFE` / `#0E0E10` | 16.33:1 | 4.5:1 |
+| Dark | Outer focus / PAGE | `#7067FE` / `#0E0E10` | 4.65:1 | 3:1 |
+| Dark | Outer focus / inner focus | `#7067FE` / `#0E0E10` | 4.65:1 | 3:1 |
+
+## Reproducibility and architecture
+
+**Non-blocking — successful replay with operational limits.** The isolated build reproduced the tracked CSS and resolved JSON byte for byte with Python 3.13.8 at the documented legacy path. The builder imports two legacy helpers and reads the supplied working checkout without enforcing the revision. The JSON records the absolute path, so its bytes depend on checkout location. Node 24.13.0 reruns with 32-second per-engine process-tree bounds yielded Chrome 158.0.8127.36 **76/76**, Firefox 161.0 **70/70**, and WebKit 27.2 **68/68** plus four excluded Tab outcomes. The reported initial Firefox hang did not recur. The polling deadline cannot bound a stalled await, socket requests have no deadline or pending rejection on close, and driver setup happens before scenario cleanup. Fixed ports and output paths constrain concurrent replay. Committed browser evidence and legacy tracked files were preserved. [Builder inputs and output](../../experiments/001-native-link/scripts/build-tokens.py#L128) · [Socket and startup](../../experiments/001-native-link/scripts/validate.mjs#L159) · [Cleanup and results](../../experiments/001-native-link/scripts/validate.mjs#L306) · [Firefox handoff](002-native-link-pilot.md#finalization-and-handoff)
+
+**Informational — architecture and scope are sound for a pilot.** Component runtime is HTML and CSS. With fixture JavaScript disabled, Chromium and WebKit independently followed the preferred scheme in both themes, reflowed at 320px, and followed the fragment with Enter once focused. The optional query script only selects mode. Playwright is validation-only and the experiment is self-contained under its own directory. Brand and density are fixed inputs. This run provides no coverage of status surfaces or nesting, other variants, or the legacy browser floor. It leaves the production token compiler, wrappers and packaging open. [Fixture entry point](../../experiments/001-native-link/fixture/index.html#L7) · [Tooling manifest](../../experiments/001-native-link/tooling/package.json) · [Architecture decision](../adr/ADR-0001-native-css-and-framework-independent-core.md#decision)
+
+## Minimum corrective actions
+
+1. Make the forced-colors focus treatment explicitly suppress the inner shadow and rerun the single and wrapped checks in the three engines. Assert active media, focus, `LinkText`, visible outline and shadow removal. The isolated WebKit test already verified the shadow-suppression rule.
+2. Before using suite totals as acceptance evidence, add assertions for active without hover, underline in each state, literal PAGE `initial`, and a distinct inner-band diagnostic on wrapped fragments. Give browser startup and protocol commands deadlines, use isolated outputs, and record the legacy revision used to build tokens.
+3. Keep the remaining acceptance items open for the Creative Director to verify or explicitly waive. The review did not perform a live Figma read or a Sofia Sans render, real Safari with link tabbing enabled, real Windows Contrast Themes, axe-core, NVDA or VoiceOver, or browser-floor checks. The captured Figma evidence leaves Dark hover and focus bindings open.

@@ -2,7 +2,7 @@
 
 **Last updated** December 2, 2026
 
-**Phase** 0C — The native Link pilot is implemented, validated in Chromium, Firefox, and WebKit, and handed off. It awaits independent Codex review and is not yet accepted.
+**Phase** 0C — The native Link pilot has completed independent review with a conditional pass. Creative Director acceptance is pending.
 
 ## Objectives and completed work
 
@@ -10,11 +10,11 @@ Phase 0A passed the independent Design Systems Advisor review. The [bootstrap re
 
 The [Phase 0B audit](audits/001-legacy-architecture-audit.md) records approved assets, token traces, Figma mapping gaps, reusable validation, and workflow findings. The legacy checkout at `E:\Dev Vibe\iodisUI` was read with approval and was clean at `8ec83455c018ecb914affea4132c95381e7f85e0`, two commits ahead of `origin/main`.
 
-Claude Code executed the approved [native Link pilot](tasks/002-native-link-pilot.md). The disposable fixture is in [`experiments/001-native-link/`](../experiments/001-native-link/README.md) and the [pilot report](audits/002-native-link-pilot.md) records the evidence. A same-tab inline Link on PAGE, with iodis brand, Default density, and Light and Dark modes, passed 76/76 checks in Chrome 158 over CDP, 70/70 in Firefox 161 over WebDriver BiDi, and 68/68 in WebKit 27.2 through Playwright 1.65.1. In WebKit, Tab and Shift+Tab skip links because its `tabsToLinks` preference is off by default, as in Safari. The run records this as engine-default behaviour, not a fixture failure. The checks covered token colours, inherited weights, the underline, the two 2px focus bands on single and wrapped fragments, keyboard behaviour, accessible names, contrast, 320px reflow, and emulated forced colors in Chromium. The fixture uses no dependencies. Its custom properties come from the legacy DTCG snapshots and match the Figma variables and `contrast-report.md`.
+Claude Code executed the approved [native Link pilot](tasks/002-native-link-pilot.md). The disposable [fixture](../experiments/001-native-link/README.md) covers a same-tab inline Link on PAGE, with iodis brand, Default density, and Light and Dark modes. The [implementation report](audits/002-native-link-pilot.md) records the three browser suites and Figma captures.
 
-The Creative Director approved Playwright WebKit as validation-only tooling. It is pinned in `experiments/001-native-link/tooling/`, and its `node_modules` is git-ignored. Unverified items: Sofia Sans is not installed and has no `@font-face`, so both engines render with the Segoe UI fallback and glyph-level parity with Figma is unverified. Forced colors were emulated in Chromium only. axe-core, real Safari, screen-reader speech, and real Windows Contrast Themes were not checked.
+The [independent review](audits/003-native-link-independent-review.md) of `deb0b59` reproduced the token outputs byte for byte, recalculated all eight passing contrast ratios and reproduced the original suite counts in bounded runs. Chrome 158 passed 76/76, Firefox 161 passed 70/70, and Playwright WebKit 27.2 passed 68/68 counted checks with four Tab outcomes excluded. A negative-control run exposed gaps in the state, focus-ring and weight assertions. The fixture provides sufficient evidence for native HTML and CSS on the approved PAGE slice.
 
-Finalization on December 2, 2026 reran the token build, which reproduced the same bytes, and all three validators on the unchanged implementation, with the same results. The first Firefox attempt hung before producing evidence and passed on an immediate retry. The validator has no internal timeout. The [pilot report](audits/002-native-link-pilot.md#finalization-and-handoff) maps each acceptance criterion to its evidence and lists deviations and unverified checks. Three criteria are partial: visual parity (font fallback), forced colors (Chromium emulation only), and WebKit Tab order (engine default).
+The review independently verified visible forced-colors outlines in Chromium emulation, Firefox's browser color override and WebKit emulation. In the pinned WebKit emulator, a diagnostic color exposed an inner shadow that the legacy contract excludes in forced colors. Explicit shadow suppression worked in the isolated diagnostic. Full wrapped ring geometry, Safari link tabbing, real Windows Contrast Themes, screen-reader speech, Sofia Sans rendering and Figma Dark hover and focus bindings remain open. The implementation report's Firefox startup hang did not recur under the review watchdog. The validator still has no per-command timeout.
 
 ## Approved and pending decisions
 
@@ -35,4 +35,4 @@ The workspace is connected to the private GitHub repository [nedyo/iodisui-beta]
 
 ## Next task
 
-Codex will independently review the [Link pilot report](audits/002-native-link-pilot.md) and the committed fixture. The pilot is accepted only after that review. Afterwards, the Creative Director decides when to load the Sofia Sans webfont for glyph-level comparison and whether to add axe-core. Production components remain outside the approved scope.
+The Creative Director decides how to proceed with the [independent review's corrective actions](audits/003-native-link-independent-review.md#minimum-corrective-actions) and when to accept the pilot. Any follow-up implementation or production component work requires separate approval.
