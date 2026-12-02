@@ -12,7 +12,7 @@ is disposable and is not a production structure. Report: [docs/audits/002-native
 | `fixture/link.css` | Link component CSS (container `a.io-link`, `label` span) |
 | `fixture/tokens.css` | **Generated** custom properties. Do not edit |
 | `fixture/page.css` | Fixture page only (PAGE host, Body/M text) |
-| `scripts/build-tokens.py` | Verifies the legacy checkout is at the pinned revision `8ec83455` with unmodified inputs, resolves a fixed token list, and writes `tokens.css` and `evidence/tokens.resolved.json` (revision and blob ids, no local path) |
+| `scripts/build-tokens.py` | Requires the legacy checkout at the pinned revision `8ec83455`, reads its nine inputs from the pinned Git objects (hash-checked, never from the working tree or index), resolves a fixed token list, and writes `tokens.css` and `evidence/tokens.resolved.json` (revision and blob ids, no local path) |
 | `scripts/validate.mjs` | Browser checks: Chrome over CDP, Firefox over WebDriver BiDi, WebKit through Playwright. Normal colours, then forced colours in a second browser instance |
 | `scripts/negative-controls.mjs` | Applies targeted regressions to temporary fixture copies and confirms that the corresponding checks fail |
 | `tooling/package.json` | Validation-only Playwright `1.65.1`, pinned exactly with its lockfile (approved 2026-12-02). `node_modules` is git-ignored |

@@ -1,7 +1,69 @@
 # 002 — Native Link pilot: implementation report
 
-**Executed and finalized December 2, 2026, by Claude Code.** The [independent Codex review](003-native-link-independent-review.md) returned a conditional pass. The [corrective actions](#corrective-actions-after-the-independent-review) were applied the same day and are handed off for targeted Codex verification. The pilot is not accepted. The fixture is disposable and lives in
+**Executed and finalized December 2, 2026, by Claude Code.** The [independent Codex review](003-native-link-independent-review.md) returned a conditional pass. The [corrective actions](#corrective-actions-after-the-independent-review) were applied the same day. The [corrective verification](004-native-link-corrective-verification.md) returned a conditional pass with one token provenance blocker, which the [token provenance correction](#token-provenance-correction-after-the-corrective-verification) addresses. That correction is handed off for targeted Codex verification. The pilot is not accepted. The fixture is disposable and lives in
 [`experiments/001-native-link/`](../../experiments/001-native-link/README.md).
+
+## Token provenance correction after the corrective verification
+
+**Applied December 2, 2026, by Claude Code** on top of `af4c35e`. It addresses only the
+[token provenance blocker](004-native-link-corrective-verification.md#remaining-acceptance-blockers) in audit 004. Audits 003 and 004 are unchanged.
+The Link component, validator, dependencies, Figma assets and architecture records are unchanged. No browser suite was rerun because both
+generated outputs are byte-identical.
+
+**Defect.** The builder checked `git status` and listed the pinned blob ids, then read the inputs from the working tree. Git status ignores files
+flagged `assume-unchanged` or `skip-worktree`, so a hidden edit could change the output while the evidence still named the pinned blobs.
+
+**Correction** (`scripts/build-tokens.py` only):
+
+- All nine inputs, the seven token files and both helpers, are read from Git objects with `git cat-file`. The working tree and the index
+  are never read. The two helpers are compiled from their blob bytes. The script no longer loads them from the file path.
+- The script hashes every object on the path from the commit to each blob itself, as `sha1("<type> <size>\0" + bytes)`. Each hash must equal the
+  id named by its parent: the pinned commit id, then the commit's tree, the `tokens/` and `scripts/` subtrees, and finally the blob. Each input
+  must be a regular file entry. The only trust anchor is the 40-hex pinned commit id, so the recorded `blobs` map identifies the exact bytes consumed,
+  including the helpers.
+- Every Git call runs with `--no-replace-objects` and `GIT_NO_REPLACE_OBJECTS=1`.
+- `--legacy-rev` must be a full 40-hex id, and legacy `HEAD` must still equal it. A build at any revision other than `8ec83455…` prints a
+  warning that its outputs are not pilot evidence. It also records that revision in the JSON.
+- The working-tree status check was removed. A working-tree edit can no longer reach the output.
+
+**Reproduction.** Python 3.13.8, Git 2.52.0. The build of the legacy checkout `E:\Dev Vibe\iodisUI` at `8ec83455c018ecb914affea4132c95381e7f85e0`
+reproduced both committed outputs byte for byte. `fixture/tokens.css` is sha256 `c0c098ac…f81ab`, and `evidence/tokens.resolved.json` is
+`e2d45aa1…eb9cbe`. The legacy checkout had no working-tree changes before and after, and stayed at the same `HEAD`, two commits ahead of `origin/main`, with no replace refs.
+All eight contrast pairs are unchanged and pass. Each matches `contrast-report.md`.
+
+| Mode | Pair | Ratio | Minimum |
+| --- | --- | --- | --- |
+| Light | link default on bg default | 8.43 | 4.5 |
+| Light | link hover on bg default | 15.52 | 4.5 |
+| Light | focus outer on bg default | 6.17 | 3.0 |
+| Light | focus outer on focus inner | 6.17 | 3.0 |
+| Dark | link default on bg default | 10.17 | 4.5 |
+| Dark | link hover on bg default | 16.33 | 4.5 |
+| Dark | focus outer on bg default | 4.65 | 3.0 |
+| Dark | focus outer on focus inner | 4.65 | 3.0 |
+
+**Negative controls.** The controls ran in an isolated `git clone --no-hardlinks` of the legacy repository in a scratch directory, with a
+copy of the builder so the tracked outputs were not written. "Identical" means both outputs are byte-identical to the versions committed at `af4c35e`.
+
+| Control | Result |
+| --- | --- |
+| Clean pinned checkout | Exit 0, identical |
+| Audit 004 control, `assume-unchanged`: `tokens/primitives.json` radius primitive `6` → `7`. Both helpers also flagged and overridden: `css_name` returns `--hijacked-…`, `ratio` returns 99 | `git status` empty, working-tree edits present; exit 0, identical, `--io-radius-inline: 0.375rem` |
+| The same edits under `skip-worktree` | `git status` empty, working-tree edits present; exit 0, identical |
+| Ordinary unstaged edit, then the same edit staged | Exit 0, identical (the working tree and the index are not consumed) |
+| `git replace` of the pinned primitives blob by the radius-7 blob (`cat-file -p` showed 7) | Exit 0, identical |
+| `--legacy-rev` set to the pin's parent | Exit 1, `legacy HEAD … != pinned …` |
+| Abbreviated `--legacy-rev 8ec83455` | Exit 1, full 40-hex id required |
+| `HEAD` moved to a commit containing the radius edit | Exit 1, `legacy HEAD … != pinned …` |
+| `HEAD` moved and `--legacy-rev` set to that commit (explicit override) | Exit 0, radius `0.4375rem`; the JSON records the override revision, not the pin, and a not-pilot-evidence warning is printed |
+| Clean pinned checkout after all controls | Exit 0, identical |
+
+A second control replaced the builder's `git` function so that it returned altered bytes under the requested id. Altering the primitives blob,
+the `export-tokens.py` blob, one byte of a tree entry, or the commit object each exited with `content hashes to …`. The unaltered read was accepted
+with nine blobs at the pin. The control scripts were scratch files and are not committed.
+
+**Remaining.** The token cross-check still shares the legacy source and the `ratio` helper. Independent token arithmetic remains deferred, as audit 004
+allows. The Creative Director decision on the open Task 002 evidence is unchanged.
 
 ## Corrective actions after the independent review
 
@@ -19,7 +81,8 @@ counts and forced-colors coverage are superseded here.
 - **Token source revision.** `build-tokens.py` refuses to run unless the legacy checkout is at `8ec83455c018ecb914affea4132c95381e7f85e0` and its
   nine inputs (seven token files and two helpers) are unmodified. `--legacy-rev` overrides the pin. A wrong pin exits 1 with
   `legacy HEAD … != pinned …`. `tokens.resolved.json` now records the revision and input blob ids instead of the absolute checkout path. `tokens.css` is
-  byte-identical to the original run (sha256 `c0c098ac…f81ab`). The JSON is now `e2d45aa1…eb9cbe`.
+  byte-identical to the original run (sha256 `c0c098ac…f81ab`). The JSON is now `e2d45aa1…eb9cbe`. Audit 004 showed that this status
+  check could be bypassed. It is superseded by the [token provenance correction](#token-provenance-correction-after-the-corrective-verification).
 
 ### Validator corrections
 

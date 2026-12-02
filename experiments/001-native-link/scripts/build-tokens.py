@@ -9,20 +9,24 @@ exactly one `var()` in `:root, [data-surface="page"]`), ADR-0041 (`--io-context-
 Reuses, read-only, from the legacy repository: `css_name` (scripts/export-tokens.py) and `ratio`
 (scripts/semantic-colors.py). Cross-checks every computed contrast ratio against tokens/contrast-report.md.
 
-Source revision: the legacy checkout must be at LEGACY_REV (task 002), and every input it reads (token files and the two
-helpers) must be unmodified in the working tree. The builder refuses to run otherwise and records the revision, not the
-checkout path, in the evidence JSON, so the output bytes do not depend on where the checkout lives.
+Source revision: the legacy checkout's HEAD must be LEGACY_REV (task 002, full 40-hex id). Every input (the seven token
+files and the two helpers) is read from the pinned commit's Git objects, not from the working tree or the index, so
+working-tree edits and index flags such as `assume-unchanged` and `skip-worktree` cannot change what is consumed. Each
+object from the commit down to each blob is hashed by this script and must match the id its parent names. The evidence
+JSON records the revision and those nine blob ids (the exact bytes consumed), not the checkout path, so the output bytes
+do not depend on where the checkout lives. The builder only reads the legacy repository.
 
 Usage:
   python -I experiments/001-native-link/scripts/build-tokens.py <legacy-repo-root> [--legacy-rev <sha>]
 Writes fixture/tokens.css and evidence/tokens.resolved.json next to this script's parent. Exits 1 on any failure.
 """
-import importlib.util
+import hashlib
 import json
 import os
 import re
 import subprocess
 import sys
+import types
 
 sys.dont_write_bytecode = True  # the legacy repository is read-only: no __pycache__ writes when loading its helpers
 
@@ -65,10 +69,15 @@ PAIRS = [
 errors = []
 
 
-def load_module(path, name):
-    spec = importlib.util.spec_from_file_location(name, path)
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)  # both modules guard main() with __name__ == "__main__"
+def load_module(source, path, name):
+    """Execute helper source bytes taken from the pinned blob as module `name` (never the working-tree file).
+
+    `__file__` keeps the value the file-based import gave it; the two functions used here (`css_name`, `ratio`) read no
+    files. Both helpers guard main() with __name__ == "__main__".
+    """
+    mod = types.ModuleType(name)
+    mod.__file__ = path
+    exec(compile(source, path, "exec"), mod.__dict__)
     return mod
 
 
@@ -135,33 +144,66 @@ def css_value(path, t):
 
 
 def git(legacy, *args):
-    r = subprocess.run(["git", "-C", legacy, *args], capture_output=True, text=True, encoding="utf-8")
+    """Run git against the legacy object store; bytes out. Replace refs and grafts are disabled for every call."""
+    r = subprocess.run(["git", "--no-replace-objects", "-C", legacy, *args], capture_output=True,
+                       env={**os.environ, "GIT_NO_REPLACE_OBJECTS": "1"})
     if r.returncode:
-        sys.exit(f"FAIL\ngit {' '.join(args)}: {r.stderr.strip()}")
+        sys.exit(f"FAIL\ngit {' '.join(args)}: {r.stderr.decode('utf-8', 'replace').strip()}")
     return r.stdout
 
 
-def verify_revision(legacy, expected):
-    """The checkout must be at the pinned revision and every input read below must be unmodified against it."""
-    head = git(legacy, "rev-parse", "HEAD").strip()
-    inputs = [f"tokens/{n}" for n in TOKEN_FILES] + HELPERS
-    dirty = git(legacy, "status", "--porcelain", "--untracked-files=no", "--", *inputs).strip()
-    problems = []
+def git_object(legacy, oid, kind):
+    """Raw bytes of object `oid`, accepted only if their own SHA-1 equals `oid` (the hash is computed here, not trusted)."""
+    data = git(legacy, "cat-file", kind, oid)
+    actual = hashlib.sha1(f"{kind} {len(data)}\0".encode() + data).hexdigest()
+    if actual != oid:
+        sys.exit(f"FAIL\n{kind} {oid}: content hashes to {actual}")
+    return data
+
+
+def tree_entries(data):
+    """Parse a raw git tree: {name: (mode, oid)}."""
+    out, i = {}, 0
+    while i < len(data):
+        sp = data.index(b" ", i)
+        nul = data.index(b"\0", sp)
+        out[data[sp + 1:nul].decode("utf-8")] = (data[i:sp].decode(), data[nul + 1:nul + 21].hex())
+        i = nul + 21
+    return out
+
+
+def read_pinned(legacy, expected):
+    """Read every input from the pinned commit's objects, never from the working tree or the index.
+
+    Index flags (`assume-unchanged`, `skip-worktree`), working-tree edits, clean/smudge filters and replace refs cannot
+    reach the bytes returned: each object on the path commit -> tree -> blob is hashed here and must match the id named
+    by its parent, starting from the 40-hex pinned commit id. Returns (head, {path: blob id}, {path: bytes}).
+    """
+    if not re.fullmatch(r"[0-9a-f]{40}", expected):
+        sys.exit(f"FAIL\npinned revision must be a full 40-hex SHA-1 commit id: {expected}")
+    head = git(legacy, "rev-parse", "HEAD").decode().strip()
     if head != expected:
-        problems.append(f"legacy HEAD {head} != pinned {expected}")
-    if dirty:
-        problems.append("modified legacy inputs:\n" + dirty)
-    if problems:
-        sys.exit("FAIL\n" + "\n".join(problems))
-    # Blob ids of the inputs at the pinned revision, recorded as evidence.
-    blobs = {}
-    for line in git(legacy, "ls-tree", expected, "--", *inputs).splitlines():
-        meta, path = line.split("\t", 1)
-        blobs[path] = meta.split()[2]
-    missing = [p for p in inputs if p not in blobs]
-    if missing:
-        sys.exit("FAIL\nnot tracked at the pinned revision: " + ", ".join(missing))
-    return head, blobs
+        sys.exit(f"FAIL\nlegacy HEAD {head} != pinned {expected}")
+    commit = git_object(legacy, expected, "commit")
+    m = re.match(rb"tree ([0-9a-f]{40})\n", commit)
+    if not m:
+        sys.exit(f"FAIL\ncommit {expected}: no tree line")
+    root = m.group(1).decode()
+    inputs = [f"tokens/{n}" for n in TOKEN_FILES] + HELPERS
+    blobs, content, trees = {}, {}, {}
+    for path in inputs:
+        oid, parts = root, path.split("/")
+        for depth, part in enumerate(parts):
+            if oid not in trees:
+                trees[oid] = tree_entries(git_object(legacy, oid, "tree"))
+            entry = trees[oid].get(part)
+            last = depth == len(parts) - 1
+            if not entry or (last and entry[0] not in ("100644", "100755")) or (not last and entry[0] != "40000"):
+                sys.exit(f"FAIL\nnot a regular tracked file at the pinned revision: {path}")
+            oid = entry[1]
+        blobs[path] = oid
+        content[path] = git_object(legacy, oid, "blob")
+    return head, dict(sorted(blobs.items())), content
 
 
 def main():
@@ -174,14 +216,17 @@ def main():
     if len(argv) != 1:
         sys.exit(__doc__)
     legacy = os.path.abspath(argv[0])
-    head, blobs = verify_revision(legacy, expected)
-    tok_dir = os.path.join(legacy, "tokens")
-    export_tokens = load_module(os.path.join(legacy, "scripts", "export-tokens.py"), "export_tokens")
-    semantic_colors = load_module(os.path.join(legacy, "scripts", "semantic-colors.py"), "semantic_colors")
+    head, blobs, content = read_pinned(legacy, expected)
+    export_tokens = load_module(content["scripts/export-tokens.py"],
+                                os.path.join(legacy, "scripts", "export-tokens.py"), "export_tokens")
+    semantic_colors = load_module(content["scripts/semantic-colors.py"],
+                                  os.path.join(legacy, "scripts", "semantic-colors.py"), "semantic_colors")
+
+    def text(name):
+        return content[f"tokens/{name}"].decode("utf-8").replace("\r\n", "\n")  # as text-mode open() did
 
     def read(name):
-        with open(os.path.join(tok_dir, name), encoding="utf-8") as f:
-            return flatten(json.load(f))
+        return flatten(json.loads(text(name)))
 
     common = {}
     for name in ("primitives.json", f"brand.{BRAND}.json", f"density.{DENSITY}.json"):
@@ -234,8 +279,7 @@ def main():
                 errors.append(f"{m}: {fg} on {bg} = {r:.2f} < {mn}")
 
     # Cross-check with the committed contrast report (same pair, same hex, same ratio to 2 decimals).
-    with open(os.path.join(tok_dir, "contrast-report.md"), encoding="utf-8") as f:
-        report = f.read()
+    report = text("contrast-report.md")
     for row in resolved["pairs"]:
         fg, bg = row["fg"].replace(".", "/"), row["bg"].replace(".", "/")
         pat = (rf"\| {BRAND} \| {row['mode']} \| {re.escape(fg)} \| {re.escape(bg)} \| {row['fg_hex']} \| "
@@ -292,7 +336,9 @@ def main():
     with open(out_json, "w", encoding="utf-8", newline="\n") as f:
         json.dump(resolved, f, indent=2, ensure_ascii=False)
         f.write("\n")
-    print(f"Legacy revision verified: {head} ({len(blobs)} inputs unmodified)")
+    print(f"Legacy revision verified: {head} ({len(blobs)} inputs read from pinned blobs, hashes checked)")
+    if head != LEGACY_REV:
+        print(f"WARNING: --legacy-rev {head} is not the task 002 pin {LEGACY_REV}; these outputs are not pilot evidence")
     print(f"OK: {len(BASE)} base, {len(COLOR)}x{len(MODES)} colour, {len(SURFACE)} surface properties; "
           f"{len(resolved['pairs'])} pairs pass and match contrast-report.md")
     for row in resolved["pairs"]:

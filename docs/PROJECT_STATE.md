@@ -2,7 +2,7 @@
 
 **Last updated** December 2, 2026
 
-**Phase** 0C — Targeted verification of the native Link corrections returned a conditional pass. The forced-colors defect is resolved for the PAGE pilot. Legacy token input enforcement and Creative Director acceptance remain open.
+**Phase** 0C — Targeted verification of the native Link corrections returned a conditional pass. The forced-colors defect is resolved for the PAGE pilot. A token provenance correction is handed off for targeted Codex verification. Creative Director acceptance remains open.
 
 ## Objectives and completed work
 
@@ -29,6 +29,8 @@ Startup, command and run deadlines, dynamic ports, and isolated outputs were add
 
 [Audit 004](audits/004-native-link-corrective-verification.md) independently verified the corrections at `59b300b`, reproduced the three suite totals and the WebKit forced-colors fix and negative control, and confirmed the expected regression failures. The token build reproduced the tracked outputs against the clean pinned checkout. A separate control showed that an input marked `assume-unchanged` can change generated CSS while the evidence still reports the pinned blob. The run deadline worked in all engines, with temporary Chrome files remaining after forced timeout.
 
+Claude Code then applied the [token provenance correction](audits/002-native-link-pilot.md#token-provenance-correction-after-the-corrective-verification), changing only `build-tokens.py`. All nine legacy inputs, including both helpers, are now read from the pinned commit's Git objects. The working tree and the index are never read. The builder hashes every object from the pinned commit id down to each blob, so the recorded blob ids identify the exact bytes consumed. Replace refs are disabled, and `--legacy-rev` must be a full id. The clean pinned build reproduced `tokens.css` and `tokens.resolved.json` byte for byte. All eight contrast pairs are unchanged and pass. In an isolated clone, the audit 004 `assume-unchanged` control left both outputs byte-identical, with the radius at `0.375rem`. The same held for `skip-worktree`, for ordinary and staged edits, and for a `git replace` of the blob. Wrong, abbreviated and moved-`HEAD` revisions exited 1. Altered object bytes were rejected by the hash check. No browser suite was rerun because the generated CSS and fixture are unchanged. Audits 003 and 004 are unchanged.
+
 ## Approved and pending decisions
 
 The Creative Director approved native CSS and CSS Custom Properties as the canonical foundation for a framework-independent core. Preserve the approved visual, token, component, and accessibility contracts, including the existing theme and surface concepts. React and TypeScript are reference implementation candidates. CSS Modules are optional. Style Dictionary, Base UI, and React Aria remain candidates. The [beta architecture ADR](adr/ADR-0001-native-css-and-framework-independent-core.md) records the partial supersession of legacy ADR-0005. Production tooling, repository structure, and migration sequence remain open. See the [decision register](DECISIONS.md).
@@ -48,4 +50,4 @@ The workspace is connected to the private GitHub repository [nedyo/iodisui-beta]
 
 ## Next task
 
-The Creative Director decides whether to require a corrected token input guard or accept the clean-checkout-only evidence, and whether to verify or defer the open Task 002 evidence. Phase 0C closure and pilot acceptance require that decision. Any follow-up implementation or production component work requires separate approval.
+Codex performs targeted verification of the token provenance correction. The Creative Director then decides whether to verify or defer the open Task 002 evidence. Phase 0C closure and pilot acceptance require that verification and decision. The pilot is not accepted. Any follow-up implementation or production component work requires separate approval.
