@@ -28,6 +28,9 @@ secrets/
 *.p12
 *.pfx
 
+# Local agent settings
+.claude/settings.local.json
+
 # OS metadata
 .DS_Store
 Thumbs.db
