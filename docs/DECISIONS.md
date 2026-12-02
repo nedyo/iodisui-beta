@@ -35,7 +35,7 @@
 - Evaluate React Aria and Base UI as headless behavior candidates against iodisUI interaction and accessibility requirements.
 - Use kickstartDS to study deterministic token automation and Google DESIGN.md to evaluate AI-readable design documentation.
 - Consider the shadcn Universal Registry as optional distribution infrastructure.
-- Run a disposable compile of the full pinned legacy token snapshot for the iodis brand, checked by an independent resolver in Chromium, before selecting a token compiler. Proposed in the [Phase 1A assessment](audits/006-token-pipeline-assessment.md#5-smallest-recommended-next-experiment). Awaits Creative Director approval.
+- Run a disposable compile of the full pinned legacy token snapshot for the iodis brand, checked by an independent resolver in Chromium, before selecting a token compiler. Proposed in the [Phase 1A assessment](audits/006-token-pipeline-assessment.md#5-smallest-recommended-next-experiment). Pending independent review and Creative Director approval.
 
 ## Unresolved technical decisions
 
