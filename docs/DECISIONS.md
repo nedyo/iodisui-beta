@@ -34,7 +34,11 @@
 
 ## Approved in Phase 1B
 
-- On December 2, 2026 the Creative Director authorized [task 003](tasks/003-token-compiler-acceptance-pilot.md): implement the Audit 007 reduced acceptance fixture with Style Dictionary `5.8.0` as the first experimental candidate, based on [Audit 008](audits/008-token-compiler-candidate-evaluation.md). This authorizes an experiment, not production adoption. Style Dictionary is pinned exactly with its lockfile in `experiments/002-token-compiler/` and is an experimental dependency only. The full-snapshot compiler and Terrazzo are out of scope. Results: [Audit 009](audits/009-token-compiler-acceptance-pilot.md), pending independent Codex review and Creative Director approval.
+- On December 2, 2026 the Creative Director authorized [task 003](tasks/003-token-compiler-acceptance-pilot.md) and accepted Phase 1B as a completed, successful architecture experiment at `28157151b0eb246c0f1e5b9944fa8a70ab2f06a8`. [Audit 009](audits/009-token-compiler-acceptance-pilot.md) records the pilot and [Audit 010](audits/010-token-compiler-independent-review.md) records the independent review.
+- Prefer Style Dictionary `5.8.0` for the next full-snapshot evaluation. Its exact pin remains an experimental dependency in `experiments/002-token-compiler/`. Production dependency adoption and compiler selection remain unresolved. Defer Terrazzo evaluation unless a concrete limitation justifies reconsideration.
+- Accept `context/link/default` and `context/link/inline-weight` as the two Link roles in the reduced fixture and accept `px` shadow geometry for this experiment.
+- Accept warning suppression for the five surface runs in the completed pilot. Full-snapshot integration must replace it with a narrow formatter that emits validated `var()` references and literal `initial` for PAGE inline weight, with strict warnings retained.
+- Carry forward the outstanding full-snapshot validation, npm advisory findings, harness limitations and deferred production validation obligations. No subsequent implementation task is authorized. [Audit 010 findings and validation](audits/010-token-compiler-independent-review.md)
 
 ## Approved repository workflow
 
@@ -45,8 +49,7 @@
 - Evaluate React Aria and Base UI as headless behavior candidates against iodisUI interaction and accessibility requirements.
 - Use kickstartDS to study deterministic token automation and Google DESIGN.md to evaluate AI-readable design documentation.
 - Consider the shadcn Universal Registry as optional distribution infrastructure.
-- **Proposed in [Audit 009](audits/009-token-compiler-acceptance-pilot.md):** Style Dictionary `5.8.0` passed the reduced fixture with a maintainable integration layer and can be considered for the full-snapshot experiment. Before that run, port the remaining validation and settle the open questions recorded in Audit 009. Not authorized.
-- Run a disposable compile of the full pinned legacy token snapshot for the iodis brand, checked by an independent resolver in Chromium. This [Audit 006 proposal](audits/006-token-pipeline-assessment.md#5-smallest-recommended-next-experiment) is deferred under the [Phase 1A decision](#approved-in-phase-1a).
+- Run a disposable compile of the full pinned legacy token snapshot for the iodis brand, checked by an independent resolver in Chromium. The [Audit 006 proposal](audits/006-token-pipeline-assessment.md#5-smallest-recommended-next-experiment) requires separate Creative Director authorization and the [Phase 1B integration and validation requirements](#approved-in-phase-1b).
 
 ## Unresolved technical decisions
 

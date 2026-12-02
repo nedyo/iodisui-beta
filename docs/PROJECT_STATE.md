@@ -2,7 +2,7 @@
 
 **Last updated** December 2, 2026
 
-**Phase** 1B — Token compiler acceptance pilot complete and pending independent Codex review and Creative Director approval. The Creative Director authorized the reduced-fixture experiment with Style Dictionary `5.8.0` as an experiment, not production adoption. Phase 0C is closed. No further implementation task is authorized.
+**Phase** 1B — Token compiler acceptance pilot completed and accepted by the Creative Director as a successful architecture experiment at `28157151b0eb246c0f1e5b9944fa8a70ab2f06a8`. Phase 0C is closed. No further implementation task is authorized.
 
 ## Objectives and completed work
 
@@ -62,23 +62,25 @@ Claude Code completed the read-only [candidate evaluation](audits/008-token-comp
 - Each fixture criterion is classified as built in, configurable, iodisUI code, unsupported or unverified for both candidates. Documented claims are kept separate from verified behaviour. Style Dictionary states that its DTCG 2025.10 support is incomplete, but it processed the snapshot's forms in the smoke test. Terrazzo advertises full 2025.10 support, which is untested on the snapshot.
 - Terrazzo has built-in typed alias validation and DTCG resolver permutations. Its CSS plugin emits aliases as `var()`, including shadow sub-values, redeclares aliases per block and silently drops duplicate CSS names. Style Dictionary has no alias type check or theme permutations, and its collision check is fatal only when configured.
 - Owner assignment, selectors, surface exceptions, viewport intervals, `media.css` and the property list remain iodisUI code with either engine. Estimated integration code is about 350–500 lines for Style Dictionary and about 250–400 lines plus configuration data for Terrazzo, with higher coupling and maintainer concentration for Terrazzo.
-- **Proposed:** use Style Dictionary `5.8.0` for the first reduced-fixture experiment, with Terrazzo as the comparison candidate. Two Style Dictionary probe questions and one conditional Terrazzo question remain. Compiler selection remains unresolved.
+- Audit 008 proposed Style Dictionary `5.8.0` for the first reduced-fixture experiment. Phase 1B answered its two probe questions. The Terrazzo comparison remains conditional, and production compiler selection remains unresolved.
 
 ### Phase 1B token compiler acceptance pilot
 
-On December 2, 2026 the Creative Director authorized [task 003](tasks/003-token-compiler-acceptance-pilot.md): Style Dictionary `5.8.0` against the Audit 007 reduced fixture, as an experiment and not as production adoption. Claude Code built the disposable [experiment](../experiments/002-token-compiler/README.md) at Beta base `f3c9a02` against the same legacy pin. [Audit 009](audits/009-token-compiler-acceptance-pilot.md) records the results. Review is pending.
+The Creative Director authorized [task 003](tasks/003-token-compiler-acceptance-pilot.md) to evaluate Style Dictionary `5.8.0` against the Audit 007 reduced fixture. Claude Code built the disposable [experiment](../experiments/002-token-compiler/README.md) at Beta base `f3c9a02` against the same legacy pin. [Audit 009](audits/009-token-compiler-acceptance-pilot.md) records the implementation. [Audit 010](audits/010-token-compiler-independent-review.md) records the independent reproduction at `2815715` and the Creative Director's acceptance.
 
 - The fixture is sliced from the pinned snapshot through hash-checked Git objects, with a test-only `synthetic` brand. Expected values are resolved independently from the full pinned snapshot.
-- Every acceptance criterion passed:
+- The independent rerun reproduced all acceptance results and all four evidence reports byte for byte:
   - 16/16 deterministic checks, covering byte-identical reruns, the exact property list, `media.css` and the six mutations, each failing before output;
   - 383/383 Chromium 158 checks on the CSS as built and with its rules reversed, covering the 128-state theme matrix, 14 viewport widths and surface inheritance in all 8 brand × mode × density states;
   - all 8 negative controls detected.
-- Integration code is one file of 202 dense code lines, or 374 formatted, inside the Audit 008 estimate. It uses four Style Dictionary hooks. Probe 1: name collision detection is iodisUI code, and the surface runs must disable Style Dictionary warnings. Probe 2: selector arrays express the selector model, and `color-scheme` needs one small custom format.
-- Open items: Chromium computed `box-shadow` keeps alpha at 8 bits, so the pinned four-decimal alphas are verified in the custom property; validation not yet ported for a full snapshot; the reading of "both inline Link roles"; the shadow unit; one unexplained harness transient; Chromium only.
+- Integration code is one file of 202 dense code lines, or 374 formatted, inside the Audit 008 estimate. It uses four Style Dictionary hooks. iodisUI checks names across runs. Selector arrays express the selector model, and `color-scheme` uses a small custom format.
+- The accepted Link-role interpretation is `context/link/default` and `context/link/inline-weight`. Shadow geometry in `px` and warning suppression in the five surface runs are accepted within the pilot. Full-snapshot integration must replace that suppression with the narrow surface formatter. [Phase 1B decisions](DECISIONS.md#approved-in-phase-1b)
+- Full-snapshot validation still requires the legacy value-form, Viewport-to-Primitives aliasing, allowed-alias and mode-path parity checks, remaining unit exceptions and owner verification. Chromium computed shadow alpha is checked at 8-bit precision, with exact four-decimal alpha checked in the custom property. Audit 009's density-control transient remains unexplained. Firefox, WebKit, PostCSS `@custom-media` consumption and the deferred production evidence remain open. [Remaining validation](audits/010-token-compiler-independent-review.md#remaining-validation)
+- `npm ci` restored the ignored dependency directory from the unchanged lockfile. npm reported four moderate-severity findings on the Style Dictionary → bundled glob → glob → minimatch chain. The experimental pin and findings are recorded for later evaluation. [npm findings](audits/010-token-compiler-independent-review.md#locked-dependencies-and-npm-findings)
 
 ## Approved and pending decisions
 
-The Creative Director approved native CSS and CSS Custom Properties as the canonical foundation for a framework-independent core. Preserve the approved visual, token, component, and accessibility contracts, including the existing theme and surface concepts. React and TypeScript are reference implementation candidates. CSS Modules are optional. Style Dictionary, Base UI, and React Aria remain candidates. The [beta architecture ADR](adr/ADR-0001-native-css-and-framework-independent-core.md) records the partial supersession of legacy ADR-0005. Production tooling, repository structure, and migration sequence remain open. See the [decision register](DECISIONS.md).
+The Creative Director approved native CSS and CSS Custom Properties as the canonical foundation for a framework-independent core. Preserve the approved visual, token, component, and accessibility contracts, including the existing theme and surface concepts. React and TypeScript are reference implementation candidates. CSS Modules are optional. Base UI and React Aria remain behavior candidates. Style Dictionary `5.8.0` is the preferred candidate for the next full-snapshot evaluation. Production compiler selection, dependency adoption, repository structure and migration sequence remain open. See the [beta architecture ADR](adr/ADR-0001-native-css-and-framework-independent-core.md) and [decision register](DECISIONS.md).
 
 ## Reference availability and blockers
 
@@ -95,4 +97,4 @@ The workspace is connected to the private GitHub repository [nedyo/iodisui-beta]
 
 ## Next task
 
-None authorized. [Audit 009](audits/009-token-compiler-acceptance-pilot.md) awaits independent Codex review and Creative Director approval. The [full-snapshot compile experiment](audits/006-token-pipeline-assessment.md#5-smallest-recommended-next-experiment) and any Terrazzo comparison run each require separate Creative Director authorization. Style Dictionary is not adopted, and compiler selection remains unresolved. Production component work and production token compiler work also require separate approval. The deferred Phase 0C evidence remains open for later validation.
+None authorized. The [full-snapshot compile experiment](audits/006-token-pipeline-assessment.md#5-smallest-recommended-next-experiment) requires separate Creative Director authorization. Terrazzo evaluation is deferred unless a concrete limitation warrants reconsideration. Production component work and production token compiler work require separate approval. The deferred Phase 0C evidence remains open for later validation.
