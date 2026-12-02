@@ -1,0 +1,346 @@
+{
+  "source": {
+    "legacy_root": "E:\\Dev Vibe\\iodisUI",
+    "files": [
+      "tokens/primitives.json",
+      "tokens/brand.iodis.json",
+      "tokens/density.default.json",
+      "tokens/surface.page.json",
+      "tokens/semantic.light.json",
+      "tokens/semantic.dark.json",
+      "tokens/contrast-report.md"
+    ]
+  },
+  "base": {
+    "font.family.text": {
+      "css": "--io-font-family-text",
+      "value": "\"Sofia Sans\", system-ui, sans-serif",
+      "chain": [
+        "font.family.text",
+        "primitive.font.family.sans"
+      ]
+    },
+    "font.weight.regular": {
+      "css": "--io-font-weight-regular",
+      "value": "400",
+      "chain": [
+        "font.weight.regular",
+        "primitive.font.weight.400"
+      ]
+    },
+    "font.weight.semibold": {
+      "css": "--io-font-weight-semibold",
+      "value": "600",
+      "chain": [
+        "font.weight.semibold",
+        "primitive.font.weight.600"
+      ]
+    },
+    "font.letter-spacing.default": {
+      "css": "--io-font-letter-spacing-default",
+      "value": "0",
+      "chain": [
+        "font.letter-spacing.default",
+        "primitive.font.letter-spacing.0"
+      ]
+    },
+    "font.body.md.size": {
+      "css": "--io-font-body-md-size",
+      "value": "1rem",
+      "chain": [
+        "font.body.md.size",
+        "primitive.font.size.16"
+      ]
+    },
+    "font.body.md.line-height": {
+      "css": "--io-font-body-md-line-height",
+      "value": "1.5rem",
+      "chain": [
+        "font.body.md.line-height",
+        "primitive.font.line-height.24"
+      ]
+    },
+    "radius.inline": {
+      "css": "--io-radius-inline",
+      "value": "0.375rem",
+      "chain": [
+        "radius.inline",
+        "primitive.radius.6"
+      ]
+    },
+    "stroke.focus.inner": {
+      "css": "--io-stroke-focus-inner",
+      "value": "2px",
+      "chain": [
+        "stroke.focus.inner",
+        "primitive.stroke.2"
+      ]
+    },
+    "stroke.focus.outer": {
+      "css": "--io-stroke-focus-outer",
+      "value": "2px",
+      "chain": [
+        "stroke.focus.outer",
+        "primitive.stroke.2"
+      ]
+    },
+    "motion.duration.fast": {
+      "css": "--io-motion-duration-fast",
+      "value": "120ms",
+      "chain": [
+        "motion.duration.fast",
+        "primitive.duration.120"
+      ]
+    },
+    "motion.easing.standard": {
+      "css": "--io-motion-easing-standard",
+      "value": "cubic-bezier(0.2, 0, 0, 1)",
+      "chain": [
+        "motion.easing.standard",
+        "primitive.easing.standard"
+      ]
+    }
+  },
+  "modes": {
+    "light": {
+      "color.bg.default": {
+        "css": "--io-color-bg-default",
+        "value": "#FFFFFF",
+        "chain": [
+          "color.bg.default",
+          "brand.neutral.light.1",
+          "primitive.color.gray.light.1"
+        ]
+      },
+      "color.text.default": {
+        "css": "--io-color-text-default",
+        "value": "#0C0C10",
+        "chain": [
+          "color.text.default",
+          "brand.neutral.light.12",
+          "primitive.color.gray.light.12"
+        ]
+      },
+      "color.text.link.default": {
+        "css": "--io-color-text-link-default",
+        "value": "#482EC7",
+        "chain": [
+          "color.text.link.default",
+          "brand.accent.light.11",
+          "primitive.color.violet.light.11"
+        ]
+      },
+      "color.text.link.hover": {
+        "css": "--io-color-text-link-hover",
+        "value": "#201A59",
+        "chain": [
+          "color.text.link.hover",
+          "brand.accent.light.12",
+          "primitive.color.violet.light.12"
+        ]
+      },
+      "color.focus.outer": {
+        "css": "--io-color-focus-outer",
+        "value": "#5A3FF0",
+        "chain": [
+          "color.focus.outer",
+          "brand.accent.light.9",
+          "primitive.color.violet.light.9"
+        ]
+      },
+      "color.focus.inner": {
+        "css": "--io-color-focus-inner",
+        "value": "#FFFFFF",
+        "chain": [
+          "color.focus.inner",
+          "brand.neutral.light.1",
+          "primitive.color.gray.light.1"
+        ]
+      }
+    },
+    "dark": {
+      "color.bg.default": {
+        "css": "--io-color-bg-default",
+        "value": "#0E0E10",
+        "chain": [
+          "color.bg.default",
+          "brand.neutral.dark.1",
+          "primitive.color.gray.dark.1"
+        ]
+      },
+      "color.text.default": {
+        "css": "--io-color-text-default",
+        "value": "#ECECF2",
+        "chain": [
+          "color.text.default",
+          "brand.neutral.dark.12",
+          "primitive.color.gray.dark.12"
+        ]
+      },
+      "color.text.link.default": {
+        "css": "--io-color-text-link-default",
+        "value": "#B1B7FE",
+        "chain": [
+          "color.text.link.default",
+          "brand.accent.dark.11",
+          "primitive.color.violet.dark.11"
+        ]
+      },
+      "color.text.link.hover": {
+        "css": "--io-color-text-link-hover",
+        "value": "#E9EBFE",
+        "chain": [
+          "color.text.link.hover",
+          "brand.accent.dark.12",
+          "primitive.color.violet.dark.12"
+        ]
+      },
+      "color.focus.outer": {
+        "css": "--io-color-focus-outer",
+        "value": "#7067FE",
+        "chain": [
+          "color.focus.outer",
+          "brand.accent.dark.9",
+          "primitive.color.violet.dark.9"
+        ]
+      },
+      "color.focus.inner": {
+        "css": "--io-color-focus-inner",
+        "value": "#0E0E10",
+        "chain": [
+          "color.focus.inner",
+          "brand.neutral.dark.1",
+          "primitive.color.gray.dark.1"
+        ]
+      }
+    }
+  },
+  "surface": {
+    "context.link.default": {
+      "css": "--io-context-link-default",
+      "alias": "color.text.link.default",
+      "resolved": {
+        "light": "#482EC7",
+        "dark": "#B1B7FE"
+      },
+      "value": "var(--io-color-text-link-default)"
+    },
+    "context.link.hover": {
+      "css": "--io-context-link-hover",
+      "alias": "color.text.link.hover",
+      "resolved": {
+        "light": "#201A59",
+        "dark": "#E9EBFE"
+      },
+      "value": "var(--io-color-text-link-hover)"
+    },
+    "context.link.inline-weight": {
+      "css": "--io-context-link-inline-weight",
+      "alias": "font.weight.regular",
+      "resolved": {
+        "light": "400",
+        "dark": "400"
+      },
+      "value": "initial"
+    },
+    "context.focus.outer": {
+      "css": "--io-context-focus-outer",
+      "alias": "color.focus.outer",
+      "resolved": {
+        "light": "#5A3FF0",
+        "dark": "#7067FE"
+      },
+      "value": "var(--io-color-focus-outer)"
+    }
+  },
+  "pairs": [
+    {
+      "mode": "light",
+      "fg": "color.text.link.default",
+      "bg": "color.bg.default",
+      "fg_hex": "#482EC7",
+      "bg_hex": "#FFFFFF",
+      "ratio": 8.43,
+      "min": 4.5,
+      "pass": true,
+      "in_contrast_report": true
+    },
+    {
+      "mode": "light",
+      "fg": "color.text.link.hover",
+      "bg": "color.bg.default",
+      "fg_hex": "#201A59",
+      "bg_hex": "#FFFFFF",
+      "ratio": 15.52,
+      "min": 4.5,
+      "pass": true,
+      "in_contrast_report": true
+    },
+    {
+      "mode": "light",
+      "fg": "color.focus.outer",
+      "bg": "color.bg.default",
+      "fg_hex": "#5A3FF0",
+      "bg_hex": "#FFFFFF",
+      "ratio": 6.17,
+      "min": 3.0,
+      "pass": true,
+      "in_contrast_report": true
+    },
+    {
+      "mode": "light",
+      "fg": "color.focus.outer",
+      "bg": "color.focus.inner",
+      "fg_hex": "#5A3FF0",
+      "bg_hex": "#FFFFFF",
+      "ratio": 6.17,
+      "min": 3.0,
+      "pass": true,
+      "in_contrast_report": true
+    },
+    {
+      "mode": "dark",
+      "fg": "color.text.link.default",
+      "bg": "color.bg.default",
+      "fg_hex": "#B1B7FE",
+      "bg_hex": "#0E0E10",
+      "ratio": 10.17,
+      "min": 4.5,
+      "pass": true,
+      "in_contrast_report": true
+    },
+    {
+      "mode": "dark",
+      "fg": "color.text.link.hover",
+      "bg": "color.bg.default",
+      "fg_hex": "#E9EBFE",
+      "bg_hex": "#0E0E10",
+      "ratio": 16.33,
+      "min": 4.5,
+      "pass": true,
+      "in_contrast_report": true
+    },
+    {
+      "mode": "dark",
+      "fg": "color.focus.outer",
+      "bg": "color.bg.default",
+      "fg_hex": "#7067FE",
+      "bg_hex": "#0E0E10",
+      "ratio": 4.65,
+      "min": 3.0,
+      "pass": true,
+      "in_contrast_report": true
+    },
+    {
+      "mode": "dark",
+      "fg": "color.focus.outer",
+      "bg": "color.focus.inner",
+      "fg_hex": "#7067FE",
+      "bg_hex": "#0E0E10",
+      "ratio": 4.65,
+      "min": 3.0,
+      "pass": true,
+      "in_contrast_report": true
+    }
+  ]
+}

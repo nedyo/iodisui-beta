@@ -1,0 +1,45 @@
+/* Fixture page only (PAGE host, Body/M text). Not part of the Link component. */
+html {
+  background: var(--io-color-bg-default);
+}
+
+body {
+  margin: 0;
+  padding: 1rem;
+  color: var(--io-color-text-default);
+  background: var(--io-color-bg-default);
+  font-family: var(--io-font-family-text);
+  font-size: var(--io-font-body-md-size);
+  line-height: var(--io-font-body-md-line-height);
+  font-weight: var(--io-font-weight-regular);
+  letter-spacing: var(--io-font-letter-spacing-default);
+}
+
+h1,
+h2 {
+  margin: 0 0 1rem;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: var(--io-font-weight-semibold);
+}
+
+p {
+  margin: 0 0 1rem;
+  max-inline-size: 30rem; /* 480px, as the Figma PAGE specimen paragraphs (189:672) */
+}
+
+.text-body-md-strong {
+  font-weight: var(--io-font-weight-semibold);
+}
+
+.narrow {
+  max-inline-size: 13.75rem; /* forces the link to wrap over 2+ lines for the focus-band check */
+}
+
+.spacer {
+  block-size: 150vh;
+}
+
+.fixture-meta {
+  margin-block-end: 1.5rem;
+}

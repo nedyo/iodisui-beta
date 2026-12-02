@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="bg" data-brand="iodis" data-density="default">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Link pilot</title>
+  <script>
+    // Fixture only: ?mode=light|dark sets data-mode on <html> (ADR-0005). Without it, prefers-color-scheme applies.
+    (function () {
+      var m = new URLSearchParams(location.search).get("mode");
+      if (m === "light" || m === "dark") document.documentElement.setAttribute("data-mode", m);
+    })();
+  </script>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="link.css">
+  <link rel="stylesheet" href="page.css">
+</head>
+<body>
+  <main>
+    <h1 lang="en">Link: inline, same tab (native pilot)</h1>
+    <p class="fixture-meta" lang="en">PAGE surface, iodis brand, Default density. Add <code>?mode=light</code> or <code>?mode=dark</code>.</p>
+
+    <!-- Body/M: text from the Figma PAGE specimen 189:676 -->
+    <p id="p-body-md">Преди да изпратиш заявката, прочети <a class="io-link" id="link-body-md" data-appearance="inline" href="#usloviya" target="_self"><span class="io-link__label">условията за ползване</span></a> и виж какво се променя през 2027 г.</p>
+
+    <!-- Body/M Strong: text from the Figma PAGE specimen 189:677 -->
+    <p id="p-body-md-strong" class="text-body-md-strong">Преди да изпратиш заявката, прочети <a class="io-link" id="link-body-md-strong" data-appearance="inline" href="#usloviya" target="_self"><span class="io-link__label">условията за ползване</span></a> и виж какво се променя през 2027 г.</p>
+
+    <!-- Wrapped: spec stress text in a narrow sentence, for the two-band focus geometry -->
+    <p id="p-wrapped" class="narrow">Преди да продължиш, <a class="io-link" id="link-wrapped" data-appearance="inline" href="#usloviya" target="_self"><span class="io-link__label">прочети пълните условия за ползване на услугата</span></a> още днес.</p>
+
+    <div class="spacer" aria-hidden="true"></div>
+
+    <section id="usloviya" aria-labelledby="usloviya-title">
+      <h2 id="usloviya-title">Условия за ползване</h2>
+      <p>Целта на връзката: раздел в същия документ.</p>
+    </section>
+  </main>
+</body>
+</html>

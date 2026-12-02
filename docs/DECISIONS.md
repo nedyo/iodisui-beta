@@ -16,6 +16,10 @@
 - Authorize Claude Code to build the [disposable same-tab inline Link pilot](tasks/002-native-link-pilot.md) described in the [Phase 0B audit](audits/001-legacy-architecture-audit.md).
 - Designate iodisUI Beta as the future Figma migration target. Every Figma modification requires an approved implementation task that explicitly targets Beta and follows the [Figma access policies](REFERENCES.md#figma-references-and-migration-target).
 
+## Approved in Phase 0C
+
+- Use Playwright `1.65.1`, pinned exactly with its lockfile in `experiments/001-native-link/tooling/`, only to validate the Link pilot in WebKit. It is not a production dependency. Approved by the Creative Director on December 2, 2026. See the [pilot report](audits/002-native-link-pilot.md).
+
 ## Approved repository workflow
 
 - Synchronize the workspace with the private GitHub repository [nedyo/iodisui-beta](https://github.com/nedyo/iodisui-beta) as `origin`. All agents follow the [repository synchronization rules](../AGENTS.md#repository-synchronization): no force-pushes, no history rewrites, no automatic conflict resolution, and commits limited to authorized, validated, task-related changes.

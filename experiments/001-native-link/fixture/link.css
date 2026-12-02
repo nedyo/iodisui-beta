@@ -1,0 +1,58 @@
+/* Link, appearance=inline, same tab. Disposable native-CSS pilot (experiments/001-native-link).
+ * Contract: legacy specs/components/link.md (approved 2026-12-01), shared rules S2, S4, S6;
+ * ADR-0010 (focus ring recipe), ADR-0012 (motion), ADR-0036, ADR-0038, ADR-0041.
+ * Every value is a token-derived custom property from tokens.css. No mode, brand or density selectors (ADR-0005). */
+
+/* container: the <a>. No fill, border or padding. */
+.io-link {
+  color: var(--io-context-link-default);
+  text-decoration: none; /* the underline belongs to label only (spec decision 9) */
+  border-radius: var(--io-radius-inline); /* focus shape (ADR-0036) */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone; /* every wrapped fragment gets its own closed inner band */
+  overflow-wrap: anywhere;
+  hyphens: manual;
+  transition: color var(--io-motion-duration-fast) var(--io-motion-easing-standard); /* color only (S4) */
+}
+
+/* label: carries the underline and the inline weight. */
+.io-link__label {
+  font-weight: var(--io-context-link-inline-weight, inherit); /* ADR-0041: `initial` on page -> inherit */
+  text-decoration-line: underline;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: from-font;
+  text-underline-offset: auto;
+  text-decoration-skip-ink: auto;
+}
+
+/* Elements inside an inline label: one weight per label (spec decision 8, ADR-0041). */
+.io-link__label * {
+  font-weight: inherit !important;
+}
+
+/* Precedence (S4): pressed, hover, default. Hover only where hover exists; pressed = hover color (spec decision 4). */
+@media (hover: hover) {
+  .io-link:hover {
+    color: var(--io-context-link-hover);
+  }
+}
+
+.io-link:active {
+  color: var(--io-context-link-hover);
+}
+
+/* Focus (S2, ADR-0010): outline = outer band, box-shadow = inner band; instant, never animated. */
+.io-link:focus-visible {
+  outline: var(--io-stroke-focus-outer) solid var(--io-context-focus-outer);
+  outline-offset: var(--io-stroke-focus-inner);
+  box-shadow: 0 0 0 var(--io-stroke-focus-inner) var(--io-color-focus-inner);
+}
+
+/* Forced colors (spec, Accessibility): LinkText on text and underline; the outline stays. */
+@media (forced-colors: active) {
+  .io-link,
+  .io-link:hover,
+  .io-link:active {
+    color: LinkText;
+  }
+}

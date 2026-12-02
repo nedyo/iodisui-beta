@@ -1,0 +1,8 @@
+{
+  "name": "io-link-pilot-tooling",
+  "private": true,
+  "description": "Validation-only tooling for experiments/001-native-link (Creative Director approval 2026-12-02: Playwright WebKit). Not a production dependency.",
+  "devDependencies": {
+    "playwright": "1.65.1"
+  }
+}
