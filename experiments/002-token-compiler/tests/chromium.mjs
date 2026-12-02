@@ -9,7 +9,7 @@ import { spawn, spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const EXP = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -217,7 +217,7 @@ async function suite(b, variant) {
 async function main() {
   const css = readFileSync(CSS, "utf8"), blocks = topLevelBlocks(css);
   const dirs = { normal: css, reversed: [...blocks].reverse().join("\n\n") + "\n" };
-  const results = { browser: null, css: CSS, expected: "expected/expected.json", legacy_revision: E.legacy_revision, topLevelBlocks: blocks.length, checks };
+  const results = { browser: null, css: relative(EXP, CSS).replaceAll("\\", "/"), expected: "expected/expected.json", legacy_revision: E.legacy_revision, topLevelBlocks: blocks.length, checks };
   // Loopback HTTP (port 0): Chrome hides cssRules of file:// stylesheets. Serves only page.html and the CSS under test.
   let served = css;
   const page = readFileSync(join(EXP, "tests", "page.html"));

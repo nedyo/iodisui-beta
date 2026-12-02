@@ -1,6 +1,6 @@
 {
   "browser": "Chrome/158.0.8127.36",
-  "css": "E:\\Dev Vibe\\iodisUI-beta\\experiments\\002-token-compiler\\generated\\tokens.css",
+  "css": "generated/tokens.css",
   "expected": "expected/expected.json",
   "legacy_revision": "8ec83455c018ecb914affea4132c95381e7f85e0",
   "topLevelBlocks": 23,

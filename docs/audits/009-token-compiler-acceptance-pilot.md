@@ -45,7 +45,7 @@
 
 ## Integration complexity
 
-`compiler/build.mjs` has 233 physical lines and 202 code lines. Thirty of them exceed 120 characters. After Prettier (3.10.1, bundled with Style Dictionary) at 100 columns it is 407 lines, of which 374 are code.
+`compiler/build.mjs` has 233 physical lines and 202 code lines. Thirty of them exceed 120 characters. After Prettier (3.10.1, bundled with Style Dictionary) at 100 columns it is 406 lines, of which 374 are code.
 
 | Part | Code lines | Notes |
 | --- | --- | --- |
@@ -86,6 +86,21 @@ No acceptance check failed in the final runs. During development, four defects w
    A full snapshot would require them.
 8. **Harness transient.** One of four full negative-control runs recorded exit 1 with no results file for the density control. The same control then passed in three direct runs and two further full runs. The cause is unknown. A second session was active in the workspace at the time. The runner now records stderr when results are missing.
 9. **Coverage.** Chromium only, on one Windows machine and one Node version. Firefox and WebKit, the PostCSS `@custom-media` consumption of `media.css` (ADR-0013 dev and production test), Safari and assistive technology remain later gates, as does the deferred Phase 0C evidence.
+
+## Reproduction from a clean clone
+
+A second Claude Code session reran the README commands at `a1c7e6f` in a fresh clone, read-only and with `npm ci`. Every result matched:
+
+- builds byte-identical to `generated/`
+- static 16/16, Chromium 383/383 and negative controls 8/8 (the density control failed 64 checks as intended)
+- the probes, and both `--check` regenerations against `8ec83455`
+
+It found two discrepancies, corrected in the follow-up commit:
+
+- The formatted total is 406 lines, not 407.
+- `evidence/chromium.json` recorded the absolute CSS path. It now records the path relative to the experiment.
+
+This rerun is not the independent Codex review.
 
 ## Unresolved questions
 
