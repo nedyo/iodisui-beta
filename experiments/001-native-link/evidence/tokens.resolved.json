@@ -1,6 +1,7 @@
 {
   "source": {
-    "legacy_root": "E:\\Dev Vibe\\iodisUI",
+    "legacy_repository": "iodisUI (legacy)",
+    "legacy_revision": "8ec83455c018ecb914affea4132c95381e7f85e0",
     "files": [
       "tokens/primitives.json",
       "tokens/brand.iodis.json",
@@ -9,7 +10,18 @@
       "tokens/semantic.light.json",
       "tokens/semantic.dark.json",
       "tokens/contrast-report.md"
-    ]
+    ],
+    "blobs": {
+      "scripts/export-tokens.py": "f616b4a43fbdcd819301f604a9d2440b8db57954",
+      "scripts/semantic-colors.py": "21b2c097f704561d76a5bfcdb0c794b3e8287233",
+      "tokens/brand.iodis.json": "2df1e4a2f594b6d84b2bcfbb07876bafb9ffa6dd",
+      "tokens/contrast-report.md": "225b92ab2922f38f8284779b6d2912dba6be3758",
+      "tokens/density.default.json": "9f08e8a711568a91c18959d81b04cd98c1224909",
+      "tokens/primitives.json": "718c3d18700df18f20603ed273a0c775ab3e531c",
+      "tokens/semantic.dark.json": "115a5c1b764407dc4167e42b7e3d11345d27588b",
+      "tokens/semantic.light.json": "a2aaf4b8e95c22785100f654aeda3f4445a8127a",
+      "tokens/surface.page.json": "adf27dc69a1c2747111b1c14d2c7bfc38a33ed6c"
+    }
   },
   "base": {
     "font.family.text": {

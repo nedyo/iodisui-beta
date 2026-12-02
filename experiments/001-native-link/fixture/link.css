@@ -48,11 +48,17 @@
   box-shadow: 0 0 0 var(--io-stroke-focus-inner) var(--io-color-focus-inner);
 }
 
-/* Forced colors (spec, Accessibility): LinkText on text and underline; the outline stays. */
+/* Forced colors (spec, Accessibility): LinkText on text and underline; the outline stays; outer band only.
+ * The inner shadow is removed explicitly: Chromium and Firefox drop author box-shadows in forced colors,
+ * but the WebKit forced-colors emulation paints them (audit 003). */
 @media (forced-colors: active) {
   .io-link,
   .io-link:hover,
   .io-link:active {
     color: LinkText;
+  }
+
+  .io-link:focus-visible {
+    box-shadow: none;
   }
 }

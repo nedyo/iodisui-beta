@@ -2,7 +2,7 @@
 
 **Last updated** December 2, 2026
 
-**Phase** 0C — The native Link pilot has completed independent review with a conditional pass. Creative Director acceptance is pending.
+**Phase** 0C — The native Link pilot passed independent review conditionally. The review's corrective actions are applied and await targeted Codex verification. The pilot is not accepted, and Creative Director acceptance is pending.
 
 ## Objectives and completed work
 
@@ -14,7 +14,18 @@ Claude Code executed the approved [native Link pilot](tasks/002-native-link-pilo
 
 The [independent review](audits/003-native-link-independent-review.md) of `deb0b59` reproduced the token outputs byte for byte, recalculated all eight passing contrast ratios and reproduced the original suite counts in bounded runs. Chrome 158 passed 76/76, Firefox 161 passed 70/70, and Playwright WebKit 27.2 passed 68/68 counted checks with four Tab outcomes excluded. A negative-control run exposed gaps in the state, focus-ring and weight assertions. The fixture provides sufficient evidence for native HTML and CSS on the approved PAGE slice.
 
-The review independently verified visible forced-colors outlines in Chromium emulation, Firefox's browser color override and WebKit emulation. In the pinned WebKit emulator, a diagnostic color exposed an inner shadow that the legacy contract excludes in forced colors. Explicit shadow suppression worked in the isolated diagnostic. Full wrapped ring geometry, Safari link tabbing, real Windows Contrast Themes, screen-reader speech, Sofia Sans rendering and Figma Dark hover and focus bindings remain open. The implementation report's Firefox startup hang did not recur under the review watchdog. The validator still has no per-command timeout.
+The review independently verified visible forced-colors outlines in Chromium emulation, Firefox's browser color override and WebKit emulation. In the pinned WebKit emulator, a diagnostic color exposed an inner shadow that the legacy contract excludes in forced colors. Explicit shadow suppression worked in the isolated diagnostic. The review left Safari link tabbing, real Windows Contrast Themes, screen-reader speech, Sofia Sans rendering, and the Figma Dark hover and focus bindings open.
+
+Claude Code then applied the review's [corrective actions](audits/002-native-link-pilot.md#corrective-actions-after-the-independent-review). In forced colors, the fixture now suppresses the inner focus shadow explicitly. The validator adds the following checks:
+
+- an active state without hover
+- the underline in every state
+- the literal PAGE `initial` declaration and weight inheritance
+- an exact single outer shadow
+- full-edge band scans with a diagnostic inner colour
+- forced colors in all three engines
+
+Startup, command and run deadlines, dynamic ports, and isolated outputs were added. The token builder now enforces legacy revision `8ec83455`. Chrome 158 passed 146/146 checks and Firefox 161 passed 146/146. WebKit 27.2 passed 142/142, with four Tab outcomes recorded as engine defaults. Nine negative controls, including an unmodified baseline, behaved as expected in every engine. Chromium and Firefox drop the forced-colors shadow themselves, so that control fails only in WebKit. Meeting edges between wrapped fragments are recorded but not asserted. The remaining visual and accessibility evidence gaps stay open.
 
 ## Approved and pending decisions
 
@@ -35,4 +46,4 @@ The workspace is connected to the private GitHub repository [nedyo/iodisui-beta]
 
 ## Next task
 
-The Creative Director decides how to proceed with the [independent review's corrective actions](audits/003-native-link-independent-review.md#minimum-corrective-actions) and when to accept the pilot. Any follow-up implementation or production component work requires separate approval.
+Codex performs targeted independent verification of the [corrective actions](audits/002-native-link-pilot.md#corrective-actions-after-the-independent-review) against the [independent review](audits/003-native-link-independent-review.md#minimum-corrective-actions). The Creative Director then decides on pilot acceptance and on the open evidence gaps. Any follow-up implementation or production component work requires separate approval.

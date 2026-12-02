@@ -1,0 +1,976 @@
+{
+  "date": "2026-12-02T13:44:08.890Z",
+  "durationMs": 184203,
+  "fixtureSource": "experiments/001-native-link/fixture (copied per control)",
+  "controls": [
+    {
+      "id": "baseline",
+      "note": "Unmodified copy: the harness itself must pass.",
+      "edits": []
+    },
+    {
+      "id": "active-rule-removed",
+      "note": "Delete the :active colour rule. Pressed-with-hover still gets the colour from :hover.",
+      "edits": [
+        {
+          "file": "link.css",
+          "find": ".io-link:active {\n  color: var(--io-context-link-hover);\n}\n",
+          "replace": ""
+        }
+      ]
+    },
+    {
+      "id": "underline-removed-in-states",
+      "note": "Remove the label underline on hover, press and focus in normal colours only.",
+      "edits": [
+        {
+          "file": "link.css",
+          "append": "\n@media (forced-colors: none) {\n  .io-link:is(:hover, :active, :focus-visible) .io-link__label { text-decoration-line: none; }\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "underline-removed-forced-colors",
+      "note": "Remove the label underline in forced colors only.",
+      "edits": [
+        {
+          "file": "link.css",
+          "append": "\n@media (forced-colors: active) {\n  .io-link__label { text-decoration-line: none; }\n}\n"
+        }
+      ]
+    },
+    {
+      "id": "inset-shadow",
+      "note": "Make the inner focus shadow inset.",
+      "edits": [
+        {
+          "file": "link.css",
+          "find": "box-shadow: 0 0 0 var(--io-stroke-focus-inner) var(--io-color-focus-inner);",
+          "replace": "box-shadow: inset 0 0 0 var(--io-stroke-focus-inner) var(--io-color-focus-inner);"
+        }
+      ]
+    },
+    {
+      "id": "inner-band-page-colour",
+      "note": "Paint the inner band with the PAGE background token. On PAGE both resolve to the same colour, so computed values and natural-colour pixels cannot tell; the diagnostic colour can.",
+      "edits": [
+        {
+          "file": "link.css",
+          "find": "box-shadow: 0 0 0 var(--io-stroke-focus-inner) var(--io-color-focus-inner);",
+          "replace": "box-shadow: 0 0 0 var(--io-stroke-focus-inner) var(--io-color-bg-default);"
+        }
+      ]
+    },
+    {
+      "id": "clone-removed",
+      "note": "Remove both box-decoration-break declarations, so wrapped fragments lose the inner band at their inner ends.",
+      "edits": [
+        {
+          "file": "link.css",
+          "find": "  -webkit-box-decoration-break: clone;\n",
+          "replace": ""
+        },
+        {
+          "file": "link.css",
+          "find": "  box-decoration-break: clone; /* every wrapped fragment gets its own closed inner band */\n",
+          "replace": ""
+        }
+      ]
+    },
+    {
+      "id": "page-initial-unresolved",
+      "note": "Replace PAGE's literal initial with an unresolved custom property. The label still falls back to inherit, so weights cannot tell.",
+      "edits": [
+        {
+          "file": "tokens.css",
+          "find": "--io-context-link-inline-weight: initial;",
+          "replace": "--io-context-link-inline-weight: var(--io-unresolved-control);"
+        }
+      ]
+    },
+    {
+      "id": "forced-colors-shadow-kept",
+      "note": "Remove the explicit forced-colors shadow suppression (the audit 003 defect). Chromium and Firefox drop author shadows by themselves; the WebKit emulation does not.",
+      "edits": [
+        {
+          "file": "link.css",
+          "find": "\n  .io-link:focus-visible {\n    box-shadow: none;\n  }\n",
+          "replace": "\n"
+        }
+      ]
+    }
+  ],
+  "engines": {
+    "chromium": [
+      {
+        "control": "baseline",
+        "note": "Unmodified copy: the harness itself must pass.",
+        "exitCode": 0,
+        "durationMs": 18734,
+        "counted": "146/146",
+        "expectation": "all counted checks pass",
+        "result": "pass",
+        "targeted": [],
+        "collateral": [],
+        "harnessError": null
+      },
+      {
+        "control": "active-rule-removed",
+        "note": "Delete the :active colour rule. Pressed-with-hover still gets the colour from :hover.",
+        "exitCode": 1,
+        "durationMs": 19276,
+        "counted": "144/146",
+        "expectation": "targeted checks fail",
+        "result": "detected",
+        "targeted": [
+          {
+            "pattern": "pressed without hover: colour",
+            "failing": [
+              "light: pressed without hover: colour = context/link/hover (from :active alone)",
+              "dark: pressed without hover: colour = context/link/hover (from :active alone)"
+            ]
+          }
+        ],
+        "collateral": [],
+        "harnessError": null
+      },
+      {
+        "control": "underline-removed-in-states",
+        "note": "Remove the label underline on hover, press and focus in normal colours only.",
+        "exitCode": 1,
+        "durationMs": 18101,
+        "counted": "122/146",
+        "expectation": "targeted checks fail",
+        "result": "detected",
+        "targeted": [
+          {
+            "pattern": ": hover: underline",
+            "failing": [
+              "light: hover: underline on label (computed), none on container",
+              "light: hover: underline drawn under the label (pixels, >= 80% of a row)",
+              "dark: hover: underline on label (computed), none on container",
+              "dark: hover: underline drawn under the label (pixels, >= 80% of a row)"
+            ]
+          },
+          {
+            "pattern": ": pressed: underline",
+            "failing": [
+              "light: pressed: underline on label (computed), none on container",
+              "light: pressed: underline drawn under the label (pixels, >= 80% of a row)",
+              "dark: pressed: underline on label (computed), none on container",
+              "dark: pressed: underline drawn under the label (pixels, >= 80% of a row)"
+            ]
+          },
+          {
+            "pattern": "pressed without hover: underline",
+            "failing": [
+              "light: pressed without hover: underline on label (computed), none on container",
+              "light: pressed without hover: underline drawn under the label (pixels, >= 80% of a row)",
+              "dark: pressed without hover: underline on label (computed), none on container",
+              "dark: pressed without hover: underline drawn under the label (pixels, >= 80% of a row)"
+            ]
+          },
+          {
+            "pattern": ": focus: underline",
+            "failing": [
+              "light: focus: underline on label (computed), none on container",
+              "light: focus: underline drawn under the label (pixels, >= 80% of a row)",
+              "dark: focus: underline on label (computed), none on container",
+              "dark: focus: underline drawn under the label (pixels, >= 80% of a row)"
+            ]
+          },
+          {
+            "pattern": "wrapped focus: underline",
+            "failing": [
+              "light: wrapped focus: underline on label (computed), none on container",
+              "light: wrapped focus: underline drawn under the label (pixels, >= 80% of a row)",
+              "dark: wrapped focus: underline on label (computed), none on container",
+              "dark: wrapped focus: underline drawn under the label (pixels, >= 80% of a row)"
+            ]
+          },
+          {
+            "pattern": "focused \\+ hovered: underline",
+            "failing": [
+              "light: focused + hovered: underline on label (computed), none on container",
+              "light: focused + hovered: underline drawn under the label (pixels, >= 80% of a row)",
+              "dark: focused + hovered: underline on label (computed), none on container",
+              "dark: focused + hovered: underline drawn under the label (pixels, >= 80% of a row)"
+            ]
+          }
+        ],
+        "collateral": [],
+        "harnessError": null
+      },
+      {
+        "control": "underline-removed-forced-colors",
+        "note": "Remove the label underline in forced colors only.",
+        "exitCode": 1,
+        "durationMs": 19955,
+        "counted": "138/146",
+        "expectation": "targeted checks fail",
+        "result": "detected",
+        "targeted": [
+          {
+            "pattern": "forced colors, single: underline",
+            "failing": [
+              "light: forced colors, single: underline on label (computed)",
+              "light: forced colors, single: underline drawn under the label in LinkText (pixels)",
+              "dark: forced colors, single: underline on label (computed)",
+              "dark: forced colors, single: underline drawn under the label in LinkText (pixels)"
+            ]
+          },
+          {
+            "pattern": "forced colors, wrapped: underline",
+            "failing": [
+              "light: forced colors, wrapped: underline on label (computed)",
+              "light: forced colors, wrapped: underline drawn under the label in LinkText (pixels)",
+              "dark: forced colors, wrapped: underline on label (computed)",
+              "dark: forced colors, wrapped: underline drawn under the label in LinkText (pixels)"
+            ]
+          }
+        ],
+        "collateral": [],
+        "harnessError": null
+      },
+      {
+        "control": "inset-shadow",
+        "note": "Make the inner focus shadow inset.",
+        "exitCode": 1,
+        "durationMs": 18729,
+        "counted": "132/146",
+        "expectation": "targeted checks fail",
+        "result": "detected",
+        "targeted": [
+          {
+            "pattern": "focus ring computed",
+            "failing": [
+              "light: focus ring computed: outline 2px solid outer at 2px + exactly one outer 0 0 0 2px inner shadow (no inset)",
+              "light: wrapped focus ring computed (no inset)",
+              "dark: focus ring computed: outline 2px solid outer at 2px + exactly one outer 0 0 0 2px inner shadow (no inset)",
+              "dark: wrapped focus ring computed (no inset)"
+            ]
+          },
+          {
+            "pattern": "focus bands in pixels, single line",
+            "failing": [
+              "light: focus bands in pixels, single line: 2px inner then 2px outer along every edge",
+              "dark: focus bands in pixels, single line: 2px inner then 2px outer along every edge"
+            ]
+          },
+          {
+            "pattern": "focus bands in pixels, every wrapped fragment",
+            "failing": [
+              "light: focus bands in pixels, every wrapped fragment: closed 2px inner band at both fragment ends, 2px outer on facing edges",
+              "dark: focus bands in pixels, every wrapped fragment: closed 2px inner band at both fragment ends, 2px outer on facing edges"
+            ]
+          }
+        ],
+        "collateral": [
+          "light: diagnostic inner colour reaches the computed shadow",
+          "light: focused + hovered keeps ring and takes hover colour",
+          "light: focus bands in pixels at 320px, every wrapped fragment",
+          "dark: diagnostic inner colour reaches the computed shadow",
+          "dark: focused + hovered keeps ring and takes hover colour",
+          "dark: focus bands in pixels at 320px, every wrapped fragment"
+        ],
+        "harnessError": null
+      },
+      {
+        "control": "inner-band-page-colour",
+        "note": "Paint the inner band with the PAGE background token. On PAGE both resolve to the same colour, so computed values and natural-colour pixels cannot tell; the diagnostic colour can.",
+        "exitCode": 1,
+        "durationMs": 18133,
+        "counted": "138/146",
+        "expectation": "targeted checks fail",
+        "result": "detected",
+        "targeted": [
+          {
+            "pattern": "diagnostic inner colour reaches the computed shadow",
+            "failing": [
+              "light: diagnostic inner colour reaches the computed shadow",
+              "dark: diagnostic inner colour reaches the computed shadow"
+            ]
+          },
+          {
+            "pattern": "focus bands in pixels, single line",
+            "failing": [
+              "light: focus bands in pixels, single line: 2px inner then 2px outer along every edge",
+              "dark: focus bands in pixels, single line: 2px inner then 2px outer along every edge"
+            ]
+          },
+          {
+            "pattern": "focus bands in pixels, every wrapped fragment",
+            "failing": [
+              "light: focus bands in pixels, every wrapped fragment: closed 2px inner band at both fragment ends, 2px outer on facing edges",
+              "dark: focus bands in pixels, every wrapped fragment: closed 2px inner band at both fragment ends, 2px outer on facing edges"
+            ]
+          }
+        ],
+        "collateral": [
+          "light: focus bands in pixels at 320px, every wrapped fragment",
+          "dark: focus bands in pixels at 320px, every wrapped fragment"
+        ],
+        "harnessError": null
+      },
+      {
+        "control": "clone-removed",
+        "note": "Remove both box-decoration-break declarations, so wrapped fragments lose the inner band at their inner ends.",
+        "exitCode": 1,
+        "durationMs": 18226,
+        "counted": "140/146",
+        "expectation": "targeted checks fail",
+        "result": "detected",
+        "targeted": [
+          {
+            "pattern": "box-decoration-break clone",
+            "failing": [
+              "light: radius/inline 6px, box-decoration-break clone",
+              "dark: radius/inline 6px, box-decoration-break clone"
+            ]
+          },
+          {
+            "pattern": "focus bands in pixels, every wrapped fragment",
+            "failing": [
+              "light: focus bands in pixels, every wrapped fragment: closed 2px inner band at both fragment ends, 2px outer on facing edges",
+              "dark: focus bands in pixels, every wrapped fragment: closed 2px inner band at both fragment ends, 2px outer on facing edges"
+            ]
+          },
+          {
+            "pattern": "focus bands in pixels at 320px",
+            "failing": [
+              "light: focus bands in pixels at 320px, every wrapped fragment",
+              "dark: focus bands in pixels at 320px, every wrapped fragment"
+            ]
+          }
+        ],
+        "collateral": [],
+        "harnessError": null
+      },
+      {
+        "control": "page-initial-unresolved",
+        "note": "Replace PAGE's literal initial with an unresolved custom property. The label still falls back to inherit, so weights cannot tell.",
+        "exitCode": 1,
+        "durationMs": 18428,
+        "counted": "145/146",
+        "expectation": "targeted checks fail",
+        "result": "detected",
+        "targeted": [
+          {
+            "pattern": "PAGE declares",
+            "failing": [
+              "PAGE declares --io-context-link-inline-weight: initial (literal, served tokens.css)"
+            ]
+          }
+        ],
+        "collateral": [],
+        "harnessError": null
+      },
+      {
+        "control": "forced-colors-shadow-kept",
+        "note": "Remove the explicit forced-colors shadow suppression (the audit 003 defect). Chromium and Firefox drop author shadows by themselves; the WebKit emulation does not.",
+        "exitCode": 0,
+        "durationMs": 17910,
+        "counted": "146/146",
+        "expectation": "informational for this engine (no targeted failure expected)",
+        "result": "recorded",
+        "targeted": [],
+        "collateral": [],
+        "harnessError": null
+      }
+    ],
+    "firefox": [
+      {
+        "control": "baseline",
+        "note": "Unmodified copy: the harness itself must pass.",
+        "exitCode": 0,
+        "durationMs": 20238,
+        "counted": "146/146",
+        "expectation": "all counted checks pass",
+        "result": "pass",
+        "targeted": [],
+        "collateral": [],
+        "harnessError": null
+      },
+      {
+        "control": "active-rule-removed",
+        "note": "Delete the :active colour rule. Pressed-with-hover still gets the colour from :hover.",
+        "exitCode": 1,
+        "durationMs": 20692,
+        "counted": "144/146",
+        "expectation": "targeted checks fail",
+        "result": "detected",
+        "targeted": [
+          {
+            "pattern": "pressed without hover: colour",
+            "failing": [
+              "light: pressed without hover: colour = context/link/hover (from :active alone)",
+              "dark: pressed without hover: colour = context/link/hover (from :active alone)"
+            ]
+          }
+        ],
+        "collateral": [],
+        "harnessError": null
+      },
+      {
+        "control": "underline-removed-in-states",
+        "note": "Remove the label underline on hover, press and focus in normal colours only.",
+        "exitCode": 1,
+        "durationMs": 20641,
+        "counted": "122/146",
+        "expectation": "targeted checks fail",
+        "result": "detected",
+        "targeted": [
+          {
+            "pattern": ": hover: underline",
+            "failing": [
+              "light: hover: underline on label (computed), none on container",
+              "light: hover: underline drawn under the label (pixels, >= 80% of a row)",
+              "dark: hover: underline on label (computed), none on container",
+              "dark: hover: underline drawn under the label (pixels, >= 80% of a row)"
+            ]
+          },
+          {
+            "pattern": ": pressed: underline",
+            "failing": [
+              "light: pressed: underline on label (computed), none on container",
+              "light: pressed: underline drawn under the label (pixels, >= 80% of a row)",
+              "dark: pressed: underline on label (computed), none on container",
+              "dark: pressed: underline drawn under the label (pixels, >= 80% of a row)"
+            ]
+          },
+          {
+            "pattern": "pressed without hover: underline",
+            "failing": [
+              "light: pressed without hover: underline on label (computed), none on container",
+              "light: pressed without hover: underline drawn under the label (pixels, >= 80% of a row)",
+              "dark: pressed without hover: underline on label (computed), none on container",
+              "dark: pressed without hover: underline drawn under the label (pixels, >= 80% of a row)"
+            ]
+          },
+          {
+            "pattern": ": focus: underline",
+            "failing": [
+              "light: focus: underline on label (computed), none on container",
+              "light: focus: underline drawn under the label (pixels, >= 80% of a row)",
+              "dark: focus: underline on label (computed), none on container",
+              "dark: focus: underline drawn under the label (pixels, >= 80% of a row)"
+            ]
+          },
+          {
+            "pattern": "wrapped focus: underline",
+            "failing": [
+              "light: wrapped focus: underline on label (computed), none on container",
+              "light: wrapped focus: underline drawn under the label (pixels, >= 80% of a row)",
+              "dark: wrapped focus: underline on label (computed), none on container",
+              "dark: wrapped focus: underline drawn under the label (pixels, >= 80% of a row)"
+            ]
+          },
+          {
+            "pattern": "focused \\+ hovered: underline",
+            "failing": [
+              "light: focused + hovered: underline on label (computed), none on container",
+              "light: focused + hovered: underline drawn under the label (pixels, >= 80% of a row)",
+              "dark: focused + hovered: underline on label (computed), none on container",
+              "dark: focused + hovered: underline drawn under the label (pixels, >= 80% of a row)"
+            ]
+          }
+        ],
+        "collateral": [],
+        "harnessError": null
+      },
+      {
+        "control": "underline-removed-forced-colors",
+        "note": "Remove the label underline in forced colors only.",
+        "exitCode": 1,
+        "durationMs": 22205,
+        "counted": "138/146",
+        "expectation": "targeted checks fail",
+        "result": "detected",
+        "targeted": [
+          {
+            "pattern": "forced colors, single: underline",
+            "failing": [
+              "light: forced colors, single: underline on label (computed)",
+              "light: forced colors, single: underline drawn under the label in LinkText (pixels)",
+              "dark: forced colors, single: underline on label (computed)",
+              "dark: forced colors, single: underline drawn under the label in LinkText (pixels)"
+            ]
+          },
+          {
+            "pattern": "forced colors, wrapped: underline",
+            "failing": [
+              "light: forced colors, wrapped: underline on label (computed)",
+              "light: forced colors, wrapped: underline drawn under the label in LinkText (pixels)",
+              "dark: forced colors, wrapped: underline on label (computed)",
+              "dark: forced colors, wrapped: underline drawn under the label in LinkText (pixels)"
+            ]
+          }
+        ],
+        "collateral": [],
+        "harnessError": null
+      },
+      {
+        "control": "inset-shadow",
+        "note": "Make the inner focus shadow inset.",
+        "exitCode": 1,
+        "durationMs": 19274,
+        "counted": "132/146",
+        "expectation": "targeted checks fail",
+        "result": "detected",
+        "targeted": [
+          {
+            "pattern": "focus ring computed",
+            "failing": [
+              "light: focus ring computed: outline 2px solid outer at 2px + exactly one outer 0 0 0 2px inner shadow (no inset)",
+              "light: wrapped focus ring computed (no inset)",
+              "dark: focus ring computed: outline 2px solid outer at 2px + exactly one outer 0 0 0 2px inner shadow (no inset)",
+              "dark: wrapped focus ring computed (no inset)"
+            ]
+          },
+          {
+            "pattern": "focus bands in pixels, single line",
+            "failing": [
+              "light: focus bands in pixels, single line: 2px inner then 2px outer along every edge",
+              "dark: focus bands in pixels, single line: 2px inner then 2px outer along every edge"
+            ]
+          },
+          {
+            "pattern": "focus bands in pixels, every wrapped fragment",
+            "failing": [
+              "light: focus bands in pixels, every wrapped fragment: closed 2px inner band at both fragment ends, 2px outer on facing edges",
+              "dark: focus bands in pixels, every wrapped fragment: closed 2px inner band at both fragment ends, 2px outer on facing edges"
+            ]
+          }
+        ],
+        "collateral": [
+          "light: diagnostic inner colour reaches the computed shadow",
+          "light: focused + hovered keeps ring and takes hover colour",
+          "light: focus bands in pixels at 320px, every wrapped fragment",
+          "dark: diagnostic inner colour reaches the computed shadow",
+          "dark: focused + hovered keeps ring and takes hover colour",
+          "dark: focus bands in pixels at 320px, every wrapped fragment"
+        ],
+        "harnessError": null
+      },
+      {
+        "control": "inner-band-page-colour",
+        "note": "Paint the inner band with the PAGE background token. On PAGE both resolve to the same colour, so computed values and natural-colour pixels cannot tell; the diagnostic colour can.",
+        "exitCode": 1,
+        "durationMs": 21823,
+        "counted": "138/146",
+        "expectation": "targeted checks fail",
+        "result": "detected",
+        "targeted": [
+          {
+            "pattern": "diagnostic inner colour reaches the computed shadow",
+            "failing": [
+              "light: diagnostic inner colour reaches the computed shadow",
+              "dark: diagnostic inner colour reaches the computed shadow"
+            ]
+          },
+          {
+            "pattern": "focus bands in pixels, single line",
+            "failing": [
+              "light: focus bands in pixels, single line: 2px inner then 2px outer along every edge",
+              "dark: focus bands in pixels, single line: 2px inner then 2px outer along every edge"
+            ]
+          },
+          {
+            "pattern": "focus bands in pixels, every wrapped fragment",
+            "failing": [
+              "light: focus bands in pixels, every wrapped fragment: closed 2px inner band at both fragment ends, 2px outer on facing edges",
+              "dark: focus bands in pixels, every wrapped fragment: closed 2px inner band at both fragment ends, 2px outer on facing edges"
+            ]
+          }
+        ],
+        "collateral": [
+          "light: focus bands in pixels at 320px, every wrapped fragment",
+          "dark: focus bands in pixels at 320px, every wrapped fragment"
+        ],
+        "harnessError": null
+      },
+      {
+        "control": "clone-removed",
+        "note": "Remove both box-decoration-break declarations, so wrapped fragments lose the inner band at their inner ends.",
+        "exitCode": 1,
+        "durationMs": 19247,
+        "counted": "140/146",
+        "expectation": "targeted checks fail",
+        "result": "detected",
+        "targeted": [
+          {
+            "pattern": "box-decoration-break clone",
+            "failing": [
+              "light: radius/inline 6px, box-decoration-break clone",
+              "dark: radius/inline 6px, box-decoration-break clone"
+            ]
+          },
+          {
+            "pattern": "focus bands in pixels, every wrapped fragment",
+            "failing": [
+              "light: focus bands in pixels, every wrapped fragment: closed 2px inner band at both fragment ends, 2px outer on facing edges",
+              "dark: focus bands in pixels, every wrapped fragment: closed 2px inner band at both fragment ends, 2px outer on facing edges"
+            ]
+          },
+          {
+            "pattern": "focus bands in pixels at 320px",
+            "failing": [
+              "light: focus bands in pixels at 320px, every wrapped fragment",
+              "dark: focus bands in pixels at 320px, every wrapped fragment"
+            ]
+          }
+        ],
+        "collateral": [],
+        "harnessError": null
+      },
+      {
+        "control": "page-initial-unresolved",
+        "note": "Replace PAGE's literal initial with an unresolved custom property. The label still falls back to inherit, so weights cannot tell.",
+        "exitCode": 1,
+        "durationMs": 20659,
+        "counted": "143/146",
+        "expectation": "targeted checks fail",
+        "result": "detected",
+        "targeted": [
+          {
+            "pattern": "PAGE declares",
+            "failing": [
+              "PAGE declares --io-context-link-inline-weight: initial (literal, served tokens.css)",
+              "light: PAGE declares initial (CSSOM, as loaded)",
+              "dark: PAGE declares initial (CSSOM, as loaded)"
+            ]
+          }
+        ],
+        "collateral": [],
+        "harnessError": null
+      },
+      {
+        "control": "forced-colors-shadow-kept",
+        "note": "Remove the explicit forced-colors shadow suppression (the audit 003 defect). Chromium and Firefox drop author shadows by themselves; the WebKit emulation does not.",
+        "exitCode": 0,
+        "durationMs": 19272,
+        "counted": "146/146",
+        "expectation": "informational for this engine (no targeted failure expected)",
+        "result": "recorded",
+        "targeted": [],
+        "collateral": [],
+        "harnessError": null
+      }
+    ],
+    "webkit": [
+      {
+        "control": "baseline",
+        "note": "Unmodified copy: the harness itself must pass.",
+        "exitCode": 0,
+        "durationMs": 15714,
+        "counted": "142/142",
+        "expectation": "all counted checks pass",
+        "result": "pass",
+        "targeted": [],
+        "collateral": [],
+        "harnessError": null
+      },
+      {
+        "control": "active-rule-removed",
+        "note": "Delete the :active colour rule. Pressed-with-hover still gets the colour from :hover.",
+        "exitCode": 1,
+        "durationMs": 16062,
+        "counted": "140/142",
+        "expectation": "targeted checks fail",
+        "result": "detected",
+        "targeted": [
+          {
+            "pattern": "pressed without hover: colour",
+            "failing": [
+              "light: pressed without hover: colour = context/link/hover (from :active alone)",
+              "dark: pressed without hover: colour = context/link/hover (from :active alone)"
+            ]
+          }
+        ],
+        "collateral": [],
+        "harnessError": null
+      },
+      {
+        "control": "underline-removed-in-states",
+        "note": "Remove the label underline on hover, press and focus in normal colours only.",
+        "exitCode": 1,
+        "durationMs": 14474,
+        "counted": "118/142",
+        "expectation": "targeted checks fail",
+        "result": "detected",
+        "targeted": [
+          {
+            "pattern": ": hover: underline",
+            "failing": [
+              "light: hover: underline on label (computed), none on container",
+              "light: hover: underline drawn under the label (pixels, >= 80% of a row)",
+              "dark: hover: underline on label (computed), none on container",
+              "dark: hover: underline drawn under the label (pixels, >= 80% of a row)"
+            ]
+          },
+          {
+            "pattern": ": pressed: underline",
+            "failing": [
+              "light: pressed: underline on label (computed), none on container",
+              "light: pressed: underline drawn under the label (pixels, >= 80% of a row)",
+              "dark: pressed: underline on label (computed), none on container",
+              "dark: pressed: underline drawn under the label (pixels, >= 80% of a row)"
+            ]
+          },
+          {
+            "pattern": "pressed without hover: underline",
+            "failing": [
+              "light: pressed without hover: underline on label (computed), none on container",
+              "light: pressed without hover: underline drawn under the label (pixels, >= 80% of a row)",
+              "dark: pressed without hover: underline on label (computed), none on container",
+              "dark: pressed without hover: underline drawn under the label (pixels, >= 80% of a row)"
+            ]
+          },
+          {
+            "pattern": ": focus: underline",
+            "failing": [
+              "light: focus: underline on label (computed), none on container",
+              "light: focus: underline drawn under the label (pixels, >= 80% of a row)",
+              "dark: focus: underline on label (computed), none on container",
+              "dark: focus: underline drawn under the label (pixels, >= 80% of a row)"
+            ]
+          },
+          {
+            "pattern": "wrapped focus: underline",
+            "failing": [
+              "light: wrapped focus: underline on label (computed), none on container",
+              "light: wrapped focus: underline drawn under the label (pixels, >= 80% of a row)",
+              "dark: wrapped focus: underline on label (computed), none on container",
+              "dark: wrapped focus: underline drawn under the label (pixels, >= 80% of a row)"
+            ]
+          },
+          {
+            "pattern": "focused \\+ hovered: underline",
+            "failing": [
+              "light: focused + hovered: underline on label (computed), none on container",
+              "light: focused + hovered: underline drawn under the label (pixels, >= 80% of a row)",
+              "dark: focused + hovered: underline on label (computed), none on container",
+              "dark: focused + hovered: underline drawn under the label (pixels, >= 80% of a row)"
+            ]
+          }
+        ],
+        "collateral": [],
+        "harnessError": null
+      },
+      {
+        "control": "underline-removed-forced-colors",
+        "note": "Remove the label underline in forced colors only.",
+        "exitCode": 1,
+        "durationMs": 16906,
+        "counted": "134/142",
+        "expectation": "targeted checks fail",
+        "result": "detected",
+        "targeted": [
+          {
+            "pattern": "forced colors, single: underline",
+            "failing": [
+              "light: forced colors, single: underline on label (computed)",
+              "light: forced colors, single: underline drawn under the label in LinkText (pixels)",
+              "dark: forced colors, single: underline on label (computed)",
+              "dark: forced colors, single: underline drawn under the label in LinkText (pixels)"
+            ]
+          },
+          {
+            "pattern": "forced colors, wrapped: underline",
+            "failing": [
+              "light: forced colors, wrapped: underline on label (computed)",
+              "light: forced colors, wrapped: underline drawn under the label in LinkText (pixels)",
+              "dark: forced colors, wrapped: underline on label (computed)",
+              "dark: forced colors, wrapped: underline drawn under the label in LinkText (pixels)"
+            ]
+          }
+        ],
+        "collateral": [],
+        "harnessError": null
+      },
+      {
+        "control": "inset-shadow",
+        "note": "Make the inner focus shadow inset.",
+        "exitCode": 1,
+        "durationMs": 16513,
+        "counted": "128/142",
+        "expectation": "targeted checks fail",
+        "result": "detected",
+        "targeted": [
+          {
+            "pattern": "focus ring computed",
+            "failing": [
+              "light: focus ring computed: outline 2px solid outer at 2px + exactly one outer 0 0 0 2px inner shadow (no inset)",
+              "light: wrapped focus ring computed (no inset)",
+              "dark: focus ring computed: outline 2px solid outer at 2px + exactly one outer 0 0 0 2px inner shadow (no inset)",
+              "dark: wrapped focus ring computed (no inset)"
+            ]
+          },
+          {
+            "pattern": "focus bands in pixels, single line",
+            "failing": [
+              "light: focus bands in pixels, single line: 2px inner then 2px outer along every edge",
+              "dark: focus bands in pixels, single line: 2px inner then 2px outer along every edge"
+            ]
+          },
+          {
+            "pattern": "focus bands in pixels, every wrapped fragment",
+            "failing": [
+              "light: focus bands in pixels, every wrapped fragment: closed 2px inner band at both fragment ends, 2px outer on facing edges",
+              "dark: focus bands in pixels, every wrapped fragment: closed 2px inner band at both fragment ends, 2px outer on facing edges"
+            ]
+          }
+        ],
+        "collateral": [
+          "light: diagnostic inner colour reaches the computed shadow",
+          "light: focused + hovered keeps ring and takes hover colour",
+          "light: focus bands in pixels at 320px, every wrapped fragment",
+          "dark: diagnostic inner colour reaches the computed shadow",
+          "dark: focused + hovered keeps ring and takes hover colour",
+          "dark: focus bands in pixels at 320px, every wrapped fragment"
+        ],
+        "harnessError": null
+      },
+      {
+        "control": "inner-band-page-colour",
+        "note": "Paint the inner band with the PAGE background token. On PAGE both resolve to the same colour, so computed values and natural-colour pixels cannot tell; the diagnostic colour can.",
+        "exitCode": 1,
+        "durationMs": 14438,
+        "counted": "134/142",
+        "expectation": "targeted checks fail",
+        "result": "detected",
+        "targeted": [
+          {
+            "pattern": "diagnostic inner colour reaches the computed shadow",
+            "failing": [
+              "light: diagnostic inner colour reaches the computed shadow",
+              "dark: diagnostic inner colour reaches the computed shadow"
+            ]
+          },
+          {
+            "pattern": "focus bands in pixels, single line",
+            "failing": [
+              "light: focus bands in pixels, single line: 2px inner then 2px outer along every edge",
+              "dark: focus bands in pixels, single line: 2px inner then 2px outer along every edge"
+            ]
+          },
+          {
+            "pattern": "focus bands in pixels, every wrapped fragment",
+            "failing": [
+              "light: focus bands in pixels, every wrapped fragment: closed 2px inner band at both fragment ends, 2px outer on facing edges",
+              "dark: focus bands in pixels, every wrapped fragment: closed 2px inner band at both fragment ends, 2px outer on facing edges"
+            ]
+          }
+        ],
+        "collateral": [
+          "light: focus bands in pixels at 320px, every wrapped fragment",
+          "dark: focus bands in pixels at 320px, every wrapped fragment"
+        ],
+        "harnessError": null
+      },
+      {
+        "control": "clone-removed",
+        "note": "Remove both box-decoration-break declarations, so wrapped fragments lose the inner band at their inner ends.",
+        "exitCode": 1,
+        "durationMs": 14513,
+        "counted": "136/142",
+        "expectation": "targeted checks fail",
+        "result": "detected",
+        "targeted": [
+          {
+            "pattern": "box-decoration-break clone",
+            "failing": [
+              "light: radius/inline 6px, box-decoration-break clone",
+              "dark: radius/inline 6px, box-decoration-break clone"
+            ]
+          },
+          {
+            "pattern": "focus bands in pixels, every wrapped fragment",
+            "failing": [
+              "light: focus bands in pixels, every wrapped fragment: closed 2px inner band at both fragment ends, 2px outer on facing edges",
+              "dark: focus bands in pixels, every wrapped fragment: closed 2px inner band at both fragment ends, 2px outer on facing edges"
+            ]
+          },
+          {
+            "pattern": "focus bands in pixels at 320px",
+            "failing": [
+              "light: focus bands in pixels at 320px, every wrapped fragment",
+              "dark: focus bands in pixels at 320px, every wrapped fragment"
+            ]
+          }
+        ],
+        "collateral": [],
+        "harnessError": null
+      },
+      {
+        "control": "page-initial-unresolved",
+        "note": "Replace PAGE's literal initial with an unresolved custom property. The label still falls back to inherit, so weights cannot tell.",
+        "exitCode": 1,
+        "durationMs": 14755,
+        "counted": "141/142",
+        "expectation": "targeted checks fail",
+        "result": "detected",
+        "targeted": [
+          {
+            "pattern": "PAGE declares",
+            "failing": [
+              "PAGE declares --io-context-link-inline-weight: initial (literal, served tokens.css)"
+            ]
+          }
+        ],
+        "collateral": [],
+        "harnessError": null
+      },
+      {
+        "control": "forced-colors-shadow-kept",
+        "note": "Remove the explicit forced-colors shadow suppression (the audit 003 defect). Chromium and Firefox drop author shadows by themselves; the WebKit emulation does not.",
+        "exitCode": 1,
+        "durationMs": 14638,
+        "counted": "130/142",
+        "expectation": "targeted checks fail",
+        "result": "detected",
+        "targeted": [
+          {
+            "pattern": "forced colors, single: inner shadow removed",
+            "failing": [
+              "light: forced colors, single: inner shadow removed (computed box-shadow none)",
+              "dark: forced colors, single: inner shadow removed (computed box-shadow none)"
+            ]
+          },
+          {
+            "pattern": "forced colors, single: no inner band painted",
+            "failing": [
+              "light: forced colors, single: no inner band painted (0 diagnostic pixels around every fragment)",
+              "dark: forced colors, single: no inner band painted (0 diagnostic pixels around every fragment)"
+            ]
+          },
+          {
+            "pattern": "forced colors, wrapped: inner shadow removed",
+            "failing": [
+              "light: forced colors, wrapped: inner shadow removed (computed box-shadow none)",
+              "dark: forced colors, wrapped: inner shadow removed (computed box-shadow none)"
+            ]
+          },
+          {
+            "pattern": "forced colors, wrapped: no inner band painted",
+            "failing": [
+              "light: forced colors, wrapped: no inner band painted (0 diagnostic pixels around every fragment)",
+              "dark: forced colors, wrapped: no inner band painted (0 diagnostic pixels around every fragment)"
+            ]
+          }
+        ],
+        "collateral": [
+          "light: forced colors, single: outline painted: page gap 2px then 2px outline on every facing edge (pixels)",
+          "light: forced colors, wrapped: outline painted: page gap 2px then 2px outline on every facing edge (pixels)",
+          "dark: forced colors, single: outline painted: page gap 2px then 2px outline on every facing edge (pixels)",
+          "dark: forced colors, wrapped: outline painted: page gap 2px then 2px outline on every facing edge (pixels)"
+        ],
+        "harnessError": null
+      }
+    ]
+  },
+  "summary": {
+    "allDetected": true,
+    "notDetected": []
+  }
+}

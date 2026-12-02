@@ -1,7 +1,101 @@
 # 002 — Native Link pilot: implementation report
 
-**Executed and finalized December 2, 2026, by Claude Code.** Handed off for independent Codex review. It is not accepted. The fixture is disposable and lives in
+**Executed and finalized December 2, 2026, by Claude Code.** The [independent Codex review](003-native-link-independent-review.md) returned a conditional pass. The [corrective actions](#corrective-actions-after-the-independent-review) were applied the same day and are handed off for targeted Codex verification. The pilot is not accepted. The fixture is disposable and lives in
 [`experiments/001-native-link/`](../../experiments/001-native-link/README.md).
+
+## Corrective actions after the independent review
+
+**Applied December 2, 2026, by Claude Code** on top of review commit `6d74f9b`, implementing the
+[minimum corrective actions](003-native-link-independent-review.md#minimum-corrective-actions). The review document is unchanged. No
+dependencies, fonts, Figma changes or design-contract changes were added. Sections after this one describe the original run, and their
+counts and forced-colors coverage are superseded here.
+
+### Corrected behavior
+
+- **Forced colors, outer band only.** `fixture/link.css` now sets `box-shadow: none` on `.io-link:focus-visible` inside
+  `@media (forced-colors: active)`. The outline, `LinkText` and underline rules are unchanged. This implements legacy `specs/components/link.md`
+  ("forced colors: outer band only") without relying on the engine. Chromium and Firefox already drop author shadows in forced colors. The WebKit
+  emulation painted the inner shadow, and it no longer does.
+- **Token source revision.** `build-tokens.py` refuses to run unless the legacy checkout is at `8ec83455c018ecb914affea4132c95381e7f85e0` and its
+  nine inputs (seven token files and two helpers) are unmodified. `--legacy-rev` overrides the pin. A wrong pin exits 1 with
+  `legacy HEAD … != pinned …`. `tokens.resolved.json` now records the revision and input blob ids instead of the absolute checkout path. `tokens.css` is
+  byte-identical to the original run (sha256 `c0c098ac…f81ab`). The JSON is now `e2d45aa1…eb9cbe`.
+
+### Validator corrections
+
+| Review finding | Correction in `scripts/validate.mjs` |
+| --- | --- |
+| Pressed was only tested with the pointer over the link | Additional state: press on the link, then move off it with the button held. Asserts `:active` without `:hover`, the hover token colour, and the underline. Releasing off the link must not navigate. |
+| Underline asserted only for default and hover | Computed (label underline, container none) and pixel underline in default, hover, pressed, pressed without hover, focus, wrapped focus, focus with hover, and forced colors single and wrapped. The pixel row must lie inside the label box and cover at least 80% of its width in the label's computed colour. The earlier search reached 2px below the box and accepted the Light focus ring's bottom edge. |
+| Weights could not distinguish `initial` from an unresolved `var()` | The literal `--io-context-link-inline-weight: initial` is read from the `tokens.css` the run serves, and in Firefox also through the CSSOM. Chromium and WebKit block CSSOM reads of `file://` stylesheets (`SecurityError`), which is recorded as an observation. A new check sets the paragraph weight to 300, 700 and 900 and requires the label to follow. |
+| The shadow regex accepted `inset` | The computed `box-shadow` must equal exactly `<inner rgb> 0px 0px 0px 2px`. That means a single outer shadow. |
+| The ring heuristic could not separate PAGE from the equal-coloured inner band and sampled midpoints only | After each focus screenshot, `--io-color-focus-inner` is set to `#FF00FF` on `<html>` and a second screenshot is scanned along the full straight part of every edge, outward from the fragment edge. Each sample must read 2px inner then 2px outer. One anti-aliased pixel is tolerated at each transition. This applies to every facing edge of the single-line link, of every wrapped fragment at 800px, and at 320px. Because the fragment ends are included, each fragment's closed inner band is verified there. |
+| Forced colors only in Chromium | A second browser instance per engine runs both modes and the single-line and wrapped links. It checks the media query, `:focus-visible`, label = `LinkText`, the underline (computed and pixel), a computed `2px solid` outline at `2px`, computed `box-shadow: none`, zero diagnostic pixels within 6px of every fragment, a 2px page gap then a 2px outline on every facing edge, and outline-to-page contrast of at least 3:1. |
+| No startup or command deadlines, fixed ports and outputs | Startup takes up to 30s, each CDP, BiDi or Playwright command up to 15s, and a run up to 240s (`--deadline`). The watchdog kills browser process trees, removes temporary profiles, records the error, and exits 3. A missing executable or a browser exit during startup fails immediately (exit 2). Ports are dynamic (`0`), and the Chrome `DevToolsActivePort` or Firefox BiDi address is read back. Each run writes to a private staging directory that replaces `--out` at the end. `--fixture` selects a fixture copy. |
+| Font observation always passed | Sofia Sans availability, platform fonts and the computed PAGE custom property are now uncounted `observations`. A token-revision check was added. |
+
+Verified harness paths: a missing Chrome or Firefox executable exited 2 within about 1s. Firefox, Chromium and WebKit runs with a 4–9s deadline
+exited 3 and wrote an error record. No harness browser process or temporary profile remained afterwards. Three engines ran concurrently into
+separate `--out` directories and all passed.
+
+### Forced-colors configuration per engine
+
+None of these is a real Windows Contrast Theme.
+
+| Engine | Configuration | Page | `LinkText` | Outline | Inner shadow |
+| --- | --- | --- | --- | --- | --- |
+| Chrome 158 | CDP `Emulation.setEmulatedMedia`, `forced-colors: active`. Chromium applies its own forced palette | `#000000` both modes | `#FFFF00` | `#1AEBFF` (forced) | computed `none`, 0 diagnostic px |
+| Firefox 161 | Profile pref `browser.display.document_color_use = 2` (colour override "Always"), default browser colours | `#FFFFFF` both modes | `#0000EE` | `#0000EE` (forced) | computed `none`, 0 diagnostic px |
+| WebKit 27.2 | Playwright `newContext({ forcedColors: "active" })`. The media query matches but no palette is forced | Author: `#FFFFFF` / `#0E0E10` | `#0000EE` / `#9E9EFF` | Author `context/focus/outer` | computed `none`, 0 diagnostic px |
+
+### Browser results
+
+Final run on December 2, 2026 at 13:40:37Z, with all three engines concurrently on Windows 11, headless, at DPR 1. Node 24.13.0 and Python 3.13.8. The legacy
+checkout was clean at `8ec83455` before and after.
+
+| Engine | Counted checks | Engine-default | Screenshots |
+| --- | --- | --- | --- |
+| Chrome `158.0.8127.36` (CDP) | **146/146** | 0 | 26 |
+| Firefox `161.0` (BiDi) | **146/146** | 0 | 26 |
+| WebKit `27.2` (Playwright `1.65.1`) | **142/142** | 4 (Tab and Shift+Tab, both modes) | 26 |
+
+Counts are not comparable with the original 76/70/68. The new states, forced colors in every engine and per-state underline checks add checks.
+Firefox also counts its CSSOM literal check. New screenshots are `{mode}-pressed-no-hover`, `{mode}-focus-diagnostic`, `{mode}-focus-wrapped-diagnostic`,
+`{mode}-reflow-320-focus-wrapped-diagnostic`, and `{mode}-forced-colors-focus[-wrapped]` for every engine. The forced-colors screenshots are
+taken with the diagnostic colour set, so any painted inner band would show as magenta.
+
+### Regression checks (negative controls)
+
+`scripts/negative-controls.mjs` copies the fixture to a temporary directory per control, applies one edit, and runs the validator with its own
+`--out`. It then requires the targeted checks to fail. The run took 184s, and every control was detected. The result is `evidence/negative-controls.json`.
+
+| Control | Edit | Chrome | Firefox | WebKit |
+| --- | --- | --- | --- | --- |
+| `baseline` | none | 146/146 pass | 146/146 pass | 142/142 pass |
+| `active-rule-removed` | delete `.io-link:active` colour rule | 144/146, detected | 144/146, detected | 140/142, detected |
+| `underline-removed-in-states` | no label underline on hover, active, focus (normal colours) | 122/146, detected | 122/146, detected | 118/142, detected |
+| `underline-removed-forced-colors` | no label underline in forced colors | 138/146, detected | 138/146, detected | 134/142, detected |
+| `inset-shadow` | `inset` inner shadow | 132/146, detected | 132/146, detected | 128/142, detected |
+| `inner-band-page-colour` | inner shadow uses `--io-color-bg-default` (same colour on PAGE) | 138/146, detected | 138/146, detected | 134/142, detected |
+| `clone-removed` | delete both `box-decoration-break: clone` | 140/146, detected | 140/146, detected | 136/142, detected |
+| `page-initial-unresolved` | PAGE `initial` → `var(--io-unresolved-control)` | 145/146, detected | 143/146, detected | 141/142, detected |
+| `forced-colors-shadow-kept` | delete the new forced-colors `box-shadow: none` | 146/146, engine drops the shadow | 146/146, engine drops the shadow | 130/142, detected |
+
+In `active-rule-removed` and `page-initial-unresolved`, the pressed-with-hover and weight checks still pass. This shows why the new assertions were
+needed. The `inner-band-page-colour` control passes every computed and natural-colour check and fails only the diagnostic checks. Collateral failures
+are consequences of the same edit, such as focus with hover and the 320px bands for `inset-shadow`. They are listed per engine in the JSON.
+
+### Remaining limitations
+
+- **Meeting edges.** Where two wrapped fragments meet, the neighbouring ring overlaps the bottom edge of one fragment and the top edge of the
+  next. Those scans are recorded and not asserted. Closure is verified at both fragment ends and on the outward top and bottom edges.
+- **Pixel tolerance.** One anti-aliased pixel is accepted at each band transition. Firefox's single-line left and bottom edges read `IxOO`, one solid
+  inner pixel followed by a blended pixel. Measurements cover DPR 1 only.
+- **Forced colors.** All three configurations are emulations or browser overrides. The WebKit emulation forces no palette. Real Windows
+  Contrast Themes remain unverified.
+- **Still open from the review.** Real Safari with link tabbing enabled, axe-core, NVDA and VoiceOver speech, Sofia Sans rendering, Figma Dark hover and
+  focus bindings, the legacy browser floor, and status surfaces are unverified. The token cross-check still shares the legacy source and `ratio`
+  helper. WebKit Tab and Shift+Tab remain `engine-default`.
 
 ## Brief and sources
 
@@ -48,6 +142,8 @@
 | Body/M, radius, strokes | `font/body/md/*`, `radius/inline`, `stroke/focus/*` | 16/24px, 6px, 2px + 2px | same | 16, 24, 6, 2 ✔ |
 
 ## Results
+
+*Original run, superseded by the [corrective-action results](#browser-results).*
 
 | Engine | Driver | Result |
 | --- | --- | --- |
