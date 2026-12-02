@@ -2,7 +2,7 @@
 
 **Last updated** December 2, 2026
 
-**Phase** 1A — Token pipeline assessment independently reviewed. The Creative Director approved the reduced compiler-neutral acceptance fixture scope and pass criteria. Phase 0C is closed. No implementation task is authorized.
+**Phase** 1A — Token compiler candidate evaluation recorded and pending Creative Director review. The Creative Director approved the reduced compiler-neutral acceptance fixture scope and pass criteria. Phase 0C is closed. No implementation task is authorized.
 
 ## Objectives and completed work
 
@@ -55,6 +55,15 @@ Claude Code completed the read-only [token pipeline assessment](audits/006-token
 - Open gaps include property owner assignment across four global owners and a separate surface owner, single-brand and fixed-mode assumptions, a prose-only viewport mapping, the four missing ADR-0031 Spinner paths, and legacy documentation inconsistencies.
 - The Creative Director approved the reduced fixture scope and pass criteria, including an assessment of the amount, complexity and maintenance burden of iodisUI-specific code, explicit distinction between required contracts and replaceable conventions, and semantically equivalent CSS serialization that preserves computed values and behavior. [Decision register](DECISIONS.md#approved-in-phase-1a)
 
+### Token compiler candidate evaluation
+
+Claude Code completed the read-only [candidate evaluation](audits/008-token-compiler-candidate-evaluation.md) of Style Dictionary `5.8.0` and Terrazzo `2.11.0` against the approved fixture, at Beta `cc80e9a` and the same legacy pin. It used official documentation, targeted source reading at the release tags and the credited Style Dictionary smoke test. No dependency was installed and no compiler, fixture, token or Figma asset changed.
+
+- Each fixture criterion is classified as built in, configurable, iodisUI code, unsupported or unverified for both candidates. Documented claims are kept separate from verified behaviour. Style Dictionary states that its DTCG 2025.10 support is incomplete, but it processed the snapshot's forms in the smoke test. Terrazzo advertises full 2025.10 support, which is untested on the snapshot.
+- Terrazzo has built-in typed alias validation and DTCG resolver permutations. Its CSS plugin emits aliases as `var()`, including shadow sub-values, redeclares aliases per block and silently drops duplicate CSS names. Style Dictionary has no alias type check or theme permutations, and its collision check is fatal only when configured.
+- Owner assignment, selectors, surface exceptions, viewport intervals, `media.css` and the property list remain iodisUI code with either engine. Estimated integration code is about 350–500 lines for Style Dictionary and about 250–400 lines plus configuration data for Terrazzo, with higher coupling and maintainer concentration for Terrazzo.
+- **Proposed:** use Style Dictionary `5.8.0` for the first reduced-fixture experiment, with Terrazzo as the comparison candidate. Two Style Dictionary probe questions and one conditional Terrazzo question remain. Compiler selection remains unresolved.
+
 ## Approved and pending decisions
 
 The Creative Director approved native CSS and CSS Custom Properties as the canonical foundation for a framework-independent core. Preserve the approved visual, token, component, and accessibility contracts, including the existing theme and surface concepts. React and TypeScript are reference implementation candidates. CSS Modules are optional. Style Dictionary, Base UI, and React Aria remain candidates. The [beta architecture ADR](adr/ADR-0001-native-css-and-framework-independent-core.md) records the partial supersession of legacy ADR-0005. Production tooling, repository structure, and migration sequence remain open. See the [decision register](DECISIONS.md).
@@ -74,4 +83,4 @@ The workspace is connected to the private GitHub repository [nedyo/iodisui-beta]
 
 ## Next task
 
-None authorized. The [reduced fixture](audits/007-token-pipeline-independent-review.md#approved-acceptance-fixture) is the next evaluation once implementation is separately authorized. The [full-snapshot compile experiment](audits/006-token-pipeline-assessment.md#5-smallest-recommended-next-experiment) is deferred until a candidate passes the reduced fixture and requires separate Creative Director authorization. Production component work and production token compiler work also require separate approval. The deferred Phase 0C evidence remains open for later validation.
+None authorized. [Audit 008](audits/008-token-compiler-candidate-evaluation.md) awaits Creative Director review. The [reduced fixture](audits/007-token-pipeline-independent-review.md#approved-acceptance-fixture) is the next evaluation once implementation is separately authorized, with the candidate proposed in Audit 008 subject to that review. The [full-snapshot compile experiment](audits/006-token-pipeline-assessment.md#5-smallest-recommended-next-experiment) is deferred until a candidate passes the reduced fixture and requires separate Creative Director authorization. Production component work and production token compiler work also require separate approval. The deferred Phase 0C evidence remains open for later validation.
