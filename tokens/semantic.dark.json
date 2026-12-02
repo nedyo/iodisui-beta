@@ -1,0 +1,1181 @@
+{
+  "color": {
+    "bg": {
+      "default": {
+        "$type": "color",
+        "$value": "{brand.neutral.dark.1}",
+        "$description": "Use for the page canvas and the fill of fields. Not for cards, menus or dialogs (use bg/raised|floating|overlay)."
+      },
+      "raised": {
+        "$type": "color",
+        "$value": "{brand.neutral.dark.2}",
+        "$description": "Use for raised surfaces at rest (card). Not for the page canvas. Dark uses step 2: lift is shown by lightness in dark mode (ADR-0011)."
+      },
+      "floating": {
+        "$type": "color",
+        "$value": "{brand.neutral.dark.2}",
+        "$description": "Use for floating surfaces (popover, menu, select listbox, toast, tooltip). Not for the page canvas. Dark uses step 2: lift is shown by lightness in dark mode (ADR-0011)."
+      },
+      "overlay": {
+        "$type": "color",
+        "$value": "{brand.neutral.dark.2}",
+        "$description": "Use for overlay surfaces (dialog, drawer). Not for the page canvas. Dark uses step 2: lift is shown by lightness in dark mode (ADR-0011)."
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": "{primitive.color.scrim.dark}",
+        "$description": "Use for the backdrop behind a dialog or drawer. Not for any other fill."
+      }
+    },
+    "surface": {
+      "subtle": {
+        "$type": "color",
+        "$value": "{brand.neutral.dark.2}",
+        "$description": "Use for flat tinted areas (sidebar, table header, code block, section band). Not for interactive fills."
+      },
+      "control": {
+        "default": {
+          "$type": "color",
+          "$value": "{brand.neutral.dark.3}",
+          "$description": "Use for the resting fill of a neutral control part (chip, avatar, switch track off). Not for buttons (use action/*) or page areas."
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{brand.neutral.dark.4}",
+          "$description": "Use for the hover fill of a neutral control or row (menu item, option, tab). Not for buttons (use action/*)."
+        },
+        "pressed": {
+          "$type": "color",
+          "$value": "{brand.neutral.dark.5}",
+          "$description": "Use for the pressed fill of a neutral control or row. Not for buttons (use action/*)."
+        },
+        "selected": {
+          "$type": "color",
+          "$value": "{brand.neutral.dark.5}",
+          "$description": "Use for the selected fill of a neutral row or tab, always with a non-color cue (ADR-0006). Not as the only selected cue."
+        }
+      },
+      "accent": {
+        "default": {
+          "$type": "color",
+          "$value": "{brand.accent.dark.9}",
+          "$description": "Use for checked control fills (checkbox, radio, switch on) and accent badge fills. Not for primary buttons or large surfaces (ADR-0004).",
+          "$extensions": {
+            "io.iodis.pairs": {
+              "kind": "nontext",
+              "on": [
+                "color.bg.default",
+                "color.surface.subtle",
+                "color.bg.raised",
+                "color.bg.floating",
+                "color.bg.overlay",
+                "color.surface.control.default"
+              ],
+              "min": 3.0
+            }
+          }
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{brand.accent.dark.10}",
+          "$description": "Use for the hover fill of a checked control. Not for primary buttons or large surfaces.",
+          "$extensions": {
+            "io.iodis.pairs": {
+              "kind": "nontext",
+              "on": [
+                "color.bg.default",
+                "color.surface.subtle",
+                "color.bg.raised",
+                "color.bg.floating",
+                "color.bg.overlay",
+                "color.surface.control.default"
+              ],
+              "min": 3.0
+            }
+          }
+        },
+        "pressed": {
+          "$type": "color",
+          "$value": "{brand.accent.dark.10}",
+          "$description": "Use for the pressed fill of a checked control. Not for primary buttons or large surfaces.",
+          "$extensions": {
+            "io.iodis.pairs": {
+              "kind": "nontext",
+              "on": [
+                "color.bg.default",
+                "color.surface.subtle",
+                "color.bg.raised",
+                "color.bg.floating",
+                "color.bg.overlay",
+                "color.surface.control.default"
+              ],
+              "min": 3.0
+            }
+          }
+        }
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{brand.neutral.dark.3}",
+        "$description": "Use for the fill of a disabled control, every variant (ADR-0006, ADR-0007). Not for read-only controls."
+      }
+    },
+    "text": {
+      "default": {
+        "$type": "color",
+        "$value": "{brand.neutral.dark.12}",
+        "$description": "Use for body text, headings and labels. Not for text on solid fills (use the matching on-* token).",
+        "$extensions": {
+          "io.iodis.pairs": {
+            "kind": "text",
+            "on": [
+              "color.bg.default",
+              "color.surface.subtle",
+              "color.bg.raised",
+              "color.bg.floating",
+              "color.bg.overlay",
+              "color.surface.control.default",
+              "color.surface.control.hover",
+              "color.surface.control.pressed",
+              "color.surface.control.selected"
+            ],
+            "min": 4.5
+          }
+        }
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{brand.neutral.dark.11}",
+        "$description": "Use for secondary text: helper text, captions, placeholders. Not for disabled text.",
+        "$extensions": {
+          "io.iodis.pairs": {
+            "kind": "text",
+            "on": [
+              "color.bg.default",
+              "color.surface.subtle",
+              "color.bg.raised",
+              "color.bg.floating",
+              "color.bg.overlay",
+              "color.surface.control.default",
+              "color.surface.control.hover",
+              "color.surface.control.pressed",
+              "color.surface.control.selected"
+            ],
+            "min": 4.5
+          }
+        }
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{brand.neutral.dark.8}",
+        "$description": "Use for text inside a disabled control only (ADR-0007). Not for labels, helper or error text outside the control.",
+        "$extensions": {
+          "io.iodis.pairs": {
+            "kind": "disabled",
+            "on": [
+              "color.surface.disabled"
+            ]
+          }
+        }
+      },
+      "link": {
+        "default": {
+          "$type": "color",
+          "$value": "{brand.accent.dark.11}",
+          "$description": "Use for link text at rest; underline inside running text (ADR-0004). Not for non-link accent labels (use text/accent).",
+          "$extensions": {
+            "io.iodis.pairs": {
+              "kind": "text",
+              "on": [
+                "color.bg.default",
+                "color.surface.subtle",
+                "color.bg.raised",
+                "color.bg.floating",
+                "color.bg.overlay"
+              ],
+              "min": 4.5
+            }
+          }
+        },
+        "hover": {
+          "$type": "color",
+          "$value": "{brand.accent.dark.12}",
+          "$description": "Use for link text on hover. Not for non-link text.",
+          "$extensions": {
+            "io.iodis.pairs": {
+              "kind": "text",
+              "on": [
+                "color.bg.default",
+                "color.surface.subtle",
+                "color.bg.raised",
+                "color.bg.floating",
+                "color.bg.overlay"
+              ],
+              "min": 4.5
+            }
+          }
+        }
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{brand.accent.dark.11}",
+        "$description": "Use for accent labels (selected tab label, active nav item). Not for links (use text/link/*).",
+        "$extensions": {
+          "io.iodis.pairs": {
+            "kind": "text",
+            "on": [
+              "color.bg.default",
+              "color.surface.subtle",
+              "color.bg.raised",
+              "color.bg.floating",
+              "color.bg.overlay",
+              "color.surface.control.selected"
+            ],
+            "min": 4.5
+          }
+        }
+      },
+      "on-accent": {
+        "$type": "color",
+        "$value": "{brand.accent.dark.contrast}",
+        "$description": "Use for text and icons on accent fills (checked fill, accent badge). Not on any other fill.",
+        "$extensions": {
+          "io.iodis.pairs": {
+            "kind": "text",
+            "on": [
+              "color.surface.accent.default",
+              "color.surface.accent.hover",
+              "color.surface.accent.pressed"
+            ],
+            "min": 4.5
+          }
+        }
+      }
+    },
+    "icon": {
+      "default": {
+        "$type": "color",
+        "$value": "{brand.neutral.dark.12}",
+        "$description": "Use for standalone icons that carry meaning. Not for icons next to a label (they take the label color).",
+        "$extensions": {
+          "io.iodis.pairs": {
+            "kind": "nontext",
+            "on": [
+              "color.bg.default",
+              "color.surface.subtle",
+              "color.bg.raised",
+              "color.bg.floating",
+              "color.bg.overlay",
+              "color.surface.control.default",
+              "color.surface.control.hover",
+              "color.surface.control.pressed",
+              "color.surface.control.selected"
+            ],
+            "min": 3.0
+          }
+        }
+      },
+      "muted": {
+        "$type": "color",
+        "$value": "{brand.neutral.dark.11}",
+        "$description": "Use for secondary icons (field adornments, chevrons, meta icons). Not for disabled icons.",
+        "$extensions": {
+          "io.iodis.pairs": {
+            "kind": "nontext",
+            "on": [
+              "color.bg.default",
+              "color.surface.subtle",
+              "color.bg.raised",
+              "color.bg.floating",
+              "color.bg.overlay",
+              "color.surface.control.default",
+              "color.surface.control.hover",
+              "color.surface.control.pressed",
+              "color.surface.control.selected"
+            ],
+            "min": 3.0
+          }
+        }
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{brand.neutral.dark.8}",
+        "$description": "Use for icons inside a disabled control only (ADR-0007). Not for meaningful icons elsewhere.",
+        "$extensions": {
+          "io.iodis.pairs": {
+            "kind": "disabled",
+            "on": [
+              "color.surface.disabled"
+            ]
+          }
+        }
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{brand.accent.dark.11}",
+        "$description": "Use for accent icons (active nav icon, selected item icon). Not for checked-control marks (use icon/on-accent).",
+        "$extensions": {
+          "io.iodis.pairs": {
+            "kind": "nontext",
+            "on": [
+              "color.bg.default",
+              "color.surface.subtle",
+              "color.bg.raised",
+              "color.bg.floating",
+              "color.bg.overlay",
+              "color.surface.control.selected"
+            ],
+            "min": 3.0
+          }
+        }
+      },
+      "on-accent": {
+        "$type": "color",
+        "$value": "{brand.accent.dark.contrast}",
+        "$description": "Use for marks on accent fills (checkbox check, radio dot). Not on any other fill.",
+        "$extensions": {
+          "io.iodis.pairs": {
+            "kind": "nontext",
+            "on": [
+              "color.surface.accent.default",
+              "color.surface.accent.hover",
+              "color.surface.accent.pressed"
+            ],
+            "min": 3.0
+          }
+        }
+      }
+    },
+    "border": {
+      "default": {
+        "$type": "color",
+        "$value": "{brand.neutral.dark.6}",
+        "$description": "Use for decorative dividers and outlines (ADR-0004). Not for form-field boundaries (use border/input).",
+        "$extensions": {
+          "io.iodis.pairs": {
+            "kind": "decorative",
+            "on": [
+              "color.bg.default",
+              "color.surface.subtle",
+              "color.bg.raised",
+              "color.bg.floating",
+              "color.bg.overlay"
+            ]
+          }
+        }
+      },
+      "raised": {
+        "$type": "color",
+        "$value": "{brand.neutral.dark.6}",
+        "$description": "Use for the 1px hairline of raised surfaces (ADR-0011). Not for form-field boundaries.",
+        "$extensions": {
+          "io.iodis.pairs": {
+            "kind": "decorative",
+            "on": [
+              "color.bg.default",
+              "color.bg.raised"
+            ]
+          }
+        }
+      },
+      "floating": {
+        "$type": "color",
+        "$value": "{brand.neutral.dark.6}",
+        "$description": "Use for the 1px hairline of floating surfaces (ADR-0011). Not for form-field boundaries.",
+        "$extensions": {
+          "io.iodis.pairs": {
+            "kind": "decorative",
+            "on": [
+              "color.bg.default",
+              "color.bg.floating"
+            ]
+          }
+        }
+      },
+      "overlay": {
+        "$type": "color",
+        "$value": "{brand.neutral.dark.6}",
+        "$description": "Use for the 1px hairline of overlay surfaces (ADR-0011). Not for form-field boundaries.",
+        "$extensions": {
+          "io.iodis.pairs": {
+            "kind": "decorative",
+            "on": [
+              "color.bg.default",
+              "color.bg.overlay"
+            ]
+          }
+        }
+      },
+      "input": {
+        "$type": "color",
+        "$value": "{brand.neutral.dark.8}",
+        "$description": "Use for form-field boundaries: text field, select, checkbox, radio, switch track (>= 3:1). Not for decorative lines.",
+        "$extensions": {
+          "io.iodis.pairs": {
+            "kind": "nontext",
+            "on": [
+              "color.bg.default",
+              "color.surface.subtle",
+              "color.bg.raised",
+              "color.bg.floating",
+              "color.bg.overlay"
+            ],
+            "min": 3.0
+          }
+        }
+      },
+      "selected": {
+        "$type": "color",
+        "$value": "{brand.accent.dark.9}",
+        "$description": "Use for selected or active indicators (tab underline, selected option bar). Not for focus rings (use focus/*).",
+        "$extensions": {
+          "io.iodis.pairs": {
+            "kind": "nontext",
+            "on": [
+              "color.bg.default",
+              "color.surface.subtle",
+              "color.bg.raised",
+              "color.bg.floating",
+              "color.bg.overlay"
+            ],
+            "min": 3.0
+          }
+        }
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{brand.neutral.dark.6}",
+        "$description": "Use for the boundary of a disabled control only (ADR-0007). Not for enabled controls.",
+        "$extensions": {
+          "io.iodis.pairs": {
+            "kind": "disabled",
+            "on": [
+              "color.surface.disabled"
+            ]
+          }
+        }
+      }
+    },
+    "action": {
+      "primary": {
+        "bg": {
+          "default": {
+            "$type": "color",
+            "$value": "{brand.primary.dark.9}",
+            "$description": "Use for the primary action fill at rest. No focusable content on it (focus pair fails, ADR-0006). Not for large surfaces."
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{brand.primary.dark.10}",
+            "$description": "Use for the primary action fill on hover. Not for any other state."
+          },
+          "pressed": {
+            "$type": "color",
+            "$value": "{brand.primary.dark.10}",
+            "$description": "Use for the primary action fill while pressed (same as hover, ADR-0006). Not for any other state."
+          }
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{brand.primary.dark.contrast}",
+          "$description": "Use for the label and icon of a primary action. Not on any other fill.",
+          "$extensions": {
+            "io.iodis.pairs": {
+              "kind": "text",
+              "on": [
+                "color.action.primary.bg.default",
+                "color.action.primary.bg.hover",
+                "color.action.primary.bg.pressed"
+              ],
+              "min": 4.5
+            }
+          }
+        }
+      },
+      "secondary": {
+        "bg": {
+          "hover": {
+            "$type": "color",
+            "$value": "{brand.neutral.dark.4}",
+            "$description": "Use for the secondary action fill on hover (no fill at rest; the host surface shows, ADR-0018). Not for other controls."
+          },
+          "pressed": {
+            "$type": "color",
+            "$value": "{brand.neutral.dark.5}",
+            "$description": "Use for the secondary action fill while pressed. Not for other controls."
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{brand.neutral.dark.6}",
+          "$description": "Use for the decorative outline of a secondary action (ADR-0004). Not for form-field boundaries.",
+          "$extensions": {
+            "io.iodis.pairs": {
+              "kind": "decorative",
+              "on": [
+                "color.bg.default",
+                "color.surface.subtle",
+                "color.bg.raised",
+                "color.bg.floating",
+                "color.bg.overlay",
+                "color.action.secondary.bg.hover",
+                "color.action.secondary.bg.pressed"
+              ]
+            }
+          }
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{brand.neutral.dark.12}",
+          "$description": "Use for the label and icon of a secondary action. Not for other text.",
+          "$extensions": {
+            "io.iodis.pairs": {
+              "kind": "text",
+              "on": [
+                "color.bg.default",
+                "color.surface.subtle",
+                "color.bg.raised",
+                "color.bg.floating",
+                "color.bg.overlay",
+                "color.action.secondary.bg.hover",
+                "color.action.secondary.bg.pressed"
+              ],
+              "min": 4.5
+            }
+          }
+        }
+      },
+      "ghost": {
+        "bg": {
+          "hover": {
+            "$type": "color",
+            "$value": "{brand.neutral.dark.4}",
+            "$description": "Use for the ghost action fill on hover (no fill at rest). Not for other controls."
+          },
+          "pressed": {
+            "$type": "color",
+            "$value": "{brand.neutral.dark.5}",
+            "$description": "Use for the ghost action fill while pressed. Not for other controls."
+          }
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{brand.neutral.dark.12}",
+          "$description": "Use for the label and icon of a ghost action. Not for other text.",
+          "$extensions": {
+            "io.iodis.pairs": {
+              "kind": "text",
+              "on": [
+                "color.bg.default",
+                "color.surface.subtle",
+                "color.bg.raised",
+                "color.bg.floating",
+                "color.bg.overlay",
+                "color.action.ghost.bg.hover",
+                "color.action.ghost.bg.pressed"
+              ],
+              "min": 4.5
+            }
+          }
+        }
+      },
+      "danger": {
+        "bg": {
+          "default": {
+            "$type": "color",
+            "$value": "{primitive.color.red.dark.9}",
+            "$description": "Use for the danger action fill at rest (ADR-0027). No focusable content on it. Not for status messages (use status/danger/*) or large surfaces."
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{primitive.color.red.dark.10}",
+            "$description": "Use for the danger action fill on hover. Not for any other state."
+          },
+          "pressed": {
+            "$type": "color",
+            "$value": "{primitive.color.red.dark.10}",
+            "$description": "Use for the danger action fill while pressed (same as hover, ADR-0006). Not for any other state."
+          }
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{primitive.color.white}",
+          "$description": "Use for the label and icon of a danger action. Not on any other fill.",
+          "$extensions": {
+            "io.iodis.pairs": {
+              "kind": "text",
+              "on": [
+                "color.action.danger.bg.default",
+                "color.action.danger.bg.hover",
+                "color.action.danger.bg.pressed"
+              ],
+              "min": 4.5
+            }
+          }
+        }
+      }
+    },
+    "focus": {
+      "inner": {
+        "$type": "color",
+        "$value": "{brand.neutral.dark.1}",
+        "$description": "Use for the inner 2px focus ring (ADR-0004, ADR-0010). Not for borders."
+      },
+      "outer": {
+        "$type": "color",
+        "$value": "{brand.accent.dark.9}",
+        "$description": "Use for the outer 2px focus ring (ADR-0004, ADR-0010). Declared backgrounds are the surface around the control. Not against accent or primary fills.",
+        "$extensions": {
+          "io.iodis.pairs": {
+            "kind": "focus",
+            "on": [
+              "color.focus.inner",
+              "color.bg.default",
+              "color.surface.subtle",
+              "color.bg.raised",
+              "color.bg.floating",
+              "color.bg.overlay",
+              "color.surface.control.default",
+              "color.surface.control.hover",
+              "color.surface.control.pressed",
+              "color.surface.control.selected"
+            ],
+            "min": 3.0
+          }
+        }
+      }
+    },
+    "status": {
+      "info": {
+        "surface": {
+          "$type": "color",
+          "$value": "{primitive.color.blue.dark.3}",
+          "$description": "Use for subtle info fills (subtle badge, inline alert). Not for decoration; always with an icon or text."
+        },
+        "solid": {
+          "$type": "color",
+          "$value": "{primitive.color.blue.dark.9}",
+          "$description": "Use for solid info fills (solid badge, toast marker). Not for decoration or branding."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{primitive.color.blue.dark.11}",
+          "$description": "Use for info text (error or helper message, alert title). Not for decoration.",
+          "$extensions": {
+            "io.iodis.pairs": {
+              "kind": "text",
+              "on": [
+                "color.bg.default",
+                "color.surface.subtle",
+                "color.bg.raised",
+                "color.bg.floating",
+                "color.bg.overlay",
+                "color.status.info.surface"
+              ],
+              "min": 4.5
+            }
+          }
+        },
+        "icon": {
+          "$type": "color",
+          "$value": "{primitive.color.blue.dark.11}",
+          "$description": "Use for info status icons. Not for decoration.",
+          "$extensions": {
+            "io.iodis.pairs": {
+              "kind": "nontext",
+              "on": [
+                "color.bg.default",
+                "color.surface.subtle",
+                "color.bg.raised",
+                "color.bg.floating",
+                "color.bg.overlay",
+                "color.status.info.surface"
+              ],
+              "min": 3.0
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{primitive.color.blue.dark.8}",
+          "$description": "Use for boundaries that show info (>= 3:1), e.g. a field in that state. Not for decorative lines.",
+          "$extensions": {
+            "io.iodis.pairs": {
+              "kind": "nontext",
+              "on": [
+                "color.bg.default",
+                "color.surface.subtle",
+                "color.bg.raised",
+                "color.bg.floating",
+                "color.bg.overlay"
+              ],
+              "min": 3.0
+            }
+          }
+        },
+        "on-solid": {
+          "$type": "color",
+          "$value": "{primitive.color.white}",
+          "$description": "Use for text and icons on the info solid and solid-hover fills. Not on any other fill.",
+          "$extensions": {
+            "io.iodis.pairs": {
+              "kind": "text",
+              "on": [
+                "color.status.info.solid"
+              ],
+              "min": 4.5
+            }
+          }
+        },
+        "text-hover": {
+          "$type": "color",
+          "$value": "{primitive.color.blue.dark.12}",
+          "$description": "Use for hover text of links and of secondary or ghost actions on the info surface, through the context/* roles. Not for text at rest or outside a info surface.",
+          "$extensions": {
+            "io.iodis.pairs": {
+              "kind": "text",
+              "on": [
+                "color.status.info.surface"
+              ],
+              "min": 4.5
+            }
+          }
+        },
+        "solid-hover": {
+          "$type": "color",
+          "$value": "{primitive.color.blue.dark.10}",
+          "$description": "Use for the hover and pressed fill of primary and danger actions on the info surface, through the context/* roles. Not for resting fills."
+        },
+        "surface-hover": {
+          "$type": "color",
+          "$value": "{primitive.color.blue.dark.5}",
+          "$description": "Use for the hover fill of secondary and ghost actions on the info surface, through the context/* roles. Not for a host fill (use status/info/surface)."
+        },
+        "surface-pressed": {
+          "$type": "color",
+          "$value": "{primitive.color.blue.dark.6}",
+          "$description": "Use for the pressed fill of secondary and ghost actions on the info surface, through the context/* roles. Not for a host fill (use status/info/surface)."
+        }
+      },
+      "success": {
+        "surface": {
+          "$type": "color",
+          "$value": "{primitive.color.green.dark.3}",
+          "$description": "Use for subtle success fills (subtle badge, inline alert). Not for decoration; always with an icon or text."
+        },
+        "solid": {
+          "$type": "color",
+          "$value": "{primitive.color.green.dark.9}",
+          "$description": "Use for solid success fills (solid badge, toast marker). Not for decoration or branding."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{primitive.color.green.dark.11}",
+          "$description": "Use for success text (error or helper message, alert title). Not for decoration.",
+          "$extensions": {
+            "io.iodis.pairs": {
+              "kind": "text",
+              "on": [
+                "color.bg.default",
+                "color.surface.subtle",
+                "color.bg.raised",
+                "color.bg.floating",
+                "color.bg.overlay",
+                "color.status.success.surface"
+              ],
+              "min": 4.5
+            }
+          }
+        },
+        "icon": {
+          "$type": "color",
+          "$value": "{primitive.color.green.dark.11}",
+          "$description": "Use for success status icons. Not for decoration.",
+          "$extensions": {
+            "io.iodis.pairs": {
+              "kind": "nontext",
+              "on": [
+                "color.bg.default",
+                "color.surface.subtle",
+                "color.bg.raised",
+                "color.bg.floating",
+                "color.bg.overlay",
+                "color.status.success.surface"
+              ],
+              "min": 3.0
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{primitive.color.green.dark.8}",
+          "$description": "Use for boundaries that show success (>= 3:1), e.g. a field in that state. Not for decorative lines.",
+          "$extensions": {
+            "io.iodis.pairs": {
+              "kind": "nontext",
+              "on": [
+                "color.bg.default",
+                "color.surface.subtle",
+                "color.bg.raised",
+                "color.bg.floating",
+                "color.bg.overlay"
+              ],
+              "min": 3.0
+            }
+          }
+        },
+        "on-solid": {
+          "$type": "color",
+          "$value": "{primitive.color.white}",
+          "$description": "Use for text and icons on the success solid and solid-hover fills. Not on any other fill.",
+          "$extensions": {
+            "io.iodis.pairs": {
+              "kind": "text",
+              "on": [
+                "color.status.success.solid"
+              ],
+              "min": 4.5
+            }
+          }
+        },
+        "text-hover": {
+          "$type": "color",
+          "$value": "{primitive.color.green.dark.12}",
+          "$description": "Use for hover text of links and of secondary or ghost actions on the success surface, through the context/* roles. Not for text at rest or outside a success surface.",
+          "$extensions": {
+            "io.iodis.pairs": {
+              "kind": "text",
+              "on": [
+                "color.status.success.surface"
+              ],
+              "min": 4.5
+            }
+          }
+        },
+        "solid-hover": {
+          "$type": "color",
+          "$value": "{primitive.color.green.dark.10}",
+          "$description": "Use for the hover and pressed fill of primary and danger actions on the success surface, through the context/* roles. Not for resting fills."
+        },
+        "surface-hover": {
+          "$type": "color",
+          "$value": "{primitive.color.green.dark.5}",
+          "$description": "Use for the hover fill of secondary and ghost actions on the success surface, through the context/* roles. Not for a host fill (use status/success/surface)."
+        },
+        "surface-pressed": {
+          "$type": "color",
+          "$value": "{primitive.color.green.dark.6}",
+          "$description": "Use for the pressed fill of secondary and ghost actions on the success surface, through the context/* roles. Not for a host fill (use status/success/surface)."
+        }
+      },
+      "warning": {
+        "surface": {
+          "$type": "color",
+          "$value": "{primitive.color.amber.dark.3}",
+          "$description": "Use for subtle warning fills (subtle badge, inline alert). Not for decoration; always with an icon or text."
+        },
+        "solid": {
+          "$type": "color",
+          "$value": "{primitive.color.amber.dark.9}",
+          "$description": "Use for solid warning fills (solid badge, toast marker). Not for decoration or branding."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{primitive.color.amber.dark.11}",
+          "$description": "Use for warning text (error or helper message, alert title). Not for decoration.",
+          "$extensions": {
+            "io.iodis.pairs": {
+              "kind": "text",
+              "on": [
+                "color.bg.default",
+                "color.surface.subtle",
+                "color.bg.raised",
+                "color.bg.floating",
+                "color.bg.overlay",
+                "color.status.warning.surface"
+              ],
+              "min": 4.5
+            }
+          }
+        },
+        "icon": {
+          "$type": "color",
+          "$value": "{primitive.color.amber.dark.11}",
+          "$description": "Use for warning status icons. Not for decoration.",
+          "$extensions": {
+            "io.iodis.pairs": {
+              "kind": "nontext",
+              "on": [
+                "color.bg.default",
+                "color.surface.subtle",
+                "color.bg.raised",
+                "color.bg.floating",
+                "color.bg.overlay",
+                "color.status.warning.surface"
+              ],
+              "min": 3.0
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{primitive.color.amber.dark.8}",
+          "$description": "Use for boundaries that show warning (>= 3:1), e.g. a field in that state. Not for decorative lines.",
+          "$extensions": {
+            "io.iodis.pairs": {
+              "kind": "nontext",
+              "on": [
+                "color.bg.default",
+                "color.surface.subtle",
+                "color.bg.raised",
+                "color.bg.floating",
+                "color.bg.overlay"
+              ],
+              "min": 3.0
+            }
+          }
+        },
+        "on-solid": {
+          "$type": "color",
+          "$value": "{primitive.color.black}",
+          "$description": "Use for text and icons on the warning solid and solid-hover fills. Not on any other fill.",
+          "$extensions": {
+            "io.iodis.pairs": {
+              "kind": "text",
+              "on": [
+                "color.status.warning.solid"
+              ],
+              "min": 4.5
+            }
+          }
+        },
+        "text-hover": {
+          "$type": "color",
+          "$value": "{primitive.color.amber.dark.12}",
+          "$description": "Use for hover text of links and of secondary or ghost actions on the warning surface, through the context/* roles. Not for text at rest or outside a warning surface.",
+          "$extensions": {
+            "io.iodis.pairs": {
+              "kind": "text",
+              "on": [
+                "color.status.warning.surface"
+              ],
+              "min": 4.5
+            }
+          }
+        },
+        "solid-hover": {
+          "$type": "color",
+          "$value": "{primitive.color.amber.dark.10}",
+          "$description": "Use for the hover and pressed fill of primary and danger actions on the warning surface, through the context/* roles. Not for resting fills."
+        },
+        "surface-hover": {
+          "$type": "color",
+          "$value": "{primitive.color.amber.dark.5}",
+          "$description": "Use for the hover fill of secondary and ghost actions on the warning surface, through the context/* roles. Not for a host fill (use status/warning/surface)."
+        },
+        "surface-pressed": {
+          "$type": "color",
+          "$value": "{primitive.color.amber.dark.6}",
+          "$description": "Use for the pressed fill of secondary and ghost actions on the warning surface, through the context/* roles. Not for a host fill (use status/warning/surface)."
+        }
+      },
+      "danger": {
+        "surface": {
+          "$type": "color",
+          "$value": "{primitive.color.red.dark.3}",
+          "$description": "Use for subtle danger fills (subtle badge, inline alert). Not for decoration; always with an icon or text."
+        },
+        "solid": {
+          "$type": "color",
+          "$value": "{primitive.color.red.dark.9}",
+          "$description": "Use for solid danger fills (solid badge, toast marker). Not for decoration or branding."
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{primitive.color.red.dark.11}",
+          "$description": "Use for danger text (error or helper message, alert title). Not for decoration.",
+          "$extensions": {
+            "io.iodis.pairs": {
+              "kind": "text",
+              "on": [
+                "color.bg.default",
+                "color.surface.subtle",
+                "color.bg.raised",
+                "color.bg.floating",
+                "color.bg.overlay",
+                "color.status.danger.surface"
+              ],
+              "min": 4.5
+            }
+          }
+        },
+        "icon": {
+          "$type": "color",
+          "$value": "{primitive.color.red.dark.11}",
+          "$description": "Use for danger status icons. Not for decoration.",
+          "$extensions": {
+            "io.iodis.pairs": {
+              "kind": "nontext",
+              "on": [
+                "color.bg.default",
+                "color.surface.subtle",
+                "color.bg.raised",
+                "color.bg.floating",
+                "color.bg.overlay",
+                "color.status.danger.surface"
+              ],
+              "min": 3.0
+            }
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{primitive.color.red.dark.8}",
+          "$description": "Use for boundaries that show danger (>= 3:1), e.g. a field in that state. Not for decorative lines.",
+          "$extensions": {
+            "io.iodis.pairs": {
+              "kind": "nontext",
+              "on": [
+                "color.bg.default",
+                "color.surface.subtle",
+                "color.bg.raised",
+                "color.bg.floating",
+                "color.bg.overlay"
+              ],
+              "min": 3.0
+            }
+          }
+        },
+        "on-solid": {
+          "$type": "color",
+          "$value": "{primitive.color.white}",
+          "$description": "Use for text and icons on the danger solid and solid-hover fills. Not on any other fill.",
+          "$extensions": {
+            "io.iodis.pairs": {
+              "kind": "text",
+              "on": [
+                "color.status.danger.solid"
+              ],
+              "min": 4.5
+            }
+          }
+        },
+        "text-hover": {
+          "$type": "color",
+          "$value": "{primitive.color.red.dark.12}",
+          "$description": "Use for hover text of links and of secondary or ghost actions on the danger surface, through the context/* roles. Not for text at rest or outside a danger surface.",
+          "$extensions": {
+            "io.iodis.pairs": {
+              "kind": "text",
+              "on": [
+                "color.status.danger.surface"
+              ],
+              "min": 4.5
+            }
+          }
+        },
+        "solid-hover": {
+          "$type": "color",
+          "$value": "{primitive.color.red.dark.10}",
+          "$description": "Use for the hover and pressed fill of primary and danger actions on the danger surface, through the context/* roles. Not for resting fills."
+        },
+        "surface-hover": {
+          "$type": "color",
+          "$value": "{primitive.color.red.dark.5}",
+          "$description": "Use for the hover fill of secondary and ghost actions on the danger surface, through the context/* roles. Not for a host fill (use status/danger/surface)."
+        },
+        "surface-pressed": {
+          "$type": "color",
+          "$value": "{primitive.color.red.dark.6}",
+          "$description": "Use for the pressed fill of secondary and ghost actions on the danger surface, through the context/* roles. Not for a host fill (use status/danger/surface)."
+        }
+      }
+    },
+    "shadow": {
+      "key": {
+        "$type": "color",
+        "$value": "{primitive.color.shadow.dark.key}",
+        "$description": "Use for the key layer of Elevation/* effect styles. Not for fills or borders."
+      },
+      "ambient": {
+        "raised": {
+          "$type": "color",
+          "$value": "{primitive.color.shadow.dark.ambient.raised}",
+          "$description": "Use for the ambient layer of Elevation/Raised. Not for fills or borders."
+        },
+        "floating": {
+          "$type": "color",
+          "$value": "{primitive.color.shadow.dark.ambient.floating}",
+          "$description": "Use for the ambient layer of Elevation/Floating. Not for fills or borders."
+        },
+        "overlay": {
+          "$type": "color",
+          "$value": "{primitive.color.shadow.dark.ambient.overlay}",
+          "$description": "Use for the ambient layer of Elevation/Overlay. Not for fills or borders."
+        }
+      }
+    }
+  },
+  "shadow": {
+    "raised": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": "{color.shadow.key}",
+          "offsetX": "{primitive.space.0}",
+          "offsetY": "{primitive.shadow.raised.key.y}",
+          "blur": "{primitive.shadow.raised.key.blur}",
+          "spread": "{primitive.space.0}"
+        },
+        {
+          "color": "{color.shadow.ambient.raised}",
+          "offsetX": "{primitive.space.0}",
+          "offsetY": "{primitive.shadow.raised.ambient.y}",
+          "blur": "{primitive.shadow.raised.ambient.blur}",
+          "spread": "{primitive.space.0}"
+        }
+      ],
+      "$description": "Use for card at rest (ADR-0011), always with color/bg/raised and a 1px decorative border. Not for flat content or focus rings."
+    },
+    "floating": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": "{color.shadow.key}",
+          "offsetX": "{primitive.space.0}",
+          "offsetY": "{primitive.shadow.floating.key.y}",
+          "blur": "{primitive.shadow.floating.key.blur}",
+          "spread": "{primitive.space.0}"
+        },
+        {
+          "color": "{color.shadow.ambient.floating}",
+          "offsetX": "{primitive.space.0}",
+          "offsetY": "{primitive.shadow.floating.ambient.y}",
+          "blur": "{primitive.shadow.floating.ambient.blur}",
+          "spread": "{primitive.space.0}"
+        }
+      ],
+      "$description": "Use for popover, menu, select listbox, toast, tooltip; hover of an interactive card (ADR-0011), always with color/bg/floating and a 1px decorative border. Not for flat content or focus rings."
+    },
+    "overlay": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": "{color.shadow.key}",
+          "offsetX": "{primitive.space.0}",
+          "offsetY": "{primitive.shadow.overlay.key.y}",
+          "blur": "{primitive.shadow.overlay.key.blur}",
+          "spread": "{primitive.space.0}"
+        },
+        {
+          "color": "{color.shadow.ambient.overlay}",
+          "offsetX": "{primitive.space.0}",
+          "offsetY": "{primitive.shadow.overlay.ambient.y}",
+          "blur": "{primitive.shadow.overlay.ambient.blur}",
+          "spread": "{primitive.space.0}"
+        }
+      ],
+      "$description": "Use for dialog, drawer (above color/bg/scrim) (ADR-0011), always with color/bg/overlay and a 1px decorative border. Not for flat content or focus rings."
+    }
+  }
+}

@@ -1,0 +1,2 @@
+# Canonical inputs must keep their pinned legacy bytes on every platform: no end-of-line conversion on add or checkout.
+* -text

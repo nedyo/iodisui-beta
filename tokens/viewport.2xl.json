@@ -1,0 +1,19 @@
+{
+  "grid": {
+    "columns": {
+      "$type": "number",
+      "$value": "{primitive.grid.columns.12}",
+      "$description": "Use for the column count of the page grid (Grid/page style; page grid-template-columns). Not for component layouts (use intrinsic layout or named container queries)."
+    },
+    "gutter": {
+      "$type": "dimension",
+      "$value": "{primitive.space.32}",
+      "$description": "Use for the gap between page grid columns in page layouts and templates. Not for gaps inside components (use space/gap/*)."
+    },
+    "margin": {
+      "$type": "dimension",
+      "$value": "{primitive.space.32}",
+      "$description": "Use for page side padding in page layouts and templates. Not for component padding (only where an approved overlay spec lists it for viewport-edge insets)."
+    }
+  }
+}

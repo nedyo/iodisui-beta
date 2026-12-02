@@ -2,7 +2,7 @@
 
 **Last updated** December 2, 2026
 
-**Phase** 1B — Token compiler acceptance pilot completed and accepted by the Creative Director as a successful architecture experiment at `28157151b0eb246c0f1e5b9944fa8a70ab2f06a8`. Phase 0C is closed. No further implementation task is authorized.
+**Phase** 2 — Token and Foundations Infrastructure, approved by the Creative Director. Checkpoint 2A (repository structure and canonical token migration) is complete. Checkpoint 2B is the next pending checkpoint and has not started. Phases 0C and 1B are closed.
 
 ## Objectives and completed work
 
@@ -78,9 +78,20 @@ The Creative Director authorized [task 003](tasks/003-token-compiler-acceptance-
 - Full-snapshot validation still requires the legacy value-form, Viewport-to-Primitives aliasing, allowed-alias and mode-path parity checks, remaining unit exceptions and owner verification. Chromium computed shadow alpha is checked at 8-bit precision, with exact four-decimal alpha checked in the custom property. Audit 009's density-control transient remains unexplained. Firefox, WebKit, PostCSS `@custom-media` consumption and the deferred production evidence remain open. [Remaining validation](audits/010-token-compiler-independent-review.md#remaining-validation)
 - `npm ci` restored the ignored dependency directory from the unchanged lockfile. npm reported four moderate-severity findings on the Style Dictionary → bundled glob → glob → minimatch chain. The experimental pin and findings are recorded for later evaluation. [npm findings](audits/010-token-compiler-independent-review.md#locked-dependencies-and-npm-findings)
 
+### Phase 2A repository structure and canonical token migration
+
+The Creative Director approved Phase 2 on December 2, 2026, replacing the proposed disposable Phase 1C experiment. The [Phase 2 brief](tasks/004-phase-2-token-foundations.md) lists the sequential checkpoints. Claude Code completed checkpoint 2A at Beta base `1c6ae47` against the same legacy pin. [Phase 2 decisions](DECISIONS.md#approved-in-phase-2)
+
+- **Structure.** The [token repository structure](architecture/token-repository-structure.md) defines three layers: design authoring sources (Figma, the legacy colour plan and the ADRs), canonical compilation inputs in `tokens/`, and generated artifacts in `src/tokens/`. Token tooling lives in `tooling/tokens/`. `src/tokens/` is not created until the compiler emits output.
+- **Migration.** `tooling/tokens/migrate-legacy-tokens.py` copied the 17 DTCG files from legacy `8ec83455` into `tokens/`, reading hash-checked Git objects through `tooling/tokens/provenance.py` (the Audit 005 pattern). The pinned `tokens/` directory had exactly the 17 inputs plus `README.md` and `contrast-report.md`. Those two are recorded with their blob ids but not migrated. No value, name, alias, description or metadata changed.
+- **Provenance.** `tokens/provenance.json` records the revision, root and `tokens/` tree ids, and each input's original path, Git blob id, SHA-256 and size. `tokens/.gitattributes` disables end-of-line conversion. This workspace uses `core.autocrlf=true`, which would otherwise rewrite the LF-only sources to CRLF on checkout.
+- **Verification.** `python -I tooling/tokens/verify-provenance.py --legacy <legacy-root>` passed 22/22 checks: the record, the directory contents, the size, SHA-256 and blob id of all 17 files, the staged blob ids, the regenerated record and byte-for-byte equality with the pinned blobs. Without `--legacy`, the 20 offline checks pass without access to the legacy repository.
+- **Negative controls.** Run on scratch copies, every one was detected: a changed byte, LF to CRLF conversion, an extra file, a missing file, an altered revision, an altered blob id, an abbreviated pin, a staged blob that differs from the record, and a commit and clone without `-text` under `core.autocrlf=true`. A legacy clone with working-tree and staged edits still verified 22/22, because only Git objects are read.
+- The legacy checkout stayed clean at `8ec83455`. Experiments and audits 000 to 010 are unchanged. No dependency was installed, and no CSS was generated or Figma asset changed.
+
 ## Approved and pending decisions
 
-The Creative Director approved native CSS and CSS Custom Properties as the canonical foundation for a framework-independent core. Preserve the approved visual, token, component, and accessibility contracts, including the existing theme and surface concepts. React and TypeScript are reference implementation candidates. CSS Modules are optional. Base UI and React Aria remain behavior candidates. Style Dictionary `5.8.0` is the preferred candidate for the next full-snapshot evaluation. Production compiler selection, dependency adoption, repository structure and migration sequence remain open. See the [beta architecture ADR](adr/ADR-0001-native-css-and-framework-independent-core.md) and [decision register](DECISIONS.md).
+The Creative Director approved native CSS and CSS Custom Properties as the canonical foundation for a framework-independent core. Preserve the approved visual, token, component, and accessibility contracts, including the existing theme and surface concepts. React and TypeScript are reference implementation candidates. CSS Modules are optional. Base UI and React Aria remain behavior candidates. Phase 2 approves the token repository structure, tracked generated artifacts and `px` shadow geometry, and authorizes Style Dictionary `5.8.0` for the integration, pending independent review and final production adoption approval. Package boundaries, the wider migration sequence and the workflow for changing canonical inputs remain open. See the [beta architecture ADR](adr/ADR-0001-native-css-and-framework-independent-core.md) and [decision register](DECISIONS.md).
 
 ## Reference availability and blockers
 
@@ -97,4 +108,4 @@ The workspace is connected to the private GitHub repository [nedyo/iodisui-beta]
 
 ## Next task
 
-None authorized. The [full-snapshot compile experiment](audits/006-token-pipeline-assessment.md#5-smallest-recommended-next-experiment) requires separate Creative Director authorization. Terrazzo evaluation is deferred unless a concrete limitation warrants reconsideration. Production component work and production token compiler work require separate approval. The deferred Phase 0C evidence remains open for later validation.
+Phase 2B, compiler integration and input validation, is the next pending checkpoint. It has not started and begins only on the Creative Director's go-ahead. See the [Phase 2 brief](tasks/004-phase-2-token-foundations.md#checkpoints). Terrazzo evaluation is deferred unless a concrete limitation warrants reconsideration. Production component work requires separate approval. The Audit 010 remaining validation, the npm findings and the deferred Phase 0C evidence remain open.

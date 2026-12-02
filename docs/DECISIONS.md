@@ -40,6 +40,17 @@
 - Accept warning suppression for the five surface runs in the completed pilot. Full-snapshot integration must replace it with a narrow formatter that emits validated `var()` references and literal `initial` for PAGE inline weight, with strict warnings retained.
 - Carry forward the outstanding full-snapshot validation, npm advisory findings, harness limitations and deferred production validation obligations. No subsequent implementation task is authorized. [Audit 010 findings and validation](audits/010-token-compiler-independent-review.md)
 
+## Approved in Phase 2
+
+On December 2, 2026 the Creative Director approved Phase 2, Token and Foundations Infrastructure. The [Phase 2 brief](tasks/004-phase-2-token-foundations.md) lists its sequential checkpoints.
+
+- Proceed directly to Phase 2. Phase 2 replaces the proposed disposable full-snapshot experiment (Phase 1C), which is not to be created.
+- Adopt the [token repository structure](architecture/token-repository-structure.md): `tokens/` for canonical DTCG inputs and provenance, `tooling/tokens/` for the compiler, validation and tests, and `src/tokens/` for generated CSS and the property inventory.
+- Track generated artifacts in Git once they are implemented.
+- Authorize Style Dictionary `5.8.0` for the upcoming integration, pending independent review and final production adoption approval.
+- Use `px` shadow geometry consistent with legacy ADR-0011.
+- Checkpoint 2A migrated the 17 canonical DTCG inputs from legacy `8ec83455c018ecb914affea4132c95381e7f85e0` byte for byte, read from hash-checked Git objects using the Audit 005 pattern, with recorded provenance and a verification script. Each later checkpoint requires its own start.
+
 ## Approved repository workflow
 
 - Synchronize the workspace with the private GitHub repository [nedyo/iodisui-beta](https://github.com/nedyo/iodisui-beta) as `origin`. All agents follow the [repository synchronization rules](../AGENTS.md#repository-synchronization): no force-pushes, no history rewrites, no automatic conflict resolution, and commits limited to authorized, validated, task-related changes.
@@ -49,14 +60,15 @@
 - Evaluate React Aria and Base UI as headless behavior candidates against iodisUI interaction and accessibility requirements.
 - Use kickstartDS to study deterministic token automation and Google DESIGN.md to evaluate AI-readable design documentation.
 - Consider the shadcn Universal Registry as optional distribution infrastructure.
-- Run a disposable compile of the full pinned legacy token snapshot for the iodis brand, checked by an independent resolver in Chromium. The [Audit 006 proposal](audits/006-token-pipeline-assessment.md#5-smallest-recommended-next-experiment) requires separate Creative Director authorization and the [Phase 1B integration and validation requirements](#approved-in-phase-1b).
+- The breakdown of Phase 2 checkpoints 2B to 2E in the [Phase 2 brief](tasks/004-phase-2-token-foundations.md#checkpoints).
 
 ## Unresolved technical decisions
 
 - Behavior engine selection and integration boundaries.
 - Selection and scope of a reference implementation.
-- Token compiler, transformations, and generated outputs after reviewing the existing DTCG tokens and semantic naming.
-- Production repository structure, package boundaries, and migration sequence.
+- Production adoption of Style Dictionary `5.8.0` and the final transformations and generated outputs. The Phase 2 integration is authorized pending independent review.
+- Package boundaries and the migration sequence beyond the approved token directories.
+- The workflow for changing canonical token inputs after Phase 2A.
 - Figma-to-code mapping and documentation workflows after the legacy audit.
 - Whether a registry is needed and what it would distribute.
 
@@ -65,3 +77,4 @@
 - A visual redesign or replacement of approved iodisUI decisions during bootstrap.
 - Framework-specific styling or composition as the design authority for the core.
 - Stock shadcn/ui components, styles, themes, and composition defaults.
+- A disposable full-snapshot compile experiment (the proposed Phase 1C). Replaced by Phase 2 on December 2, 2026.

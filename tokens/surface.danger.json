@@ -1,0 +1,233 @@
+{
+  "context": {
+    "link": {
+      "default": {
+        "$type": "color",
+        "$value": "{color.status.danger.text}",
+        "$description": "Use for link text and arrow at rest, on any host. Not for non-link text.",
+        "$extensions": {
+          "io.iodis.pairs": {
+            "kind": "text",
+            "on": [
+              "color.status.danger.surface"
+            ],
+            "min": 4.5
+          }
+        }
+      },
+      "hover": {
+        "$type": "color",
+        "$value": "{color.status.danger.text-hover}",
+        "$description": "Use for link text and arrow on hover, on any host. Not for non-link text.",
+        "$extensions": {
+          "io.iodis.pairs": {
+            "kind": "text",
+            "on": [
+              "color.status.danger.surface"
+            ],
+            "min": 4.5
+          }
+        }
+      },
+      "inline-weight": {
+        "$type": "fontWeight",
+        "$value": "{font.weight.semibold}",
+        "$description": "Use for the weight of an inline link. Not for standalone links or other text."
+      }
+    },
+    "focus": {
+      "outer": {
+        "$type": "color",
+        "$value": "{color.status.danger.text}",
+        "$description": "Use for the outer 2px focus ring of every focusable control. Not for the inner ring (use focus/inner) or borders.",
+        "$extensions": {
+          "io.iodis.pairs": {
+            "kind": "focus",
+            "on": [
+              "color.focus.inner",
+              "color.status.danger.surface"
+            ],
+            "min": 3.0
+          }
+        }
+      }
+    },
+    "action": {
+      "primary": {
+        "bg": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.status.danger.solid}",
+            "$description": "Use for the primary action fill at rest, on any host. Not for other fills; no focusable content on it."
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{color.status.danger.solid-hover}",
+            "$description": "Use for the primary action fill on hover, on any host. Not for other fills; no focusable content on it."
+          },
+          "pressed": {
+            "$type": "color",
+            "$value": "{color.status.danger.solid-hover}",
+            "$description": "Use for the primary action fill while pressed or with an open popup, on any host. Not for other fills; no focusable content on it."
+          }
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.status.danger.on-solid}",
+          "$description": "Use for the label, icon and spinner of a primary action, on any host. Not when disabled; not on any other fill.",
+          "$extensions": {
+            "io.iodis.pairs": {
+              "kind": "text",
+              "on": [
+                "context.action.primary.bg.default",
+                "context.action.primary.bg.hover",
+                "context.action.primary.bg.pressed"
+              ],
+              "min": 4.5
+            }
+          }
+        }
+      },
+      "danger": {
+        "bg": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.status.danger.solid}",
+            "$description": "Use for the danger action fill at rest, on any host. Not for other fills; no focusable content on it."
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{color.status.danger.solid-hover}",
+            "$description": "Use for the danger action fill on hover, on any host. Not for other fills; no focusable content on it."
+          },
+          "pressed": {
+            "$type": "color",
+            "$value": "{color.status.danger.solid-hover}",
+            "$description": "Use for the danger action fill while pressed or with an open popup, on any host. Not for other fills; no focusable content on it."
+          }
+        },
+        "text": {
+          "$type": "color",
+          "$value": "{color.status.danger.on-solid}",
+          "$description": "Use for the label, icon and spinner of a danger action, on any host. Not when disabled; not on any other fill.",
+          "$extensions": {
+            "io.iodis.pairs": {
+              "kind": "text",
+              "on": [
+                "context.action.danger.bg.default",
+                "context.action.danger.bg.hover",
+                "context.action.danger.bg.pressed"
+              ],
+              "min": 4.5
+            }
+          }
+        }
+      },
+      "secondary": {
+        "bg": {
+          "hover": {
+            "$type": "color",
+            "$value": "{color.status.danger.surface-hover}",
+            "$description": "Use for the secondary action fill on hover, on any host (no fill at rest). Not for other controls."
+          },
+          "pressed": {
+            "$type": "color",
+            "$value": "{color.status.danger.surface-pressed}",
+            "$description": "Use for the secondary action fill while pressed or with an open popup, on any host. Not for other controls."
+          }
+        },
+        "border": {
+          "$type": "color",
+          "$value": "{color.status.danger.border}",
+          "$description": "Use for the decorative outline of a secondary action, on any host. Not for form-field boundaries.",
+          "$extensions": {
+            "io.iodis.pairs": {
+              "kind": "decorative",
+              "on": [
+                "color.status.danger.surface",
+                "context.action.secondary.bg.hover",
+                "context.action.secondary.bg.pressed"
+              ]
+            }
+          }
+        },
+        "text": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.status.danger.text}",
+            "$description": "Use for the label, icon and spinner of a secondary action without a fill (default, loading), on any host. Not on its hover or pressed fill (use text/hover).",
+            "$extensions": {
+              "io.iodis.pairs": {
+                "kind": "text",
+                "on": [
+                  "color.status.danger.surface"
+                ],
+                "min": 4.5
+              }
+            }
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{color.status.danger.text-hover}",
+            "$description": "Use for the label and icon of a secondary action on its hover or pressed fill, on any host. Not at rest (use text/default).",
+            "$extensions": {
+              "io.iodis.pairs": {
+                "kind": "text",
+                "on": [
+                  "context.action.secondary.bg.hover",
+                  "context.action.secondary.bg.pressed"
+                ],
+                "min": 4.5
+              }
+            }
+          }
+        }
+      },
+      "ghost": {
+        "bg": {
+          "hover": {
+            "$type": "color",
+            "$value": "{color.status.danger.surface-hover}",
+            "$description": "Use for the ghost action fill on hover, on any host (no fill at rest). Not for other controls."
+          },
+          "pressed": {
+            "$type": "color",
+            "$value": "{color.status.danger.surface-pressed}",
+            "$description": "Use for the ghost action fill while pressed or with an open popup, on any host. Not for other controls."
+          }
+        },
+        "text": {
+          "default": {
+            "$type": "color",
+            "$value": "{color.status.danger.text}",
+            "$description": "Use for the label, icon and spinner of a ghost action without a fill (default, loading), on any host. Not on its hover or pressed fill (use text/hover).",
+            "$extensions": {
+              "io.iodis.pairs": {
+                "kind": "text",
+                "on": [
+                  "color.status.danger.surface"
+                ],
+                "min": 4.5
+              }
+            }
+          },
+          "hover": {
+            "$type": "color",
+            "$value": "{color.status.danger.text-hover}",
+            "$description": "Use for the label and icon of a ghost action on its hover or pressed fill, on any host. Not at rest (use text/default).",
+            "$extensions": {
+              "io.iodis.pairs": {
+                "kind": "text",
+                "on": [
+                  "context.action.ghost.bg.hover",
+                  "context.action.ghost.bg.pressed"
+                ],
+                "min": 4.5
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

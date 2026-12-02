@@ -1,0 +1,161 @@
+{
+  "schema": "iodisui.token-provenance/1",
+  "source": {
+    "repository": "iodisUI legacy repository",
+    "revision": "8ec83455c018ecb914affea4132c95381e7f85e0",
+    "root_tree": "4828bf0fdb3cf2794f6decf9d7fd94c6e03ce233",
+    "directory": "tokens",
+    "directory_tree": "a6c1d0693d0f84445df1cf1abfd4df3ae8bda1d8",
+    "reader": "tooling/tokens/provenance.py: hash-checked Git objects, replace refs disabled (Audit 005)"
+  },
+  "inputs": [
+    {
+      "path": "tokens/brand.iodis.json",
+      "source_path": "tokens/brand.iodis.json",
+      "group": "brand",
+      "git_blob": "2df1e4a2f594b6d84b2bcfbb07876bafb9ffa6dd",
+      "sha256": "2da0919e8a822d5b64f1030b15d8473a88d90db07fe58344579687da11b6cf42",
+      "bytes": 8605
+    },
+    {
+      "path": "tokens/density.compact.json",
+      "source_path": "tokens/density.compact.json",
+      "group": "density",
+      "git_blob": "f180d150ad6fc2923a6051f2fbc2c0d0016baf91",
+      "sha256": "18c0029887ac055b3ed58c9a0ea67cc9e28ff073d61e92f1648cf5ac7299842f",
+      "bytes": 21667
+    },
+    {
+      "path": "tokens/density.default.json",
+      "source_path": "tokens/density.default.json",
+      "group": "density",
+      "git_blob": "9f08e8a711568a91c18959d81b04cd98c1224909",
+      "sha256": "19ece9f3208659d080b210fdca035ba4ad7901ca560e5608f61df6b0285a9fb4",
+      "bytes": 21670
+    },
+    {
+      "path": "tokens/primitives.json",
+      "source_path": "tokens/primitives.json",
+      "group": "primitives",
+      "git_blob": "718c3d18700df18f20603ed273a0c775ab3e531c",
+      "sha256": "1026df18c3c5dfbe645746cf3ef69ad1286b6984bd95c2f8a99c1914a7dd7672",
+      "bytes": 64922
+    },
+    {
+      "path": "tokens/semantic.dark.json",
+      "source_path": "tokens/semantic.dark.json",
+      "group": "semantic",
+      "git_blob": "115a5c1b764407dc4167e42b7e3d11345d27588b",
+      "sha256": "31eb56a2a997ec3ad46a34cdf6535899dcdf7a2fb2cfec053d7c16a1920ad59d",
+      "bytes": 42444
+    },
+    {
+      "path": "tokens/semantic.light.json",
+      "source_path": "tokens/semantic.light.json",
+      "group": "semantic",
+      "git_blob": "a2aaf4b8e95c22785100f654aeda3f4445a8127a",
+      "sha256": "834f031c8e95f5ab19cfc4c42fb8187681ebe742096e9fe491ecacfd477cfbda",
+      "bytes": 42533
+    },
+    {
+      "path": "tokens/surface.danger.json",
+      "source_path": "tokens/surface.danger.json",
+      "group": "surface",
+      "git_blob": "3dbb78917fbe6546ff514d27e1857c42b4f8a970",
+      "sha256": "e5978e5fb1a8276fcfa262b3ea8dcd832255cd4e087dd402886b17e20852290e",
+      "bytes": 8462
+    },
+    {
+      "path": "tokens/surface.info.json",
+      "source_path": "tokens/surface.info.json",
+      "group": "surface",
+      "git_blob": "678cd46e144dfc7505dec2fe1dcc81c483533099",
+      "sha256": "c2dca3e87c34567f0ce37dbbf6a4b7a60e4c27963720430d0e24e27aa143e6e3",
+      "bytes": 8410
+    },
+    {
+      "path": "tokens/surface.page.json",
+      "source_path": "tokens/surface.page.json",
+      "group": "surface",
+      "git_blob": "adf27dc69a1c2747111b1c14d2c7bfc38a33ed6c",
+      "sha256": "5d74a5336792a4c13089ff682947882ef60dffaa75d4b6fc5322ff93af0a33bf",
+      "bytes": 9994
+    },
+    {
+      "path": "tokens/surface.success.json",
+      "source_path": "tokens/surface.success.json",
+      "group": "surface",
+      "git_blob": "b33e91184848f2cea1d1b924d7643ce0996b4ad1",
+      "sha256": "9dcba91bbd923489b7624e76cc05602a7f78953c45fd880bd565c8946614ae0d",
+      "bytes": 8488
+    },
+    {
+      "path": "tokens/surface.warning.json",
+      "source_path": "tokens/surface.warning.json",
+      "group": "surface",
+      "git_blob": "fd68605ec05103398d313c4a6d00045239e74eef",
+      "sha256": "9dae586a84c87433d2016b1f2ade523968ebe64b755775bf268d1051ad8a29be",
+      "bytes": 8488
+    },
+    {
+      "path": "tokens/viewport.2xl.json",
+      "source_path": "tokens/viewport.2xl.json",
+      "group": "viewport",
+      "git_blob": "4fa42653a47f2d984c8ad858d0bdef4ebe307312",
+      "sha256": "bfc9aa6fd6ff16d8ecd456dcc705133a9cb8481a110ab2cd8409fab163ae936e",
+      "bytes": 814
+    },
+    {
+      "path": "tokens/viewport.base.json",
+      "source_path": "tokens/viewport.base.json",
+      "group": "viewport",
+      "git_blob": "92736b90c2b44ee6d82b6c65285c20c7a4edfa0e",
+      "sha256": "389765c95bdad87f698cef2de5f60d9a67630b4a7af1d2d0679d4342ba0211f2",
+      "bytes": 813
+    },
+    {
+      "path": "tokens/viewport.lg.json",
+      "source_path": "tokens/viewport.lg.json",
+      "group": "viewport",
+      "git_blob": "2350eb3170d784b3945bb4f7b3335286b08c6f9d",
+      "sha256": "ff3219501ca1f21a37a83a1197dfa6a056294c2661d9cf3f4ef5474dd15daec6",
+      "bytes": 814
+    },
+    {
+      "path": "tokens/viewport.md.json",
+      "source_path": "tokens/viewport.md.json",
+      "group": "viewport",
+      "git_blob": "dcfe09bdb0ebcaae6ad64dbe1d166944bba5734c",
+      "sha256": "39ecdaf94f87ec989bd9918d9b80d68508d318b748f7e7739528373c988029b6",
+      "bytes": 813
+    },
+    {
+      "path": "tokens/viewport.sm.json",
+      "source_path": "tokens/viewport.sm.json",
+      "group": "viewport",
+      "git_blob": "dcfe09bdb0ebcaae6ad64dbe1d166944bba5734c",
+      "sha256": "39ecdaf94f87ec989bd9918d9b80d68508d318b748f7e7739528373c988029b6",
+      "bytes": 813
+    },
+    {
+      "path": "tokens/viewport.xl.json",
+      "source_path": "tokens/viewport.xl.json",
+      "group": "viewport",
+      "git_blob": "2350eb3170d784b3945bb4f7b3335286b08c6f9d",
+      "sha256": "ff3219501ca1f21a37a83a1197dfa6a056294c2661d9cf3f4ef5474dd15daec6",
+      "bytes": 814
+    }
+  ],
+  "excluded": [
+    {
+      "source_path": "tokens/README.md",
+      "git_blob": "9cedb635c6dad4d93e86c5a26c0bdf9a03d3e9ea",
+      "reason": "Legacy documentation of the Figma export. Not a compilation input."
+    },
+    {
+      "source_path": "tokens/contrast-report.md",
+      "git_blob": "225b92ab2922f38f8284779b6d2912dba6be3758",
+      "reason": "Validation evidence generated by the legacy exporter. Not a compilation input."
+    }
+  ]
+}

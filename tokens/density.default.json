@@ -1,0 +1,504 @@
+{
+  "space": {
+    "gap": {
+      "xs": {
+        "$type": "dimension",
+        "$value": "{primitive.space.4}",
+        "$description": "Use for icon ↔ label in sm controls and label ↔ helper text. Not for space between separate components (use space/layout/*)."
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "{primitive.space.8}",
+        "$description": "Use for icon ↔ label in md/lg controls and items in a chip/tag group. Not for padding from a component edge (use space/inset/*)."
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{primitive.space.12}",
+        "$description": "Use for controls side by side in one group (toolbar, button group, filter row). Not for a group and the next component (use space/layout/sm)."
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{primitive.space.16}",
+        "$description": "Use for stacked form fields and list items. Not for groups of fields (use space/gap/xl)."
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "{primitive.space.24}",
+        "$description": "Use for groups of fields inside a card or dialog. Not for space between cards or page regions (use space/layout/*)."
+      }
+    },
+    "inset": {
+      "xs": {
+        "$type": "dimension",
+        "$value": "{primitive.space.4}",
+        "$description": "Use for badge/tag vertical padding, sm control vertical padding. Not for control horizontal padding (use space/inset/md|lg|xl by size)."
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "{primitive.space.8}",
+        "$description": "Use for menu item and table cell vertical padding, md/lg control vertical padding, badge horizontal padding. Not for gaps between parts (use space/gap/*)."
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{primitive.space.12}",
+        "$description": "Use for sm control horizontal padding, table cell horizontal padding, tooltip. Not for md/lg controls (use space/inset/lg|xl)."
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{primitive.space.16}",
+        "$description": "Use for md control horizontal padding, popover, toast. Not for cards or dialogs (use space/inset/xl)."
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "{primitive.space.24}",
+        "$description": "Use for lg control horizontal padding, card, dialog. Not for page padding (use grid/margin)."
+      }
+    },
+    "layout": {
+      "xs": {
+        "$type": "dimension",
+        "$value": "{primitive.space.16}",
+        "$description": "Reserved (ADR-0013: page padding is grid/margin). Use for layout space of 16 in both densities only where a spec names it. Not for space inside a component (use space/gap|inset/*)."
+      },
+      "sm": {
+        "$type": "dimension",
+        "$value": "{primitive.space.24}",
+        "$description": "Use for the gap between cards and between a group and the next component. Not for space inside one group (use space/gap/*)."
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{primitive.space.32}",
+        "$description": "Use for the gap between page regions in apps. Not for page side padding (use grid/margin)."
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{primitive.space.48}",
+        "$description": "Use for the gap between major sections. Not for space inside a component."
+      },
+      "xl": {
+        "$type": "dimension",
+        "$value": "{primitive.space.64}",
+        "$description": "Use for marketing section spacing. Not for app screens (use space/layout/md|lg)."
+      },
+      "2xl": {
+        "$type": "dimension",
+        "$value": "{primitive.space.96}",
+        "$description": "Use for marketing section spacing on wide screens. Not for app screens."
+      },
+      "3xl": {
+        "$type": "dimension",
+        "$value": "{primitive.space.128}",
+        "$description": "Use for marketing hero spacing. Not for app screens."
+      }
+    }
+  },
+  "size": {
+    "control": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{primitive.size.36}",
+        "$description": "Use for the min height of size=\"sm\" buttons, fields, selects, and the width and height of IconButton. Not as a fixed height on text controls (use min-block-size)."
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{primitive.size.44}",
+        "$description": "Use for the min height of size=\"md\" (default) buttons, fields, selects, and the width and height of IconButton. Not as a fixed height on text controls (use min-block-size)."
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{primitive.size.52}",
+        "$description": "Use for the min height of size=\"lg\" buttons, fields, selects, and the width and height of IconButton. Not as a fixed height on text controls (use min-block-size)."
+      }
+    },
+    "target": {
+      "min": {
+        "$type": "dimension",
+        "$value": "{primitive.size.24}",
+        "$description": "Use for the minimum pointer target of any interactive element (emitted as 24px). Not for visible sizes."
+      }
+    },
+    "icon": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{primitive.size.16}",
+        "$description": "Use for the icon box in sm controls and dense inline text. Not for raw icon sizes outside the icon rules (ADR-0015)."
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{primitive.size.20}",
+        "$description": "Use for the icon box in md controls and other sized lg controls (all except IconButton). Not for lg IconButton or standalone icons (use size/icon/lg)."
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{primitive.size.24}",
+        "$description": "Use for the icon box in lg IconButton, navigation items, icons next to larger text and standalone icons. Not for icons inside other sized controls."
+      }
+    },
+    "container": {
+      "page": {
+        "$type": "dimension",
+        "$value": "{primitive.size.1280}",
+        "$description": "Use for the max width of the page content container in content templates. Not for app templates (they fill the width)."
+      },
+      "prose": {
+        "$type": "dimension",
+        "$value": "{primitive.size.640}",
+        "$description": "Use for the max inline size of running text. Not for tables, forms or media."
+      }
+    }
+  },
+  "radius": {
+    "control": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{primitive.radius.10}",
+        "$description": "Use for size=\"sm\" button, icon button, text field, select. Not for controls of another size."
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{primitive.radius.12}",
+        "$description": "Use for size=\"md\" button, icon button, text field, select. Not for controls of another size."
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "{primitive.radius.14}",
+        "$description": "Use for size=\"lg\" button, icon button, text field, select. Not for controls of another size."
+      }
+    },
+    "inline": {
+      "$type": "dimension",
+      "$value": "{primitive.radius.6}",
+      "$description": "Use for badge, tag, checkbox box, tooltip, inline code. Not for sized controls (use radius/control/*)."
+    },
+    "surface": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{primitive.radius.12}",
+        "$description": "Use for popover, menu, select listbox, toast. Not for cards or dialogs (use radius/surface/md)."
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{primitive.radius.16}",
+        "$description": "Use for card, dialog and the free corners of a drawer. Not for small floating surfaces (use radius/surface/sm)."
+      }
+    },
+    "full": {
+      "$type": "dimension",
+      "$value": "{primitive.radius.full}",
+      "$description": "Use for switch track and thumb, radio, avatar, pill-shaped tag. Not for sized controls (use radius/control/*)."
+    },
+    "none": {
+      "$type": "dimension",
+      "$value": "{primitive.radius.0}",
+      "$description": "Use for non-interactive edges that touch the viewport or a container edge (drawer side, full-bleed media). Not for any interactive component or part."
+    }
+  },
+  "stroke": {
+    "default": {
+      "$type": "dimension",
+      "$value": "{primitive.stroke.1}",
+      "$description": "Use for every border: field boundary, card and surface hairline, secondary button, divider. Not for selected-state or focus borders."
+    },
+    "strong": {
+      "$type": "dimension",
+      "$value": "{primitive.stroke.2}",
+      "$description": "Use for selected-state borders where a 2px change is the non-color cue. Not for focus rings (use stroke/focus/*)."
+    },
+    "focus": {
+      "inner": {
+        "$type": "dimension",
+        "$value": "{primitive.stroke.2}",
+        "$description": "Use for the inner focus ring width (focus-inner color); in Figma, the inner focus drop-shadow spread. Not for borders."
+      },
+      "outer": {
+        "$type": "dimension",
+        "$value": "{primitive.stroke.2}",
+        "$description": "Use for the outer focus ring width (focus color). Not for borders."
+      },
+      "total": {
+        "$type": "dimension",
+        "$value": "{primitive.stroke.4}",
+        "$description": "Use for the outer focus band spread in Figma and the 4px focus clip clearance in code (= stroke/focus/inner + stroke/focus/outer). Not for borders."
+      }
+    }
+  },
+  "layer": {
+    "base": {
+      "$type": "number",
+      "$value": "{primitive.layer.0}",
+      "$description": "Use for z-index of in-flow content (0). Not for sticky or floating layers."
+    },
+    "sticky": {
+      "$type": "number",
+      "$value": "{primitive.layer.100}",
+      "$description": "Use for z-index of sticky header, sticky table header, sticky action bar (100). Not for popups."
+    },
+    "overlay": {
+      "$type": "number",
+      "$value": "{primitive.layer.200}",
+      "$description": "Use for z-index of scrim, dialog, drawer (200). Not for popovers or menus (use layer/floating)."
+    },
+    "floating": {
+      "$type": "number",
+      "$value": "{primitive.layer.300}",
+      "$description": "Use for z-index of popover, menu, select listbox, also when opened from a dialog (300). Not for toasts or tooltips."
+    },
+    "toast": {
+      "$type": "number",
+      "$value": "{primitive.layer.400}",
+      "$description": "Use for z-index of the toast region (400). Not for tooltips (use layer/tooltip)."
+    },
+    "tooltip": {
+      "$type": "number",
+      "$value": "{primitive.layer.500}",
+      "$description": "Use for z-index of tooltips (500). Not for any other layer."
+    }
+  },
+  "motion": {
+    "duration": {
+      "fast": {
+        "$type": "duration",
+        "$value": "{primitive.duration.120}",
+        "$description": "120ms. Use for hover and press color, press scale, checkbox/radio check, small state changes. Not for popups or dialogs."
+      },
+      "medium": {
+        "$type": "duration",
+        "$value": "{primitive.duration.200}",
+        "$description": "200ms. Use for popover, menu, select listbox, tooltip enter, switch thumb, disclosure panel. Not for dialogs, drawers or toasts."
+      },
+      "slow": {
+        "$type": "duration",
+        "$value": "{primitive.duration.280}",
+        "$description": "280ms. Use for dialog, drawer and toast enter. Not for anything longer: no UI transition exceeds 280ms."
+      }
+    },
+    "easing": {
+      "standard": {
+        "$type": "cubicBezier",
+        "$value": "{primitive.easing.standard}",
+        "$description": "cubic-bezier(0.2, 0, 0, 1); Figma Custom bezier 0.2, 0, 0, 1. Use for state changes and movement of something already on screen. Not for enter or exit."
+      },
+      "enter": {
+        "$type": "cubicBezier",
+        "$value": "{primitive.easing.enter}",
+        "$description": "cubic-bezier(0, 0, 0.2, 1); Figma Custom bezier 0, 0, 0.2, 1. Use for elements appearing. Not for exits."
+      },
+      "exit": {
+        "$type": "cubicBezier",
+        "$value": "{primitive.easing.exit}",
+        "$description": "cubic-bezier(0.4, 0, 1, 1); Figma Custom bezier 0.4, 0, 1, 1. Use for elements leaving (one duration step shorter than enter). Not for enters."
+      }
+    },
+    "scale": {
+      "press": {
+        "$type": "number",
+        "$value": "{primitive.scale.98}",
+        "$description": "0.98. Use for the pressed Button and IconButton visual surface only. Not for fields, cards, links, menu items, tabs or the focusable element itself."
+      }
+    },
+    "distance": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "{primitive.space.4}",
+        "$description": "4px (0.25rem). Use for popover, menu, listbox, tooltip slide-in from the trigger side. Not for dialogs or toasts."
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "{primitive.space.8}",
+        "$description": "8px (0.5rem). Use for dialog rise and toast slide-in. Not for small popups (use motion/distance/sm)."
+      }
+    }
+  },
+  "font": {
+    "family": {
+      "text": {
+        "$type": "fontFamily",
+        "$value": "{primitive.font.family.sans}",
+        "$description": "Use for the family of every text style except Code/M (Sofia Sans). Not for code, keys or IDs (use font/family/code)."
+      },
+      "code": {
+        "$type": "fontFamily",
+        "$value": "{primitive.font.family.mono}",
+        "$description": "Use for the family of Code/M only (JetBrains Mono, ligatures off). Not for UI or body text (use font/family/text)."
+      }
+    },
+    "weight": {
+      "regular": {
+        "$type": "fontWeight",
+        "$value": "{primitive.font.weight.400}",
+        "$description": "Use for the weight of Body/L, Body/M, Body/S and Code/M (400). Not for headings, labels or Body/M Strong."
+      },
+      "medium": {
+        "$type": "fontWeight",
+        "$value": "{primitive.font.weight.500}",
+        "$description": "Use for the weight of Label/M and Label/S (500). Not for headings or body copy."
+      },
+      "semibold": {
+        "$type": "fontWeight",
+        "$value": "{primitive.font.weight.600}",
+        "$description": "Use for the weight of Display/XL, Display/L, every Heading style and Body/M Strong (600). Not for paragraphs or labels."
+      }
+    },
+    "letter-spacing": {
+      "default": {
+        "$type": "dimension",
+        "$value": "{primitive.font.letter-spacing.0}",
+        "$description": "Use for the letter spacing of every text style (0). Not for per-component tracking (none without an ADR)."
+      }
+    },
+    "display": {
+      "lg": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{primitive.font.size.40}",
+          "$description": "Use for the font size of the Display/L text style (40 px). Not for other styles or raw use in components; apply the text style."
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{primitive.font.line-height.48}",
+          "$description": "Use for the line height of the Display/L text style (48 px). Not for other styles or raw use in components; apply the text style."
+        }
+      },
+      "xl": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{primitive.font.size.56}",
+          "$description": "Use for the font size of the Display/XL text style (56 px). Not for other styles or raw use in components; apply the text style."
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{primitive.font.line-height.64}",
+          "$description": "Use for the line height of the Display/XL text style (64 px). Not for other styles or raw use in components; apply the text style."
+        }
+      }
+    },
+    "heading": {
+      "xl": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{primitive.font.size.32}",
+          "$description": "Use for the font size of the Heading/XL text style (32 px). Not for other styles or raw use in components; apply the text style."
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{primitive.font.line-height.40}",
+          "$description": "Use for the line height of the Heading/XL text style (40 px). Not for other styles or raw use in components; apply the text style."
+        }
+      },
+      "lg": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{primitive.font.size.28}",
+          "$description": "Use for the font size of the Heading/L text style (28 px). Not for other styles or raw use in components; apply the text style."
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{primitive.font.line-height.36}",
+          "$description": "Use for the line height of the Heading/L text style (36 px). Not for other styles or raw use in components; apply the text style."
+        }
+      },
+      "md": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{primitive.font.size.24}",
+          "$description": "Use for the font size of the Heading/M text style (24 px). Not for other styles or raw use in components; apply the text style."
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{primitive.font.line-height.32}",
+          "$description": "Use for the line height of the Heading/M text style (32 px). Not for other styles or raw use in components; apply the text style."
+        }
+      },
+      "sm": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{primitive.font.size.20}",
+          "$description": "Use for the font size of the Heading/S text style (20 px). Not for other styles or raw use in components; apply the text style."
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{primitive.font.line-height.28}",
+          "$description": "Use for the line height of the Heading/S text style (28 px). Not for other styles or raw use in components; apply the text style."
+        }
+      }
+    },
+    "body": {
+      "lg": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{primitive.font.size.18}",
+          "$description": "Use for the font size of the Body/L text style (18 px). Not for other styles or raw use in components; apply the text style."
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{primitive.font.line-height.28}",
+          "$description": "Use for the line height of the Body/L text style (28 px). Not for other styles or raw use in components; apply the text style."
+        }
+      },
+      "md": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{primitive.font.size.16}",
+          "$description": "Use for the font size of the Body/M text style (16 px; 14 px in Compact) and Body/M Strong. Not for other styles or raw use in components; apply the text style."
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{primitive.font.line-height.24}",
+          "$description": "Use for the line height of the Body/M text style (24 px; 20 px in Compact) and Body/M Strong. Not for other styles or raw use in components; apply the text style."
+        }
+      },
+      "sm": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{primitive.font.size.14}",
+          "$description": "Use for the font size of the Body/S text style (14 px). Not for other styles or raw use in components; apply the text style."
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{primitive.font.line-height.20}",
+          "$description": "Use for the line height of the Body/S text style (20 px). Not for other styles or raw use in components; apply the text style."
+        }
+      }
+    },
+    "label": {
+      "md": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{primitive.font.size.16}",
+          "$description": "Use for the font size of the Label/M text style (16 px; 14 px in Compact). Not for other styles or raw use in components; apply the text style."
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{primitive.font.line-height.24}",
+          "$description": "Use for the line height of the Label/M text style (24 px; 20 px in Compact). Not for other styles or raw use in components; apply the text style."
+        }
+      },
+      "sm": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{primitive.font.size.14}",
+          "$description": "Use for the font size of the Label/S text style (14 px). Not for other styles or raw use in components; apply the text style."
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{primitive.font.line-height.20}",
+          "$description": "Use for the line height of the Label/S text style (20 px). Not for other styles or raw use in components; apply the text style."
+        }
+      }
+    },
+    "code": {
+      "md": {
+        "size": {
+          "$type": "dimension",
+          "$value": "{primitive.font.size.14}",
+          "$description": "Use for the font size of the Code/M text style (14 px). Not for other styles or raw use in components; apply the text style."
+        },
+        "line-height": {
+          "$type": "dimension",
+          "$value": "{primitive.font.line-height.20}",
+          "$description": "Use for the line height of the Code/M text style (20 px). Not for other styles or raw use in components; apply the text style."
+        }
+      }
+    }
+  }
+}
