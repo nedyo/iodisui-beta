@@ -15,7 +15,7 @@ The [Audit 006 reconciliation](../audits/006-token-pipeline-assessment.md#input-
 ## Directories
 
 - **`tokens/`** holds the canonical DTCG inputs, `provenance.json` and a `.gitattributes` file that disables end-of-line conversion so the bytes match the pinned blobs on every platform.
-- **`tooling/tokens/`** holds the token tooling: the provenance reader, migration and verification scripts (2A), and since 2B the compiler (`compile.mjs`), its pinned contracts (`rules.mjs`), input validation (`validate.mjs`), tests (`tests/`) and the exact Style Dictionary `5.8.0` pin (`package.json`, `package-lock.json`). `node_modules/` is ignored.
+- **`tooling/tokens/`** holds the token tooling: the provenance reader, migration and verification scripts (2A), and since 2B the compiler (`compile.mjs`), its pinned contracts (`rules.mjs`), input validation (`validate.mjs`), tests (`tests/`) and the exact Style Dictionary `5.8.0` pin (`package.json`, `package-lock.json`). Since 2D it also holds the independent resolver and verifier (`independent/`, Python, no dependencies), which shares no code with the compiler. `node_modules/` is ignored.
 - **`src/tokens/`** holds the three generated artifacts, tracked in Git since checkpoint 2C. It holds nothing else. The root `.gitattributes` disables end-of-line conversion for it, so the tracked bytes, a fresh build and the recorded hashes agree under any `core.autocrlf` or `core.eol` setting. A repository-local attribute override such as `.git/info/attributes` takes precedence and is not covered.
 
 ## Provenance
@@ -58,6 +58,12 @@ Check that the tracked artifacts equal a fresh build:
 
 ```powershell
 npm run check --prefix tooling/tokens
+```
+
+Compare the tracked artifacts with independent expectations derived from the inputs and the legacy ADRs ([Audit 013](../audits/013-phase-2d1-independent-resolution.md)):
+
+```powershell
+npm run verify --prefix tooling/tokens
 ```
 
 Run the regression tests:

@@ -51,6 +51,7 @@ On December 2, 2026 the Creative Director approved Phase 2, Token and Foundation
 - Use `px` shadow geometry consistent with legacy ADR-0011.
 - On December 2, 2026 the Creative Director accepted checkpoint 2A and authorized checkpoint 2B. [Audit 011](audits/011-phase-2b-compiler-integration.md) records the implementation, pending independent review.
 - On December 3, 2026 the Creative Director accepted checkpoint 2B as a completed implementation checkpoint and authorized checkpoint 2C (canonical generated artifacts in `src/tokens/`). Independent technical review of 2B and production adoption remain pending. [Audit 012](audits/012-phase-2c-generated-artifacts.md) records the 2C implementation, pending independent review.
+- On December 3, 2026 the Creative Director accepted checkpoint 2C as a completed implementation checkpoint and authorized checkpoint 2D (independent resolution and browser validation). Subtask 2D.1 is complete, pending review ([Audit 013](audits/013-phase-2d1-independent-resolution.md)). Subtask 2D.2 (browser regression validation) is pending, and 2D is not complete.
 - Checkpoint 2A migrated the 17 canonical DTCG inputs from legacy `8ec83455c018ecb914affea4132c95381e7f85e0` byte for byte, read from hash-checked Git objects using the Audit 005 pattern, with recorded provenance and a verification script. Each later checkpoint requires its own start.
 
 ## Approved repository workflow
@@ -74,6 +75,11 @@ On December 2, 2026 the Creative Director approved Phase 2, Token and Foundation
   - Disable end-of-line conversion for `src/tokens/**` in the root `.gitattributes`.
   - Assert the reviewed artifact hashes in the regression tests, so that any change to the generated output needs explicit approval.
   - Add a CI workflow that runs the freshness check and the tests. Not yet implemented.
+- Phase 2D.1 conventions, pending review ([Audit 013](audits/013-phase-2d1-independent-resolution.md)):
+  - Write the independent resolver in Python with only the standard library, sharing no code with the JavaScript compiler. It reuses only the Phase 2A provenance verifier.
+  - Recompute expectations on every run instead of tracking an expected-values file.
+  - For the serialization equivalence approved in Phase 1A, ignore only hex case, quote style and whitespace. Units and numbers must match exactly.
+  - Use the ADR-0006 state matrix with an added explicit `default` density (96 states), the ADR-0013 test widths and the ADR-0038 surface trees as the static contexts.
 
 ## Unresolved technical decisions
 

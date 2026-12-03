@@ -2,7 +2,7 @@
 
 **Last updated** December 3, 2026
 
-**Phase** 2 — Token and Foundations Infrastructure, approved by the Creative Director. Checkpoints 2A (repository structure and canonical token migration), 2B (compiler integration and input validation) and 2C (canonical generated artifacts) are complete. The Creative Director accepted 2B as an implementation checkpoint. Independent review of 2B and 2C is pending. Checkpoint 2D has not started. Phases 0C and 1B are closed.
+**Phase** 2 — Token and Foundations Infrastructure, approved by the Creative Director. Checkpoints 2A (repository structure and canonical token migration), 2B (compiler integration and input validation) and 2C (canonical generated artifacts) are complete. The Creative Director accepted 2B and 2C as implementation checkpoints. Independent review of 2B and 2C is pending. Checkpoint 2D is in progress: subtask 2D.1 (independent expected-value validation) is complete, and 2D.2 (browser regression validation) is pending. Phases 0C and 1B are closed.
 
 ## Objectives and completed work
 
@@ -118,6 +118,22 @@ The Creative Director authorized checkpoint 2C on December 3, 2026. Claude Code 
 - **Tests.** 57/57 in `npm test --prefix tooling/tokens`: the 43 existing tests, with the Phase 2B guard test updated, and 14 Phase 2C tests. The tests assert the reviewed artifact hashes.
 - **Unchanged.** The canonical inputs, Style Dictionary `5.8.0` and its lockfile, the experiments and audits 000 to 011. The npm findings, source gaps, proposed alias rules and deferred validation are carried forward.
 
+### Phase 2D.1 independent expected-value validation
+
+The Creative Director accepted 2C as an implementation checkpoint and authorized checkpoint 2D on December 3, 2026. Claude Code completed subtask 2D.1 at Beta base `8d5c6c2`. [Audit 013](audits/013-phase-2d1-independent-resolution.md) records it. Phase 2D is not complete.
+
+- **Resolver.** `tooling/tokens/independent/` holds a permanent resolver and verifier in Python with no dependencies. It derives names, owners and values from the 17 canonical inputs and from contracts restated from the pinned legacy ADRs (0006, 0009 to 0013, 0020, 0024, 0031, 0038, 0041). It shares no code with the compiler and never reads compiler output for expectations. Only the Phase 2A provenance check is reused. A strict CSS reader evaluates the tracked artifacts' cascade statically.
+- **Result.** `npm run verify --prefix tooling/tokens` passed 313,733/313,733 checks:
+  - all 205 names and owners: 97 colour, 65 base, 19 density, 3 viewport and 21 surface;
+  - complete values in the 96 ADR-0006 states at the 14 ADR-0013 widths and root sizes;
+  - exactly one colour, density and viewport rule in each context, with values unchanged when the rules are reversed;
+  - the five surface rules and 28 ADR-0038 surface trees, the PAGE `initial` exception, the units, alpha colours and two-layer shadows;
+  - no Primitive, Brand or Figma-only names;
+  - the five `@custom-media` definitions.
+- **Tests.** 94/94 in `npm test --prefix tooling/tokens`: the 57 earlier tests and 37 new ones. The 32 negative controls (27 artifact, 5 input) each fail in their named check group. The freshness check, provenance (20/20 offline, 22/22 with `--legacy`) and the artifact hashes are unchanged.
+- **Source gaps.** The four ADR-0031 Spinner paths are absent and are reported, not invented. `breakpoint.min` and `grid.offset` are absent from the inputs.
+- **Unchanged.** The compiler, the canonical inputs, the generated artifacts, Style Dictionary and its lockfile, the experiments and audits 000 to 012.
+
 ## Approved and pending decisions
 
 The Creative Director approved native CSS and CSS Custom Properties as the canonical foundation for a framework-independent core. Preserve the approved visual, token, component, and accessibility contracts, including the existing theme and surface concepts. React and TypeScript are reference implementation candidates. CSS Modules are optional. Base UI and React Aria remain behavior candidates. Phase 2 approves the token repository structure, tracked generated artifacts and `px` shadow geometry, and authorizes Style Dictionary `5.8.0` for the integration, pending independent review and final production adoption approval. Package boundaries, the wider migration sequence and the workflow for changing canonical inputs remain open. See the [beta architecture ADR](adr/ADR-0001-native-css-and-framework-independent-core.md) and [decision register](DECISIONS.md).
@@ -137,4 +153,4 @@ The workspace is connected to the private GitHub repository [nedyo/iodisui-beta]
 
 ## Next task
 
-Checkpoints 2B and 2C await independent review of [Audit 011](audits/011-phase-2b-compiler-integration.md) and [Audit 012](audits/012-phase-2c-generated-artifacts.md). Checkpoint 2D (independent resolution and browser validation) has not started and begins only on the Creative Director's go-ahead. Production readiness is not declared. See the [Phase 2 brief](tasks/004-phase-2-token-foundations.md#checkpoints). Terrazzo evaluation is deferred unless a concrete limitation warrants reconsideration. Production component work requires separate approval. The Audit 010 remaining validation, the npm findings and the deferred Phase 0C evidence remain open.
+**Pending: Phase 2D.2, browser regression validation.** It runs the exclusivity and reverse-order checks in Chromium, Firefox and WebKit against the same independent expectations, loads `tokens.css` in plain HTML and runs the ADR-0013 `@custom-media` development and production checks. It starts on the Creative Director's go-ahead. Phase 2D is not complete. Checkpoints 2B and 2C await independent review of [Audit 011](audits/011-phase-2b-compiler-integration.md) and [Audit 012](audits/012-phase-2c-generated-artifacts.md), and 2D.1 awaits review of [Audit 013](audits/013-phase-2d1-independent-resolution.md). Production readiness is not declared. See the [Phase 2 brief](tasks/004-phase-2-token-foundations.md#checkpoints). Terrazzo evaluation is deferred unless a concrete limitation warrants reconsideration. Production component work requires separate approval. The Audit 010 remaining validation, the npm findings and the deferred Phase 0C evidence remain open.
