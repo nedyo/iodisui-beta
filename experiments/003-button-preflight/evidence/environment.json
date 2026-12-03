@@ -1,0 +1,82 @@
+{
+  "task": "009B.1",
+  "node": "v24.13.0",
+  "platform": "win32 10.0.26200",
+  "playwright": {
+    "pinned": "1.65.1",
+    "locked": "1.65.1",
+    "lockedCore": "1.65.1",
+    "installed": "1.65.1",
+    "coreInstalled": "1.65.1"
+  },
+  "expectedBuilds": [
+    {
+      "name": "chromium",
+      "revision": "1255",
+      "browserVersion": "159.0.8154.6",
+      "present": false
+    },
+    {
+      "name": "chromium-headless-shell",
+      "revision": "1255",
+      "browserVersion": "159.0.8154.6",
+      "present": false
+    },
+    {
+      "name": "firefox",
+      "revision": "1572",
+      "browserVersion": "159.0",
+      "present": false
+    },
+    {
+      "name": "webkit",
+      "revision": "2388",
+      "browserVersion": "27.2",
+      "present": true
+    }
+  ],
+  "routes": [
+    {
+      "engine": "chromium",
+      "route": "playwright-build",
+      "ready": false,
+      "error": "browserType.launch: Executable doesn't exist at <path>"
+    },
+    {
+      "engine": "chromium",
+      "route": "system-chrome (channel chrome, CDP)",
+      "version": "158.0.8127.36",
+      "harness": true,
+      "buttons": 5,
+      "tokensLoaded": true,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "ready": true
+    },
+    {
+      "engine": "firefox",
+      "route": "playwright-build",
+      "ready": false,
+      "error": "browserType.launch: Executable doesn't exist at <path>"
+    },
+    {
+      "engine": "firefox",
+      "route": "system-firefox (channel moz-firefox, WebDriver BiDi)",
+      "version": "161.0",
+      "harness": true,
+      "buttons": 5,
+      "tokensLoaded": true,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:161.0) Gecko/20100101 Firefox/161.0",
+      "ready": true
+    },
+    {
+      "engine": "webkit",
+      "route": "playwright-build",
+      "version": "27.2",
+      "harness": true,
+      "buttons": 5,
+      "tokensLoaded": true,
+      "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15",
+      "ready": true
+    }
+  ]
+}

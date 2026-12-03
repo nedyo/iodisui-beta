@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- Task 009B.1 preflight fixture: native controls and native reference only. No engine, no React, no component CSS. -->
+<html lang="en" data-mode="light" data-density="default">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>009B preflight: native Button controls</title>
+  <link rel="stylesheet" href="../../../src/tokens/tokens.css">
+  <link rel="stylesheet" href="preflight.css">
+</head>
+<body>
+  <main>
+    <!-- SP1 shape (Audit 024 §4.2), row C0: the form's default button, explicit submitter. -->
+    <form id="F" data-probe="submit">
+      <input id="field" type="text" name="note" value="x">
+      <button id="sp1" type="submit" name="intent" value="save">Save changes</button>
+      <!-- SP2 shape, placement "form": type omitted. -->
+      <button id="sp2" name="plain" value="cancel">Cancel</button>
+    </form>
+
+    <!-- Unavailable native controls for coordinate input. Separate form, so F's default button is unchanged. -->
+    <form id="G" data-probe="submit">
+      <input id="field-g" type="text" name="note" value="y">
+      <!-- C3 shape: native disabled, removed from the tab order. -->
+      <button id="c3" type="submit" name="intent" value="save" disabled>Disabled</button>
+      <!-- C5 shape: aria-disabled, stays focusable. No canceller: delivery is observed, not blocked. -->
+      <button id="c5" type="submit" name="intent" value="save" aria-disabled="true">Focusable disabled</button>
+    </form>
+
+    <!-- Native reference (§4.5): plain button, no handlers, used as the focus and pseudo-class oracle. -->
+    <button id="ref" type="button">Reference</button>
+
+    <!-- Probe element whose custom properties expose the media conditions seen by CSS. -->
+    <div id="media-probe" aria-hidden="true"></div>
+  </main>
+  <script src="harness.js"></script>
+</body>
+</html>

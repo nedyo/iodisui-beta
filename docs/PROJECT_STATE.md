@@ -18,13 +18,13 @@ Operational checkpoint for agents. The full narrative of Phases 0A to 2 is in th
 
 | Field | Value |
 |---|---|
-| Task | None. Task 009A is closed |
-| Owner | — |
-| Status | No active task. Task 009B — Technical Preflight is [proposed](DECISIONS.md#proposed-task-009b-technical-preflight), pending separate Creative Director authorization |
-| Base commit | `f370111ee40e76f1a5f3b36a27d1b38c6195853d` (Task 009A accepted) |
-| Done | Task 009A accepted and recorded |
-| Next step | Creative Director decision on authorizing Task 009B. Do not start it before authorization and a brief |
-| Blockers | None. No implementation, dependency installation, runtime experiment or engine selection is authorized |
+| Task | Task 009B.1 — Browser and tooling preflight. [Brief](tasks/009b-technical-preflight.md) · [Experiment](../experiments/003-button-preflight/README.md) |
+| Owner | Claude Code |
+| Status | Completed, awaiting Creative Director acceptance. Checkpoints 009B.2–009B.4 are proposed, not authorized |
+| Base commit | `c2a8b5abb055277be354e02b6079a3f24beda8ca` (Task 009A acceptance recorded) |
+| Done | Brief recorded. Playwright pinned, locked and installed `1.65.1`. Ready routes: WebKit 27.2 (Playwright build), system Chrome 158.0.8127.36 (`channel: "chrome"`), system Firefox 161.0 (`moz-firefox`, BiDi); each loads the fixture. Fixtures and readiness evidence in `experiments/003-button-preflight/` |
+| Next step | Creative Director decision on the engine route, then on authorizing 009B.2. No §9 experiment runs before that |
+| Blockers | Playwright's own `chromium-1255` and `firefox-1572` builds are absent; downloading them is an installation, not authorized. System-browser routes drift with browser updates. React and the candidate engines need dependency authorization. [Brief](tasks/009b-technical-preflight.md#blockers-and-decisions-for-the-creative-director) |
 
 - **Unresolved design-review question.** The opaque inner focus band on coloured surfaces ([decision register](DECISIONS.md#unresolved-design-review-questions)). The approved focus recipe is unchanged.
 - **Advisory workstream: Figma Library Architecture.** Advisory only. Figma writes, Figma-to-code mapping and any implementation need a separate authorized task with its own brief.
@@ -76,7 +76,7 @@ Approved: native CSS and CSS Custom Properties as the framework-independent core
 
 ## Pending work needing authorization
 
-Task 009B — Technical Preflight, proposed: the [Audit 024 §9](audits/024-task-009a-button-behavior-pilot-contract.md#9-blockers-missing-inputs-and-open-questions) preflight prerequisites ([proposal](DECISIONS.md#proposed-task-009b-technical-preflight)). CI provisioning for the browser and custom-media suites and branch protection, the workflow for changing canonical inputs, Figma integration (including any implementation arising from the Figma Library Architecture advisory workstream), and application and component readiness.
+Task 009B — Technical Preflight checkpoints 009B.2–009B.4, proposed ([brief](tasks/009b-technical-preflight.md#later-checkpoints-proposed-not-authorized)): the rest of the [Audit 024 §9](audits/024-task-009a-button-behavior-pilot-contract.md#9-blockers-missing-inputs-and-open-questions) preflight prerequisites ([proposal](DECISIONS.md#proposed-task-009b-technical-preflight)). CI provisioning for the browser and custom-media suites and branch protection, the workflow for changing canonical inputs, Figma integration (including any implementation arising from the Figma Library Architecture advisory workstream), and application and component readiness.
 
 ## Environment and references
 

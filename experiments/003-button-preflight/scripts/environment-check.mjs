@@ -1,0 +1,80 @@
+// Task 009B.1 environment readiness check. Installs nothing and runs none of the Audit 024 §9 experiments.
+// It loads the existing locked Playwright 1.65.1 from tooling/tokens/browser, launches each available engine route,
+// opens the fixture, and confirms that the harness and the canonical tokens load. Writes evidence/environment.json
+// (no local paths). Usage, from the workspace root:
+//   node experiments/003-button-preflight/scripts/environment-check.mjs
+import { createRequire } from "node:module";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
+import os from "node:os";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const experiment = resolve(here, "..");
+const workspace = resolve(experiment, "../..");
+const packageDir = join(workspace, "tooling/tokens/browser");
+const req = createRequire(join(packageDir, "package.json"));
+const { chromium, firefox, webkit } = req("playwright");
+
+const pinned = JSON.parse(readFileSync(join(packageDir, "package.json"), "utf8")).devDependencies.playwright;
+const lock = JSON.parse(readFileSync(join(packageDir, "package-lock.json"), "utf8"));
+const installed = JSON.parse(readFileSync(req.resolve("playwright/package.json"), "utf8")).version;
+const coreInstalled = JSON.parse(readFileSync(req.resolve("playwright-core/package.json"), "utf8")).version;
+const expectedBuilds = JSON.parse(readFileSync(join(dirname(req.resolve("playwright-core/package.json")), "browsers.json"), "utf8"))
+  .browsers.filter((b) => ["chromium", "chromium-headless-shell", "firefox", "webkit"].includes(b.name));
+
+// Playwright's browser cache: PLAYWRIGHT_BROWSERS_PATH or the Windows default. Only presence is recorded.
+const cache = process.env.PLAYWRIGHT_BROWSERS_PATH || join(os.homedir(), "AppData/Local/ms-playwright");
+const cacheDir = (b) => `${b.name.replace(/-/g, "_")}-${b.revision}`;
+
+const routes = [
+  { engine: "chromium", route: "playwright-build", type: chromium, opts: {} },
+  { engine: "chromium", route: "system-chrome (channel chrome, CDP)", type: chromium, opts: { channel: "chrome" } },
+  { engine: "firefox", route: "playwright-build", type: firefox, opts: {} },
+  { engine: "firefox", route: "system-firefox (channel moz-firefox, WebDriver BiDi)", type: firefox, opts: { channel: "moz-firefox" } },
+  { engine: "webkit", route: "playwright-build", type: webkit, opts: {} },
+];
+
+const fixtureUrl = pathToFileURL(join(experiment, "fixture/index.html")).href;
+const results = [];
+for (const r of routes) {
+  const row = { engine: r.engine, route: r.route };
+  let browser;
+  try {
+    browser = await r.type.launch({ headless: true, timeout: 30000, ...r.opts });
+    row.version = browser.version();
+    const page = await browser.newPage();
+    await page.goto(fixtureUrl);
+    Object.assign(row, await page.evaluate(() => ({
+      harness: typeof window.__preflight === "object",
+      buttons: window.__preflight?.buttons.filter((id) => document.getElementById(id)).length ?? 0,
+      tokensLoaded: getComputedStyle(document.documentElement).getPropertyValue("--io-stroke-focus-outer").trim() === "2px",
+      userAgent: navigator.userAgent,
+    })));
+    row.ready = row.harness && row.buttons === 5 && row.tokensLoaded;
+  } catch (e) {
+    row.ready = false;
+    row.error = String(e.message).split("\n")[0].replace(/[A-Z]:\\[^ ]*/g, "<path>");
+  } finally {
+    await browser?.close().catch(() => {});
+  }
+  results.push(row);
+  console.log(`${row.ready ? "READY " : "ABSENT"} ${row.engine.padEnd(8)} ${row.route}${row.version ? `  ${row.version}` : ""}${row.error ? `  (${row.error})` : ""}`);
+}
+
+const evidence = {
+  task: "009B.1",
+  node: process.version,
+  platform: `${os.platform()} ${os.release()}`,
+  playwright: {
+    pinned, locked: lock.packages["node_modules/playwright"].version,
+    lockedCore: lock.packages["node_modules/playwright-core"].version, installed, coreInstalled,
+  },
+  expectedBuilds: expectedBuilds.map((b) => ({ name: b.name, revision: b.revision, browserVersion: b.browserVersion, present: existsSync(join(cache, cacheDir(b))) })),
+  routes: results,
+};
+mkdirSync(join(experiment, "evidence"), { recursive: true });
+writeFileSync(join(experiment, "evidence/environment.json"), JSON.stringify(evidence, null, 2) + "\n");
+const ready = new Set(results.filter((r) => r.ready).map((r) => r.engine));
+console.log(`engines with a ready route: ${[...ready].join(", ") || "none"} (of chromium, firefox, webkit)`);
+process.exitCode = ready.size === 3 ? 0 : 1;

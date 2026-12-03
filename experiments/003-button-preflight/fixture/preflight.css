@@ -1,0 +1,51 @@
+/* Task 009B.1 preflight stylesheet. Fixture page only: not Button component CSS.
+   Consumes the canonical --io-* properties read-only; defines no token values. */
+
+body {
+  margin: 0;
+  background: var(--io-color-bg-default);
+}
+
+main {
+  display: grid;
+  gap: 24px; /* fixture spacing only */
+  padding: 24px;
+  justify-items: start;
+}
+
+form {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+/* Focus ring as recorded in R2 (ADR-0010), on the native element. Present exactly when :focus-visible matches. */
+button:focus-visible {
+  outline: var(--io-stroke-focus-outer) solid var(--io-context-focus-outer);
+  outline-offset: var(--io-stroke-focus-inner);
+  box-shadow: 0 0 0 var(--io-stroke-focus-inner) var(--io-color-focus-inner);
+}
+
+/* Media conditions as CSS sees them; the harness reads these and compares with matchMedia. */
+#media-probe {
+  --probe-hover-none: 0;
+  --probe-pointer-coarse: 0;
+  --probe-forced-colors: 0;
+  --probe-reduced-motion: 0;
+}
+
+@media (hover: none) {
+  #media-probe { --probe-hover-none: 1; }
+}
+
+@media (pointer: coarse) {
+  #media-probe { --probe-pointer-coarse: 1; }
+}
+
+@media (forced-colors: active) {
+  #media-probe { --probe-forced-colors: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #media-probe { --probe-reduced-motion: 1; }
+}

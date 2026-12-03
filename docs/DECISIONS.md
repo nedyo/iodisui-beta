@@ -152,6 +152,8 @@ Behavior engine selection and integration boundaries remain [unresolved](#unreso
 
 **Proposed, pending separate Creative Director authorization.** Recorded at Task 009A acceptance on December 3, 2026. Not started and not authorized. Its intended content is the preflight prerequisites in [Audit 024 §9](audits/024-task-009a-button-behavior-pilot-contract.md#9-blockers-missing-inputs-and-open-questions): exact candidate versions of React, React Aria Components and Base UI; a native-control and native-reference preflight on the pinned Playwright `1.65.1` build in Chromium, Firefox and WebKit; React commit and mutation logging under the emulated clock; a real render clock for T4; and N1's accessible-name and accessibility evidence per engine. Its scope, any dependency installation or pin, and its brief need that authorization. It would not select a behavior engine.
 
+**Checkpoint 009B.1 — Browser and tooling preflight: approved** by the Creative Director on December 3, 2026: brief, tooling and browser availability check, and isolated fixtures, with no new dependency, installation or pin change. Later checkpoints remain proposed. [Brief](tasks/009b-technical-preflight.md)
+
 ### Other proposed directions
 
 - Evaluate React Aria and Base UI as headless behavior candidates against iodisUI interaction and accessibility requirements.
