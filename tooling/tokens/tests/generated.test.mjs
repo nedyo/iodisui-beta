@@ -3,10 +3,10 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, unlinkSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, rmdirSync, statSync, symlinkSync, unlinkSync, writeFileSync } from "node:fs";
+import { basename, dirname, join } from "node:path";
 import { after, before, test } from "node:test";
-import { CompileError, GENERATED, OUTPUTS, build, check, compile, differences, publish } from "../compile.mjs";
+import { CANONICAL, CompileError, GENERATED, OUTPUTS, build, check, compile, differences, publish } from "../compile.mjs";
 import { get, mutatedInputs, scratch } from "./helpers.mjs";
 
 // The reviewed Phase 2B output (Audit 011). A change here needs explicit justification and approval.
@@ -17,9 +17,10 @@ const AUDIT_011 = {
 };
 const COMPILE = join(import.meta.dirname, "..", "compile.mjs");
 const sha = (b) => createHash("sha256").update(b).digest("hex");
-const snapshot = (d) => Object.fromEntries(readdirSync(d).sort().map((f) => [f, { sha: sha(readFileSync(join(d, f))), mtime: statSync(join(d, f)).mtimeMs }]));
-const dirs = [];
-after(() => dirs.forEach((d) => rmSync(d, { recursive: true, force: true })));
+const snapshot = (d) => Object.fromEntries(readdirSync(d).sort().map((f) => [f, statSync(join(d, f)).isDirectory() ? "directory" : { sha: sha(readFileSync(join(d, f))), mtime: statSync(join(d, f)).mtimeMs }]));
+const dirs = [], links = [];
+// Links are removed first, on their own, so that clean-up never depends on how recursive removal treats them.
+after(() => { links.forEach((l) => { try { unlinkSync(l); } catch {} }); dirs.forEach((d) => rmSync(d, { recursive: true, force: true })); });
 const tmp = (tag) => { const d = scratch(tag); dirs.push(d); return d; };
 // A previous valid output in a scratch directory: a copy of the tracked artifacts.
 const previousOutput = (tag) => { const out = join(tmp(tag), "out"); cpSync(GENERATED, out, { recursive: true }); return out; };
@@ -104,12 +105,15 @@ test("a failed compilation preserves the previous output", async () => {
 // publish(): inject a fault into one file-system step and check what is left.
 const faulty = (fails) => {
   const wrap = (op, fn) => (...a) => { if (fails(op, ...a)) throw new Error(`injected ${op} fault`); return fn(...a); };
-  return { mkdirSync: wrap("mkdir", mkdirSync), renameSync: wrap("rename", renameSync), rmSync: wrap("rm", rmSync), writeFileSync: wrap("write", writeFileSync) };
+  return { mkdirSync: wrap("mkdir", mkdirSync), mkdtempSync: wrap("mkdtemp", mkdtempSync), renameSync: wrap("rename", renameSync),
+    rmSync: wrap("rm", rmSync), rmdirSync: wrap("rmdir", rmdirSync), writeFileSync: wrap("write", writeFileSync) };
 };
 const next = () => ({ ...fresh, "tokens.css": fresh["tokens.css"] + "/* next */\n" });
 const PUBLICATION_FAULTS = [
+  ["creating the parent directory", (op) => op === "mkdir"],
+  ["allocating the staging directory", (op, prefix) => op === "mkdtemp" && prefix.includes(".partial-")],
   ["writing a staged file", (op, p) => op === "write" && p.endsWith("media.css")],
-  ["creating the staging directory", (op) => op === "mkdir"],
+  ["allocating the backup directory", (op, prefix) => op === "mkdtemp" && prefix.includes(".previous-")],
   ["moving the previous output aside", (op, from) => op === "rename" && !from.includes(".partial-")],
   ["moving the new output into place", (op, from) => op === "rename" && from.includes(".partial-")],
 ];
@@ -123,14 +127,25 @@ for (const [name, fails] of PUBLICATION_FAULTS) {
   });
 }
 
-test("a failed restore is reported with the location of the previous output", () => {
+test("a failed restore keeps the previous output in a backup that later publications never touch", () => {
   const out = previousOutput("restore"), before = snapshot(out);
   let renames = 0;
-  assert.throws(() => publish(out, next(), faulty((op) => op === "rename" && ++renames >= 2)),
-    (e) => e.stage === "publication" && /could not restore the previous output, kept in .*out\.previous-\d+/.test(e.message));
-  const kept = join(dirname(out), leftovers(out).find((f) => f.startsWith("out.previous-")));
+  const e = (() => { try { publish(out, next(), faulty((op) => op === "rename" && ++renames >= 2)); } catch (x) { return x; } })();
+  assert.ok(e?.stage === "publication" && /could not restore the previous output, kept in .*out\.previous-[^\\/]+[\\/]out/.test(e.message), String(e));
+  assert.deepEqual(leftovers(out).length, 1);
+  const holder = join(dirname(out), leftovers(out)[0]), kept = join(holder, "out");
   assert.deepEqual(snapshot(kept), before);
   assert.ok(!existsSync(out));
+  // The next publication allocates its own paths, reports the retained backup and leaves it byte for byte.
+  assert.match(publish(out, fresh), new RegExp(`left untouched: ${leftovers(out)[0].replaceAll(".", "\\.")}`));
+  assert.deepEqual(differences(out, fresh), []);
+  assert.deepEqual(snapshot(kept), before);
+  // Documented recovery: put the retained directory back in place of the output.
+  rmSync(out, { recursive: true });
+  renameSync(kept, out);
+  rmdirSync(holder);
+  assert.deepEqual(snapshot(out), before);
+  assert.deepEqual(leftovers(out), []);
 });
 
 test("publication replaces the previous output, or creates it, with no leftovers", () => {
@@ -139,14 +154,103 @@ test("publication replaces the previous output, or creates it, with no leftovers
   assert.equal(readFileSync(join(out, "tokens.css"), "utf8"), next()["tokens.css"]);
   assert.deepEqual(leftovers(out), []);
   const created = join(tmp("create"), "a", "out");
-  publish(created, fresh);
+  assert.equal(publish(created, fresh), undefined);
   assert.deepEqual(differences(created, fresh), []);
   assert.deepEqual(leftovers(created), []);
 });
 
+test("a failed publication removes only the directories it created", () => {
+  const root = tmp("parents"), out = join(root, "a", "b", "out");
+  assert.throws(() => publish(out, fresh, faulty((op, p) => op === "write" && p.endsWith("media.css"))), (e) => e.stage === "publication" && /nothing was written/.test(e.message));
+  assert.deepEqual(readdirSync(root), []);
+  // An existing parent with other content stays.
+  mkdirSync(join(root, "a"));
+  writeFileSync(join(root, "a", "keep.txt"), "keep");
+  assert.throws(() => publish(out, fresh, faulty((op, from) => op === "rename" && from.includes(".partial-"))), (e) => e.stage === "publication");
+  assert.deepEqual(readdirSync(root), ["a"]);
+  assert.deepEqual(readdirSync(join(root, "a")), ["keep.txt"]);
+});
+
 test("a failed clean-up after a successful swap is a warning, and the new output is in place", () => {
   const out = previousOutput("cleanup");
-  const warning = publish(out, next(), faulty((op, p) => op === "rm" && p.includes(".previous-") && existsSync(p)));
-  assert.match(warning, /published, but could not remove .*out\.previous-\d+/);
+  const warning = publish(out, next(), faulty((op, p) => op === "rmdir" && p.includes(".previous-")));
+  assert.match(warning, /published, but could not remove .*out\.previous-[^\\/]+/);
   assert.deepEqual(differences(out, next()), []);
+});
+
+// Audit 016, blocking reproduction 1: a pre-existing sibling with a backup or staging name was deleted by publication.
+// The exact PID-based names used before the correction, a retained backup and an unrelated sibling must all survive
+// publication that creates, replaces and fails, byte for byte.
+const SIBLINGS = (out) => [`${out}.previous-${process.pid}`, `${out}.partial-${process.pid}`, `${out}.previous-retained`, `${out}.notes`];
+const plantSiblings = (out) => {
+  for (const d of SIBLINGS(out)) { mkdirSync(join(d, "out"), { recursive: true }); writeFileSync(join(d, "marker.txt"), d); writeFileSync(join(d, "out", "tokens.css"), "/* retained */\n"); }
+  return Object.fromEntries(SIBLINGS(out).map((d) => [d, { top: snapshot(d), inner: snapshot(join(d, "out")) }]));
+};
+const siblingsIntact = (out, before) => { for (const d of SIBLINGS(out)) assert.deepEqual({ top: snapshot(d), inner: snapshot(join(d, "out")) }, before[d], d); };
+
+test("Audit 016 reproduction 1: publication never deletes a pre-existing backup- or staging-named sibling", () => {
+  // No previous output, as in the audit reproduction.
+  const out = join(tmp("siblings-new"), "out"), planted = plantSiblings(out);
+  const warning = publish(out, fresh);
+  assert.deepEqual(differences(out, fresh), []);
+  siblingsIntact(out, planted);
+  for (const d of SIBLINGS(out).slice(0, 3)) assert.ok(warning.includes(basename(d)), `${d} not reported: ${warning}`);
+  // Replacing a previous output.
+  publish(out, next());
+  assert.deepEqual(differences(out, next()), []);
+  siblingsIntact(out, planted);
+  // A failure at every fault point.
+  for (const [name, fails] of PUBLICATION_FAULTS) {
+    const before = snapshot(out);
+    assert.throws(() => publish(out, fresh, faulty(fails)), (e) => e.stage === "publication", name);
+    assert.deepEqual(snapshot(out), before, name);
+    siblingsIntact(out, planted);
+  }
+  assert.deepEqual(leftovers(out).sort(), SIBLINGS(out).map((d) => basename(d)).sort());
+});
+
+// Audit 016, blocking reproduction 2: a Windows junction (a directory symbolic link elsewhere) let the CLI publish into a
+// fresh subdirectory of tooling/tokens/. Every protected tree must be refused through an alias, before any build.
+const link = (target, tag) => { const p = join(tmp(tag), "alias"); symlinkSync(target, p, "junction"); links.push(p); return p; };
+const TOOLING = join(import.meta.dirname, "..");
+
+test("Audit 016 reproduction 2: the CLI refuses to publish into tooling/tokens/ through a junction", () => {
+  const alias = link(TOOLING, "alias-cli"), before = readdirSync(TOOLING).sort();
+  const r = spawnSync(process.execPath, [COMPILE, "--out", join(alias, "fresh")], { encoding: "utf8", timeout: 120000 });
+  assert.equal(r.status, 1, r.stdout);
+  assert.match(r.stderr, /FAIL output failed:\n  - refusing to write into tooling[\\/]tokens/);
+  assert.deepEqual(readdirSync(TOOLING).sort(), before);
+  assert.ok(!existsSync(join(TOOLING, "fresh")));
+});
+
+test("protected trees are refused through symbolic links and junctions", async () => {
+  const tokens = mutatedInputs(tmp("alias-inputs"), () => {});
+  const cases = [
+    ["tooling/tokens/ itself, through an aliased parent", () => join(link(dirname(TOOLING), "a1"), "tokens"), /refusing to write into tooling[\\/]tokens/],
+    ["below tooling/tokens/", () => join(link(TOOLING, "a2"), "tests", "out"), /refusing to write into tooling[\\/]tokens/],
+    ["tokens/ itself, through an aliased parent", () => join(link(dirname(CANONICAL), "a3"), "tokens"), /refusing to write into tokens/],
+    ["below tokens/", () => join(link(CANONICAL, "a4"), "out"), /refusing to write into tokens/],
+    ["below src/tokens/", () => join(link(GENERATED, "a5"), "out"), /refusing to write below src\/tokens\//],
+    ["src/tokens/ from other inputs, through an aliased parent", () => join(link(dirname(GENERATED), "a6"), "tokens"), /src\/tokens\/ is written only from the provenance-verified canonical inputs/],
+    ["an output that is itself a link", () => link(tmp("a7-target"), "a7"), /is a symbolic link or junction/],
+    ["a dangling link on the way", () => { const t = tmp("a8-target"), p = link(t, "a8"); rmSync(t, { recursive: true }); return join(p, "out"); }, /link that cannot be resolved/],
+  ];
+  const protectedBefore = [TOOLING, CANONICAL, GENERATED].map((d) => readdirSync(d).sort());
+  for (const [name, path, pattern] of cases) {
+    const e = await rejects(compile({ out: path(), tokens, provenance: false }), "output");
+    assert.match(e.message, pattern, name);
+  }
+  assert.deepEqual([TOOLING, CANONICAL, GENERATED].map((d) => readdirSync(d).sort()), protectedBefore);
+});
+
+test("an aliased parent of an ordinary scratch output is allowed, and identical builds are not rewritten", async () => {
+  const out = join(link(tmp("ok-target"), "ok"), "out");
+  const first = await compile({ out, provenance: false });
+  assert.ok(!first.unchanged);
+  assert.deepEqual(differences(out, fresh), []);
+  const before = snapshot(out);
+  const second = await compile({ out, provenance: false });
+  assert.equal(second.unchanged, true);
+  assert.deepEqual(snapshot(out), before);
+  assert.deepEqual(leftovers(out), []);
 });

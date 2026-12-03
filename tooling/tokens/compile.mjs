@@ -5,7 +5,8 @@
 //   3. Style Dictionary 5.8.0 runs: brand x mode x density, six viewport ranges, five surfaces, strict warnings;
 //   4. iodisUI checks on the resolved tokens: owners, names, surface targets;
 //   5. all three files formatted in memory, then published together (publish()). Nothing is written on any failure,
-//      and the previous output is kept until the new one is in place.
+//      and the previous output is kept until the new one is in place. Publication assumes a single writer per output
+//      directory; see publish() for the paths it allocates and for recovery after an interruption.
 // $description is not emitted (no CSS comments), as in the accepted pilot output.
 // Never reads the legacy repository, Figma or a network resource.
 //
@@ -13,11 +14,12 @@
 //        node tooling/tokens/compile.mjs --check [--out <dir>]        compare <dir> (default src/tokens/) with a fresh
 //                                                                     build in memory; writes nothing
 //        node tooling/tokens/compile.mjs --out <dir> [--tokens <dir>] build elsewhere, e.g. a temporary directory
-// Exit 0 on success, 1 on any failure. An output directory must not exist, or hold only a previous build's three files.
+// Exit 0 on success, 1 on any failure. An output directory must not exist, or hold only a previous build's three files;
+// it must not be a symbolic link or junction, and must not resolve into tokens/, tooling/tokens/ or below src/tokens/.
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
+import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, renameSync, rmSync, rmdirSync, writeFileSync } from "node:fs";
+import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import StyleDictionary from "style-dictionary";
 import { formattedVariables } from "style-dictionary/utils";
@@ -139,42 +141,91 @@ const deepMerge = (a, b) => {
 
 // ---- output safeguards ----
 // src/tokens/ is written only from the verified canonical inputs; tokens/ and tooling/tokens/ are never written; any
-// other directory must not exist or hold only a previous build's three files. Paths compare case-insensitively where
-// the file system usually is.
+// other directory must not exist or hold only a previous build's three files. Paths are compared by their resolved
+// location, with every symbolic link and junction followed (Audit 016), and case-insensitively where the file system
+// usually is. The output itself must not be a link: publication renames the directory entry, not its target.
 const fold = (p) => (["win32", "darwin"].includes(process.platform) ? p.toLowerCase() : p);
+const missing = (e) => e.code === "ENOENT" || e.code === "ENOTDIR";
+// The resolved location of a path that may not exist yet: the deepest existing ancestor with every link resolved,
+// followed by the components still to be created. A link whose target cannot be resolved is refused.
+function located(p) {
+  const rest = [];
+  for (let at = resolve(p); ;) {
+    try { return join(realpathSync.native(at), ...rest.reverse()); } catch (e) { if (!missing(e)) throw e; }
+    let entry;
+    try { entry = lstatSync(at, { throwIfNoEntry: false }); } catch (e) { if (!missing(e)) throw e; }
+    if (entry) stop("output", [`${p} passes through a link that cannot be resolved: ${at}`]);
+    const up = dirname(at);
+    if (up === at) return resolve(p);
+    rest.push(basename(at));
+    at = up;
+  }
+}
 function guardOutput(out, tokens, provenance) {
-  const inside = (d) => fold(out) === fold(d) || fold(out).startsWith(fold(d) + sep);
-  if (inside(GENERATED) && fold(out) !== fold(GENERATED)) stop("output", [`refusing to write below src/tokens/: the canonical destination is src/tokens/ itself`]);
+  const entry = lstatSync(out, { throwIfNoEntry: false });
+  if (entry?.isSymbolicLink()) stop("output", [`${out} is a symbolic link or junction: name the directory it points to`]);
+  if (entry && !entry.isDirectory()) stop("output", [`${out} is not a directory`]);
+  const real = fold(located(out));
+  const inside = (d) => { const r = fold(located(d)); return real === r || real.startsWith(r + sep); };
+  if (inside(GENERATED) && real !== fold(located(GENERATED))) stop("output", [`refusing to write below src/tokens/: the canonical destination is src/tokens/ itself`]);
   if (inside(GENERATED) && (fold(resolve(tokens)) !== fold(CANONICAL) || !provenance))
     stop("output", ["src/tokens/ is written only from the provenance-verified canonical inputs in tokens/"]);
   const guard = [CANONICAL, HERE].find(inside);
   if (guard) stop("output", [`refusing to write into ${relative(ROOT, guard)}: inputs and tooling are never output locations`]);
-  if (existsSync(out) && readdirSync(out).some((f) => !OUTPUTS.includes(f))) stop("output", [`${out} holds files other than a previous build's outputs`]);
+  if (entry && readdirSync(out).some((f) => !OUTPUTS.includes(f))) stop("output", [`${out} holds files other than a previous build's outputs`]);
 }
 
 // ---- publication ----
-// The previous output is never removed before the new one is in place. All three files are written to a sibling
-// staging directory; the previous directory is renamed aside, the staging directory is renamed into its place, and only
-// then is the previous directory removed. A failure before the swap leaves the previous output untouched; a failure
-// during the swap renames the previous directory back. Returns a warning if only the final clean-up failed.
-// `fs` exists so that tests can inject faults.
-export function publish(out, files, fs = { mkdirSync, renameSync, rmSync, writeFileSync }) {
-  const stage = `${out}.partial-${process.pid}`, previous = `${out}.previous-${process.pid}`, had = existsSync(out);
-  let moved = false;
+// The previous output is never removed before the new one is in place, and publication removes only what it created.
+//   1. Missing parent directories are created; each is recorded.
+//   2. A staging directory <out>.partial-XXXXXX is allocated exclusively next to <out> (mkdtemp never reuses an existing
+//      name) and the three files are created in it, each exclusively.
+//   3. If <out> exists, a backup directory <out>.previous-XXXXXX is allocated the same way and <out> is renamed into
+//      it as <out>.previous-XXXXXX/<name>; then the staging directory is renamed to <out>.
+//   4. The backup is removed file by file (only the three output names) and directory by directory, never recursively.
+// On failure before the swap the previous output was never touched; a failure during the swap renames it back. Then
+// the staging and backup directories this call allocated, and the parents it created, are removed if empty of
+// anything but its own files. Any other directory, including staging or backup directories of an earlier run, is never
+// removed or written; a successful publication reports them in its warning.
+// Single writer: nothing locks <out>; one process at a time publishes a given output directory (CI or one developer).
+// Interruption (process killed, power loss): <out> holds either the previous or the new output, except between the
+// two renames of step 3, when <out> is absent and the previous output is intact in <out>.previous-XXXXXX/<name>.
+// Recovery: rename that directory back to <out> (or rebuild), then remove the leftover directories by hand once their
+// contents are no longer needed. A failed restore is reported with the same location.
+// Returns a warning if only the final clean-up failed or earlier leftovers were found. `fs` lets tests inject faults.
+export function publish(out, files, fs = { mkdirSync, mkdtempSync, renameSync, rmSync, rmdirSync, writeFileSync }) {
+  out = resolve(out);
+  const parent = dirname(out), name = basename(out), had = existsSync(out);
+  const parents = [], ours = new Set(); // parents created by this call (innermost first); scratch directories allocated
+  let stage, backup, moved = false;
+  // Remove a directory this call created: only the named files, then the directory itself, which must then be empty.
+  const discard = (dir, names = []) => { for (const f of names) fs.rmSync(join(dir, f), { force: true }); fs.rmdirSync(dir); };
   try {
-    for (const d of [stage, previous]) fs.rmSync(d, { recursive: true, force: true });
-    fs.mkdirSync(stage, { recursive: true });
-    for (const f of OUTPUTS) fs.writeFileSync(join(stage, f), files[f]);
-    if (had) { fs.renameSync(out, previous); moved = true; }
+    for (let d = parent; !existsSync(d) && dirname(d) !== d; d = dirname(d)) parents.push(d); // stops at the first that exists
+    fs.mkdirSync(parent, { recursive: true });
+    stage = fs.mkdtempSync(join(parent, `${name}.partial-`));
+    ours.add(basename(stage));
+    for (const f of OUTPUTS) fs.writeFileSync(join(stage, f), files[f], { flag: "wx" });
+    if (had) {
+      backup = fs.mkdtempSync(join(parent, `${name}.previous-`));
+      ours.add(basename(backup));
+      fs.renameSync(out, join(backup, name));
+      moved = true;
+    }
     fs.renameSync(stage, out);
   } catch (e) {
     const problems = [e.message];
-    if (moved) try { fs.renameSync(previous, out); } catch (r) { problems.push(`could not restore the previous output, kept in ${previous}: ${r.message}`); }
-    try { fs.rmSync(stage, { recursive: true, force: true }); } catch (r) { problems.push(`could not remove ${stage}: ${r.message}`); }
+    if (moved) try { fs.renameSync(join(backup, name), out); moved = false; } catch (r) { problems.push(`could not restore the previous output, kept in ${join(backup, name)}: ${r.message}`); }
+    const cleanup = [...(stage ? [[stage, OUTPUTS]] : []), ...(backup && !moved ? [[backup]] : []), ...(had ? [] : parents.map((d) => [d]))];
+    for (const [dir, names] of cleanup) try { discard(dir, names); } catch (r) { problems.push(`could not remove ${dir}, left in place: ${r.message}`); }
     if (problems.length === 1) problems.push(had ? "the previous output is unchanged" : "nothing was written");
     stop("publication", problems);
   }
-  if (moved) try { fs.rmSync(previous, { recursive: true, force: true }); } catch (e) { return `published, but could not remove ${previous}: ${e.message}`; }
+  const warnings = [];
+  if (moved) try { discard(join(backup, name), OUTPUTS); discard(backup); } catch (e) { warnings.push(`published, but could not remove ${backup}: ${e.message}`); }
+  const earlier = readdirSync(parent).filter((f) => !ours.has(f) && (f.startsWith(`${name}.partial-`) || f.startsWith(`${name}.previous-`)));
+  if (earlier.length) warnings.push(`left untouched: ${earlier.sort().join(", ")} in ${parent} (earlier staging or backup directories; see publish() in compile.mjs for recovery)`);
+  return warnings.length ? warnings.join("; ") : undefined;
 }
 
 // Byte comparison of a directory with a build in memory: missing, differing and unexpected files.
@@ -192,6 +243,7 @@ export async function compile({ out, tokens = CANONICAL, provenance = true }) {
   guardOutput(out, tokens, provenance);
   const r = await build({ tokens, provenance });
   if (existsSync(out) && !differences(out, r.files).length) return { ...r, out, unchanged: true }; // nothing to publish
+  guardOutput(out, tokens, provenance); // again: the build takes seconds, and links can change meanwhile
   return { ...r, out, warning: publish(out, r.files) };
 }
 

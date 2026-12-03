@@ -73,6 +73,7 @@ On December 2, 2026 the Creative Director approved Phase 2, Token and Foundation
 - Phase 2C conventions, pending review ([Audit 012](audits/012-phase-2c-generated-artifacts.md)):
   - Keep the build and freshness commands in `tooling/tokens/package.json` (`npm run build` and `npm run check` with `--prefix tooling/tokens`). Add no root package, because package boundaries are unresolved.
   - Publish by renaming the directory aside and back: the previous output is removed only after the new one is in place. Skip publication when the output is already identical.
+  - Proposed correction for the Audit 016 blocker, pending independent verification ([Audit 017](audits/017-phase-2-publication-safeguard-corrections.md)): allocate staging and backup directories exclusively with `mkdtemp`, and remove only what the current publication created, file by file. Never remove pre-existing or retained directories. Guard outputs by resolved location, through links and junctions, and refuse an output that is itself a link. Assume a single writer per output and recover manually after an interruption.
   - Disable end-of-line conversion for `src/tokens/**` in the root `.gitattributes`.
   - Assert the reviewed artifact hashes in the regression tests, so that any change to the generated output needs explicit approval.
   - Add a CI workflow that runs the freshness check and the tests. Not yet implemented.
