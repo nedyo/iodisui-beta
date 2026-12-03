@@ -8,16 +8,28 @@ Operational checkpoint for agents. The full narrative of Phases 0A to 2 is in th
 
 - **Phase 2 — Token and Foundations Infrastructure: completed and accepted** on December 3, 2026 at `75fcc8a`, within the scope verified by [Audit 016](audits/016-phase-2-independent-review.md) and [Audit 018](audits/018-phase-2-publication-corrective-verification.md). [Acceptance](DECISIONS.md#phase-2-acceptance) · [Phase 2 brief](tasks/004-phase-2-token-foundations.md#acceptance)
 - **Task 005 — Lean agent context and workflow: completed and accepted** on December 3, 2026 at `63061e7`. Mandatory startup context is now `AGENTS.md` and this file, reduced about 70% (40,958 to 12,133 characters with `CLAUDE.md`). The Phase 0A–2 narrative moved to the [project history](PROJECT_HISTORY.md). `AGENTS.md` defines briefs, owner-maintained checkpoints, read-only reviewers and advisors, and handoff and completion rules. Documentation only; no decision changed.
-- Phases 0C, 1B and 2 and Task 005 are closed. **No next phase or task is authorized.**
+- Phases 0C, 1B and 2 and Task 005 are closed. **Task 006 — Minimal token validation CI** is authorized and in progress (below).
 
 ## Active task
 
-None. No assignment is active. The next proposed task is the CI implementation, pending separate Creative Director authorization.
+**Task 006 — Minimal token validation CI.** Authorized by the Creative Director on December 3, 2026, following [Audit 016](audits/016-phase-2-independent-review.md) convention 2C.
+
+| Field | Value |
+|---|---|
+| Owner | Claude Code |
+| Status | In progress: workflow committed, awaiting the first GitHub Actions run |
+| Base commit | `9e0a264` |
+| Objective | Run the existing token validation automatically in one GitHub Actions workflow |
+| Scope | `.github/workflows/token-validation.yml`: GitHub-hosted Windows runner, indexed Git checkout, Node 24.13.0 and Python 3.13.8, official actions pinned to commit SHAs, read-only permissions, path-filtered push and pull-request triggers plus manual dispatch, bounded timeout. Runs `npm ci`, `npm run check`, `npm run verify` and `npm test` in `tooling/tokens/` unchanged |
+| Out of scope | Browser provisioning, full browser and custom-media suites, dependency changes, branch protection, new test frameworks, AI automation, Figma |
+| Acceptance | A green run on the committed revision (provenance, freshness, independent verification, 111/111 tests); a controlled stale-artifact run fails as expected without touching canonical files on `master`; documentation-only changes do not trigger; CI writes no tracked files; run URLs, tested commit, toolchain versions and duration recorded |
+| Next step | Observe the run, run the stale-artifact control on a temporary branch, record evidence |
+| Blockers | None |
 
 ## Authorization boundaries
 
 - Work only inside an authorized task. The Creative Director approves significant design and architecture changes.
-- **Not authorized:** CI implementation, the workflow for changing canonical inputs, Figma integration or writes, application or component work, and any change to `tokens/`, `src/tokens/` or the dependency pins.
+- **Not authorized:** CI beyond Task 006 (browser and custom-media suites, branch protection), the workflow for changing canonical inputs, Figma integration or writes, application or component work, and any change to `tokens/`, `src/tokens/` or the dependency pins.
 - Figma writes need an approved task that explicitly targets iodisUI Beta and verifies the IDs, aliases, dependencies and mappings in the [reference index](REFERENCES.md#figma-references-and-migration-target).
 - `.references/` and the legacy checkout `E:\Dev Vibe\iodisUI` (pinned `8ec83455c018ecb914affea4132c95381e7f85e0`) are read-only.
 
@@ -60,7 +72,7 @@ Approved: native CSS and CSS Custom Properties as the framework-independent core
 
 ## Pending work needing authorization
 
-The CI implementation, proposed as the next task (Audit 016 recommends a Git checkout, locked installs, freshness, static verification and the fast tests first, with browser and custom-media suites provisioned separately), the workflow for changing canonical inputs, Figma integration, and application and component readiness.
+CI provisioning for the browser and custom-media suites, the workflow for changing canonical inputs, Figma integration, and application and component readiness.
 
 ## Environment and references
 

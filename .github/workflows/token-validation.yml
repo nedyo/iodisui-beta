@@ -1,0 +1,82 @@
+# Task 006 — minimal token validation CI (Audit 016, convention 2C).
+# Runs the existing fast checks in tooling/tokens/ on an indexed Git checkout. Browser and custom-media
+# suites are out of scope and are provisioned separately. The job writes nothing to the repository.
+name: Token validation
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "tokens/**"
+      - "src/tokens/**"
+      - "tooling/tokens/**"
+      - ".gitattributes"
+      - ".github/workflows/token-validation.yml"
+  pull_request:
+    paths:
+      - "tokens/**"
+      - "src/tokens/**"
+      - "tooling/tokens/**"
+      - ".gitattributes"
+      - ".github/workflows/token-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: token-validation-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Check, verify and test
+    runs-on: windows-2025
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: tooling/tokens
+    steps:
+      - name: Check out (indexed Git checkout)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node (Phase 2 reviewed version)
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24.13.0"
+
+      - name: Set up Python (Phase 2 reviewed version)
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13.8"
+
+      - name: Record toolchain
+        run: |
+          node --version
+          npm --version
+          python --version
+          git --version
+          git rev-parse HEAD
+
+      - name: Install locked dependencies
+        run: npm ci
+
+      - name: Freshness (npm run check)
+        run: npm run check
+
+      - name: Independent verification (npm run verify)
+        run: npm run verify
+
+      - name: Regression tests (npm test)
+        run: npm test
+
+      - name: Confirm the working tree is unchanged
+        if: ${{ !cancelled() }}
+        working-directory: .
+        run: |
+          $changes = git status --porcelain --untracked-files=all
+          if ($changes) { $changes; Write-Error "Validation changed or created repository files"; exit 1 }
+          "Working tree clean"
