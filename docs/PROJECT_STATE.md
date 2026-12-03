@@ -7,20 +7,12 @@ Operational checkpoint for agents. The full narrative of Phases 0A to 2 is in th
 ## Status
 
 - **Phase 2 — Token and Foundations Infrastructure: completed and accepted** on December 3, 2026 at `75fcc8a`, within the scope verified by [Audit 016](audits/016-phase-2-independent-review.md) and [Audit 018](audits/018-phase-2-publication-corrective-verification.md). [Acceptance](DECISIONS.md#phase-2-acceptance) · [Phase 2 brief](tasks/004-phase-2-token-foundations.md#acceptance)
-- Phases 0C, 1B and 2 are closed. **No next phase is authorized.**
+- **Task 005 — Lean agent context and workflow: completed and accepted** on December 3, 2026 at `63061e7`. Mandatory startup context is now `AGENTS.md` and this file, reduced about 70% (40,958 to 12,133 characters with `CLAUDE.md`). The Phase 0A–2 narrative moved to the [project history](PROJECT_HISTORY.md). `AGENTS.md` defines briefs, owner-maintained checkpoints, read-only reviewers and advisors, and handoff and completion rules. Documentation only; no decision changed.
+- Phases 0C, 1B and 2 and Task 005 are closed. **No next phase or task is authorized.**
 
 ## Active task
 
-| | |
-|---|---|
-| **Task** | 005 — Lean agent context and workflow (documentation only) |
-| **Owner** | Claude Code |
-| **Brief** | Single-session; the authorizing messages are summarized here. **Scope:** `AGENTS.md` and `docs/PROJECT_STATE.md` only: a compact startup context and task, ownership and handoff conventions. **Out of scope:** decisions, tooling, CI, technical suites, a separate audit. **Acceptance:** startup is these two files; history and decisions preserved, including Phase 0A and the Audit 010 record; Design Systems Advisor and Codex corrections applied. **Validation:** targeted diff and documentation references; startup context size. |
-| **Status** | Review corrections applied. Awaiting Creative Director acceptance. |
-| **Base** | `4ba01d8` on `master` |
-| **Done** | Reduced this file to a checkpoint and archived its narrative in [PROJECT_HISTORY.md](PROJECT_HISTORY.md). Refined `AGENTS.md`: startup context, brief, handoff and completion conventions. Corrections: owner-maintained checkpoints with read-only reviewers and advisors, a repository brief or checkpoint summary for every task, and the leftover-directory safeguard below. |
-| **Next** | Creative Director review. No follow-up task is started. |
-| **Blockers** | None. |
+None. No assignment is active. The next proposed task is the CI implementation, pending separate Creative Director authorization.
 
 ## Authorization boundaries
 
@@ -68,7 +60,7 @@ Approved: native CSS and CSS Custom Properties as the framework-independent core
 
 ## Pending work needing authorization
 
-The CI implementation (Audit 016 recommends a Git checkout, locked installs, freshness, static verification and the fast tests first, with browser and custom-media suites provisioned separately), the workflow for changing canonical inputs, Figma integration, and application and component readiness.
+The CI implementation, proposed as the next task (Audit 016 recommends a Git checkout, locked installs, freshness, static verification and the fast tests first, with browser and custom-media suites provisioned separately), the workflow for changing canonical inputs, Figma integration, and application and component readiness.
 
 ## Environment and references
 
