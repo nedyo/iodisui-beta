@@ -1,33 +1,39 @@
 # iodisUI agent instructions
 
-iodisUI is an independent, design-led, AI-native design system. Preserve its approved design decisions and existing assets as you improve the engineering workflow. Phase 0A covers workspace setup, reference acquisition, documentation, and reproducible validation. Production component work and architecture migration require separate approval from the Creative Director.
+iodisUI is an independent, design-led, AI-native design system. Preserve its approved design decisions and existing assets. Work only within a task the Creative Director has authorized; production component work and architecture migration need separate approval.
 
 ## Roles
 
-- The Creative Director has final authority over design and architecture. Obtain explicit approval before making significant architectural changes.
+- The Creative Director has final authority over design and architecture and approves significant changes.
 - ChatGPT provides independent design systems advice.
 - Claude Code leads implementation within the approved scope.
 - Codex audits architecture and reviews technical work.
 
+## Session startup
+
+- Read only this file and [the project state](docs/PROJECT_STATE.md). The project state gives the status, active task, authorization boundaries, blockers and outstanding obligations.
+- Retrieve the rest only when the task needs it: [the manifesto](docs/MANIFESTO.md) for design or architecture judgments, [the decision register](docs/DECISIONS.md) and [ADRs](docs/adr/) when touching a decided area, [audits](docs/audits/) for evidence, [the project history](docs/PROJECT_HISTORY.md) for past narrative, and [the reference index](docs/REFERENCES.md) for external sources.
+- Treat `.references/` as read-only research material and do not index it recursively. Load only the external skills the task needs.
+
 ## Working rules
 
-- At the start of substantial tasks, read [the manifesto](docs/MANIFESTO.md) and [the project state](docs/PROJECT_STATE.md). Retrieve additional documents and references only when they are relevant.
-- Treat repositories in `.references/` as read-only research material and follow the instructions in this workspace. Avoid recursive indexing of `.references/` by default. Load only the external skills needed for the task.
-- Prefer deterministic scripts, validation, and CI for repeatable operations. Exclude stock shadcn/ui visual defaults, including its styles, themes, and composition defaults.
-- Update `docs/PROJECT_STATE.md` after completed work. Record significant decisions in `docs/DECISIONS.md` or a dedicated ADR. Label each decision as approved, proposed, rejected, or unresolved.
+- Prefer deterministic scripts, validation and CI for repeatable operations. Exclude stock shadcn/ui styles, themes and composition defaults.
+- Record significant decisions in `docs/DECISIONS.md` or an ADR, labelled approved, proposed, rejected or unresolved.
 - Keep technical communication concise and tie findings to evidence.
+
+## Tasks and handoff
+
+- **Briefs.** A brief states the objective, scope, out of scope, acceptance criteria and validation. Record a multi-checkpoint brief as `docs/tasks/NNN-name.md`. A single-session brief may stay in the authorizing message and is recorded in the project state's active task.
+- **Handoff.** At the end of every session, finished or not, update the project state's *Active task* table: owner, status, base commit, what is done, the next step and blockers. Keep the project state a short checkpoint: put evidence in an audit, and move superseded task detail to a dated entry in the project history.
+- **Completion.** Update the project state and any other affected documentation, then report the changed files, validation results, branch, commit hash, push status and unresolved issues. Stop and await acceptance.
 
 ## Repository synchronization
 
 The shared remote is `origin` at [nedyo/iodisui-beta](https://github.com/nedyo/iodisui-beta). These rules apply to every implementation and review agent.
 
-- Read `AGENTS.md` and `docs/PROJECT_STATE.md` at the start of each substantial task.
 - Before making changes, verify the current branch, the working tree, and the remote status (`git fetch`, then compare with the upstream).
 - Never overwrite another agent's work. Leave unrelated uncommitted changes untouched and out of your commits.
-- When an authorized task is complete, update the relevant project documentation.
-- Commit only task-related, validated changes, with descriptive commit messages.
-- Push authorized commits to `origin`.
-- Report the branch, commit hash, validation results, and push status.
+- Commit only task-related, validated changes, with descriptive commit messages, and push authorized commits to `origin`.
 - Never force-push, rewrite shared history, or resolve conflicting changes automatically. Stop and report conflicts.
 - Respect read-only review assignments. Do not commit or push changes outside the authorized scope.
 - Keep `.references/`, dependencies, generated caches, credentials, and proprietary reference materials out of the repository.
