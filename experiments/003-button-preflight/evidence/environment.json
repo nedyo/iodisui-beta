@@ -14,19 +14,19 @@
       "name": "chromium",
       "revision": "1255",
       "browserVersion": "159.0.8154.6",
-      "present": false
+      "present": true
     },
     {
       "name": "chromium-headless-shell",
       "revision": "1255",
       "browserVersion": "159.0.8154.6",
-      "present": false
+      "present": true
     },
     {
       "name": "firefox",
       "revision": "1572",
       "browserVersion": "159.0",
-      "present": false
+      "present": true
     },
     {
       "name": "webkit",
@@ -38,34 +38,32 @@
   "routes": [
     {
       "engine": "chromium",
-      "route": "playwright-build",
-      "ready": false,
-      "error": "browserType.launch: Executable doesn't exist at <path>"
-    },
-    {
-      "engine": "chromium",
-      "route": "system-chrome (channel chrome, CDP)",
-      "version": "158.0.8127.36",
+      "route": "playwright-build (default: chromium-headless-shell)",
+      "version": "159.0.8154.6",
       "harness": true,
       "buttons": 5,
       "tokensLoaded": true,
-      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.8154.6 Safari/537.36",
+      "ready": true
+    },
+    {
+      "engine": "chromium",
+      "route": "playwright-build (channel chromium: Chrome for Testing)",
+      "version": "159.0.8154.6",
+      "harness": true,
+      "buttons": 5,
+      "tokensLoaded": true,
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
       "ready": true
     },
     {
       "engine": "firefox",
       "route": "playwright-build",
-      "ready": false,
-      "error": "browserType.launch: Executable doesn't exist at <path>"
-    },
-    {
-      "engine": "firefox",
-      "route": "system-firefox (channel moz-firefox, WebDriver BiDi)",
-      "version": "161.0",
+      "version": "159.0",
       "harness": true,
       "buttons": 5,
       "tokensLoaded": true,
-      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:161.0) Gecko/20100101 Firefox/161.0",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:159.0) Gecko/20100101 Firefox/159.0",
       "ready": true
     },
     {

@@ -20,16 +20,17 @@ The fixture links `../../../src/tokens/tokens.css` read-only. Playwright is load
 
 ## Engine routes (Task 009B.1)
 
-| Engine | Route | Status at 009B.1 |
-| --- | --- | --- |
-| Chromium | Playwright build `chromium-1255` (Chrome for Testing 159.0.8154.6) | Absent from the Playwright cache |
-| Chromium | System Chrome, `chromium.launch({ channel: "chrome" })` | Ready, 158.0.8127.36 |
-| Firefox | Playwright build `firefox-1572` (159.0) | Absent from the Playwright cache |
-| Firefox | System Firefox, `firefox.launch({ channel: "moz-firefox" })`, WebDriver BiDi | Ready, 161.0 |
-| WebKit | Playwright build `webkit-2388` (27.2) | Ready |
+Task 009B uses the Playwright-managed builds of the `1.65.1` pin only (Creative Director, December 3, 2026). System
+Chrome and Firefox are not used.
 
-The script exits 0 when each engine has at least one ready route. Which route counts as "the pinned Playwright
-`1.65.1` build" is a Creative Director decision recorded in the brief.
+| Engine | Build | Launch | Version |
+| --- | --- | --- | --- |
+| Chromium | `chromium_headless_shell-1255`, Chrome Headless Shell | `chromium.launch()` (default headless) | 159.0.8154.6 |
+| Chromium | `chromium-1255`, Chrome for Testing | `chromium.launch({ channel: "chromium" })` | 159.0.8154.6 |
+| Firefox | `firefox-1572`, Playwright Firefox | `firefox.launch()` | 159.0 |
+| WebKit | `webkit-2388`, Playwright WebKit | `webkit.launch()` | 27.2 |
+
+The script exits 0 only when all four builds are in the Playwright cache and every route loads the fixture.
 
 ## Planned experiment files (not created; each needs authorization of its checkpoint)
 
@@ -50,9 +51,17 @@ which need separate dependency authorization.
 
 ## Reproduce
 
-Requirements: Node 22+ (24.13 used), `npm run browsers:install --prefix tooling/tokens` already run, Google Chrome
-and Mozilla Firefox at their default Windows paths. From the workspace root:
+Requirements: Node 22+ (24.13 used) and `npm run browsers:install --prefix tooling/tokens` already run. From the
+workspace root, install the browser builds with the pinned CLI (no package, lockfile or version change), then check:
+
+```powershell
+node tooling/tokens/browser/node_modules/playwright/cli.js install chromium firefox webkit
+```
 
 ```powershell
 node experiments/003-button-preflight/scripts/environment-check.mjs
 ```
+
+Run the install in an ordinary user shell. An install from a sandboxed agent shell can land in a private copy of
+`AppData` that only the sandbox sees; Windows then fails to start Chrome for Testing and Firefox with "side-by-side
+configuration is incorrect" (Task 009B.1).

@@ -22,9 +22,9 @@ Operational checkpoint for agents. The full narrative of Phases 0A to 2 is in th
 | Owner | Claude Code |
 | Status | Completed, awaiting Creative Director acceptance. Checkpoints 009B.2–009B.4 are proposed, not authorized |
 | Base commit | `c2a8b5abb055277be354e02b6079a3f24beda8ca` (Task 009A acceptance recorded) |
-| Done | Brief recorded. Playwright pinned, locked and installed `1.65.1`. Ready routes: WebKit 27.2 (Playwright build), system Chrome 158.0.8127.36 (`channel: "chrome"`), system Firefox 161.0 (`moz-firefox`, BiDi); each loads the fixture. Fixtures and readiness evidence in `experiments/003-button-preflight/` |
-| Next step | Creative Director decision on the engine route, then on authorizing 009B.2. No §9 experiment runs before that |
-| Blockers | Playwright's own `chromium-1255` and `firefox-1572` builds are absent; downloading them is an installation, not authorized. System-browser routes drift with browser updates. React and the candidate engines need dependency authorization. [Brief](tasks/009b-technical-preflight.md#blockers-and-decisions-for-the-creative-director) |
+| Done | Brief recorded. Playwright pinned, locked and installed `1.65.1`, unchanged. Playwright-managed builds installed with the pinned CLI (authorized): Chrome Headless Shell and Chrome for Testing 159.0.8154.6 (`1255`), Firefox 159.0 (`1572`), WebKit 27.2 (`2388`, already present). Every route loads the fixture. Fixtures and readiness evidence in `experiments/003-button-preflight/`. [Versions and commands](tasks/009b-technical-preflight.md#result) |
+| Next step | Creative Director acceptance of 009B.1, then a decision on authorizing 009B.2. No §9 experiment runs before that |
+| Blockers | None for 009B.1. Browser installs must run from an ordinary user shell: an install from the sandboxed agent shell is not visible outside it. React and the candidate engines need dependency authorization. [Open points](tasks/009b-technical-preflight.md#blockers-and-open-points) |
 
 - **Unresolved design-review question.** The opaque inner focus band on coloured surfaces ([decision register](DECISIONS.md#unresolved-design-review-questions)). The approved focus recipe is unchanged.
 - **Advisory workstream: Figma Library Architecture.** Advisory only. Figma writes, Figma-to-code mapping and any implementation need a separate authorized task with its own brief.

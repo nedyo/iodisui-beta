@@ -1,6 +1,6 @@
 # 009B — Technical preflight (Button pilot)
 
-**Status** Checkpoint **009B.1 — Browser and tooling preflight: authorized** by the Creative Director on December 3, 2026, and completed pending acceptance. Later checkpoints are **proposed, not authorized**. Task 009A is accepted and is not reopened.
+**Status** Checkpoint **009B.1 — Browser and tooling preflight: authorized** by the Creative Director on December 3, 2026, extended the same day to the download of the Playwright-managed browser builds, and completed pending acceptance. Later checkpoints are **proposed, not authorized**. Task 009A is accepted and is not reopened.
 
 **Owner** Claude Code · **Base** `c2a8b5abb055277be354e02b6079a3f24beda8ca` on `master` · **Proposal** [decision register](../DECISIONS.md#proposed-task-009b-technical-preflight) · **Prerequisites** [Audit 024 §9](../audits/024-task-009a-button-behavior-pilot-contract.md#9-blockers-missing-inputs-and-open-questions) · **Experiment** [`experiments/003-button-preflight/`](../../experiments/003-button-preflight/README.md)
 
@@ -14,41 +14,58 @@ Establish, before the Button pilot runs, whether the Audit 024 fixture is feasib
 
 - Record this brief and the active checkpoint.
 - Verify the existing locked Playwright `1.65.1` tooling and the availability of Chromium, Firefox and WebKit to it.
+- **Browser builds (authorized by the Creative Director on December 3, 2026, after the first report).** Download the official Playwright-managed browser builds that match the existing `1.65.1` pin, and use the Playwright-managed Chromium, Firefox and WebKit for Task 009B. Record the exact versions and installation commands.
 - Prepare an isolated experiment directory with minimal HTML, CSS and JavaScript fixtures for the native control and the native reference.
 
 ### Out of scope
 
-New dependencies, installations (npm packages or Playwright browser downloads), pin or lockfile changes, production components, React, behavior engines, running the §9 experiments, changes to `tokens/`, `src/tokens/`, `tooling/`, the validation suites or CI, and repeating the Task 009A research.
+Upgrading Playwright, new npm dependencies, changes to package manifests, lockfiles or pins, system-browser routes for Task 009B, production components, React, behavior engines, running the §9 experiments, changes to `tokens/`, `src/tokens/`, `tooling/`, the existing validation suites or CI, and repeating the Task 009A research.
 
 ### Acceptance criteria
 
 1. The working tree is clean and `master` equals `origin/master` at the base commit before work starts.
-2. The pinned, locked and installed Playwright versions in `tooling/tokens/browser/` are all `1.65.1`, and no package, lockfile or browser cache is changed.
-3. For each of Chromium, Firefox and WebKit, the available launch routes through Playwright `1.65.1` are recorded, with versions, and each ready route loads the fixture with its harness and the canonical tokens.
-4. `experiments/003-button-preflight/` holds the fixtures, a readiness script and its evidence, has no `package.json`, and sits outside the token validation workflow's path filters.
-5. The planned experiment files and the blockers are reported.
+2. The pinned, locked and installed Playwright versions in `tooling/tokens/browser/` are all `1.65.1`, and no package manifest or lockfile is changed.
+3. The Playwright-managed builds expected by `1.65.1` are installed with the pinned CLI, and the exact versions and commands are recorded.
+4. Each managed route launches through Playwright `1.65.1` and loads the fixture with its harness and the canonical tokens.
+5. `experiments/003-button-preflight/` holds the fixtures, a readiness script and its evidence, has no `package.json`, and sits outside the token validation workflow's path filters.
+6. The planned experiment files and the blockers are reported.
 
 ### Validation
 
-`node experiments/003-button-preflight/scripts/environment-check.mjs` (exit 0 when each engine has a ready route) and `git status` showing only the files of this checkpoint. Documentation and an experiment folder outside the CI paths need no rerun of the token suites.
+`node experiments/003-button-preflight/scripts/environment-check.mjs`, which exits 0 only when every managed build is present and every route loads the fixture, run both from an ordinary user shell and from the agent shell. `git status` shows only the files of this checkpoint, and nothing under `tooling/`, `tokens/`, `src/` or `.github/` changes. Documentation and an experiment folder outside the CI paths need no rerun of the token suites.
 
 ### Result
 
-- Playwright pinned, locked and installed `1.65.1` (`playwright-core` `1.65.1`). Node `v24.13.0`, Windows 11 `10.0.26200`.
-- Playwright `1.65.1` expects the builds `chromium-1255` (Chrome for Testing 159.0.8154.6), `firefox-1572` (159.0) and `webkit-2388` (27.2). Only `webkit-2388` is in the Playwright cache.
-- Ready routes: WebKit 27.2 (Playwright build); Chromium through system Chrome 158.0.8127.36 (`channel: "chrome"`); Firefox through system Firefox 161.0 (`channel: "moz-firefox"`, Playwright's WebDriver BiDi route). Each loads the fixture, the harness and `tokens.css`. Evidence: [`environment.json`](../../experiments/003-button-preflight/evidence/environment.json).
-- The existing token regression suite drives system Chrome over raw CDP and system Firefox over raw BiDi, without Playwright; the routes above go through Playwright `1.65.1` instead.
+- **Tooling.** Playwright pinned, locked and installed `1.65.1` (`playwright-core` `1.65.1`). Node `v24.13.0`, Windows 11 `10.0.26200`, x64.
+- **First check, before the download.** Only `webkit-2388` was in the Playwright cache. System Chrome 158.0.8127.36 (`channel: "chrome"`) and system Firefox 161.0 (`channel: "moz-firefox"`) were reachable; they are not used for Task 009B.
+- **Installation command,** from the workspace root, with the pinned CLI (no npm install, no version change). Planned first with `--dry-run`:
 
-### Blockers and decisions for the Creative Director
+  ```powershell
+  node tooling/tokens/browser/node_modules/playwright/cli.js install chromium firefox webkit
+  ```
 
-1. **Engine route.** Audit 024 §9 calls for "the pinned Playwright `1.65.1` build" in each engine. Playwright's own Chromium and Firefox builds are absent. Either accept the system-browser routes above, with versions recorded per run, or authorize the download of `chromium-1255`, `chromium_headless_shell-1255` and `firefox-1572` for the existing `1.65.1` install (no pin or lockfile change). Not decided here.
-2. **Firefox BiDi route.** Playwright's `moz-firefox` route is a different driver from the Juggler-patched Playwright Firefox. Whether it supports touch, forced-colours emulation, clock emulation and accessibility snapshots is exactly what the §9 probes must establish; it may need a fallback.
-3. **Version drift.** System Chrome has a staged update (158.0.8127.107) that applies on its next restart, and system browsers update independently of the pin. Results on system routes are tied to the recorded versions.
-4. **Dependencies.** §9 items 1 and 3 need React, React Aria Components and Base UI, which need separate dependency authorization.
+  Sources: `https://cdn.playwright.dev/builds/cft/159.0.8154.6/win64/chrome-win64.zip` (207.3 MiB), `https://cdn.playwright.dev/builds/cft/159.0.8154.6/win64/chrome-headless-shell-win64.zip` (123.8 MiB), `https://cdn.playwright.dev/dbazure/download/playwright/builds/firefox/1572/firefox-win64.zip` (126.1 MiB). WebKit `2388`, FFmpeg `1013` and winldd `1007` were already present.
+- **Installed builds** (`%LOCALAPPDATA%\ms-playwright`):
+
+  | Playwright build | Browser | Version | Launch |
+  |---|---|---|---|
+  | `chromium_headless_shell-1255` | Chrome Headless Shell | 159.0.8154.6 | `chromium.launch()` (default headless) |
+  | `chromium-1255` | Chrome for Testing | 159.0.8154.6 | `chromium.launch({ channel: "chromium" })` |
+  | `firefox-1572` | Playwright Firefox | 159.0 | `firefox.launch()` |
+  | `webkit-2388` | Playwright WebKit | 27.2 | `webkit.launch()` |
+
+- **Readiness.** All four routes launch and load the fixture, the harness and `tokens.css`, from the user shell and from the agent shell. Evidence: [`environment.json`](../../experiments/003-button-preflight/evidence/environment.json).
+- **Sandbox finding.** The first install, run from the sandboxed agent shell, landed in a private copy of `AppData` that only the sandbox sees. The headless shell and WebKit launched there, but Chrome for Testing and Firefox failed with Windows "side-by-side configuration is incorrect" (SideBySide event 33: dependent assemblies `159.0.8154.6` and `mozglue` not found), and an ordinary user shell saw no new builds. Rerunning the same command in the user's Terminal panel installed them in the real cache. The application log shows the same SideBySide failure for `chromium-1243` in October 2026. Browser installs must run from an ordinary user shell. The sandbox copy is left as it is.
+
+### Blockers and open points
+
+1. **Dependencies.** §9 items 1 and 3 need React, React Aria Components and Base UI, which need separate dependency authorization.
+2. **Default Chromium.** Playwright's default headless Chromium is Chrome Headless Shell; Chrome for Testing needs `channel: "chromium"`. Which of the two 009B.2 uses should be fixed in its brief.
+3. **Environment.** The browser cache is per user and machine and is not part of the repository; another machine needs the installation command above. The existing token regression suite still drives system Chrome and Firefox; it is unchanged.
 
 ## Later checkpoints (proposed, not authorized)
 
-- **009B.2 — Native control and native reference probes** (§9 item 2, a–e), on the routes the Creative Director approves.
+- **009B.2 — Native control and native reference probes** (§9 item 2, a–e), on the Playwright-managed builds.
 - **009B.3 — Render clock and accessibility evidence** (§9 items 4 and 5) on native buttons.
 - **009B.4 — Candidate versions and React logging** (§9 items 1 and 3). Needs dependency authorization.
 

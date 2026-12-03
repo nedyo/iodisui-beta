@@ -1,5 +1,5 @@
 // Task 009B.1 environment readiness check. Installs nothing and runs none of the Audit 024 §9 experiments.
-// It loads the existing locked Playwright 1.65.1 from tooling/tokens/browser, launches each available engine route,
+// It loads the existing locked Playwright 1.65.1 from tooling/tokens/browser, launches its managed browser builds,
 // opens the fixture, and confirms that the harness and the canonical tokens load. Writes evidence/environment.json
 // (no local paths). Usage, from the workspace root:
 //   node experiments/003-button-preflight/scripts/environment-check.mjs
@@ -27,11 +27,12 @@ const expectedBuilds = JSON.parse(readFileSync(join(dirname(req.resolve("playwri
 const cache = process.env.PLAYWRIGHT_BROWSERS_PATH || join(os.homedir(), "AppData/Local/ms-playwright");
 const cacheDir = (b) => `${b.name.replace(/-/g, "_")}-${b.revision}`;
 
+// Playwright-managed builds only (Creative Director, December 3, 2026). The default headless Chromium launch runs
+// Chrome Headless Shell; channel "chromium" runs the full Chrome for Testing build of the same revision.
 const routes = [
-  { engine: "chromium", route: "playwright-build", type: chromium, opts: {} },
-  { engine: "chromium", route: "system-chrome (channel chrome, CDP)", type: chromium, opts: { channel: "chrome" } },
+  { engine: "chromium", route: "playwright-build (default: chromium-headless-shell)", type: chromium, opts: {} },
+  { engine: "chromium", route: "playwright-build (channel chromium: Chrome for Testing)", type: chromium, opts: { channel: "chromium" } },
   { engine: "firefox", route: "playwright-build", type: firefox, opts: {} },
-  { engine: "firefox", route: "system-firefox (channel moz-firefox, WebDriver BiDi)", type: firefox, opts: { channel: "moz-firefox" } },
   { engine: "webkit", route: "playwright-build", type: webkit, opts: {} },
 ];
 
@@ -75,6 +76,6 @@ const evidence = {
 };
 mkdirSync(join(experiment, "evidence"), { recursive: true });
 writeFileSync(join(experiment, "evidence/environment.json"), JSON.stringify(evidence, null, 2) + "\n");
-const ready = new Set(results.filter((r) => r.ready).map((r) => r.engine));
-console.log(`engines with a ready route: ${[...ready].join(", ") || "none"} (of chromium, firefox, webkit)`);
-process.exitCode = ready.size === 3 ? 0 : 1;
+const allReady = results.every((r) => r.ready) && evidence.expectedBuilds.every((b) => b.present);
+console.log(`managed builds present and every route ready: ${allReady}`);
+process.exitCode = allReady ? 0 : 1;
