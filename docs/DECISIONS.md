@@ -91,6 +91,16 @@ On December 2, 2026 the Creative Director approved Phase 2, Token and Foundation
 - Browser and custom-media CI provisioning and branch protection remain separate pending work, each needing Creative Director authorization.
 - **Next advisory workstream:** Figma Library Architecture. It is advisory only, not an authorized implementation task. Figma writes, Figma-to-code mapping and any implementation need a separate authorized task.
 
+## Task 007 acceptance
+
+**Approved.** On December 3, 2026 the Creative Director formally accepted Task 007, Figma architecture and token mapping pilot (Link), as completed, at `34c98ec68be359958caadb62224b232633edff65`, on the basis of the corrected [Audit 020](audits/020-task-007-figma-link-mapping-pilot.md) and the independent [Audit 021](audits/021-task-007-independent-review.md) (PASS WITH NON-BLOCKING FINDINGS). No further Task 007 investigation or validation was made for the acceptance. [Brief](tasks/007-figma-link-mapping-pilot.md) · [Task record](PROJECT_HISTORY.md#task-007-figma-link-mapping-pilot)
+
+- Accept the Link-scope findings at the strength Audit 020 states them: Beta's compared IDs, names and selected records match Legacy, every tested key differs, and Link's alias chains, WEB syntax and terminal values match the canonical DTCG paths and `--io-*` properties for PAGE Light and Dark on the combined evidence.
+- D1 (ADR-0041 PAGE inline weight), D2 (Figma focus recipe under legacy ADR-0029, CSS under legacy ADR-0010) and D4 (style-based underline) are approved representation differences. D3 (unmodelled motion), D5 (key-based references) and D6 (community library subscriptions) are carried forward. Legacy ADR-0010 and ADR-0029 are unchanged.
+- Carry forward, unwaived, the Audit 020 and 021 verification limits: the Beta graph and assets beyond Link, file-wide publication, downstream use of Legacy keys, Code Connect availability (plan, seat, inactive mappings), file revisions, visual equivalence and accessibility are unverified. Hardening the static CSS parser and repairing appendix §5 remain deferred. The Phase 0C obligations remain open.
+- The opaque inner focus band on coloured surfaces is recorded as an [unresolved design-review question](#unresolved-design-review-questions).
+- The Creative Director authorized Task 008, a read-only full variable parity baseline of Beta, as a separate task.
+
 ## Approved repository workflow
 
 - Synchronize the workspace with the private GitHub repository [nedyo/iodisui-beta](https://github.com/nedyo/iodisui-beta) as `origin`. All agents follow the [repository synchronization rules](../AGENTS.md#repository-synchronization): no force-pushes, no history rewrites, no automatic conflict resolution, and commits limited to authorized, validated, task-related changes.
@@ -112,6 +122,10 @@ On December 2, 2026 the Creative Director approved Phase 2, Token and Foundation
 - The workflow for changing canonical token inputs after Phase 2A.
 - Figma-to-code mapping and documentation workflows after the legacy audit.
 - Whether a registry is needed and what it would distribute.
+
+## Unresolved design-review questions
+
+- **Opaque inner focus band on coloured surfaces.** Raised by the Creative Director during Task 007. The inner focus band (`color/focus/inner`, `--io-color-focus-inner`) is opaque, and its appearance on coloured surfaces is a visual concern for design review. **Unresolved.** It is not a parity finding. The approved focus recipe is unchanged (legacy ADR-0010 in CSS, legacy ADR-0029 in Figma), and no change is proposed or authorized. [Audit 020 §8](audits/020-task-007-figma-link-mapping-pilot.md#8-unresolved-questions)
 
 ## Rejected approaches
 

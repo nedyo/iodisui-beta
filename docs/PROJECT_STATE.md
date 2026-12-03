@@ -9,21 +9,22 @@ Operational checkpoint for agents. The full narrative of Phases 0A to 2 is in th
 - **Phase 2 — Token and Foundations Infrastructure: completed and accepted** on December 3, 2026 at `75fcc8a`, within the scope verified by [Audit 016](audits/016-phase-2-independent-review.md) and [Audit 018](audits/018-phase-2-publication-corrective-verification.md). [Acceptance](DECISIONS.md#phase-2-acceptance) · [Phase 2 brief](tasks/004-phase-2-token-foundations.md#acceptance)
 - **Task 005 — Lean agent context and workflow: completed and accepted** on December 3, 2026 at `63061e7`. Mandatory startup context is now `AGENTS.md` and this file, reduced about 70% (40,958 to 12,133 characters with `CLAUDE.md`). The Phase 0A–2 narrative moved to the [project history](PROJECT_HISTORY.md). `AGENTS.md` defines briefs, owner-maintained checkpoints, read-only reviewers and advisors, and handoff and completion rules. Documentation only; no decision changed.
 - **Task 006 — Minimal token validation CI: completed and accepted** on December 3, 2026 at `f72684c`, after an independent Codex PASS. The [token validation workflow](../.github/workflows/token-validation.yml) runs `check`, `verify` and `test` on Windows. [Acceptance](DECISIONS.md#task-006-acceptance) · [Audit 019](audits/019-task-006-token-validation-ci.md) · [Task record](PROJECT_HISTORY.md#task-006-minimal-token-validation-ci)
-- **Task 007 — Figma architecture and token mapping pilot (Link): independent Codex review PASS WITH NON-BLOCKING FINDINGS, corrections applied, awaiting Creative Director acceptance.** Read-only. [Brief](tasks/007-figma-link-mapping-pilot.md) · [Audit 020](audits/020-task-007-figma-link-mapping-pilot.md) · [Audit 021](audits/021-task-007-independent-review.md)
-- Phases 0C, 1B and 2 and Tasks 005 and 006 are closed.
+- **Task 007 — Figma architecture and token mapping pilot (Link): completed and accepted** on December 3, 2026 at `34c98ec`, on the corrected Audit 020 and the independent Audit 021. Read-only. Within the Link scope, Beta matches Legacy in the compared IDs and records, every tested key differs, and Link's bindings match the canonical DTCG and `--io-*` properties for PAGE Light and Dark. D1, D2 and D4 are approved representation differences. [Acceptance](DECISIONS.md#task-007-acceptance) · [Brief](tasks/007-figma-link-mapping-pilot.md) · [Audit 020](audits/020-task-007-figma-link-mapping-pilot.md) · [Audit 021](audits/021-task-007-independent-review.md) · [Task record](PROJECT_HISTORY.md#task-007-figma-link-mapping-pilot)
+- Phases 0C, 1B and 2 and Tasks 005, 006 and 007 are closed.
 
 ## Active task
 
 | Field | Value |
 |---|---|
-| Task | 007 — Figma architecture and token mapping pilot, limited to Link ([brief](tasks/007-figma-link-mapping-pilot.md)) |
+| Task | 008 — Full variable parity baseline (authorized; brief to be registered) |
 | Owner | Claude Code |
-| Status | Independent Codex review PASS WITH NON-BLOCKING FINDINGS ([Audit 021](audits/021-task-007-independent-review.md)); documentation corrections applied; awaiting Creative Director acceptance |
-| Base commit | `682fa96b315d0923a2456ccf775a61fb94722b83` (investigation); corrections on `1e255ec9759f4acce48e12720bf177875a205a40` |
-| Done | Within the Link scope, Beta's compared node IDs, variable IDs and selected records match Legacy, and every tested key differs. Link's alias chains, WEB syntax and values match the canonical DTCG paths and `--io-*` properties for PAGE Light and Dark, including hover, pressed and focus: 52/52 replayed rows, confirmed live by Codex. The one CSS value difference is `inline-weight: initial` (ADR-0041). D2 is the approved ADR-0029 Figma focus recipe, with CSS under ADR-0010; the focus-rebinding experiment is withdrawn. The Link set, its variants and the six collections are unpublished; file-wide publication and downstream Legacy-key use are unverified. Code Connect returned no mapping; plan, seat and inactive mappings are unresolved. Link uses none of the nine subscribed community libraries |
-| Next step | The Creative Director decides on acceptance; on the proposed read-only full-variable parity baseline, a separate task pending authorization; and on the unresolved design-review question about the opaque inner focus band on coloured surfaces (approved recipe unchanged) |
+| Status | Authorized by the Creative Director on December 3, 2026. Not started |
+| Base commit | `34c98ec68be359958caadb62224b232633edff65` |
+| Done | Task 007 acceptance recorded |
+| Next step | Register the Task 008 brief and start the read-only baseline |
 | Blockers | None. No Figma write, migration or implementation is authorized |
 
+- **Unresolved design-review question.** The opaque inner focus band on coloured surfaces ([decision register](DECISIONS.md#unresolved-design-review-questions)). The approved focus recipe is unchanged.
 - **Advisory workstream: Figma Library Architecture.** Advisory only. Figma writes, Figma-to-code mapping and any implementation need a separate authorized task with its own brief.
 
 ## Authorization boundaries
@@ -73,7 +74,7 @@ Approved: native CSS and CSS Custom Properties as the framework-independent core
 
 ## Pending work needing authorization
 
-CI provisioning for the browser and custom-media suites and branch protection, the workflow for changing canonical inputs, Figma integration (including any implementation arising from the Figma Library Architecture advisory workstream), the proposed read-only full-variable parity baseline of Beta ([Audit 020 §9](audits/020-task-007-figma-link-mapping-pilot.md#9-recommendation-smallest-subsequent-experiment)), and application and component readiness.
+CI provisioning for the browser and custom-media suites and branch protection, the workflow for changing canonical inputs, Figma integration (including any implementation arising from the Figma Library Architecture advisory workstream), and application and component readiness.
 
 ## Environment and references
 
