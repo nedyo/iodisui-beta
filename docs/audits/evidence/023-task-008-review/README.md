@@ -34,7 +34,7 @@ as received (CRLF)                                                  LF-normalize
 69bce90ad40acd76677143939dd2eff034aed6e8fa6fae18e3742914ecbede28  2c64200b6377785b423f996f43a7aa83c3a1b90de4eec5429c6d631a0130881f  legacy-reference-lines.log
 ```
 
-The five `.log` files arrived with CRLF line endings. With `core.autocrlf`, Git may store and check them out with LF, so compare a checkout with the LF-normalized column.
+The five `.log` files arrived with CRLF line endings. Git stores them with LF, and the stored blobs match the LF-normalized column. A checkout may restore CRLF under `core.autocrlf`. The repository's `.gitignore` excludes `*.log`, so these six files were added explicitly with `git add -f`.
 
 **Not copied.** The reviewer's `results.json` (166,558 bytes) is byte-identical to the committed [`../022-task-008/results.json`](../022-task-008/results.json): both have the SHA-256 `b5321ce8ede41ef0397b72974a01a2c9cf6b6bcf2cbac080d933e9275fba9f3e`. It was not duplicated.
 

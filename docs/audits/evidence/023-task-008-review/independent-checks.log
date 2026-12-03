@@ -1,0 +1,15 @@
+Independent structure: 553 unique IDs/keys/paths; plan and membership reconcile; 17 modes/files; 828 mapped slots (557 alias edges), 12 exact ADR-0013 omission slots; 66360 graph walks across 120 contexts.
+Alias mode slots by collection edge: {('Brand', 'Primitives'): 78, ('Density', 'Primitives'): 168, ('Semantic', 'Brand'): 90, ('Semantic', 'Primitives'): 98, ('Surface', 'Density'): 5, ('Surface', 'Semantic'): 100, ('Viewport', 'Primitives'): 30}
+Independent artifacts: exact 205-name set across CSS and registry; 202 variable WEB names plus three ADR-0011 shadows.
+All ordered shadow binding fields, unbound zeros, suffixes, ADR-0020 fallbacks and the PAGE initial declaration agree.
+Live evidence: seven Beta records across all six collections, six collection descriptors and three complete sampled effect styles match; seven Legacy bodies and key hashes match the screen, with different live keys from Beta.
+Shadow registry owner changed from color to surface: {}
+ADR-0011 required raised key-layer y binding removed, literal retained: {}
+Raised suffix removed, style and CSS values untouched: {('web-reverse', 'missing mapping'): 1, ('effects', 'genuine discrepancy'): 2}
+Semantic default changed from Light to Dark: {}
+Shadow CSS override at sm and wider: {}
+Committed detached control uses 4; original terminal is 6
+Density alias replaced with its actual original terminal literal: {('records', 'genuine discrepancy'): 1}
+Primitives scoped records: 0 variable hidden flags: {True: 271} collection hidden: True
+Brand scoped records: 0 variable hidden flags: {False: 78} collection hidden: False
+Both plans absent from a scratch copy: committed integrity verifier exits 0 on eight payloads.

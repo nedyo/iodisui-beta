@@ -1,0 +1,4 @@
+8ec83455c018ecb914affea4132c95381e7f85e0:decisions/ADR-0011-elevation-and-layering.md:47:  Bindings per style `Elevation/<Level>`: key layer color → `color/shadow/key`, ambient layer color →
+8ec83455c018ecb914affea4132c95381e7f85e0:decisions/ADR-0011-elevation-and-layering.md:49:  x-offset and spread are 0. Hidden variables (empty scopes) are bound through the Plugin API
+8ec83455c018ecb914affea4132c95381e7f85e0:decisions/ADR-0011-elevation-and-layering.md:51:- **Code:** `/ds-tokens` reads each `Elevation/<Level>` effect style, resolves its bound variables per mode, and writes
+8ec83455c018ecb914affea4132c95381e7f85e0:scripts/export-tokens.py:360:        shadows[f"shadow/{level}"] = {"$type": "shadow", "$value": layers, "$description": SHADOW_DESC[level],

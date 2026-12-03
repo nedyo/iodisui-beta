@@ -1,0 +1,13 @@
+ok   figma/beta/graph.json sha256 0779e7869dd49f0d bytes 15854
+ok   figma/beta/plan.json sha256 77e8e777287667d6 bytes 1198
+ok   figma/beta/records-0.json sha256 741609feb4775ea2 bytes 40265
+ok   figma/beta/records-1.json sha256 f15e70c445a784be bytes 40230
+ok   figma/beta/records-2.json sha256 50869c7d65895926 bytes 40141
+ok   figma/beta/records-3.json sha256 6ab70e975bd3d278 bytes 39821
+ok   figma/beta/records-4.json sha256 84118b633eb4253d bytes 39828
+ok   figma/beta/records-5.json sha256 c31089d3f680f541 bytes 9385
+ok   figma/legacy/plan.json sha256 3becfa46f8e1b0be bytes 1198
+ok   figma/legacy/screen.json sha256 3c071bec6b3e6b1f bytes 33850
+ok   beta: 6/6 parts, 553 records reassemble to the whole-graph SHA-256 5dfcc0eb451b61bb
+
+10 payloads checked; problems: 0

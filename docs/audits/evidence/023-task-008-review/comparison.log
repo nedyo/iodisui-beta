@@ -1,0 +1,33 @@
+Beta VJL5k5tsvOXUysEA3pgVNC: 553 variables, collections {'Primitives': 271, 'Semantic': 94, 'Brand': 78, 'Density': 84, 'Viewport': 5, 'Surface': 21}
+  inventory      compared    555  matched    555  classified     0  {}
+  modes          compared     17  matched     17  classified     0  {}
+  coverage       compared    846  matched    828  classified    18  {'intentional export omission': 12, 'approved representation difference': 6}
+  records        compared   1656  matched   1650  classified     6  {'approved representation difference': 5, 'unsupported Figma representation': 1}
+  descriptions   compared    828  matched    806  classified    22  {'approved representation difference': 22}
+  web            compared    553  matched    202  classified   351  {'intentional export omission': 351}
+  web-reverse    compared    205  matched    205  classified     0  {}
+  effects        compared     66  matched     36  classified    30  {'approved representation difference': 30}
+  resolution     compared   6876  matched   6804  classified    72  {'approved representation difference': 72}
+  static-css     compared   6876  matched   6804  classified    72  {'approved representation difference': 72}
+  surfaces       compared    105  matched    104  classified     1  {'approved representation difference': 1}
+classes: {'intentional export omission': 363, 'approved representation difference': 208, 'unsupported Figma representation': 1, 'missing mapping': 0, 'genuine discrepancy': 0, 'unresolved': 0}
+legacy screen: 553/553 record bodies equal, 0 keys equal
+  control wrong_alias          detected   25  ['records: genuine discrepancy', 'resolution: genuine discrepancy', 'static-css: genuine discrepancy']
+  control wrong_value          detected   25  ['records: genuine discrepancy', 'resolution: genuine discrepancy', 'static-css: genuine discrepancy']
+  control wrong_alpha          detected   25  ['records: genuine discrepancy', 'resolution: genuine discrepancy', 'static-css: genuine discrepancy']
+  control wrong_number         detected   49  ['records: genuine discrepancy', 'resolution: genuine discrepancy', 'static-css: genuine discrepancy']
+  control wrong_type           detected    2  ['records: genuine discrepancy']  (resolver also refused the inputs)
+  control wrong_unit           detected    1  ['records: genuine discrepancy']  (resolver also refused the inputs)
+  control mode_swap            detected   50  ['records: genuine discrepancy', 'resolution: genuine discrepancy', 'static-css: genuine discrepancy']
+  control surface_mode_swap    detected  100  ['records: genuine discrepancy', 'resolution: genuine discrepancy', 'static-css: genuine discrepancy', 'surfaces: genuine discrepancy']
+  control missing_variable     detected    3  ['coverage: missing mapping', 'web-reverse: missing mapping']
+  control missing_token        detected    1  ['coverage: missing mapping']  (resolver also refused the inputs)
+  control renamed              detected   29  ['coverage: missing mapping', 'resolution: missing mapping', 'web: genuine discrepancy']
+  control detached             detected   25  ['records: genuine discrepancy', 'resolution: genuine discrepancy', 'static-css: genuine discrepancy']
+  control wrong_web            detected    2  ['web-reverse: missing mapping', 'web: genuine discrepancy']
+  control leaked_web           detected    1  ['web: genuine discrepancy']
+  control wrong_css            detected   12  ['static-css: genuine discrepancy']
+  control wrong_surface_rule   detected   25  ['static-css: genuine discrepancy', 'surfaces: genuine discrepancy']
+  control wrong_effect         detected   10  ['effects: genuine discrepancy', 'resolution: genuine discrepancy', 'static-css: genuine discrepancy']
+  control wrong_description    detected    2  ['descriptions: genuine discrepancy']
+wrote C:\Users\stoya\AppData\Local\Temp\iodisui-audit022-review-8a572c6\results.json
