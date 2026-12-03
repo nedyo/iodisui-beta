@@ -2,12 +2,14 @@
 
 Evidence for [Audit 020](020-task-007-figma-link-mapping-pilot.md). These scripts are recorded here so a reviewer can reproduce the results. They are documentation, not repository automation, and nothing in the repository runs them.
 
-- **Figma scripts** are bodies for the official Figma MCP `use_figma` tool (Plugin API, top-level `await`/`return`). Each one only reads. The same body runs in Legacy `O4Zl7Rog77r6MCzweL6z03` and Beta `VJL5k5tsvOXUysEA3pgVNC`, with `FULL = true` in Legacy and `FULL = false` in Beta, so Beta returns hashes only. Hashes are FNV-1a 32-bit over the normalized text.
+**Corrected after independent review** ([Audit 021](021-task-007-independent-review.md)). The scripts are printed as they were run. The notes now state each script's actual coverage. Codex's independent checks are not reproduced here; Audit 020 marks their results **[Codex]**.
+
+- **Figma scripts** are bodies for the official Figma MCP `use_figma` tool (Plugin API, top-level `await`/`return`). Each one only reads. The same body runs in Legacy `O4Zl7Rog77r6MCzweL6z03` and Beta `VJL5k5tsvOXUysEA3pgVNC`, with `FULL = true` in Legacy and `FULL = false` in Beta, so Beta returns hashes only. Hashes are FNV-1a 32-bit over the normalized text. They cover only the fields each script selects, after normalization: colours are rounded to 8-bit hex, style IDs are substituted by name before the section 1 comparison, and descendant node IDs are not in the section 1 dump. The `bytes` fields are `text.length`, a count of UTF-16 code units, not bytes.
 - **The trace** is a Python standard-library script, run as `python -I trace.py <repo-root>` against `682fa96`. It reads `tokens/*.json`, `src/tokens/tokens.css` and `src/tokens/properties.json`, and writes nothing. SHA-256 `fe0f12068e99188bb1106a73aff1786d605c0faec3d058ecb884eb27740557dd`.
 
 ## 1. Anatomy and binding dump
 
-The Beta run was repeated with its two text-style IDs replaced by the Legacy IDs of the same-named styles: `S:1c47cf31…` became `S:9f638a30…` (Body/M Link) and `S:8448c70e…` became `S:8ccd0dd0…` (Label/M). The resulting hash, `b752ff42`, equals Legacy's.
+The Beta run was repeated with its two text-style IDs replaced by the Legacy IDs of the same-named styles: `S:1c47cf31…` became `S:9f638a30…` (Body/M Link) and `S:8448c70e…` became `S:8ccd0dd0…` (Label/M). The resulting hash, `b752ff42`, equals Legacy's. Each line is keyed by the variant ID and the descendant layer names, so descendant node IDs are not compared.
 
 ```js
 const FULL = true; // Beta run: false (hash only)
@@ -87,7 +89,14 @@ return { hash: fnv(payload), bytes: payload.length, localColls, keys, ckeys, ske
 
 ## 3. Consumer resolution in the PAGE Default panels
 
-`Variable.resolveForConsumer` is evaluated on every Link instance in `189:44` (light-default) and `189:190` (dark-default), and in `189:673` and `189:679`, which contain no Link instances. A row is returned for the inline/none/false and standalone/forward/false variants. Mismatches are counted across all instances.
+`Variable.resolveForConsumer` is evaluated on every Link instance in `189:44` (light-default) and `189:190` (dark-default), and in `189:673` and `189:679`, which contain no Link instances. `checked` counts every qualifying instance (40). The coverage of the checks is narrower:
+
+- `mismatchCount` compares only the first bound paint of `label`, `focusOuter` and `focusInner`: binding ID against the main component's, and rendered against resolved colour, rounded to 8-bit RGB.
+- A missing part is skipped (`if (!n) continue`). The icon glyph is not checked.
+- Font weight, top stroke width and resolved modes are recorded only in `rows`, for 16 selected rows (`inline/none/false` and `standalone/forward/false`, each state, both panels). They do not enter `mismatchCount`.
+- `overrides` is never read.
+
+Codex's independent checks of the same panels, including the width and height overrides on every instance, are summarized in [Audit 020 §3](020-task-007-figma-link-mapping-pilot.md#3-variable-binding-and-alias-resolution).
 
 ```js
 // read-only: resolve Link bindings in PAGE Light/Dark Default panels via Figma's own resolver
@@ -138,7 +147,9 @@ return { hash: fnv(payload + JSON.stringify(mismatches)), checked, mismatchCount
 
 ## 4. Figma → DTCG → CSS trace
 
-The Figma chains below were transcribed from the section 2 output, which is identical in both files. The negative control edited a copy so that `context/link/hover` Dark aliased `brand/accent/dark/11` instead of `dark/12` (terminal value unchanged), and so that `space/gap/sm` was 9 instead of 8. Both errors were reported, along with the two expected D1 rows.
+The Figma chains below were transcribed from the section 2 output, which matched by hash in both files. The trace does not read Figma. The fixture lists 26 variables, each checked in Light and Dark (52 rows): 20 bound in the variants, 3 bound on the set frame and 3 unbound in Link. Only the first 5 WEB strings are transcribed. The other 21 are constructed by the loop from the expected naming rule (`f"var(--io-{name.replace('/', '-')})"`), so the `web` check confirms itself for them; Codex extracted all 26 live. `norm_css` converts `rem` at 16px and strips `px` and `ms` to bare numbers, so units and the browser cascade are not validated.
+
+The negative control edited a copy so that `context/link/hover` Dark aliased `brand/accent/dark/11` instead of `dark/12` (terminal value unchanged by construction), and so that `space/gap/sm` was 9 instead of 8. Both errors were reported, along with the two expected D1 rows. In Codex's additional in-memory control, a `2px` value changed to `2ms` passed undetected.
 
 ```python
 """Task 007: deterministic Figma -> DTCG -> CSS trace for the Link slice (PAGE, Default density, Light and Dark).
@@ -278,6 +289,8 @@ print("rows", len(rows))
 ```
 
 ## 5. Extra variables, inline specimen and reactions
+
+As printed, this script does not parse: both `join(` arguments in the `return` statement contain a literal line break. Repair is deferred ([Audit 021](021-task-007-independent-review.md#remaining-discrepancies-and-limits)), because Codex independently confirmed the specimen and reaction evidence.
 
 ```js
 const fnv = t => { let h = 0x811c9dc5; for (let i=0;i<t.length;i++){ h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193)>>>0; } return h.toString(16); };

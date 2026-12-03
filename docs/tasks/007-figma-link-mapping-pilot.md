@@ -1,8 +1,8 @@
 # 007 — Figma architecture and token mapping pilot (Link)
 
-**Status** Investigation complete; awaiting independent Codex review. Approved by the Creative Director on December 3, 2026.
+**Status** Investigation complete. Independent Codex review: PASS WITH NON-BLOCKING FINDINGS. Documentation corrections applied; awaiting Creative Director acceptance. Approved by the Creative Director on December 3, 2026.
 
-**Owner** Claude Code · **Base** `682fa96b315d0923a2456ccf775a61fb94722b83` on `master` · **Findings** [Audit 020](../audits/020-task-007-figma-link-mapping-pilot.md)
+**Owner** Claude Code · **Base** `682fa96b315d0923a2456ccf775a61fb94722b83` on `master` · **Findings** [Audit 020](../audits/020-task-007-figma-link-mapping-pilot.md) · **Review** [Audit 021](../audits/021-task-007-independent-review.md)
 
 ## Objective
 
@@ -59,4 +59,12 @@ Inaccessible or unverifiable data is marked explicitly. Identity or equivalence 
 
 ## Result
 
-Complete. See [Audit 020](../audits/020-task-007-figma-link-mapping-pilot.md); scripts in its [appendix](../audits/020-task-007-appendix-scripts.md).
+- **Investigation.** Complete. See [Audit 020](../audits/020-task-007-figma-link-mapping-pilot.md); scripts in its [appendix](../audits/020-task-007-appendix-scripts.md).
+- **Independent review.** Codex reviewed `1e255ec` and returned PASS WITH NON-BLOCKING FINDINGS ([Audit 021](../audits/021-task-007-independent-review.md)). The task meets its criteria on the combined evidence.
+- **Corrections applied** to Audit 020 and its appendix, documentation only (F1–F4):
+  - D2 is now an approved representation difference: the Figma focus construction complies with ADR-0029, and the CSS follows ADR-0010. The proposed focus-rebinding experiment is withdrawn.
+  - The consumer check, the trace and the identity, publication and Code Connect conclusions are restated at their actual strength. Codex's independent evidence is marked separately from the original evidence.
+- **Limitations.** Unverified: the Beta graph and assets beyond Link, file-wide publication, downstream use of Legacy keys, Code Connect availability (plan, seat, inactive mappings), file revisions, visual equivalence and accessibility. Deferred: hardening the static CSS parser and repairing appendix §5.
+- **Unresolved design-review question.** The Creative Director's separate visual concern about the opaque inner focus band on coloured surfaces. The approved focus recipe is unchanged.
+- **Proposed subsequent task, pending authorization.** A read-only parity baseline of Beta's full variable graph ([Audit 020 §9](../audits/020-task-007-figma-link-mapping-pilot.md#9-recommendation-smallest-subsequent-experiment)). Not authorized and not implemented.
+- The Phase 0C obligations remain open.

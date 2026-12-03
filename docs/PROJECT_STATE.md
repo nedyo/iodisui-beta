@@ -9,7 +9,7 @@ Operational checkpoint for agents. The full narrative of Phases 0A to 2 is in th
 - **Phase 2 — Token and Foundations Infrastructure: completed and accepted** on December 3, 2026 at `75fcc8a`, within the scope verified by [Audit 016](audits/016-phase-2-independent-review.md) and [Audit 018](audits/018-phase-2-publication-corrective-verification.md). [Acceptance](DECISIONS.md#phase-2-acceptance) · [Phase 2 brief](tasks/004-phase-2-token-foundations.md#acceptance)
 - **Task 005 — Lean agent context and workflow: completed and accepted** on December 3, 2026 at `63061e7`. Mandatory startup context is now `AGENTS.md` and this file, reduced about 70% (40,958 to 12,133 characters with `CLAUDE.md`). The Phase 0A–2 narrative moved to the [project history](PROJECT_HISTORY.md). `AGENTS.md` defines briefs, owner-maintained checkpoints, read-only reviewers and advisors, and handoff and completion rules. Documentation only; no decision changed.
 - **Task 006 — Minimal token validation CI: completed and accepted** on December 3, 2026 at `f72684c`, after an independent Codex PASS. The [token validation workflow](../.github/workflows/token-validation.yml) runs `check`, `verify` and `test` on Windows. [Acceptance](DECISIONS.md#task-006-acceptance) · [Audit 019](audits/019-task-006-token-validation-ci.md) · [Task record](PROJECT_HISTORY.md#task-006-minimal-token-validation-ci)
-- **Task 007 — Figma architecture and token mapping pilot (Link): investigation complete, awaiting independent Codex review.** Read-only. [Brief](tasks/007-figma-link-mapping-pilot.md) · [Audit 020](audits/020-task-007-figma-link-mapping-pilot.md)
+- **Task 007 — Figma architecture and token mapping pilot (Link): independent Codex review PASS WITH NON-BLOCKING FINDINGS, corrections applied, awaiting Creative Director acceptance.** Read-only. [Brief](tasks/007-figma-link-mapping-pilot.md) · [Audit 020](audits/020-task-007-figma-link-mapping-pilot.md) · [Audit 021](audits/021-task-007-independent-review.md)
 - Phases 0C, 1B and 2 and Tasks 005 and 006 are closed.
 
 ## Active task
@@ -18,10 +18,10 @@ Operational checkpoint for agents. The full narrative of Phases 0A to 2 is in th
 |---|---|
 | Task | 007 — Figma architecture and token mapping pilot, limited to Link ([brief](tasks/007-figma-link-mapping-pilot.md)) |
 | Owner | Claude Code |
-| Status | Investigation complete; awaiting independent Codex review, then Creative Director acceptance |
-| Base commit | `682fa96b315d0923a2456ccf775a61fb94722b83` |
-| Done | Within the Link scope, Legacy and Beta are identical by node ID and variable ID, and every component, style, variable and collection key differs. Link's 20 variable bindings and alias chains match the canonical DTCG paths, `--io-*` properties and values for PAGE Light and Dark, including hover, pressed and focus (52/52 rows). The one CSS value difference is `inline-weight` (`initial`, ADR-0041). Code Connect is empty. Link uses none of the nine subscribed community libraries. Neither file publishes a library. Six discrepancies and the tooling limits are recorded in [Audit 020](audits/020-task-007-figma-link-mapping-pilot.md) |
-| Next step | Codex reviews Audit 020. The Creative Director decides on acceptance and on the recommended next experiment: a read-only parity baseline of Beta's full variable graph |
+| Status | Independent Codex review PASS WITH NON-BLOCKING FINDINGS ([Audit 021](audits/021-task-007-independent-review.md)); documentation corrections applied; awaiting Creative Director acceptance |
+| Base commit | `682fa96b315d0923a2456ccf775a61fb94722b83` (investigation); corrections on `1e255ec9759f4acce48e12720bf177875a205a40` |
+| Done | Within the Link scope, Beta's compared node IDs, variable IDs and selected records match Legacy, and every tested key differs. Link's alias chains, WEB syntax and values match the canonical DTCG paths and `--io-*` properties for PAGE Light and Dark, including hover, pressed and focus: 52/52 replayed rows, confirmed live by Codex. The one CSS value difference is `inline-weight: initial` (ADR-0041). D2 is the approved ADR-0029 Figma focus recipe, with CSS under ADR-0010; the focus-rebinding experiment is withdrawn. The Link set, its variants and the six collections are unpublished; file-wide publication and downstream Legacy-key use are unverified. Code Connect returned no mapping; plan, seat and inactive mappings are unresolved. Link uses none of the nine subscribed community libraries |
+| Next step | The Creative Director decides on acceptance; on the proposed read-only full-variable parity baseline, a separate task pending authorization; and on the unresolved design-review question about the opaque inner focus band on coloured surfaces (approved recipe unchanged) |
 | Blockers | None. No Figma write, migration or implementation is authorized |
 
 - **Advisory workstream: Figma Library Architecture.** Advisory only. Figma writes, Figma-to-code mapping and any implementation need a separate authorized task with its own brief.
@@ -73,10 +73,10 @@ Approved: native CSS and CSS Custom Properties as the framework-independent core
 
 ## Pending work needing authorization
 
-CI provisioning for the browser and custom-media suites and branch protection, the workflow for changing canonical inputs, Figma integration (including any implementation arising from the Figma Library Architecture advisory workstream), and application and component readiness.
+CI provisioning for the browser and custom-media suites and branch protection, the workflow for changing canonical inputs, Figma integration (including any implementation arising from the Figma Library Architecture advisory workstream), the proposed read-only full-variable parity baseline of Beta ([Audit 020 §9](audits/020-task-007-figma-link-mapping-pilot.md#9-recommendation-smallest-subsequent-experiment)), and application and component readiness.
 
 ## Environment and references
 
 - Remote `origin` is [nedyo/iodisui-beta](https://github.com/nedyo/iodisui-beta), branch `master`. Local `refs/codex/` are not pushed. Follow the [repository synchronization rules](../AGENTS.md#repository-synchronization).
 - Claude Code CLI is not on `PATH`. A desktop session confirmed that `CLAUDE.md` imports `AGENTS.md`.
-- iodisUI Beta read access and the Link mapping were verified read-only in [Audit 020](audits/020-task-007-figma-link-mapping-pilot.md). The rest of Beta is unverified. Practical UI is the primary external design reference. Versions and access: [reference index](REFERENCES.md).
+- iodisUI Beta read access and the Link mapping were verified read-only in [Audit 020](audits/020-task-007-figma-link-mapping-pilot.md) and independently reviewed in [Audit 021](audits/021-task-007-independent-review.md). The rest of Beta, file-wide publication, downstream Legacy-key use, file revisions, visual equivalence and accessibility are unverified. Practical UI is the primary external design reference. Versions and access: [reference index](REFERENCES.md).
