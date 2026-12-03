@@ -1,6 +1,6 @@
 # 009A — Behavior engine pilot contract assessment (Button)
 
-**Status** **Completed by the owner; awaiting independent Codex review.** Not accepted. Authorized by the Creative Director on December 3, 2026 as a read-only assessment, then as a corrective assessment with documentation changes.
+**Status** **Final targeted correction completed by the owner; awaiting targeted independent Codex verification.** Not accepted. Authorized by the Creative Director on December 3, 2026 as a read-only assessment, then as a corrective assessment with documentation changes, then as a final targeted correction after the Codex corrective verification at `2508fd7`.
 
 **Owner** Claude Code · **Base** `4b727dddafce80ef4914e710031c2d9f56acfd43` on `master` · **Findings** [Audit 024](../audits/024-task-009a-button-behavior-pilot-contract.md) · **Pilot resolutions** [decision register](../DECISIONS.md#task-009a-pilot-resolutions)
 
@@ -23,6 +23,7 @@ The approved Button specification `specs/components/button.md` in the read-only 
 - Mandatory contracts distinguished from implementation conventions. For each criterion: source, expected behavior and verification method.
 - Missing tokens, conflicting requirements and unresolved design questions identified, not resolved.
 - **Corrective assessment.** The Codex reassessment's corrections, the Q1–Q8 resolutions, the reduction to three parameterized specimens, and the separation of shared styling and behavior from candidate adapter responsibilities.
+- **Final targeted correction.** The remaining findings of the Codex corrective verification at `2508fd7`: effective colour-transition resolution and destination-pair sampling with isolated negative controls (T3, T4), a positive `role="status"` assertion with a competing-source inventory (L2g), enabled C7 coverage and exact recovery updates (D5), one mandatory assertion per adapter responsibility (AD1–AD7), and the A3, L2b, L2c and R2 clarifications. Test-tool feasibility is recorded as a prerequisite of a separately authorized implementation preflight. The three specimens and Q1–Q8 are unchanged.
 
 ## Out of scope
 
@@ -32,7 +33,7 @@ The approved Button specification `specs/components/button.md` in the read-only 
 - Behavior engine selection and permanent public API commitments.
 - A comprehensive repository scan.
 
-Repository changes are limited to this brief, Audit 024, the decision register and the project state.
+Repository changes are limited to this brief, Audit 024, the decision register and the project state. The final targeted correction changes only this brief, Audit 024 and the project state.
 
 ## Acceptance criteria
 
@@ -41,7 +42,9 @@ Repository changes are limited to this brief, Audit 024, the decision register a
 - The combined disabled and loading states, the guarded handlers, and explicit and implicit form submission are covered.
 - The loading status lifecycle covers aged, initially loading and late first-mount regions, and checks for a single authored announcement source.
 - The ring is checked against native `:focus-visible`. Colour transitions are checked by their effective value and per frame, with the 120 ms negative control.
-- Shared layer and candidate adapter responsibilities are distinguished.
+- Shared layer and candidate adapter responsibilities are distinguished, and each adapter responsibility has an assertion that keeps candidate differences observable.
+- Every unavailable combined state has an exact recovery update, and the enabled rows C0 and C7 both have pointer, explicit and implicit submission coverage.
+- No colour-transition check passes a delayed change, and the required announcement source is positively asserted.
 - Approved legacy contracts and architecture decisions are preserved.
 
 ## Validation
