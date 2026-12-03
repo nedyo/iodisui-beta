@@ -20,6 +20,7 @@ iodisUI is an independent, design-led, AI-native design system. Preserve its app
 - Prefer deterministic scripts, validation and CI for repeatable operations. Exclude stock shadcn/ui styles, themes and composition defaults.
 - Record significant decisions in `docs/DECISIONS.md` or an ADR, labelled approved, proposed, rejected or unresolved.
 - Keep technical communication concise and tie findings to evidence.
+- Divide substantial tasks into small, independently verifiable steps. Assign one bounded step at a time, with explicit acceptance criteria and a stopping condition. Review its results before authorizing the next step. Avoid loading context needed only for later steps.
 
 ## Tasks and handoff
 
