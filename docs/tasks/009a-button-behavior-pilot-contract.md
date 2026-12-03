@@ -1,6 +1,6 @@
 # 009A — Behavior engine pilot contract assessment (Button)
 
-**Status** **Final targeted correction completed by the owner; awaiting targeted independent Codex verification.** Not accepted. Authorized by the Creative Director on December 3, 2026 as a read-only assessment, then as a corrective assessment with documentation changes, then as a final targeted correction after the Codex corrective verification at `2508fd7`.
+**Status** **Targeted assertion correction completed by the owner; awaiting targeted independent verification.** Not accepted. Authorized by the Creative Director on December 3, 2026 as a read-only assessment, then as a corrective assessment with documentation changes, then as a final targeted correction after the Codex corrective verification at `2508fd7`, then as a targeted assertion correction at `2fa90b9`.
 
 **Owner** Claude Code · **Base** `4b727dddafce80ef4914e710031c2d9f56acfd43` on `master` · **Findings** [Audit 024](../audits/024-task-009a-button-behavior-pilot-contract.md) · **Pilot resolutions** [decision register](../DECISIONS.md#task-009a-pilot-resolutions)
 
@@ -24,6 +24,7 @@ The approved Button specification `specs/components/button.md` in the read-only 
 - Missing tokens, conflicting requirements and unresolved design questions identified, not resolved.
 - **Corrective assessment.** The Codex reassessment's corrections, the Q1–Q8 resolutions, the reduction to three parameterized specimens, and the separation of shared styling and behavior from candidate adapter responsibilities.
 - **Final targeted correction.** The remaining findings of the Codex corrective verification at `2508fd7`: effective colour-transition resolution and destination-pair sampling with isolated negative controls (T3, T4), a positive `role="status"` assertion with a competing-source inventory (L2g), enabled C7 coverage and exact recovery updates (D5), one mandatory assertion per adapter responsibility (AD1–AD7), and the A3, L2b, L2c and R2 clarifications. Test-tool feasibility is recorded as a prerequisite of a separately authorized implementation preflight. The three specimens and Q1–Q8 are unchanged.
+- **Targeted assertion correction** at `2fa90b9`. Four assertions only: effective polite live-region semantics for the status sibling (L2g), expected event traces by input and combined-state row with attempted input separated from delivered events (AD3), R2's `:focus-visible` condition on ring invariance during the press (P2), and C7 in the pointer-enter assertion (D2). All other criteria, the specimens and Q1–Q8 are unchanged.
 
 ## Out of scope
 
@@ -33,7 +34,7 @@ The approved Button specification `specs/components/button.md` in the read-only 
 - Behavior engine selection and permanent public API commitments.
 - A comprehensive repository scan.
 
-Repository changes are limited to this brief, Audit 024, the decision register and the project state. The final targeted correction changes only this brief, Audit 024 and the project state.
+Repository changes are limited to this brief, Audit 024, the decision register and the project state. The final targeted correction and the targeted assertion correction change only this brief, Audit 024 and the project state.
 
 ## Acceptance criteria
 
