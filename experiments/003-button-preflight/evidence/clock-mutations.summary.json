@@ -1,0 +1,54 @@
+{
+  "probe": "clock-mutations",
+  "description": "Playwright clock installed and paused: controlled advancement, MutationObserver delivery and ordering, reproducible checkpoints, in plain JavaScript (no React, no requestAnimationFrame).",
+  "playwright": "1.65.1",
+  "node": "v24.13.0",
+  "platform": "win32 10.0.26200",
+  "routes": [
+    {
+      "route": "chromium-headless-shell",
+      "browserVersion": "159.0.8154.6",
+      "status": "PASS",
+      "assertions": 13,
+      "passed": 13,
+      "failed": [],
+      "unsupported": [],
+      "observations": 2,
+      "cases": 3
+    },
+    {
+      "route": "chromium-cft",
+      "browserVersion": "159.0.8154.6",
+      "status": "PASS",
+      "assertions": 13,
+      "passed": 13,
+      "failed": [],
+      "unsupported": [],
+      "observations": 2,
+      "cases": 3
+    },
+    {
+      "route": "firefox",
+      "browserVersion": "159.0",
+      "status": "PASS",
+      "assertions": 13,
+      "passed": 13,
+      "failed": [],
+      "unsupported": [],
+      "observations": 2,
+      "cases": 3
+    },
+    {
+      "route": "webkit",
+      "browserVersion": "27.2",
+      "status": "PASS",
+      "assertions": 13,
+      "passed": 13,
+      "failed": [],
+      "unsupported": [],
+      "observations": 2,
+      "cases": 3
+    }
+  ],
+  "allPass": true
+}

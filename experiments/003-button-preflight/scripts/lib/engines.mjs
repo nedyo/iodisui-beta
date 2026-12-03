@@ -5,6 +5,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import os from "node:os";
+import { APPROVED } from "./approved.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const experiment = resolve(here, "../..");
@@ -22,6 +23,10 @@ export const ROUTES = [
   { id: "firefox", engine: "firefox", type: firefox, opts: {} },
   { id: "webkit", engine: "webkit", type: webkit, opts: {} },
 ];
+
+// Evidence directory. PREFLIGHT_EVIDENCE_DIR is for the self-test only: it runs a probe against a synthetic failed
+// readiness record in a temporary directory, so the committed evidence is never touched.
+export const evidenceDir = process.env.PREFLIGHT_EVIDENCE_DIR || join(experiment, "evidence");
 
 export const fixtureUrl = pathToFileURL(join(experiment, "fixture/index.html")).href;
 
@@ -82,7 +87,8 @@ const has = (entries, k, v) => !!entries?.some(([a, b]) => a === k && b === v);
 const hasKey = (entries, k) => !!entries?.some(([a]) => a === k);
 export const fd = { has, hasKey };
 
-// Assertion recorder. assert: a pass/fail criterion. observe: recorded, not asserted.
+// Assertion recorder. assert: a pass/fail criterion. observe: recorded, not asserted. unsupported (Task 009B.2): the
+// route lacks a capability the probe measures, established with passing controls; it is not a failure.
 export function recorder() {
   const items = [];
   return {
@@ -93,24 +99,55 @@ export function recorder() {
     },
     observe(id, claim, actual) { items.push({ id, kind: "observe", claim, actual }); },
     invalid(id, claim, detail) { items.push({ id, kind: "invalid", claim, detail, pass: false }); },
+    unsupported(id, claim, detail) { items.push({ id, kind: "unsupported", claim, detail }); },
   };
 }
 
 // Verdict for one route. It fails on any failed assertion or invalid case, and also when the probe produced no case
-// or no assertion, so a run that executed nothing cannot pass.
-export function routeVerdict(items, cases) {
+// or no assertion, so a run that executed nothing cannot pass. status (Task 009B.2): NOT RUN when the readiness gate
+// refused the route, FAIL on any failure, UNSUPPORTED when no failure but a capability is unsupported, else PASS.
+export function routeVerdict(items, cases, notRun = null) {
   const asserts = items.filter((i) => i.kind === "assert");
-  const failed = items.filter((i) => i.kind !== "observe" && !i.pass).map((i) => i.id);
-  if (!Array.isArray(cases) || cases.length === 0) failed.push("no-cases");
-  if (asserts.length === 0) failed.push("no-assertions");
-  return { assertions: asserts.length, passed: asserts.filter((i) => i.pass).length, failed,
-    observations: items.filter((i) => i.kind === "observe").length, cases: Array.isArray(cases) ? cases.length : 0 };
+  const failed = items.filter((i) => i.kind === "assert" || i.kind === "invalid").filter((i) => !i.pass).map((i) => i.id);
+  const unsupported = items.filter((i) => i.kind === "unsupported").map((i) => i.id);
+  if (notRun === null) {
+    if (!Array.isArray(cases) || cases.length === 0) failed.push("no-cases");
+    if (asserts.length === 0) failed.push("no-assertions");
+  }
+  const status = notRun !== null ? "NOT RUN" : failed.length ? "FAIL" : unsupported.length ? "UNSUPPORTED" : "PASS";
+  return { status, assertions: asserts.length, passed: asserts.filter((i) => i.pass).length, failed, unsupported,
+    observations: items.filter((i) => i.kind === "observe").length, cases: Array.isArray(cases) ? cases.length : 0,
+    ...(notRun !== null ? { notRun } : {}) };
+}
+
+// Readiness gate (Task 009B.2): evidence is collected on a route only after a successful readiness check of the
+// approved versions. Pure, so the self-test can feed it failing records. Returns null when the route may run, else
+// the reason it is not run. env: evidence/environment.json as written by environment-check.mjs.
+export function readinessBlock(env, routeId, installedPlaywright = playwrightVersion) {
+  if (!env || typeof env !== "object") return "no readiness evidence: run environment-check.mjs first";
+  if (!Array.isArray(env.departures)) return "readiness evidence records no approved-version check";
+  if (env.departures.length) return `readiness recorded departures: ${env.departures.join("; ")}`;
+  if (installedPlaywright !== APPROVED.playwright) return `Playwright ${installedPlaywright} is not the approved ${APPROVED.playwright}`;
+  if (!Array.isArray(env.expectedBuilds) || !env.expectedBuilds.every((b) => b.present === true)) return "readiness recorded an absent managed build";
+  const row = env.routes?.find((r) => r.id === routeId);
+  if (!row) return `readiness recorded no route ${routeId}`;
+  if (row.ready !== true) return `route ${routeId} was not ready`;
+  if (row.version !== APPROVED.routes[routeId]) return `route ${routeId} readiness version ${row.version} is not the approved ${APPROVED.routes[routeId]}`;
+  return null;
+}
+// Live check after launch: the browser this run actually launched reports the approved version.
+export function versionBlock(routeId, version) {
+  return version === APPROVED.routes[routeId] ? null : `launched ${routeId} reports ${version}, not the approved ${APPROVED.routes[routeId]}`;
+}
+export function readEnvironment() {
+  try { return JSON.parse(readFileSync(join(evidenceDir, "environment.json"), "utf8")); } catch { return null; }
 }
 
 // Runs a probe on every selected route. The probe function receives (browser, rec, route) and returns case traces.
-// Writes evidence/<route>/<probe>.json and evidence/<probe>.summary.json; exit 0 only if every assertion passes, no
-// case is invalid, and every route ran at least one case and one assertion. An invalid route filter exits 2 before
-// any browser starts or any evidence is written.
+// Writes evidence/<route>/<probe>.json and evidence/<probe>.summary.json. A route runs only if the readiness gate
+// passes and the launched browser reports its approved version; otherwise it is NOT RUN, with the reason. Exit 0 only
+// if every route is PASS or UNSUPPORTED (every assertion passes, no case is invalid, at least one case and one
+// assertion). An invalid route filter exits 2 before any browser starts or any evidence is written.
 export async function runProbe(name, description, probe) {
   let selected;
   try { selected = selectRoutes(process.argv.slice(2)); } catch (e) {
@@ -120,30 +157,36 @@ export async function runProbe(name, description, probe) {
   }
   const summary = { probe: name, description, playwright: playwrightVersion, node: process.version,
     platform: `${os.platform()} ${os.release()}`, routes: [] };
+  const env = readEnvironment();
   let allPass = true;
   for (const route of selected) {
     const rec = recorder();
     const out = { probe: name, route: route.id, engine: route.engine };
-    let browser;
-    try {
-      browser = await route.type.launch({ headless: true, timeout: 30000, ...route.opts });
-      out.browserVersion = browser.version();
-      out.cases = await probe(browser, rec, route);
-    } catch (e) {
-      rec.invalid("run", "probe ran to completion", String(e.message).split("\n")[0].replace(/[A-Z]:\\[^ ]*/g, "<path>"));
-    } finally {
-      await browser?.close().catch(() => {});
+    let browser, notRun = readinessBlock(env, route.id);
+    if (notRun === null) {
+      try {
+        browser = await route.type.launch({ headless: true, timeout: 30000, ...route.opts });
+        out.browserVersion = browser.version();
+        notRun = versionBlock(route.id, out.browserVersion);
+        if (notRun === null) out.cases = await probe(browser, rec, route);
+      } catch (e) {
+        rec.invalid("run", "probe ran to completion", String(e.message).split("\n")[0].replace(/[A-Z]:\\[^ ]*/g, "<path>"));
+      } finally {
+        await browser?.close().catch(() => {});
+      }
     }
+    if (notRun !== null) out.notRun = notRun;
     out.results = rec.items;
-    const row = { route: route.id, browserVersion: out.browserVersion ?? null, ...routeVerdict(rec.items, out.cases) };
+    const row = { route: route.id, browserVersion: out.browserVersion ?? null, ...routeVerdict(rec.items, out.cases, notRun) };
+    out.status = row.status;
     summary.routes.push(row);
-    allPass &&= row.failed.length === 0;
-    mkdirSync(join(experiment, "evidence", route.id), { recursive: true });
-    writeFileSync(join(experiment, "evidence", route.id, `${name}.json`), JSON.stringify(out, null, 2) + "\n");
-    console.log(`${row.failed.length ? "FAIL" : "PASS"} ${name} ${route.id.padEnd(24)} ${row.passed}/${row.assertions} asserted, ${row.observations} observed, ${row.cases} cases${row.failed.length ? `  failed: ${row.failed.join(", ")}` : ""}`);
+    allPass &&= row.status === "PASS" || row.status === "UNSUPPORTED";
+    mkdirSync(join(evidenceDir, route.id), { recursive: true });
+    writeFileSync(join(evidenceDir, route.id, `${name}.json`), JSON.stringify(out, null, 2) + "\n");
+    console.log(`${row.status.padEnd(11)} ${name} ${route.id.padEnd(24)} ${row.passed}/${row.assertions} asserted, ${row.observations} observed, ${row.cases} cases${row.unsupported.length ? `  unsupported: ${row.unsupported.join(", ")}` : ""}${row.failed.length ? `  failed: ${row.failed.join(", ")}` : ""}${row.notRun ? `  not run: ${row.notRun}` : ""}`);
   }
   summary.allPass = allPass;
-  writeFileSync(join(experiment, "evidence", `${name}.summary.json`), JSON.stringify(summary, null, 2) + "\n");
+  writeFileSync(join(evidenceDir, `${name}.summary.json`), JSON.stringify(summary, null, 2) + "\n");
   process.exitCode = allPass ? 0 : 1;
   return summary;
 }

@@ -1,0 +1,54 @@
+{
+  "probe": "touch-hover",
+  "description": "(hover: none) from matchMedia and CSS, and the (hover: hover)-gated hover look under mouse input, in a default and a hasTouch context; a tap control.",
+  "playwright": "1.65.1",
+  "node": "v24.13.0",
+  "platform": "win32 10.0.26200",
+  "routes": [
+    {
+      "route": "chromium-headless-shell",
+      "browserVersion": "159.0.8154.6",
+      "status": "PASS",
+      "assertions": 18,
+      "passed": 18,
+      "failed": [],
+      "unsupported": [],
+      "observations": 3,
+      "cases": 3
+    },
+    {
+      "route": "chromium-cft",
+      "browserVersion": "159.0.8154.6",
+      "status": "PASS",
+      "assertions": 18,
+      "passed": 18,
+      "failed": [],
+      "unsupported": [],
+      "observations": 3,
+      "cases": 3
+    },
+    {
+      "route": "firefox",
+      "browserVersion": "159.0",
+      "status": "PASS",
+      "assertions": 18,
+      "passed": 18,
+      "failed": [],
+      "unsupported": [],
+      "observations": 3,
+      "cases": 3
+    },
+    {
+      "route": "webkit",
+      "browserVersion": "27.2",
+      "status": "PASS",
+      "assertions": 18,
+      "passed": 18,
+      "failed": [],
+      "unsupported": [],
+      "observations": 3,
+      "cases": 3
+    }
+  ],
+  "allPass": true
+}

@@ -152,6 +152,7 @@ Behavior engine selection and integration boundaries remain [unresolved](#unreso
 - No Audit 024 criterion has been run. **Unresolved:** runtime feasibility of the fixture with a candidate engine, production accessibility validation and behavior engine selection.
 - Checkpoints 009B.2 (remainder: `(hover: none)` and forced colours), 009B.3 and 009B.4 remain proposed, not authorized.
 - **Independent review and corrective maintenance.** An independent Codex review returned PASS WITH FINDINGS. The Creative Director authorized a bounded corrective pass on December 3, 2026, limited to its five findings; the acceptance stands. The order checks now require every event, R1's click proofs are stored, unmatched route filters and zero-case runs fail, the readiness check enforces the approved versions, and Audit 025's any-hover description is corrected. Regression checks cover each false-pass condition. The corrective run reproduced every Audit 025 result. [Audit 026](audits/026-task-009b1-corrective-maintenance.md)
+- **Independent review of the corrective pass: PASS.** Codex independently reviewed the corrective maintenance at `4c94f5a5ee9abdb1964df441a45298bf39234cc7` and returned PASS, recorded at the Creative Director's instruction on December 3, 2026. Its minor wording discrepancy in Audit 026 about where the R1 click coordinates are stored was corrected; code, evidence and results are unchanged. [Audit 026 §6](audits/026-task-009b1-corrective-maintenance.md#6-independent-review-of-the-corrective-pass)
 
 ## Approved repository workflow
 
@@ -169,6 +170,8 @@ Behavior engine selection and integration boundaries remain [unresolved](#unreso
 
 **Checkpoint 009B.1 native browser probes: approved** by the Creative Director on December 3, 2026, as a continuation of 009B.1: minimal native-control and native-reference probes of coordinate mouse and touch input, focus and `:focus-visible`, keyboard activation, and form submission with `SubmitEvent.submitter` and `FormData(form, submitter)`, on the managed builds, with no new dependency. Accepted: see [Task 009B.1 acceptance](#task-009b1-acceptance). [Audit 025](audits/025-task-009b1-native-browser-probes.md). [Brief](tasks/009b-technical-preflight.md#native-browser-probes-extension)
 
+**Checkpoint 009B.2 — Browser emulation and plain JavaScript clock preflight: approved** by the Creative Director on December 3, 2026, after the independent PASS of the 009B.1 corrective maintenance, limited to: actual `(hover: none)` behavior independently of touch delivery; forced-colours emulation through media-query matching and computed styles; controlled clock advancement, MutationObserver delivery, mutation ordering and reproducible observation checkpoints in plain JavaScript. It reuses the 009B.1 fixtures, runner and approved Playwright `1.65.1` routes, requires successful readiness before collecting evidence, and reports PASS, FAIL, UNSUPPORTED or NOT RUN per route. No new dependency, React, candidate engine, real render-clock sampling or accessible-name probe; 009B.3 and 009B.4 are not started. **Completed, awaiting review:** [Audit 027](audits/027-task-009b2-emulation-and-clock-preflight.md). [Brief](tasks/009b-technical-preflight.md#checkpoint-009b2--browser-emulation-and-plain-javascript-clock-preflight)
+
 ### Other proposed directions
 
 - Evaluate React Aria and Base UI as headless behavior candidates against iodisUI interaction and accessibility requirements.
@@ -179,7 +182,7 @@ Behavior engine selection and integration boundaries remain [unresolved](#unreso
 ## Unresolved technical decisions
 
 - Behavior engine selection and integration boundaries.
-- Runtime feasibility of the Task 009A Button fixture and its tooling, to be assessed by [Task 009B](#proposed-task-009b-technical-preflight). The browsers, tooling and native baselines were established in [Checkpoint 009B.1](#task-009b1-acceptance); feasibility with a candidate engine is not.
+- Runtime feasibility of the Task 009A Button fixture and its tooling, to be assessed by [Task 009B](#proposed-task-009b-technical-preflight). The browsers, tooling and native baselines were established in [Checkpoint 009B.1](#task-009b1-acceptance), and the emulation and plain JavaScript clock capabilities in Checkpoint 009B.2 (awaiting review); feasibility with a candidate engine is not.
 - Production accessibility validation: real assistive technology, axe, real Safari and real forced-colours modes ([Audit 024 §8](audits/024-task-009a-button-behavior-pilot-contract.md#8-exclusions-and-deferred-evidence)).
 - Selection and scope of a reference implementation.
 - The complete contract for authoring future tokens, beyond the frozen-snapshot alias profile accepted in Phase 2.

@@ -19,7 +19,7 @@
           {
             "type": "pointerout",
             "target": "MAIN",
-            "t": 103,
+            "t": 107,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -31,7 +31,7 @@
           {
             "type": "pointerover",
             "target": "ref",
-            "t": 103,
+            "t": 107,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -43,7 +43,7 @@
           {
             "type": "pointerenter",
             "target": "ref",
-            "t": 103,
+            "t": 107,
             "listener": "element",
             "trusted": true,
             "pointerType": "mouse",
@@ -55,7 +55,7 @@
           {
             "type": "mouseover",
             "target": "ref",
-            "t": 103,
+            "t": 107,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -67,7 +67,7 @@
           {
             "type": "mouseenter",
             "target": "ref",
-            "t": 103,
+            "t": 107,
             "listener": "element",
             "trusted": true,
             "pointerType": null,
@@ -79,7 +79,7 @@
           {
             "type": "pointerdown",
             "target": "ref",
-            "t": 105,
+            "t": 115,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -91,7 +91,7 @@
           {
             "type": "mousedown",
             "target": "ref",
-            "t": 105,
+            "t": 115,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -103,7 +103,7 @@
           {
             "type": "focus",
             "target": "ref",
-            "t": 107,
+            "t": 116,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -115,7 +115,7 @@
           {
             "type": "focusin",
             "target": "ref",
-            "t": 112,
+            "t": 120,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -127,7 +127,7 @@
           {
             "type": "pointerup",
             "target": "ref",
-            "t": 121,
+            "t": 124,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -139,7 +139,7 @@
           {
             "type": "mouseup",
             "target": "ref",
-            "t": 121,
+            "t": 124,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -151,7 +151,7 @@
           {
             "type": "click",
             "target": "ref",
-            "t": 121,
+            "t": 124,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -181,7 +181,7 @@
           {
             "type": "pointerout",
             "target": "MAIN",
-            "t": 101,
+            "t": 64,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -193,7 +193,7 @@
           {
             "type": "pointerover",
             "target": "sp1",
-            "t": 101,
+            "t": 64,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -205,7 +205,7 @@
           {
             "type": "pointerenter",
             "target": "sp1",
-            "t": 101,
+            "t": 64,
             "listener": "element",
             "trusted": true,
             "pointerType": "mouse",
@@ -217,7 +217,7 @@
           {
             "type": "mouseover",
             "target": "sp1",
-            "t": 101,
+            "t": 64,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -229,7 +229,7 @@
           {
             "type": "mouseenter",
             "target": "sp1",
-            "t": 101,
+            "t": 64,
             "listener": "element",
             "trusted": true,
             "pointerType": null,
@@ -241,7 +241,7 @@
           {
             "type": "pointerdown",
             "target": "sp1",
-            "t": 108,
+            "t": 68,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -253,7 +253,7 @@
           {
             "type": "mousedown",
             "target": "sp1",
-            "t": 108,
+            "t": 68,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -265,7 +265,7 @@
           {
             "type": "focus",
             "target": "sp1",
-            "t": 111,
+            "t": 70,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -277,7 +277,7 @@
           {
             "type": "focusin",
             "target": "sp1",
-            "t": 116,
+            "t": 74,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -289,7 +289,7 @@
           {
             "type": "pointerup",
             "target": "sp1",
-            "t": 121,
+            "t": 99,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -301,7 +301,7 @@
           {
             "type": "mouseup",
             "target": "sp1",
-            "t": 121,
+            "t": 99,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -313,7 +313,7 @@
           {
             "type": "click",
             "target": "sp1",
-            "t": 121,
+            "t": 99,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -325,7 +325,7 @@
           {
             "type": "submit",
             "target": "F",
-            "t": 122,
+            "t": 100,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -379,7 +379,7 @@
           {
             "type": "pointerout",
             "target": "MAIN",
-            "t": 63,
+            "t": 53,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -391,7 +391,7 @@
           {
             "type": "pointerover",
             "target": "c3",
-            "t": 63,
+            "t": 53,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -403,7 +403,7 @@
           {
             "type": "pointerenter",
             "target": "c3",
-            "t": 63,
+            "t": 53,
             "listener": "element",
             "trusted": true,
             "pointerType": "mouse",
@@ -415,7 +415,7 @@
           {
             "type": "mouseover",
             "target": "c3",
-            "t": 63,
+            "t": 54,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -427,7 +427,7 @@
           {
             "type": "mouseenter",
             "target": "c3",
-            "t": 63,
+            "t": 54,
             "listener": "element",
             "trusted": true,
             "pointerType": null,
@@ -439,7 +439,7 @@
           {
             "type": "pointerdown",
             "target": "c3",
-            "t": 66,
+            "t": 56,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -451,7 +451,7 @@
           {
             "type": "pointerup",
             "target": "c3",
-            "t": 71,
+            "t": 59,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -481,7 +481,7 @@
           {
             "type": "pointerout",
             "target": "MAIN",
-            "t": 70,
+            "t": 51,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -493,7 +493,7 @@
           {
             "type": "pointerover",
             "target": "c5",
-            "t": 70,
+            "t": 51,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -505,7 +505,7 @@
           {
             "type": "pointerenter",
             "target": "c5",
-            "t": 70,
+            "t": 51,
             "listener": "element",
             "trusted": true,
             "pointerType": "mouse",
@@ -517,7 +517,7 @@
           {
             "type": "mouseover",
             "target": "c5",
-            "t": 70,
+            "t": 51,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -529,7 +529,7 @@
           {
             "type": "mouseenter",
             "target": "c5",
-            "t": 70,
+            "t": 51,
             "listener": "element",
             "trusted": true,
             "pointerType": null,
@@ -541,7 +541,7 @@
           {
             "type": "pointerdown",
             "target": "c5",
-            "t": 73,
+            "t": 54,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -553,7 +553,7 @@
           {
             "type": "mousedown",
             "target": "c5",
-            "t": 73,
+            "t": 54,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -565,7 +565,7 @@
           {
             "type": "focus",
             "target": "c5",
-            "t": 76,
+            "t": 55,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -577,7 +577,7 @@
           {
             "type": "focusin",
             "target": "c5",
-            "t": 81,
+            "t": 60,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -589,7 +589,7 @@
           {
             "type": "pointerup",
             "target": "c5",
-            "t": 85,
+            "t": 63,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -601,7 +601,7 @@
           {
             "type": "mouseup",
             "target": "c5",
-            "t": 85,
+            "t": 64,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -613,7 +613,7 @@
           {
             "type": "click",
             "target": "c5",
-            "t": 85,
+            "t": 64,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -625,7 +625,7 @@
           {
             "type": "submit",
             "target": "G",
-            "t": 85,
+            "t": 64,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -679,7 +679,7 @@
           {
             "type": "pointerover",
             "target": "ref",
-            "t": 43,
+            "t": 113,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "touch",
@@ -691,7 +691,7 @@
           {
             "type": "pointerenter",
             "target": "ref",
-            "t": 43,
+            "t": 113,
             "listener": "element",
             "trusted": true,
             "pointerType": "touch",
@@ -703,7 +703,7 @@
           {
             "type": "pointerdown",
             "target": "ref",
-            "t": 43,
+            "t": 113,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "touch",
@@ -715,7 +715,7 @@
           {
             "type": "touchstart",
             "target": "ref",
-            "t": 44,
+            "t": 113,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -727,7 +727,7 @@
           {
             "type": "pointerup",
             "target": "ref",
-            "t": 44,
+            "t": 113,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "touch",
@@ -739,7 +739,7 @@
           {
             "type": "pointerout",
             "target": "ref",
-            "t": 44,
+            "t": 113,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "touch",
@@ -751,7 +751,7 @@
           {
             "type": "pointerleave",
             "target": "ref",
-            "t": 44,
+            "t": 113,
             "listener": "element",
             "trusted": true,
             "pointerType": "touch",
@@ -763,7 +763,7 @@
           {
             "type": "touchend",
             "target": "ref",
-            "t": 44,
+            "t": 113,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -775,7 +775,7 @@
           {
             "type": "mouseover",
             "target": "ref",
-            "t": 44,
+            "t": 113,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -787,7 +787,7 @@
           {
             "type": "mouseenter",
             "target": "ref",
-            "t": 44,
+            "t": 113,
             "listener": "element",
             "trusted": true,
             "pointerType": null,
@@ -799,7 +799,7 @@
           {
             "type": "mousedown",
             "target": "ref",
-            "t": 44,
+            "t": 113,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -811,7 +811,7 @@
           {
             "type": "focus",
             "target": "ref",
-            "t": 46,
+            "t": 115,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -823,7 +823,7 @@
           {
             "type": "focusin",
             "target": "ref",
-            "t": 51,
+            "t": 119,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -835,7 +835,7 @@
           {
             "type": "mouseup",
             "target": "ref",
-            "t": 51,
+            "t": 119,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -847,7 +847,7 @@
           {
             "type": "click",
             "target": "ref",
-            "t": 51,
+            "t": 119,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "touch",
@@ -876,7 +876,7 @@
           {
             "type": "pointerover",
             "target": "sp1",
-            "t": 40,
+            "t": 36,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "touch",
@@ -888,7 +888,7 @@
           {
             "type": "pointerenter",
             "target": "sp1",
-            "t": 40,
+            "t": 36,
             "listener": "element",
             "trusted": true,
             "pointerType": "touch",
@@ -900,7 +900,7 @@
           {
             "type": "pointerdown",
             "target": "sp1",
-            "t": 40,
+            "t": 36,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "touch",
@@ -912,7 +912,7 @@
           {
             "type": "touchstart",
             "target": "sp1",
-            "t": 40,
+            "t": 36,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -924,7 +924,7 @@
           {
             "type": "pointerup",
             "target": "sp1",
-            "t": 40,
+            "t": 36,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "touch",
@@ -936,7 +936,7 @@
           {
             "type": "pointerout",
             "target": "sp1",
-            "t": 40,
+            "t": 36,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "touch",
@@ -948,7 +948,7 @@
           {
             "type": "pointerleave",
             "target": "sp1",
-            "t": 40,
+            "t": 36,
             "listener": "element",
             "trusted": true,
             "pointerType": "touch",
@@ -960,7 +960,7 @@
           {
             "type": "touchend",
             "target": "sp1",
-            "t": 40,
+            "t": 36,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -972,7 +972,7 @@
           {
             "type": "mouseover",
             "target": "sp1",
-            "t": 40,
+            "t": 37,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -984,7 +984,7 @@
           {
             "type": "mouseenter",
             "target": "sp1",
-            "t": 40,
+            "t": 37,
             "listener": "element",
             "trusted": true,
             "pointerType": null,
@@ -996,7 +996,7 @@
           {
             "type": "mousedown",
             "target": "sp1",
-            "t": 41,
+            "t": 37,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -1008,7 +1008,7 @@
           {
             "type": "focus",
             "target": "sp1",
-            "t": 42,
+            "t": 39,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -1020,7 +1020,7 @@
           {
             "type": "focusin",
             "target": "sp1",
-            "t": 48,
+            "t": 44,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -1032,7 +1032,7 @@
           {
             "type": "mouseup",
             "target": "sp1",
-            "t": 48,
+            "t": 44,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -1044,7 +1044,7 @@
           {
             "type": "click",
             "target": "sp1",
-            "t": 48,
+            "t": 44,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "touch",
@@ -1056,7 +1056,7 @@
           {
             "type": "submit",
             "target": "F",
-            "t": 49,
+            "t": 44,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -1109,7 +1109,7 @@
           {
             "type": "pointerover",
             "target": "c3",
-            "t": 67,
+            "t": 38,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "touch",
@@ -1121,7 +1121,7 @@
           {
             "type": "pointerenter",
             "target": "c3",
-            "t": 68,
+            "t": 38,
             "listener": "element",
             "trusted": true,
             "pointerType": "touch",
@@ -1133,7 +1133,7 @@
           {
             "type": "pointerdown",
             "target": "c3",
-            "t": 68,
+            "t": 38,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "touch",
@@ -1145,7 +1145,7 @@
           {
             "type": "pointerup",
             "target": "c3",
-            "t": 68,
+            "t": 38,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "touch",
@@ -1157,7 +1157,7 @@
           {
             "type": "pointerout",
             "target": "c3",
-            "t": 68,
+            "t": 38,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "touch",
@@ -1169,7 +1169,7 @@
           {
             "type": "pointerleave",
             "target": "c3",
-            "t": 68,
+            "t": 38,
             "listener": "element",
             "trusted": true,
             "pointerType": "touch",
@@ -1181,7 +1181,7 @@
           {
             "type": "mouseover",
             "target": "c3",
-            "t": 68,
+            "t": 39,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -1193,7 +1193,7 @@
           {
             "type": "mouseenter",
             "target": "c3",
-            "t": 68,
+            "t": 39,
             "listener": "element",
             "trusted": true,
             "pointerType": null,
@@ -1222,7 +1222,7 @@
           {
             "type": "pointerover",
             "target": "c5",
-            "t": 44,
+            "t": 62,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "touch",
@@ -1234,7 +1234,7 @@
           {
             "type": "pointerenter",
             "target": "c5",
-            "t": 44,
+            "t": 62,
             "listener": "element",
             "trusted": true,
             "pointerType": "touch",
@@ -1246,7 +1246,7 @@
           {
             "type": "pointerdown",
             "target": "c5",
-            "t": 44,
+            "t": 62,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "touch",
@@ -1258,7 +1258,7 @@
           {
             "type": "touchstart",
             "target": "c5",
-            "t": 45,
+            "t": 62,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -1270,7 +1270,7 @@
           {
             "type": "pointerup",
             "target": "c5",
-            "t": 45,
+            "t": 62,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "touch",
@@ -1282,7 +1282,7 @@
           {
             "type": "pointerout",
             "target": "c5",
-            "t": 45,
+            "t": 62,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "touch",
@@ -1294,7 +1294,7 @@
           {
             "type": "pointerleave",
             "target": "c5",
-            "t": 45,
+            "t": 62,
             "listener": "element",
             "trusted": true,
             "pointerType": "touch",
@@ -1306,7 +1306,7 @@
           {
             "type": "touchend",
             "target": "c5",
-            "t": 45,
+            "t": 62,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -1318,7 +1318,7 @@
           {
             "type": "mouseover",
             "target": "c5",
-            "t": 45,
+            "t": 62,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -1330,7 +1330,7 @@
           {
             "type": "mouseenter",
             "target": "c5",
-            "t": 45,
+            "t": 62,
             "listener": "element",
             "trusted": true,
             "pointerType": null,
@@ -1342,7 +1342,7 @@
           {
             "type": "mousedown",
             "target": "c5",
-            "t": 46,
+            "t": 62,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -1354,7 +1354,7 @@
           {
             "type": "focus",
             "target": "c5",
-            "t": 47,
+            "t": 64,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -1366,7 +1366,7 @@
           {
             "type": "focusin",
             "target": "c5",
-            "t": 53,
+            "t": 69,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -1378,7 +1378,7 @@
           {
             "type": "mouseup",
             "target": "c5",
-            "t": 53,
+            "t": 69,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -1390,7 +1390,7 @@
           {
             "type": "click",
             "target": "c5",
-            "t": 53,
+            "t": 69,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "touch",
@@ -1402,7 +1402,7 @@
           {
             "type": "submit",
             "target": "G",
-            "t": 53,
+            "t": 70,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -1454,7 +1454,7 @@
           {
             "type": "pointerout",
             "target": "MAIN",
-            "t": 75,
+            "t": 137,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -1466,7 +1466,7 @@
           {
             "type": "pointerover",
             "target": "field-g",
-            "t": 76,
+            "t": 138,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -1478,7 +1478,7 @@
           {
             "type": "mouseover",
             "target": "field-g",
-            "t": 76,
+            "t": 138,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -1490,7 +1490,7 @@
           {
             "type": "pointerout",
             "target": "field-g",
-            "t": 92,
+            "t": 154,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -1502,7 +1502,7 @@
           {
             "type": "pointerover",
             "target": "field-h",
-            "t": 92,
+            "t": 155,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -1514,7 +1514,7 @@
           {
             "type": "mouseover",
             "target": "field-h",
-            "t": 92,
+            "t": 155,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -1526,7 +1526,7 @@
           {
             "type": "pointerout",
             "target": "field-h",
-            "t": 110,
+            "t": 171,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -1538,7 +1538,7 @@
           {
             "type": "pointerover",
             "target": "ref",
-            "t": 110,
+            "t": 171,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -1550,7 +1550,7 @@
           {
             "type": "pointerenter",
             "target": "ref",
-            "t": 110,
+            "t": 171,
             "listener": "element",
             "trusted": true,
             "pointerType": "mouse",
@@ -1562,7 +1562,7 @@
           {
             "type": "mouseover",
             "target": "ref",
-            "t": 110,
+            "t": 171,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -1574,7 +1574,7 @@
           {
             "type": "mouseenter",
             "target": "ref",
-            "t": 110,
+            "t": 171,
             "listener": "element",
             "trusted": true,
             "pointerType": null,
@@ -1601,7 +1601,7 @@
           {
             "type": "pointerout",
             "target": "MAIN",
-            "t": 257,
+            "t": 184,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -1613,7 +1613,7 @@
           {
             "type": "pointerover",
             "target": "field",
-            "t": 257,
+            "t": 184,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -1625,7 +1625,7 @@
           {
             "type": "mouseover",
             "target": "field",
-            "t": 257,
+            "t": 185,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -1637,7 +1637,7 @@
           {
             "type": "pointerout",
             "target": "field",
-            "t": 271,
+            "t": 200,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -1649,7 +1649,7 @@
           {
             "type": "pointerover",
             "target": "sp1",
-            "t": 271,
+            "t": 200,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -1661,7 +1661,7 @@
           {
             "type": "pointerenter",
             "target": "sp1",
-            "t": 271,
+            "t": 201,
             "listener": "element",
             "trusted": true,
             "pointerType": "mouse",
@@ -1673,7 +1673,7 @@
           {
             "type": "mouseover",
             "target": "sp1",
-            "t": 271,
+            "t": 201,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -1685,7 +1685,7 @@
           {
             "type": "mouseenter",
             "target": "sp1",
-            "t": 271,
+            "t": 201,
             "listener": "element",
             "trusted": true,
             "pointerType": null,
@@ -1712,7 +1712,7 @@
           {
             "type": "pointerout",
             "target": "MAIN",
-            "t": 74,
+            "t": 78,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -1724,7 +1724,7 @@
           {
             "type": "pointerover",
             "target": "field",
-            "t": 74,
+            "t": 78,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -1736,7 +1736,7 @@
           {
             "type": "mouseover",
             "target": "field",
-            "t": 74,
+            "t": 78,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -1748,7 +1748,7 @@
           {
             "type": "pointerout",
             "target": "field",
-            "t": 169,
+            "t": 108,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -1760,7 +1760,7 @@
           {
             "type": "pointerover",
             "target": "MAIN",
-            "t": 169,
+            "t": 108,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -1772,7 +1772,7 @@
           {
             "type": "mouseover",
             "target": "MAIN",
-            "t": 170,
+            "t": 108,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -1784,7 +1784,7 @@
           {
             "type": "pointerout",
             "target": "MAIN",
-            "t": 180,
+            "t": 124,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -1796,7 +1796,7 @@
           {
             "type": "pointerover",
             "target": "c3",
-            "t": 180,
+            "t": 124,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -1808,7 +1808,7 @@
           {
             "type": "pointerenter",
             "target": "c3",
-            "t": 180,
+            "t": 124,
             "listener": "element",
             "trusted": true,
             "pointerType": "mouse",
@@ -1820,7 +1820,7 @@
           {
             "type": "mouseover",
             "target": "c3",
-            "t": 180,
+            "t": 125,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -1832,7 +1832,7 @@
           {
             "type": "mouseenter",
             "target": "c3",
-            "t": 180,
+            "t": 125,
             "listener": "element",
             "trusted": true,
             "pointerType": null,
@@ -1859,7 +1859,7 @@
           {
             "type": "pointerout",
             "target": "MAIN",
-            "t": 60,
+            "t": 65,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -1871,7 +1871,7 @@
           {
             "type": "pointerover",
             "target": "field",
-            "t": 60,
+            "t": 65,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -1883,7 +1883,7 @@
           {
             "type": "mouseover",
             "target": "field",
-            "t": 60,
+            "t": 65,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -1895,7 +1895,7 @@
           {
             "type": "pointerout",
             "target": "field",
-            "t": 94,
+            "t": 99,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -1907,7 +1907,7 @@
           {
             "type": "pointerover",
             "target": "MAIN",
-            "t": 94,
+            "t": 99,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -1919,7 +1919,7 @@
           {
             "type": "mouseover",
             "target": "MAIN",
-            "t": 95,
+            "t": 99,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -1931,7 +1931,7 @@
           {
             "type": "pointerout",
             "target": "MAIN",
-            "t": 111,
+            "t": 116,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -1943,7 +1943,7 @@
           {
             "type": "pointerover",
             "target": "c5",
-            "t": 112,
+            "t": 116,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -1955,7 +1955,7 @@
           {
             "type": "pointerenter",
             "target": "c5",
-            "t": 112,
+            "t": 116,
             "listener": "element",
             "trusted": true,
             "pointerType": "mouse",
@@ -1967,7 +1967,7 @@
           {
             "type": "mouseover",
             "target": "c5",
-            "t": 112,
+            "t": 116,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -1979,7 +1979,7 @@
           {
             "type": "mouseenter",
             "target": "c5",
-            "t": 112,
+            "t": 116,
             "listener": "element",
             "trusted": true,
             "pointerType": null,
@@ -2805,5 +2805,6 @@
         "mouseenter": 1
       }
     }
-  ]
+  ],
+  "status": "PASS"
 }

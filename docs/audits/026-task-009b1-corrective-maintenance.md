@@ -1,6 +1,6 @@
 # Audit 026 — Task 009B.1 corrective maintenance
 
-**Date** December 3, 2026 · **Owner** Claude Code · **Task** 009B.1, accepted ([decision](../DECISIONS.md#task-009b1-acceptance)); bounded corrective pass authorized by the Creative Director · **Base** `9ac858cada50f8a06da6a1516fd77e2b98522841` · **Corrects** [Audit 025](025-task-009b1-native-browser-probes.md) · **Experiment** [`experiments/003-button-preflight/`](../../experiments/003-button-preflight/README.md)
+**Status** Independent Codex review of this corrective pass: **PASS** at `4c94f5a` (§6) · **Date** December 3, 2026 · **Owner** Claude Code · **Task** 009B.1, accepted ([decision](../DECISIONS.md#task-009b1-acceptance)); bounded corrective pass authorized by the Creative Director · **Base** `9ac858cada50f8a06da6a1516fd77e2b98522841` · **Corrects** [Audit 025](025-task-009b1-native-browser-probes.md) · **Experiment** [`experiments/003-button-preflight/`](../../experiments/003-button-preflight/README.md)
 
 ## 1. Independent review
 
@@ -21,7 +21,7 @@ The acceptance of Task 009B.1 stands. The corrective scope is these five finding
 | # | Change | Files |
 |---|---|---|
 | 1 | `ordered(events, ...steps)` in the shared library is true only when every step's event is present and in order. It replaces the order checks of the keyboard probe (Enter: `keydown` < `click` < `keyup`; Space: `keydown` < `keyup` < `click`, which now also requires the `keydown`) and of implicit submission (`keydown` < `click` < `submit`) | `scripts/lib/engines.mjs`, `probe-keyboard-activation.mjs`, `probe-formdata-submitter.mjs` |
-| 2 | The `click-sp2` and `click-target` steps of R1 store their attempt (target, coordinates, hit, proof) in `cases[].steps` and in the `r1.*.sequence` observation, pass or fail; a failed proof still makes the case invalid | `probe-focus-sequence.mjs` |
+| 2 | The `click-sp2` and `click-target` steps of R1 store their full attempt (target, coordinates, hit, proof) in `cases[].steps`, pass or fail; the `r1.*.sequence` observation carries the target, hit and proof without the coordinates. A failed proof still makes the case invalid | `probe-focus-sequence.mjs` |
 | 3 | `selectRoutes()` rejects any argument that names no route or engine, and an empty selection; the probe then exits 2 before a browser starts or evidence is written. `routeVerdict()` fails a route that returned no case list, no case or no assertion | `scripts/lib/engines.mjs` |
 | 4 | `lib/approved.mjs` holds the approved values (Playwright `1.65.1`; builds `chromium` and `chromium-headless-shell` `1255` / 159.0.8154.6, `firefox` `1572` / 159.0, `webkit` `2388` / 27.2; the version each route reports) and `checkApproved()`. The readiness check records `approved` and `departures` in `environment.json` and exits 1 on any departure, including a missing value | `scripts/lib/approved.mjs`, `environment-check.mjs` |
 | 5 | Audit 025 §4.2 corrected, and §7 added | Audit 025 |
@@ -65,3 +65,7 @@ Readiness: every build present, every route ready, zero departures from the appr
 - The approved versions are enforced by the readiness check only. The probes record the browser version they ran but do not refuse another one; `run-probes.mjs` runs the readiness check first, and each probe can still be run on its own.
 - The self-test checks the harness logic and the stored evidence; it does not inject failures into a live browser run.
 - The limitations of Audit 025 §6 apply unchanged.
+
+## 6. Independent review of the corrective pass
+
+Codex independently reviewed this corrective maintenance at `4c94f5a5ee9abdb1964df441a45298bf39234cc7` and returned **PASS**, reported to the Creative Director; the review is not in the repository. Its one minor discrepancy is corrected in §2, row 2: the full attempt, coordinates included, is stored in `cases[].steps`, which the finding 2 self-test checks; the `r1.*.sequence` observation never carried the coordinates. The code, the evidence and the results are unchanged by this correction. Recorded with Task 009B.2 ([brief](../tasks/009b-technical-preflight.md#checkpoint-009b2--browser-emulation-and-plain-javascript-clock-preflight)).

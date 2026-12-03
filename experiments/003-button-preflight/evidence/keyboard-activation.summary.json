@@ -8,36 +8,44 @@
     {
       "route": "chromium-headless-shell",
       "browserVersion": "159.0.8154.6",
+      "status": "PASS",
       "assertions": 32,
       "passed": 32,
       "failed": [],
+      "unsupported": [],
       "observations": 11,
       "cases": 13
     },
     {
       "route": "chromium-cft",
       "browserVersion": "159.0.8154.6",
+      "status": "PASS",
       "assertions": 32,
       "passed": 32,
       "failed": [],
+      "unsupported": [],
       "observations": 11,
       "cases": 13
     },
     {
       "route": "firefox",
       "browserVersion": "159.0",
+      "status": "PASS",
       "assertions": 32,
       "passed": 32,
       "failed": [],
+      "unsupported": [],
       "observations": 11,
       "cases": 13
     },
     {
       "route": "webkit",
       "browserVersion": "27.2",
+      "status": "PASS",
       "assertions": 32,
       "passed": 32,
       "failed": [],
+      "unsupported": [],
       "observations": 11,
       "cases": 13
     }

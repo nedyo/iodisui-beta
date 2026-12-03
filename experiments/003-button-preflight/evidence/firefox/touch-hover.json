@@ -1,0 +1,594 @@
+{
+  "probe": "touch-hover",
+  "route": "firefox",
+  "engine": "firefox",
+  "browserVersion": "159.0",
+  "cases": [
+    {
+      "id": "default",
+      "contextOptions": {},
+      "attempt": {
+        "target": "ref",
+        "x": 59.26667022705078,
+        "y": 173,
+        "hit": "ref",
+        "proof": true
+      },
+      "media": {
+        "mm": {
+          "hoverNone": false,
+          "hoverHover": true,
+          "anyHoverNone": false,
+          "anyHoverHover": true,
+          "pointerCoarse": false,
+          "pointerFine": true,
+          "anyPointerCoarse": false,
+          "anyPointerFine": true,
+          "invalidQuery": false
+        },
+        "css": {
+          "hoverNone": "0"
+        },
+        "maxTouchPoints": 0
+      },
+      "before": {
+        "id": "ref",
+        "hover": false,
+        "any": "0",
+        "gated": "0",
+        "noneRule": "0",
+        "underline": "none"
+      },
+      "hovered": {
+        "id": "ref",
+        "hover": true,
+        "any": "1",
+        "gated": "1",
+        "noneRule": "0",
+        "underline": "underline"
+      },
+      "other": {
+        "id": "sp2",
+        "hover": false,
+        "any": "0",
+        "gated": "0",
+        "noneRule": "0",
+        "underline": "none"
+      },
+      "left": {
+        "id": "ref",
+        "hover": false,
+        "any": "0",
+        "gated": "0",
+        "noneRule": "0",
+        "underline": "none"
+      },
+      "trace": [
+        {
+          "type": "pointerout",
+          "target": "MAIN",
+          "pointerType": "mouse"
+        },
+        {
+          "type": "pointerover",
+          "target": "ref",
+          "pointerType": "mouse"
+        },
+        {
+          "type": "pointerenter",
+          "target": "ref",
+          "pointerType": "mouse"
+        },
+        {
+          "type": "mouseover",
+          "target": "ref",
+          "pointerType": null
+        },
+        {
+          "type": "mouseenter",
+          "target": "ref",
+          "pointerType": null
+        },
+        {
+          "type": "pointerout",
+          "target": "ref",
+          "pointerType": "mouse"
+        },
+        {
+          "type": "pointerleave",
+          "target": "ref",
+          "pointerType": "mouse"
+        },
+        {
+          "type": "pointerover",
+          "target": "MAIN",
+          "pointerType": "mouse"
+        },
+        {
+          "type": "mouseleave",
+          "target": "ref",
+          "pointerType": null
+        },
+        {
+          "type": "mouseover",
+          "target": "MAIN",
+          "pointerType": null
+        }
+      ]
+    },
+    {
+      "id": "touch-context",
+      "contextOptions": {
+        "hasTouch": true
+      },
+      "attempt": {
+        "target": "ref",
+        "x": 59.26667022705078,
+        "y": 173,
+        "hit": "ref",
+        "proof": true
+      },
+      "media": {
+        "mm": {
+          "hoverNone": true,
+          "hoverHover": false,
+          "anyHoverNone": true,
+          "anyHoverHover": false,
+          "pointerCoarse": true,
+          "pointerFine": false,
+          "anyPointerCoarse": true,
+          "anyPointerFine": false,
+          "invalidQuery": false
+        },
+        "css": {
+          "hoverNone": "1"
+        },
+        "maxTouchPoints": 0
+      },
+      "before": {
+        "id": "ref",
+        "hover": false,
+        "any": "0",
+        "gated": "0",
+        "noneRule": "1",
+        "underline": "none"
+      },
+      "hovered": {
+        "id": "ref",
+        "hover": true,
+        "any": "1",
+        "gated": "0",
+        "noneRule": "1",
+        "underline": "none"
+      },
+      "other": {
+        "id": "sp2",
+        "hover": false,
+        "any": "0",
+        "gated": "0",
+        "noneRule": "1",
+        "underline": "none"
+      },
+      "left": {
+        "id": "ref",
+        "hover": false,
+        "any": "0",
+        "gated": "0",
+        "noneRule": "1",
+        "underline": "none"
+      },
+      "trace": [
+        {
+          "type": "pointerout",
+          "target": "MAIN",
+          "pointerType": "mouse"
+        },
+        {
+          "type": "pointerover",
+          "target": "ref",
+          "pointerType": "mouse"
+        },
+        {
+          "type": "pointerenter",
+          "target": "ref",
+          "pointerType": "mouse"
+        },
+        {
+          "type": "mouseover",
+          "target": "ref",
+          "pointerType": null
+        },
+        {
+          "type": "mouseenter",
+          "target": "ref",
+          "pointerType": null
+        },
+        {
+          "type": "pointerout",
+          "target": "ref",
+          "pointerType": "mouse"
+        },
+        {
+          "type": "pointerleave",
+          "target": "ref",
+          "pointerType": "mouse"
+        },
+        {
+          "type": "pointerover",
+          "target": "MAIN",
+          "pointerType": "mouse"
+        },
+        {
+          "type": "mouseleave",
+          "target": "ref",
+          "pointerType": null
+        },
+        {
+          "type": "mouseover",
+          "target": "MAIN",
+          "pointerType": null
+        }
+      ]
+    },
+    {
+      "id": "tap",
+      "attempt": {
+        "target": "ref",
+        "x": 59.26667022705078,
+        "y": 173,
+        "hit": "ref",
+        "proof": true
+      },
+      "after": {
+        "id": "ref",
+        "hover": true,
+        "any": "1",
+        "gated": "0",
+        "noneRule": "1",
+        "underline": "none"
+      },
+      "trace": [
+        {
+          "type": "pointerover",
+          "target": "ref",
+          "pointerType": "touch"
+        },
+        {
+          "type": "pointerenter",
+          "target": "ref",
+          "pointerType": "touch"
+        },
+        {
+          "type": "pointerdown",
+          "target": "ref",
+          "pointerType": "touch"
+        },
+        {
+          "type": "touchstart",
+          "target": "ref",
+          "pointerType": null
+        },
+        {
+          "type": "pointerup",
+          "target": "ref",
+          "pointerType": "touch"
+        },
+        {
+          "type": "pointerout",
+          "target": "ref",
+          "pointerType": "touch"
+        },
+        {
+          "type": "pointerleave",
+          "target": "ref",
+          "pointerType": "touch"
+        },
+        {
+          "type": "touchend",
+          "target": "ref",
+          "pointerType": null
+        },
+        {
+          "type": "mouseover",
+          "target": "ref",
+          "pointerType": null
+        },
+        {
+          "type": "mouseenter",
+          "target": "ref",
+          "pointerType": null
+        },
+        {
+          "type": "mousedown",
+          "target": "ref",
+          "pointerType": null
+        },
+        {
+          "type": "focus",
+          "target": "ref",
+          "pointerType": null
+        },
+        {
+          "type": "focusin",
+          "target": "ref",
+          "pointerType": null
+        },
+        {
+          "type": "mouseup",
+          "target": "ref",
+          "pointerType": null
+        },
+        {
+          "type": "click",
+          "target": "ref",
+          "pointerType": "touch"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "id": "default.media-consistent",
+      "kind": "assert",
+      "claim": "matchMedia and the CSS probe agree; (hover: none) and (hover: hover) are exclusive",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "default.invalid-query",
+      "kind": "assert",
+      "claim": "control: an invalid hover value never matches",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "default.no-touch",
+      "kind": "assert",
+      "claim": "no touch event is delivered: the measurement is independent of touch delivery",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "default.mouse-delivered",
+      "kind": "assert",
+      "claim": "the mouse reached #ref (pointerover with pointerType mouse)",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "default.at-rest",
+      "kind": "assert",
+      "claim": "before the mouse arrives, #ref has no :hover and no hover look",
+      "expected": {
+        "hover": false,
+        "any": "0",
+        "gated": "0"
+      },
+      "actual": {
+        "hover": false,
+        "any": "0",
+        "gated": "0"
+      },
+      "pass": true
+    },
+    {
+      "id": "default.unhovered-control",
+      "kind": "assert",
+      "claim": "control: #sp2, not under the mouse, never shows the hover look",
+      "expected": {
+        "hover": false,
+        "gated": "0",
+        "underline": "none"
+      },
+      "actual": {
+        "hover": false,
+        "gated": "0",
+        "underline": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "default.after-leave",
+      "kind": "assert",
+      "claim": "after the mouse leaves, #ref has no :hover and no hover look",
+      "expected": {
+        "hover": false,
+        "gated": "0",
+        "underline": "none"
+      },
+      "actual": {
+        "hover": false,
+        "gated": "0",
+        "underline": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "default.hover-capable",
+      "kind": "assert",
+      "claim": "positive control: the default context matches (hover: hover), not (hover: none)",
+      "expected": {
+        "hoverHover": true,
+        "hoverNone": false,
+        "css": "0"
+      },
+      "actual": {
+        "hoverHover": true,
+        "hoverNone": false,
+        "css": "0"
+      },
+      "pass": true
+    },
+    {
+      "id": "default.hover-look",
+      "kind": "assert",
+      "claim": "positive control: under (hover: hover) the mouse gives #ref :hover and the gated hover look",
+      "expected": {
+        "hover": true,
+        "any": "1",
+        "gated": "1",
+        "noneRule": "0",
+        "underline": "underline"
+      },
+      "actual": {
+        "hover": true,
+        "any": "1",
+        "gated": "1",
+        "noneRule": "0",
+        "underline": "underline"
+      },
+      "pass": true
+    },
+    {
+      "id": "touch-context.media-consistent",
+      "kind": "assert",
+      "claim": "matchMedia and the CSS probe agree; (hover: none) and (hover: hover) are exclusive",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "touch-context.invalid-query",
+      "kind": "assert",
+      "claim": "control: an invalid hover value never matches",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "touch-context.no-touch",
+      "kind": "assert",
+      "claim": "no touch event is delivered: the measurement is independent of touch delivery",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "touch-context.mouse-delivered",
+      "kind": "assert",
+      "claim": "the mouse reached #ref (pointerover with pointerType mouse)",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "touch-context.at-rest",
+      "kind": "assert",
+      "claim": "before the mouse arrives, #ref has no :hover and no hover look",
+      "expected": {
+        "hover": false,
+        "any": "0",
+        "gated": "0"
+      },
+      "actual": {
+        "hover": false,
+        "any": "0",
+        "gated": "0"
+      },
+      "pass": true
+    },
+    {
+      "id": "touch-context.unhovered-control",
+      "kind": "assert",
+      "claim": "control: #sp2, not under the mouse, never shows the hover look",
+      "expected": {
+        "hover": false,
+        "gated": "0",
+        "underline": "none"
+      },
+      "actual": {
+        "hover": false,
+        "gated": "0",
+        "underline": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "touch-context.after-leave",
+      "kind": "assert",
+      "claim": "after the mouse leaves, #ref has no :hover and no hover look",
+      "expected": {
+        "hover": false,
+        "gated": "0",
+        "underline": "none"
+      },
+      "actual": {
+        "hover": false,
+        "gated": "0",
+        "underline": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "touch-context.media",
+      "kind": "observe",
+      "claim": "media features in the hasTouch context",
+      "actual": {
+        "mm": {
+          "hoverNone": true,
+          "hoverHover": false,
+          "anyHoverNone": true,
+          "anyHoverHover": false,
+          "pointerCoarse": true,
+          "pointerFine": false,
+          "anyPointerCoarse": true,
+          "anyPointerFine": false,
+          "invalidQuery": false
+        },
+        "css": {
+          "hoverNone": "1"
+        },
+        "maxTouchPoints": 0
+      }
+    },
+    {
+      "id": "touch-context.pseudo-class",
+      "kind": "observe",
+      "claim": ":hover and the ungated --hv-any of #ref under the mouse in the hasTouch context",
+      "actual": {
+        "hover": true,
+        "any": "1"
+      }
+    },
+    {
+      "id": "touch-context.hover-none-behavior",
+      "kind": "assert",
+      "claim": "under (hover: none) the mouse over #ref leaves the (hover: hover) look off and the (hover: none) rule on",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true
+    },
+    {
+      "id": "tap.after",
+      "kind": "observe",
+      "claim": ":hover and the hover look of #ref after one tap in the hasTouch context",
+      "actual": {
+        "id": "ref",
+        "hover": true,
+        "any": "1",
+        "gated": "0",
+        "noneRule": "1",
+        "underline": "none"
+      }
+    },
+    {
+      "id": "tap.no-hover-look",
+      "kind": "assert",
+      "claim": "after a tap under (hover: none), the (hover: hover) look stays off",
+      "expected": {
+        "gated": "0",
+        "underline": "none"
+      },
+      "actual": {
+        "gated": "0",
+        "underline": "none"
+      },
+      "pass": true
+    }
+  ],
+  "status": "PASS"
+}

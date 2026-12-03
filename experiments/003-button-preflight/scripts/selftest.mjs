@@ -1,14 +1,16 @@
 // Task 009B.1 corrective maintenance: regression checks for the false-pass conditions found by the independent Codex
-// review (PASS WITH FINDINGS). Each check feeds the harness logic a condition that used to pass, or reads the probe
+// review (PASS WITH FINDINGS). Task 009B.2 adds checks of the readiness gate, the route statuses and the classifiers. Each check feeds the harness logic a condition that used to pass, or reads the probe
 // evidence, and requires the guarded result. Writes evidence/selftest.json; exit 0 only if every check holds.
 // Run after the probes (run-probes.mjs does), from the workspace root:
 //   node experiments/003-button-preflight/scripts/selftest.mjs
 import { spawnSync } from "node:child_process";
-import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { ROUTES, experiment, ordered, routeVerdict, selectRoutes } from "./lib/engines.mjs";
+import { ROUTES, experiment, ordered, readinessBlock, routeVerdict, selectRoutes, versionBlock } from "./lib/engines.mjs";
 import { APPROVED, checkApproved } from "./lib/approved.mjs";
+import { classifyForced, classifyTouchHover, recordsMatchActions } from "./lib/classify.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const evidenceDir = join(experiment, "evidence");
@@ -99,8 +101,101 @@ check("verdict.positive", 3, "a route with cases and passing assertions passes",
   check("approved.build-absent", 4, "an absent managed build is a departure", mutate((c) => { c.expectedBuilds.find((b) => b.name === "webkit").present = false; }).length === 1);
 }
 
+// Task 009B.2: the readiness gate, the route statuses and the classifiers, each fed the conditions that must not pass.
+{
+  const F = "009B.2";
+  const compliantEnv = {
+    departures: [], expectedBuilds: Object.keys(APPROVED.builds).map((name) => ({ name, present: true })),
+    routes: Object.entries(APPROVED.routes).map(([id, version]) => ({ id, version, ready: true })),
+  };
+  const block = (fn, routeId = "firefox", pw = APPROVED.playwright) => { const c = structuredClone(compliantEnv); fn(c); return readinessBlock(c, routeId, pw); };
+  check("gate.compliant", F, "a compliant readiness record admits every route", ROUTES.every((r) => readinessBlock(compliantEnv, r.id, APPROVED.playwright) === null));
+  checkFn("gate.recorded", F, "the recorded readiness evidence admits every route", () => {
+    const env = JSON.parse(readFileSync(join(evidenceDir, "environment.json"), "utf8"));
+    const blocks = ROUTES.map((r) => readinessBlock(env, r.id)); return [blocks.every((b) => b === null), blocks];
+  });
+  check("gate.no-record", F, "no readiness record blocks the route", readinessBlock(null, "firefox", APPROVED.playwright) !== null);
+  check("gate.no-check", F, "a record without the approved-version check blocks", block((c) => { delete c.departures; }) !== null);
+  check("gate.departure", F, "a recorded departure blocks every route", block((c) => { c.departures = ["synthetic"]; }) !== null);
+  check("gate.playwright", F, "a Playwright other than the approved one blocks", block(() => {}, "firefox", "1.66.0") !== null);
+  check("gate.build-absent", F, "an absent managed build blocks", block((c) => { c.expectedBuilds[0].present = false; }) !== null);
+  check("gate.route-not-ready", F, "a route that was not ready is blocked", block((c) => { c.routes.find((r) => r.id === "firefox").ready = false; }) !== null);
+  check("gate.route-missing", F, "a route missing from the record is blocked", block((c) => { c.routes = c.routes.filter((r) => r.id !== "firefox"); }) !== null);
+  check("gate.route-version", F, "a route recorded at another version is blocked", block((c) => { c.routes.find((r) => r.id === "firefox").version = "160.0"; }) !== null);
+  check("gate.live-version", F, "a launched browser at another version is blocked; the approved one is admitted",
+    versionBlock("webkit", "27.3") !== null && versionBlock("webkit", APPROVED.routes.webkit) === null);
+
+  const a = { id: "a", kind: "assert", pass: true }, u = { id: "u", kind: "unsupported" }, x = { id: "x", kind: "assert", pass: false };
+  check("status.pass", F, "passing assertions give PASS", routeVerdict([a], [{}]).status === "PASS");
+  check("status.unsupported", F, "an unsupported capability with passing assertions gives UNSUPPORTED", routeVerdict([a, u], [{}]).status === "UNSUPPORTED");
+  check("status.fail-wins", F, "a failed assertion gives FAIL even with an unsupported capability", routeVerdict([x, u], [{}]).status === "FAIL");
+  check("status.unsupported-only", F, "a route with only an unsupported capability and no assertion fails", routeVerdict([u], [{}]).status === "FAIL");
+  check("status.not-run", F, "a gated route is NOT RUN, with its reason", (() => { const v = routeVerdict([], undefined, "no readiness"); return v.status === "NOT RUN" && v.notRun === "no readiness"; })());
+
+  // End to end: a probe run against a failed readiness record launches no browser, reports every route NOT RUN,
+  // exits non-zero and leaves the committed evidence untouched.
+  for (const [label, env] of [["departure", { departures: ["synthetic departure"], expectedBuilds: [], routes: [] }], ["no-record", null]]) {
+    const dir = mkdtempSync(join(tmpdir(), "preflight-selftest-"));
+    try {
+      if (env) writeFileSync(join(dir, "environment.json"), JSON.stringify(env));
+      const committed = join(evidenceDir, "touch-hover.summary.json");
+      const before = existsSync(committed) ? statSync(committed).mtimeMs : null;
+      const run = spawnSync(process.execPath, [join(here, "probe-touch-hover.mjs")], { encoding: "utf8", env: { ...process.env, PREFLIGHT_EVIDENCE_DIR: dir } });
+      let s = null; try { s = JSON.parse(readFileSync(join(dir, "touch-hover.summary.json"), "utf8")); } catch {}
+      const after = existsSync(committed) ? statSync(committed).mtimeMs : null;
+      check(`gate.e2e.${label}`, F, `with ${label === "no-record" ? "no readiness record" : "a recorded departure"}, the probe exits 1, every route is NOT RUN, no browser starts and the committed evidence is untouched`,
+        run.status === 1 && s?.routes?.length === 4 && s.routes.every((r) => r.status === "NOT RUN" && r.browserVersion === null) && before === after,
+        { status: run.status, routes: s?.routes?.map((r) => [r.route, r.status, r.notRun]) ?? null });
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+  }
+
+  // Hover classifier.
+  const mm = (hoverNone) => ({ mm: { hoverNone, hoverHover: !hoverNone }, css: { hoverNone: hoverNone ? "1" : "0" } });
+  const good = { media: mm(true), hoveredGated: "0", hoveredNoneRule: "1", hoveredUnderline: "none" };
+  check("hover.pass", F, "(hover: none) with the gated look off and the none rule on is PASS", classifyTouchHover(good).status === "PASS");
+  check("hover.unsupported", F, "no (hover: none) in a hasTouch context is UNSUPPORTED, not PASS", classifyTouchHover({ ...good, media: mm(false), hoveredGated: "1", hoveredNoneRule: "0", hoveredUnderline: "underline" }).status === "UNSUPPORTED");
+  check("hover.gated-look", F, "the (hover: hover) look under (hover: none) is FAIL", classifyTouchHover({ ...good, hoveredGated: "1" }).status === "FAIL");
+  check("hover.underline", F, "the gated underline under (hover: none) is FAIL", classifyTouchHover({ ...good, hoveredUnderline: "underline" }).status === "FAIL");
+  check("hover.none-rule", F, "a missing (hover: none) rule is FAIL", classifyTouchHover({ ...good, hoveredNoneRule: "0" }).status === "FAIL");
+  check("hover.css-disagrees", F, "matchMedia and CSS disagreeing is FAIL", classifyTouchHover({ ...good, media: { mm: { hoverNone: true, hoverHover: false }, css: { hoverNone: "0" } } }).status === "FAIL");
+  check("hover.both-match", F, "hover and none both matching is FAIL", classifyTouchHover({ ...good, media: { mm: { hoverNone: true, hoverHover: true }, css: { hoverNone: "1" } } }).status === "FAIL");
+
+  // Forced-colours classifier.
+  const AUTHOR = { color: "rgb(1, 2, 3)", backgroundColor: "rgb(4, 5, 6)", boxShadow: "rgb(7, 8, 9) 0px 0px 0px 2px" };
+  const authored = { ...AUTHOR, borderTopColor: "rgba(0, 0, 0, 0)" };
+  const forcedFc = { color: "rgb(0, 0, 0)", backgroundColor: "rgb(255, 255, 255)", borderTopColor: "rgb(0, 0, 0)", boxShadow: "none" };
+  const fm = (active) => ({ mm: { forcedActive: active, forcedNone: !active }, css: { forcedColors: active ? "1" : "0" } });
+  const cf = (media, fc, fcNone = authored) => classifyForced({ media, fc, fcNone }, AUTHOR);
+  const eq = (v, media, computed) => v.media === media && v.computed === computed;
+  check("forced.full", F, "media match and forced colours are PASS for both", eq(cf(fm(true), forcedFc), "PASS", "PASS"));
+  check("forced.media-only", F, "media match without forcing is media PASS, computed UNSUPPORTED", eq(cf(fm(true), authored), "PASS", "UNSUPPORTED"));
+  check("forced.none", F, "no match and no forcing is UNSUPPORTED for both", eq(cf(fm(false), authored), "UNSUPPORTED", "UNSUPPORTED"));
+  check("forced.without-media", F, "forced colours without the media match are FAIL", eq(cf(fm(false), forcedFc), "FAIL", "FAIL"));
+  check("forced.partial", F, "partial forcing (box-shadow kept) is FAIL", eq(cf(fm(true), { ...forcedFc, boxShadow: AUTHOR.boxShadow }), "FAIL", "FAIL"));
+  check("forced.border-kept", F, "forcing that leaves the transparent border invisible is FAIL", eq(cf(fm(true), { ...forcedFc, borderTopColor: "rgba(0, 0, 0, 0)" }), "FAIL", "FAIL"));
+  check("forced.adjust-none-forced", F, "a forced-color-adjust: none element that is forced is FAIL", eq(cf(fm(true), forcedFc, forcedFc), "FAIL", "FAIL"));
+  check("forced.css-disagrees", F, "matchMedia and CSS disagreeing is FAIL", eq(cf({ mm: { forcedActive: true, forcedNone: false }, css: { forcedColors: "0" } }, forcedFc), "FAIL", "FAIL"));
+
+  // Mutation-order comparator.
+  const acts = [{ type: "childList", target: "F" }, { type: "attributes", target: "region", attributeName: "data-k" }, { type: "characterData", target: "region/#text" }];
+  const recs = acts.map((x) => ({ ...x, attributeName: x.attributeName ?? null }));
+  check("order.match", F, "records matching the actions one to one pass", recordsMatchActions(recs, acts));
+  check("order.swapped", F, "two records swapped fail", !recordsMatchActions([recs[1], recs[0], recs[2]], acts));
+  check("order.missing", F, "a missing record fails", !recordsMatchActions(recs.slice(0, 2), acts));
+  check("order.extra", F, "an extra record fails", !recordsMatchActions([...recs, recs[0]], acts));
+  check("order.attribute", F, "a record for another attribute fails", !recordsMatchActions([recs[0], { ...recs[1], attributeName: "data-x" }, recs[2]], acts));
+
+  // The committed 009B.2 evidence records a status for every route, and no FAIL or NOT RUN.
+  for (const p of ["touch-hover", "forced-colors", "clock-mutations"]) {
+    checkFn(`evidence.${p}`, F, `the ${p} summary has a PASS or UNSUPPORTED status for each of the four routes`, () => {
+      const s = JSON.parse(readFileSync(join(evidenceDir, `${p}.summary.json`), "utf8"));
+      return [s.routes.length === 4 && s.routes.every((r) => ["PASS", "UNSUPPORTED"].includes(r.status)), s.routes.map((r) => [r.route, r.status])];
+    });
+  }
+}
+
 const failed = checks.filter((c) => !c.pass);
-writeFileSync(join(evidenceDir, "selftest.json"), JSON.stringify({ task: "009B.1 corrective maintenance", checks, passed: checks.length - failed.length, total: checks.length }, null, 2) + "\n");
+writeFileSync(join(evidenceDir, "selftest.json"), JSON.stringify({ task: "009B.1 corrective maintenance and 009B.2", checks, passed: checks.length - failed.length, total: checks.length }, null, 2) + "\n");
 for (const c of failed) console.log(`FAIL selftest ${c.id}: ${c.claim}`);
 console.log(`${failed.length ? "FAIL" : "PASS"} selftest ${checks.length - failed.length}/${checks.length}`);
 process.exitCode = failed.length ? 1 : 0;

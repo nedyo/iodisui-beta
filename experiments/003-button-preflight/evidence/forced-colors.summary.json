@@ -1,0 +1,57 @@
+{
+  "probe": "forced-colors",
+  "description": "forced-colors emulation by emulateMedia and by context option: matchMedia, the CSS probe, computed colours of author and forced-color-adjust: none elements, the R2 ring and native disabled text.",
+  "playwright": "1.65.1",
+  "node": "v24.13.0",
+  "platform": "win32 10.0.26200",
+  "routes": [
+    {
+      "route": "chromium-headless-shell",
+      "browserVersion": "159.0.8154.6",
+      "status": "PASS",
+      "assertions": 22,
+      "passed": 22,
+      "failed": [],
+      "unsupported": [],
+      "observations": 4,
+      "cases": 4
+    },
+    {
+      "route": "chromium-cft",
+      "browserVersion": "159.0.8154.6",
+      "status": "PASS",
+      "assertions": 22,
+      "passed": 22,
+      "failed": [],
+      "unsupported": [],
+      "observations": 4,
+      "cases": 4
+    },
+    {
+      "route": "firefox",
+      "browserVersion": "159.0",
+      "status": "PASS",
+      "assertions": 22,
+      "passed": 22,
+      "failed": [],
+      "unsupported": [],
+      "observations": 4,
+      "cases": 4
+    },
+    {
+      "route": "webkit",
+      "browserVersion": "27.2",
+      "status": "UNSUPPORTED",
+      "assertions": 18,
+      "passed": 18,
+      "failed": [],
+      "unsupported": [
+        "emulate-active.computed-forcing",
+        "context-active.computed-forcing"
+      ],
+      "observations": 4,
+      "cases": 4
+    }
+  ],
+  "allPass": true
+}

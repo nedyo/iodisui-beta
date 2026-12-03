@@ -1,0 +1,124 @@
+# Audit 027 — Task 009B.2 browser emulation and plain JavaScript clock preflight
+
+**Status** Completed, awaiting Creative Director review · **Date** December 3, 2026 · **Owner** Claude Code · **Task** [009B.2](../tasks/009b-technical-preflight.md#checkpoint-009b2--browser-emulation-and-plain-javascript-clock-preflight) · **Base** `4c94f5a5ee9abdb1964df441a45298bf39234cc7` · **Experiment** [`experiments/003-button-preflight/`](../../experiments/003-button-preflight/README.md)
+
+## 1. Scope
+
+Authorized by the Creative Director on December 3, 2026, limited to:
+
+- actual `(hover: none)` behavior, verified independently of touch delivery;
+- forced-colours emulation, verified through media-query matching and computed styles;
+- controlled clock advancement, MutationObserver delivery, mutation ordering and reproducible observation checkpoints, in plain JavaScript.
+
+This completes the native half of [Audit 024 §9](024-task-009a-button-behavior-pilot-contract.md#9-blockers-missing-inputs-and-open-questions) item 2 (the `(hover: none)` half of 2b, and 2c) and lays plain JavaScript groundwork for item 3. Not run: React, candidate engines, `requestAnimationFrame` or any real render-clock sampling (item 4), accessible-name and accessibility evidence (item 5), 009B.3 and 009B.4. No Audit 024 criterion is assessed: these are native baselines and tool capabilities.
+
+## 2. Environment
+
+As in [Audit 025 §2](025-task-009b1-native-browser-probes.md#2-environment): Windows 11 `10.0.26200` x64, Node `v24.13.0`, Playwright `1.65.1` from the locked `tooling/tokens/browser/` package, headless, viewport 1280×720, the four approved routes (Chrome Headless Shell and Chrome for Testing 159.0.8154.6, Firefox 159.0, WebKit 27.2). No package, lockfile, pin, install or fixture file changed. Readiness passed with every build present, every route ready and no departure from the approved versions.
+
+## 3. Method
+
+- **Readiness gate.** `run-probes.mjs` deletes the previous readiness record and runs `environment-check.mjs` first. Each probe admits a route only if that record shows the approved-version check with no departure, every managed build present, and the route ready at its approved version, and if the browser it launches reports the approved version. Otherwise the route is **NOT RUN**, with the reason in its evidence, and the probe exits 1. This also applies to the 009B.1 probes; it closes the Audit 026 §5 limitation that probes did not refuse another browser version.
+- **Statuses.** Per route and probe: **PASS** (every assertion passes, at least one case and one assertion); **UNSUPPORTED** (a capability is absent, established with every control passing); **FAIL** (any failed assertion or invalid case; an unsupported capability with no assertion also fails); **NOT RUN** (the gate refused the route). A probe exits 0 when every route is PASS or UNSUPPORTED.
+- **Classifiers.** The decisions between PASS, UNSUPPORTED and FAIL are pure functions in [`lib/classify.mjs`](../../experiments/003-button-preflight/scripts/lib/classify.mjs), so the self-test feeds them the failing conditions (§6).
+- **Fixture.** The 009B.1 fixture is unchanged. Each probe injects its own stylesheet and probe elements per case. Every case uses a fresh context.
+- **Runs.** Three runs: the full run below, a run of the three 009B.2 probes alone, and a final full run, which is the committed evidence. The 246 recorded results of the 009B.2 probes (assertions, observations and unsupported records, by identifier, kind, outcome, expected and actual value) were identical in all three.
+
+```powershell
+node experiments/003-button-preflight/scripts/run-probes.mjs
+```
+
+## 4. Results
+
+| Probe | Chromium (shell) | Chromium (CfT) | Firefox | WebKit |
+|---|---|---|---|---|
+| Readiness, approved versions | ready | ready | ready | ready |
+| 009B.1 probes (unchanged) | PASS 140/140 | PASS 140/140 | PASS 140/140 | PASS 140/140 |
+| `touch-hover` (3 cases) | **PASS** 18/18 | **PASS** 18/18 | **PASS** 18/18 | **PASS** 18/18 |
+| `forced-colors` (4 cases) | **PASS** 22/22 | **PASS** 22/22 | **PASS** 22/22 | **UNSUPPORTED** 18/18: computed forcing |
+| `clock-mutations` (3 cases) | **PASS** 13/13 | **PASS** 13/13 | **PASS** 13/13 | **PASS** 13/13 |
+| Self-test | 82/82 (41 from 009B.1, 41 for 009B.2) | | | |
+
+No route is FAIL or NOT RUN. The 009B.1 probes reproduced all 764 results of [Audit 025](025-task-009b1-native-browser-probes.md) and [Audit 026](026-task-009b1-corrective-maintenance.md); their evidence files gain only a `status` field.
+
+### 4.1 `(hover: none)` independently of touch delivery
+
+[`probe-touch-hover.mjs`](../../experiments/003-button-preflight/scripts/probe-touch-hover.mjs). A probe stylesheet gives `#ref` and `#sp2` a hover look (`--hv-gated: 1` and `text-decoration-line: underline`) inside `@media (hover: hover)`, a marker that follows `:hover` alone (`--hv-any`), and a rule that applies only under `@media (hover: none)` (`--hv-none-rule`). The pointer is `page.mouse` at hit-tested coordinates; the attempt proof is stored.
+
+| Measurement | Chromium (shell) | Chromium (CfT) | Firefox | WebKit |
+|---|---|---|---|---|
+| Default context: `(hover: hover)`, `(pointer: fine)`; CSS probe | yes, yes; 0 | yes, yes; 0 | yes, yes; 0 | yes, yes; 0 |
+| Default, mouse over `#ref`: `:hover`, gated look, underline | yes, on, on | yes, on, on | yes, on, on | yes, on, on |
+| `hasTouch`: `(hover: none)`, `(any-hover: none)`, `(pointer: coarse)`; CSS probe | yes, yes, yes; 1 | yes, yes, yes; 1 | yes, yes, yes; 1 | yes, yes, yes; 1 |
+| `hasTouch`, mouse over `#ref`: `:hover`, gated look, underline, `(hover: none)` rule | yes, off, off, on | yes, off, off, on | yes, off, off, on | yes, off, off, on |
+| Touch events in the mouse cases | 0 | 0 | 0 | 0 |
+| Tap control (`hasTouch`): `:hover` after the tap, gated look | yes, off | yes, off | yes, off | yes, off |
+| `navigator.maxTouchPoints` (`hasTouch`) | 1 | 1 | 0 | 0 |
+
+**Controls.** Positive: the default context matches `(hover: hover)` and shows the gated look under the mouse. Negative: `#sp2`, not under the mouse, never shows the look; the look is off before the mouse arrives and after it leaves; `(hover: maybe)` never matches. Independence from touch delivery: the mouse cases send no touch input, the trace must contain no touch event and must contain the mouse `pointerover` on `#ref`.
+
+### 4.2 Forced-colours emulation
+
+[`probe-forced-colors.mjs`](../../experiments/003-button-preflight/scripts/probe-forced-colors.mjs). Cases: no emulation; `page.emulateMedia({ forcedColors: "active" })`; a context created with `forcedColors: "active"`; emulation set to `active` and back to `none`. A `.fc` element has author colour `rgb(1, 2, 3)`, background `rgb(4, 5, 6)`, a transparent 2px border and an author `box-shadow`; `.fc-none` is the same with `forced-color-adjust: none`. System-colour swatches resolve `Canvas`, `CanvasText`, `GrayText`, `Highlight` and others in each mode, so forced values can be named.
+
+| Measurement, emulation active | Chromium (shell) | Chromium (CfT) | Firefox | WebKit |
+|---|---|---|---|---|
+| `(forced-colors: active)` in `matchMedia` and CSS | yes | yes | yes | yes |
+| `.fc` colour, background, border, `box-shadow` | forced: black, white, black, `none` | same | same | **author values kept** |
+| `.fc-none` (control) | author values | author values | author values | author values |
+| R2 ring on `#sp1` by Tab: outline present, width | yes, 2px | yes, 2px | yes, 2px | yes, 2px |
+| Ring outline colour | `Highlight` | `Highlight` | `CanvasText` (equal here to `ButtonText` and `FieldText`) | author colour |
+| Ring inner band (`box-shadow`) | `none` | `none` | `none` | `none` (dropped on native appearance, as in 009B.1) |
+| Native disabled `#c3` text | `GrayText` | `GrayText` | `GrayText` (also without emulation) | `GrayText`, unchanged from no emulation |
+| Computed `forced-color-adjust` | `auto` | `auto` | `auto` | not supported (`undefined`) |
+| `emulateMedia` and the context option agree | yes | yes | yes | yes |
+
+WebKit is UNSUPPORTED for computed colour forcing only: its media emulation passes, and every control passes. **Controls.** Negative: without emulation, and after emulation is set back to `none`, nothing matches and the author values are kept, equal to the baseline in every measured value; `(forced-colors: maybe)` never matches. Positive: `forced-color-adjust: none` keeps the author values in every case; forcing must be complete (colour, background, `box-shadow: none` and a visible border), never partial, and never without the media match.
+
+### 4.3 Clock, MutationObserver delivery and ordering
+
+[`probe-clock-mutations.mjs`](../../experiments/003-button-preflight/scripts/probe-clock-mutations.mjs). `page.clock.install()` before the fixture loads, then `pauseAt()` 10 s later, before any timer exists; emulated 0 is the pause time. A `role="status"` region is inserted empty after `#sp1` with a 100 ms timer that writes "Saving" (the L2b shape). A document-wide MutationObserver (subtree, child list, attributes, character data) logs each delivered record with its callback batch and the emulated time of delivery; the page logs each mutation it makes with its emulated time. At every checkpoint, `takeRecords()` must find nothing undelivered.
+
+Identical on all four routes:
+
+| Checkpoint | Emulated time | Region | Records |
+|---|---|---|---|
+| Mount | 0 | empty | the insertion: none synchronously, 1 after one microtask |
+| 300 ms of real time, clock paused | 0 | empty | no new record |
+| `runFor(99)` | 99 | empty | no text record |
+| `runFor(1)` | exactly 100 | "Saving" at the first observation, no further advance | the text record, delivered at 100 |
+| Three timers, `runFor(50)` | 150 | — | C at 110, then A and B at 130, in registration order; 6 records matching the 6 mutations one to one, each delivered at its task's time |
+| Early end: timer cleared at 50, `runFor(150)` | 50, 200 | empty, empty | no text record |
+
+`performance.now()` advances exactly with the emulated clock. Each timer task's records arrive in their own observer callback, also for the two timers due at the same 130 ms. **Controls.** Negative: real waiting with the clock paused fires nothing; nothing at 99 ms; a cleared timer never writes; a mutation of a detached element produces no record. Reproducibility: a second scenario in a fresh context gives identical checkpoints, records, batches and times.
+
+## 5. Findings
+
+1. **`(hover: none)` is emulated by `hasTouch` on every route, and only the media query keeps the hover look off.** `:hover` still matches under a mouse and after a tap in a `hasTouch` context on every route. A hover look outside `@media (hover: hover)` would show; Audit 024 Q5 and P1 need the media gate, and the pilot must assert the look, not `:hover`.
+2. **`hasTouch` changes the media features without touch input.** `(hover: none)`, `(any-hover: none)` and `(pointer: coarse)` match before any input, so `(hover: none)` can be verified apart from touch delivery. `maxTouchPoints` is 1 in Chromium, 0 in Firefox and WebKit; the pilot should not rely on it.
+3. **Forced-colours emulation applies real colour forcing in Chromium and Firefox, not in WebKit.** Playwright WebKit 27.2 matches the media query but keeps author colours and has no `forced-color-adjust`. R4 (outline stays, transparent border becomes visible, disabled text `GrayText`) can be evidenced by emulation in Chromium and Firefox only; in WebKit it is UNSUPPORTED and stays a real-platform obligation.
+4. **The forced ring colour differs by engine.** `Highlight` in Chromium; in Firefox a text colour, `CanvasText`, which equals `ButtonText` and `FieldText` in its emulated palette. The outline and its width are kept and the inner `box-shadow` band is removed in both. An R4 assertion should require a system colour and a visible outline, not one named system colour.
+5. **The emulated palette is not a platform palette.** Chromium's emulated system colours differ from Firefox's (for example its `GrayText` is `rgb(96, 0, 0)`). Values are named against swatches resolved in the same mode; real Windows Contrast Themes remain deferred (Phase 0C).
+6. **The emulated clock gives reproducible checkpoints in plain JavaScript.** With the clock installed before load and paused, emulated time moves only by `runFor()`; the 100 ms boundary is exact; MutationObserver records are delivered within the task that made the mutation, one callback per timer task, in mutation order. This is the plain JavaScript basis for L2; React's commit and "pending work flushed" step (item 3) is not tested.
+
+## 6. Regression and control checks
+
+[`selftest.mjs`](../../experiments/003-button-preflight/scripts/selftest.mjs) keeps the 41 checks of Audit 026 and adds 41 for 009B.2, written to `evidence/selftest.json`:
+
+| Area | Checks |
+|---|---|
+| Readiness gate | A compliant and the recorded readiness record admit every route. Blocked: no record, a record without the approved-version check, a recorded departure, another Playwright, an absent build, a route not ready, missing or at another version, a launched browser at another version |
+| End to end | `probe-touch-hover.mjs` against a recorded departure, and against no record, in a temporary evidence directory: exit 1, all four routes NOT RUN with the reason, no browser started, committed evidence untouched |
+| Statuses | PASS; UNSUPPORTED with passing assertions; FAIL wins over UNSUPPORTED; an unsupported capability with no assertion fails; NOT RUN carries its reason |
+| Hover classifier | PASS; UNSUPPORTED without `(hover: none)`; FAIL for the gated look, the underline, a missing `(hover: none)` rule, `matchMedia` and CSS disagreeing, both values matching |
+| Forced classifier | PASS for both; media PASS with computed UNSUPPORTED; UNSUPPORTED for both; FAIL for forcing without the media match, partial forcing, a border left transparent, a forced `forced-color-adjust: none` element, `matchMedia` and CSS disagreeing |
+| Order comparator | One-to-one match passes; swapped, missing, extra or wrong-attribute records fail |
+| Evidence | Each 009B.2 summary has a PASS or UNSUPPORTED status for all four routes |
+
+## 7. Limitations
+
+- Playwright-managed builds on Windows, headless, one viewport. Playwright WebKit is not Safari. Touch and hover capability are emulated by `hasTouch`; `isMobile` is not used (Firefox does not support it). No touch hardware, no real forced-colours mode.
+- Forced colours are measured on computed styles, not on rendered pixels. Chromium's and Firefox's emulated palettes are not a user's Contrast Theme.
+- The clock probe covers `setTimeout`, `clearTimeout`, `Date.now()` and `performance.now()` under `runFor()` only. Not tested: `requestAnimationFrame` (item 4, 009B.3), `fastForward()`, `setInterval`, promise-heavy or React scheduling, and MutationObserver delivery across iframes or shadow roots.
+- The readiness gate trusts the readiness record written by `environment-check.mjs`; the live check covers the launched browser version only. `run-probes.mjs` removes the old record first; a probe run on its own uses whatever record is present.
+- The 009B.2 probes inject their probe styles and elements per case; they do not test component CSS. The 009B.1 limitations of Audit 025 §6 apply unchanged.

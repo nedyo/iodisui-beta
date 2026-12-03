@@ -1,6 +1,6 @@
 # 009B — Technical preflight (Button pilot)
 
-**Status** Checkpoint **009B.1 — Browser and tooling preflight: authorized** by the Creative Director on December 3, 2026, extended the same day to the download of the Playwright-managed browser builds and then to [native browser probes](#native-browser-probes-extension). **Completed and accepted** by the Creative Director on December 3, 2026 at `a07e94a` ([decision](../DECISIONS.md#task-009b1-acceptance)). Later checkpoints are **proposed, not authorized**. Task 009A is accepted and is not reopened.
+**Status** Checkpoint **009B.1 — Browser and tooling preflight: authorized** by the Creative Director on December 3, 2026, extended the same day to the download of the Playwright-managed browser builds and then to [native browser probes](#native-browser-probes-extension). **Completed and accepted** by the Creative Director on December 3, 2026 at `a07e94a` ([decision](../DECISIONS.md#task-009b1-acceptance)). Its corrective maintenance passed an independent Codex review at `4c94f5a`. Checkpoint **009B.2 — Browser emulation and plain JavaScript clock preflight: authorized** by the Creative Director on December 3, 2026; completed, awaiting review ([section](#checkpoint-009b2--browser-emulation-and-plain-javascript-clock-preflight)). Checkpoints 009B.3 and 009B.4 are **proposed, not authorized**. Task 009A is accepted and is not reopened.
 
 **Owner** Claude Code · **Base** `c2a8b5abb055277be354e02b6079a3f24beda8ca` on `master` · **Proposal** [decision register](../DECISIONS.md#proposed-task-009b-technical-preflight) · **Prerequisites** [Audit 024 §9](../audits/024-task-009a-button-behavior-pilot-contract.md#9-blockers-missing-inputs-and-open-questions) · **Experiment** [`experiments/003-button-preflight/`](../../experiments/003-button-preflight/README.md)
 
@@ -75,17 +75,61 @@ Upgrading Playwright, new npm dependencies, changes to package manifests, lockfi
 - **Out of scope.** New dependencies, architecture changes, additional checkpoints and 009B.2.
 - **Validation.** `node experiments/003-button-preflight/scripts/run-probes.mjs` exits 0, including the self-test.
 - **Result.** Readiness passes with zero departures from the approved versions; 140/140 assertions on each route; self-test 41/41 (17 of 41 failed on the accepted evidence before the correction); all 764 recorded results reproduce Audit 025. [Audit 026](../audits/026-task-009b1-corrective-maintenance.md)
+- **Independent review.** Codex reviewed the corrective pass at `4c94f5a` and returned **PASS**. Its minor wording discrepancy, Audit 026's statement that the R1 click coordinates are also in the `r1.*.sequence` observation, was corrected with 009B.2: they are stored in `cases[].steps` only ([Audit 026 §6](../audits/026-task-009b1-corrective-maintenance.md#6-independent-review-of-the-corrective-pass)).
 
 ### Blockers and open points
 
 1. **Dependencies.** §9 items 1 and 3 need React, React Aria Components and Base UI, which need separate dependency authorization.
-2. **Default Chromium.** Playwright's default headless Chromium is Chrome Headless Shell; Chrome for Testing needs `channel: "chromium"`. Which of the two 009B.2 uses should be fixed in its brief.
+2. **Default Chromium.** Playwright's default headless Chromium is Chrome Headless Shell; Chrome for Testing needs `channel: "chromium"`. 009B.2 runs both, as 009B.1 did; they gave the same results.
 3. **Environment.** The browser cache is per user and machine and is not part of the repository; another machine needs the installation command above. The existing token regression suite still drives system Chrome and Firefox; it is unchanged.
 4. **Probe findings for later checkpoints** ([Audit 025 §5](../audits/025-task-009b1-native-browser-probes.md#5-findings)). `onPointerEnter` evidence needs a listener on the element in Chromium and WebKit; Playwright WebKit does not focus buttons on click or tap; WebKit drops an author `box-shadow` on a native-appearance button, so R2's inner band must be checked on the component surface; touch details differ by browser.
 
+## Checkpoint 009B.2 — Browser emulation and plain JavaScript clock preflight
+
+**Authorized** by the Creative Director on December 3, 2026, after the independent Codex PASS of the 009B.1 corrective maintenance. **Owner** Claude Code · **Base** `4c94f5a5ee9abdb1964df441a45298bf39234cc7` · **Evidence** [Audit 027](../audits/027-task-009b2-emulation-and-clock-preflight.md)
+
+### Objective
+
+Complete the native half of Audit 024 §9 item 2 (`(hover: none)` in 2b, forced colours in 2c) and lay the plain JavaScript groundwork for item 3: whether Playwright's emulated clock, MutationObserver delivery and mutation ordering give reproducible observation checkpoints, before any React or candidate engine is involved.
+
+### Scope
+
+- **`(hover: none)` independently of touch delivery.** In a default and a `hasTouch` context, read `(hover: none)` from `matchMedia` and the fixture's CSS probe, and check the computed hover look gated by `@media (hover: hover)` (Audit 024 Q5, P1) under mouse input only, with no touch event in the trace. A tap is a separate control.
+- **Forced-colours emulation.** `page.emulateMedia({ forcedColors: "active" })` and a context created with `forcedColors: "active"`: `matchMedia`, the CSS probe, and the computed colour, background, border and `box-shadow` of an author-styled element and of a `forced-color-adjust: none` control, the R2 ring on `#sp1` reached by Tab, and native disabled `#c3`. Media emulation and computed colour forcing are reported apart.
+- **Clock and mutations in plain JavaScript.** `page.clock` installed before load and paused; controlled advancement with `runFor`; MutationObserver delivery timing; record order against the order of the mutations; the 99 ms and exactly-100 ms checkpoints of the L2b shape; an L2d-shaped early end; reproducibility across fresh contexts.
+- Reuse the 009B.1 fixture, runner and four approved routes. Readiness of the approved versions is required before any evidence is collected; a route that fails it is NOT RUN. Each route is reported PASS, FAIL, UNSUPPORTED or NOT RUN per probe, with positive and negative controls, executable scripts, machine-readable results and traces.
+
+### Out of scope
+
+New dependencies, React, candidate engines, `requestAnimationFrame` and any real render-clock sampling (item 4), accessible-name and accessibility probes (item 5), checkpoints 009B.3 and 009B.4, real forced-colours modes (Windows Contrast Themes) and real touch hardware, changes to the 009B.1 fixture files, `tokens/`, `src/tokens/`, `tooling/`, the token suites and CI.
+
+### Acceptance criteria
+
+1. The working tree is clean and `master` equals `origin/master` at the base commit before work starts.
+2. The probes load Playwright from the locked `1.65.1` package; no manifest, lockfile, pin or fixture file changes.
+3. A route runs only after a successful readiness check of the approved Playwright and browser versions and a live check of the launched browser's version; otherwise it is NOT RUN with its reason, and the probe exits non-zero. A self-test demonstrates this end to end against a failed and a missing readiness record, without touching the committed evidence.
+4. Each probe has positive and negative controls, and a capability a route lacks is UNSUPPORTED only when the controls pass; any inconsistency is FAIL. The classifiers and the readiness gate are fed their failing conditions in the self-test.
+5. Every route reports a status for each probe, and the evidence holds per-route cases, traces, assertions and observations.
+6. The 009B.1 probes still give 140/140 assertions per route and reproduce their recorded results.
+
+### Validation
+
+`node experiments/003-button-preflight/scripts/run-probes.mjs` exits 0: readiness, the four 009B.1 probes, the three 009B.2 probes and the self-test. Nothing under `tooling/`, `tokens/`, `src/` or `.github/` changes.
+
+### Result
+
+Readiness passed with no departure. Statuses, from [Audit 027](../audits/027-task-009b2-emulation-and-clock-preflight.md):
+
+| Probe | Chromium (shell) | Chromium (CfT) | Firefox | WebKit |
+|---|---|---|---|---|
+| `touch-hover` | PASS 18/18 | PASS 18/18 | PASS 18/18 | PASS 18/18 |
+| `forced-colors` | PASS 22/22 | PASS 22/22 | PASS 22/22 | UNSUPPORTED 18/18 (computed forcing) |
+| `clock-mutations` | PASS 13/13 | PASS 13/13 | PASS 13/13 | PASS 13/13 |
+
+009B.1 probes: 140/140 on each route, all 764 recorded results reproduced. Self-test 82/82. Three runs gave identical results for all 246 recorded results of the three probes. `(hover: none)` matches in a `hasTouch` context on every route and suppresses the gated hover look, while `:hover` itself still matches under the mouse and after a tap. Forced-colours media emulation works on every route; computed colour forcing works on both Chromium routes and Firefox, not on WebKit. The emulated clock, MutationObserver delivery and ordering are deterministic on every route.
+
 ## Later checkpoints (proposed, not authorized)
 
-- **009B.2 — Native control and native reference probes** (§9 item 2, a–e), on the Playwright-managed builds. Items 2a, 2d, 2e and touch delivery (2b) were run in the 009B.1 extension; `(hover: none)` (2b) and forced colours (2c) remain.
 - **009B.3 — Render clock and accessibility evidence** (§9 items 4 and 5) on native buttons.
 - **009B.4 — Candidate versions and React logging** (§9 items 1 and 3). Needs dependency authorization.
 

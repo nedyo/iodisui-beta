@@ -1,5 +1,5 @@
 {
-  "task": "009B.1 corrective maintenance",
+  "task": "009B.1 corrective maintenance and 009B.2",
   "checks": [
     {
       "id": "order.enter-missing-keydown",
@@ -366,8 +366,364 @@
       "finding": 4,
       "claim": "an absent managed build is a departure",
       "pass": true
+    },
+    {
+      "id": "gate.compliant",
+      "finding": "009B.2",
+      "claim": "a compliant readiness record admits every route",
+      "pass": true
+    },
+    {
+      "id": "gate.recorded",
+      "finding": "009B.2",
+      "claim": "the recorded readiness evidence admits every route",
+      "pass": true,
+      "detail": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "gate.no-record",
+      "finding": "009B.2",
+      "claim": "no readiness record blocks the route",
+      "pass": true
+    },
+    {
+      "id": "gate.no-check",
+      "finding": "009B.2",
+      "claim": "a record without the approved-version check blocks",
+      "pass": true
+    },
+    {
+      "id": "gate.departure",
+      "finding": "009B.2",
+      "claim": "a recorded departure blocks every route",
+      "pass": true
+    },
+    {
+      "id": "gate.playwright",
+      "finding": "009B.2",
+      "claim": "a Playwright other than the approved one blocks",
+      "pass": true
+    },
+    {
+      "id": "gate.build-absent",
+      "finding": "009B.2",
+      "claim": "an absent managed build blocks",
+      "pass": true
+    },
+    {
+      "id": "gate.route-not-ready",
+      "finding": "009B.2",
+      "claim": "a route that was not ready is blocked",
+      "pass": true
+    },
+    {
+      "id": "gate.route-missing",
+      "finding": "009B.2",
+      "claim": "a route missing from the record is blocked",
+      "pass": true
+    },
+    {
+      "id": "gate.route-version",
+      "finding": "009B.2",
+      "claim": "a route recorded at another version is blocked",
+      "pass": true
+    },
+    {
+      "id": "gate.live-version",
+      "finding": "009B.2",
+      "claim": "a launched browser at another version is blocked; the approved one is admitted",
+      "pass": true
+    },
+    {
+      "id": "status.pass",
+      "finding": "009B.2",
+      "claim": "passing assertions give PASS",
+      "pass": true
+    },
+    {
+      "id": "status.unsupported",
+      "finding": "009B.2",
+      "claim": "an unsupported capability with passing assertions gives UNSUPPORTED",
+      "pass": true
+    },
+    {
+      "id": "status.fail-wins",
+      "finding": "009B.2",
+      "claim": "a failed assertion gives FAIL even with an unsupported capability",
+      "pass": true
+    },
+    {
+      "id": "status.unsupported-only",
+      "finding": "009B.2",
+      "claim": "a route with only an unsupported capability and no assertion fails",
+      "pass": true
+    },
+    {
+      "id": "status.not-run",
+      "finding": "009B.2",
+      "claim": "a gated route is NOT RUN, with its reason",
+      "pass": true
+    },
+    {
+      "id": "gate.e2e.departure",
+      "finding": "009B.2",
+      "claim": "with a recorded departure, the probe exits 1, every route is NOT RUN, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "readiness recorded departures: synthetic departure"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "readiness recorded departures: synthetic departure"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "readiness recorded departures: synthetic departure"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "readiness recorded departures: synthetic departure"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.no-record",
+      "finding": "009B.2",
+      "claim": "with no readiness record, the probe exits 1, every route is NOT RUN, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "no readiness evidence: run environment-check.mjs first"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "no readiness evidence: run environment-check.mjs first"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "no readiness evidence: run environment-check.mjs first"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "no readiness evidence: run environment-check.mjs first"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "hover.pass",
+      "finding": "009B.2",
+      "claim": "(hover: none) with the gated look off and the none rule on is PASS",
+      "pass": true
+    },
+    {
+      "id": "hover.unsupported",
+      "finding": "009B.2",
+      "claim": "no (hover: none) in a hasTouch context is UNSUPPORTED, not PASS",
+      "pass": true
+    },
+    {
+      "id": "hover.gated-look",
+      "finding": "009B.2",
+      "claim": "the (hover: hover) look under (hover: none) is FAIL",
+      "pass": true
+    },
+    {
+      "id": "hover.underline",
+      "finding": "009B.2",
+      "claim": "the gated underline under (hover: none) is FAIL",
+      "pass": true
+    },
+    {
+      "id": "hover.none-rule",
+      "finding": "009B.2",
+      "claim": "a missing (hover: none) rule is FAIL",
+      "pass": true
+    },
+    {
+      "id": "hover.css-disagrees",
+      "finding": "009B.2",
+      "claim": "matchMedia and CSS disagreeing is FAIL",
+      "pass": true
+    },
+    {
+      "id": "hover.both-match",
+      "finding": "009B.2",
+      "claim": "hover and none both matching is FAIL",
+      "pass": true
+    },
+    {
+      "id": "forced.full",
+      "finding": "009B.2",
+      "claim": "media match and forced colours are PASS for both",
+      "pass": true
+    },
+    {
+      "id": "forced.media-only",
+      "finding": "009B.2",
+      "claim": "media match without forcing is media PASS, computed UNSUPPORTED",
+      "pass": true
+    },
+    {
+      "id": "forced.none",
+      "finding": "009B.2",
+      "claim": "no match and no forcing is UNSUPPORTED for both",
+      "pass": true
+    },
+    {
+      "id": "forced.without-media",
+      "finding": "009B.2",
+      "claim": "forced colours without the media match are FAIL",
+      "pass": true
+    },
+    {
+      "id": "forced.partial",
+      "finding": "009B.2",
+      "claim": "partial forcing (box-shadow kept) is FAIL",
+      "pass": true
+    },
+    {
+      "id": "forced.border-kept",
+      "finding": "009B.2",
+      "claim": "forcing that leaves the transparent border invisible is FAIL",
+      "pass": true
+    },
+    {
+      "id": "forced.adjust-none-forced",
+      "finding": "009B.2",
+      "claim": "a forced-color-adjust: none element that is forced is FAIL",
+      "pass": true
+    },
+    {
+      "id": "forced.css-disagrees",
+      "finding": "009B.2",
+      "claim": "matchMedia and CSS disagreeing is FAIL",
+      "pass": true
+    },
+    {
+      "id": "order.match",
+      "finding": "009B.2",
+      "claim": "records matching the actions one to one pass",
+      "pass": true
+    },
+    {
+      "id": "order.swapped",
+      "finding": "009B.2",
+      "claim": "two records swapped fail",
+      "pass": true
+    },
+    {
+      "id": "order.missing",
+      "finding": "009B.2",
+      "claim": "a missing record fails",
+      "pass": true
+    },
+    {
+      "id": "order.extra",
+      "finding": "009B.2",
+      "claim": "an extra record fails",
+      "pass": true
+    },
+    {
+      "id": "order.attribute",
+      "finding": "009B.2",
+      "claim": "a record for another attribute fails",
+      "pass": true
+    },
+    {
+      "id": "evidence.touch-hover",
+      "finding": "009B.2",
+      "claim": "the touch-hover summary has a PASS or UNSUPPORTED status for each of the four routes",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          "PASS"
+        ],
+        [
+          "chromium-cft",
+          "PASS"
+        ],
+        [
+          "firefox",
+          "PASS"
+        ],
+        [
+          "webkit",
+          "PASS"
+        ]
+      ]
+    },
+    {
+      "id": "evidence.forced-colors",
+      "finding": "009B.2",
+      "claim": "the forced-colors summary has a PASS or UNSUPPORTED status for each of the four routes",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          "PASS"
+        ],
+        [
+          "chromium-cft",
+          "PASS"
+        ],
+        [
+          "firefox",
+          "PASS"
+        ],
+        [
+          "webkit",
+          "UNSUPPORTED"
+        ]
+      ]
+    },
+    {
+      "id": "evidence.clock-mutations",
+      "finding": "009B.2",
+      "claim": "the clock-mutations summary has a PASS or UNSUPPORTED status for each of the four routes",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          "PASS"
+        ],
+        [
+          "chromium-cft",
+          "PASS"
+        ],
+        [
+          "firefox",
+          "PASS"
+        ],
+        [
+          "webkit",
+          "PASS"
+        ]
+      ]
     }
   ],
-  "passed": 41,
-  "total": 41
+  "passed": 82,
+  "total": 82
 }

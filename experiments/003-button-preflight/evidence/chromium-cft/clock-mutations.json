@@ -1,0 +1,1651 @@
+{
+  "probe": "clock-mutations",
+  "route": "chromium-cft",
+  "engine": "chromium",
+  "browserVersion": "159.0.8154.6",
+  "cases": [
+    {
+      "id": "scenario",
+      "setup": {
+        "baseIsPause": true
+      },
+      "mount": {
+        "deliveredSync": 0,
+        "deliveredAfterMicrotask": 1
+      },
+      "detached": 0,
+      "checkpoints": [
+        {
+          "label": "mount",
+          "at": 0,
+          "perfAt": 0,
+          "region": "",
+          "regionConnected": true,
+          "undelivered": 0,
+          "records": [
+            {
+              "batch": 1,
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null,
+              "oldValue": null,
+              "added": [
+                "region"
+              ],
+              "removed": []
+            }
+          ],
+          "actions": [
+            {
+              "label": "mount",
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null
+            }
+          ]
+        },
+        {
+          "label": "paused-real-wait",
+          "at": 0,
+          "perfAt": 0,
+          "region": "",
+          "regionConnected": true,
+          "undelivered": 0,
+          "records": [
+            {
+              "batch": 1,
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null,
+              "oldValue": null,
+              "added": [
+                "region"
+              ],
+              "removed": []
+            }
+          ],
+          "actions": [
+            {
+              "label": "mount",
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null
+            }
+          ]
+        },
+        {
+          "label": "99",
+          "at": 99,
+          "perfAt": 99,
+          "region": "",
+          "regionConnected": true,
+          "undelivered": 0,
+          "records": [
+            {
+              "batch": 1,
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null,
+              "oldValue": null,
+              "added": [
+                "region"
+              ],
+              "removed": []
+            }
+          ],
+          "actions": [
+            {
+              "label": "mount",
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null
+            }
+          ]
+        },
+        {
+          "label": "100",
+          "at": 100,
+          "perfAt": 100,
+          "region": "Saving",
+          "regionConnected": true,
+          "undelivered": 0,
+          "records": [
+            {
+              "batch": 1,
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null,
+              "oldValue": null,
+              "added": [
+                "region"
+              ],
+              "removed": []
+            },
+            {
+              "batch": 2,
+              "at": 100,
+              "type": "childList",
+              "target": "region",
+              "attributeName": null,
+              "oldValue": null,
+              "added": [
+                "region/#text"
+              ],
+              "removed": []
+            }
+          ],
+          "actions": [
+            {
+              "label": "mount",
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null
+            },
+            {
+              "label": "saving",
+              "at": 100,
+              "type": "childList",
+              "target": "region",
+              "attributeName": null
+            }
+          ]
+        },
+        {
+          "label": "150",
+          "at": 150,
+          "perfAt": 150,
+          "region": "Saving c",
+          "regionConnected": true,
+          "undelivered": 0,
+          "records": [
+            {
+              "batch": 1,
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null,
+              "oldValue": null,
+              "added": [
+                "region"
+              ],
+              "removed": []
+            },
+            {
+              "batch": 2,
+              "at": 100,
+              "type": "childList",
+              "target": "region",
+              "attributeName": null,
+              "oldValue": null,
+              "added": [
+                "region/#text"
+              ],
+              "removed": []
+            },
+            {
+              "batch": 3,
+              "at": 110,
+              "type": "characterData",
+              "target": "region/#text",
+              "attributeName": null,
+              "oldValue": "Saving",
+              "added": [],
+              "removed": []
+            },
+            {
+              "batch": 3,
+              "at": 110,
+              "type": "attributes",
+              "target": "region",
+              "attributeName": "data-k",
+              "oldValue": null,
+              "added": [],
+              "removed": []
+            },
+            {
+              "batch": 4,
+              "at": 130,
+              "type": "attributes",
+              "target": "region",
+              "attributeName": "data-k",
+              "oldValue": "c",
+              "added": [],
+              "removed": []
+            },
+            {
+              "batch": 4,
+              "at": 130,
+              "type": "childList",
+              "target": "region",
+              "attributeName": null,
+              "oldValue": null,
+              "added": [
+                "a"
+              ],
+              "removed": []
+            },
+            {
+              "batch": 5,
+              "at": 130,
+              "type": "childList",
+              "target": "region",
+              "attributeName": null,
+              "oldValue": null,
+              "added": [],
+              "removed": [
+                "a"
+              ]
+            },
+            {
+              "batch": 5,
+              "at": 130,
+              "type": "attributes",
+              "target": "region",
+              "attributeName": "data-k",
+              "oldValue": "a",
+              "added": [],
+              "removed": []
+            }
+          ],
+          "actions": [
+            {
+              "label": "mount",
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null
+            },
+            {
+              "label": "saving",
+              "at": 100,
+              "type": "childList",
+              "target": "region",
+              "attributeName": null
+            },
+            {
+              "label": "c.text",
+              "at": 110,
+              "type": "characterData",
+              "target": "region/#text",
+              "attributeName": null
+            },
+            {
+              "label": "c.attr",
+              "at": 110,
+              "type": "attributes",
+              "target": "region",
+              "attributeName": "data-k"
+            },
+            {
+              "label": "a.attr",
+              "at": 130,
+              "type": "attributes",
+              "target": "region",
+              "attributeName": "data-k"
+            },
+            {
+              "label": "a.append",
+              "at": 130,
+              "type": "childList",
+              "target": "region",
+              "attributeName": null
+            },
+            {
+              "label": "b.remove",
+              "at": 130,
+              "type": "childList",
+              "target": "region",
+              "attributeName": null
+            },
+            {
+              "label": "b.attr",
+              "at": 130,
+              "type": "attributes",
+              "target": "region",
+              "attributeName": "data-k"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "scenario-repeat",
+      "setup": {
+        "baseIsPause": true
+      },
+      "mount": {
+        "deliveredSync": 0,
+        "deliveredAfterMicrotask": 1
+      },
+      "detached": 0,
+      "checkpoints": [
+        {
+          "label": "mount",
+          "at": 0,
+          "perfAt": 0,
+          "region": "",
+          "regionConnected": true,
+          "undelivered": 0,
+          "records": [
+            {
+              "batch": 1,
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null,
+              "oldValue": null,
+              "added": [
+                "region"
+              ],
+              "removed": []
+            }
+          ],
+          "actions": [
+            {
+              "label": "mount",
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null
+            }
+          ]
+        },
+        {
+          "label": "paused-real-wait",
+          "at": 0,
+          "perfAt": 0,
+          "region": "",
+          "regionConnected": true,
+          "undelivered": 0,
+          "records": [
+            {
+              "batch": 1,
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null,
+              "oldValue": null,
+              "added": [
+                "region"
+              ],
+              "removed": []
+            }
+          ],
+          "actions": [
+            {
+              "label": "mount",
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null
+            }
+          ]
+        },
+        {
+          "label": "99",
+          "at": 99,
+          "perfAt": 99,
+          "region": "",
+          "regionConnected": true,
+          "undelivered": 0,
+          "records": [
+            {
+              "batch": 1,
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null,
+              "oldValue": null,
+              "added": [
+                "region"
+              ],
+              "removed": []
+            }
+          ],
+          "actions": [
+            {
+              "label": "mount",
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null
+            }
+          ]
+        },
+        {
+          "label": "100",
+          "at": 100,
+          "perfAt": 100,
+          "region": "Saving",
+          "regionConnected": true,
+          "undelivered": 0,
+          "records": [
+            {
+              "batch": 1,
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null,
+              "oldValue": null,
+              "added": [
+                "region"
+              ],
+              "removed": []
+            },
+            {
+              "batch": 2,
+              "at": 100,
+              "type": "childList",
+              "target": "region",
+              "attributeName": null,
+              "oldValue": null,
+              "added": [
+                "region/#text"
+              ],
+              "removed": []
+            }
+          ],
+          "actions": [
+            {
+              "label": "mount",
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null
+            },
+            {
+              "label": "saving",
+              "at": 100,
+              "type": "childList",
+              "target": "region",
+              "attributeName": null
+            }
+          ]
+        },
+        {
+          "label": "150",
+          "at": 150,
+          "perfAt": 150,
+          "region": "Saving c",
+          "regionConnected": true,
+          "undelivered": 0,
+          "records": [
+            {
+              "batch": 1,
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null,
+              "oldValue": null,
+              "added": [
+                "region"
+              ],
+              "removed": []
+            },
+            {
+              "batch": 2,
+              "at": 100,
+              "type": "childList",
+              "target": "region",
+              "attributeName": null,
+              "oldValue": null,
+              "added": [
+                "region/#text"
+              ],
+              "removed": []
+            },
+            {
+              "batch": 3,
+              "at": 110,
+              "type": "characterData",
+              "target": "region/#text",
+              "attributeName": null,
+              "oldValue": "Saving",
+              "added": [],
+              "removed": []
+            },
+            {
+              "batch": 3,
+              "at": 110,
+              "type": "attributes",
+              "target": "region",
+              "attributeName": "data-k",
+              "oldValue": null,
+              "added": [],
+              "removed": []
+            },
+            {
+              "batch": 4,
+              "at": 130,
+              "type": "attributes",
+              "target": "region",
+              "attributeName": "data-k",
+              "oldValue": "c",
+              "added": [],
+              "removed": []
+            },
+            {
+              "batch": 4,
+              "at": 130,
+              "type": "childList",
+              "target": "region",
+              "attributeName": null,
+              "oldValue": null,
+              "added": [
+                "a"
+              ],
+              "removed": []
+            },
+            {
+              "batch": 5,
+              "at": 130,
+              "type": "childList",
+              "target": "region",
+              "attributeName": null,
+              "oldValue": null,
+              "added": [],
+              "removed": [
+                "a"
+              ]
+            },
+            {
+              "batch": 5,
+              "at": 130,
+              "type": "attributes",
+              "target": "region",
+              "attributeName": "data-k",
+              "oldValue": "a",
+              "added": [],
+              "removed": []
+            }
+          ],
+          "actions": [
+            {
+              "label": "mount",
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null
+            },
+            {
+              "label": "saving",
+              "at": 100,
+              "type": "childList",
+              "target": "region",
+              "attributeName": null
+            },
+            {
+              "label": "c.text",
+              "at": 110,
+              "type": "characterData",
+              "target": "region/#text",
+              "attributeName": null
+            },
+            {
+              "label": "c.attr",
+              "at": 110,
+              "type": "attributes",
+              "target": "region",
+              "attributeName": "data-k"
+            },
+            {
+              "label": "a.attr",
+              "at": 130,
+              "type": "attributes",
+              "target": "region",
+              "attributeName": "data-k"
+            },
+            {
+              "label": "a.append",
+              "at": 130,
+              "type": "childList",
+              "target": "region",
+              "attributeName": null
+            },
+            {
+              "label": "b.remove",
+              "at": 130,
+              "type": "childList",
+              "target": "region",
+              "attributeName": null
+            },
+            {
+              "label": "b.attr",
+              "at": 130,
+              "type": "attributes",
+              "target": "region",
+              "attributeName": "data-k"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cancelled-at-50",
+      "setup": {
+        "baseIsPause": true
+      },
+      "mount": {
+        "deliveredSync": 0,
+        "deliveredAfterMicrotask": 1
+      },
+      "checkpoints": [
+        {
+          "label": "mount",
+          "at": 0,
+          "perfAt": 0,
+          "region": "",
+          "regionConnected": true,
+          "undelivered": 0,
+          "records": [
+            {
+              "batch": 1,
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null,
+              "oldValue": null,
+              "added": [
+                "region"
+              ],
+              "removed": []
+            }
+          ],
+          "actions": [
+            {
+              "label": "mount",
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null
+            }
+          ]
+        },
+        {
+          "label": "paused-real-wait",
+          "at": 0,
+          "perfAt": 0,
+          "region": "",
+          "regionConnected": true,
+          "undelivered": 0,
+          "records": [
+            {
+              "batch": 1,
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null,
+              "oldValue": null,
+              "added": [
+                "region"
+              ],
+              "removed": []
+            }
+          ],
+          "actions": [
+            {
+              "label": "mount",
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null
+            }
+          ]
+        },
+        {
+          "label": "cancel-50",
+          "at": 50,
+          "perfAt": 50,
+          "region": "",
+          "regionConnected": true,
+          "undelivered": 0,
+          "records": [
+            {
+              "batch": 1,
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null,
+              "oldValue": null,
+              "added": [
+                "region"
+              ],
+              "removed": []
+            }
+          ],
+          "actions": [
+            {
+              "label": "mount",
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null
+            },
+            {
+              "label": "cancel",
+              "at": 50,
+              "type": null,
+              "target": null,
+              "attributeName": null
+            }
+          ]
+        },
+        {
+          "label": "200",
+          "at": 200,
+          "perfAt": 200,
+          "region": "",
+          "regionConnected": true,
+          "undelivered": 0,
+          "records": [
+            {
+              "batch": 1,
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null,
+              "oldValue": null,
+              "added": [
+                "region"
+              ],
+              "removed": []
+            }
+          ],
+          "actions": [
+            {
+              "label": "mount",
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null
+            },
+            {
+              "label": "cancel",
+              "at": 50,
+              "type": null,
+              "target": null,
+              "attributeName": null
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "id": "setup.paused-base",
+      "kind": "assert",
+      "claim": "after pauseAt, the page's Date.now() is exactly the pause time",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "delivery.microtask",
+      "kind": "assert",
+      "claim": "MutationObserver delivery is asynchronous: nothing at the mutation, the record after one microtask",
+      "expected": {
+        "deliveredSync": 0,
+        "deliveredAfterMicrotask": 1
+      },
+      "actual": {
+        "deliveredSync": 0,
+        "deliveredAfterMicrotask": 1
+      },
+      "pass": true
+    },
+    {
+      "id": "checkpoints.no-undelivered",
+      "kind": "assert",
+      "claim": "takeRecords() finds no undelivered record at any checkpoint",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "clock.times",
+      "kind": "assert",
+      "claim": "emulated time at each checkpoint equals the sum of runFor() advances, and real waiting adds nothing",
+      "expected": {
+        "99": 99,
+        "100": 100,
+        "150": 150,
+        "mount": 0,
+        "paused-real-wait": 0
+      },
+      "actual": {
+        "99": 99,
+        "100": 100,
+        "150": 150,
+        "mount": 0,
+        "paused-real-wait": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "clock.performance-now",
+      "kind": "observe",
+      "claim": "performance.now() advance at each checkpoint (emulated)",
+      "actual": {
+        "99": 99,
+        "100": 100,
+        "150": 150,
+        "mount": 0,
+        "paused-real-wait": 0
+      }
+    },
+    {
+      "id": "paused.no-fire",
+      "kind": "assert",
+      "claim": "negative control: 300 ms of real time with the clock paused fires nothing; the region stays empty",
+      "expected": {
+        "region": "",
+        "text": 0
+      },
+      "actual": {
+        "region": "",
+        "text": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "boundary.99",
+      "kind": "assert",
+      "claim": "negative control: at 99 ms the region is still empty and has no text record",
+      "expected": {
+        "region": "",
+        "text": 0
+      },
+      "actual": {
+        "region": "",
+        "text": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "boundary.100",
+      "kind": "assert",
+      "claim": "at exactly 100 ms, at the first observation and with no further advance, the region holds Saving and its record was delivered at 100",
+      "expected": {
+        "region": "Saving",
+        "text": 1,
+        "deliveredAt": 100,
+        "actionAt": 100
+      },
+      "actual": {
+        "region": "Saving",
+        "text": 1,
+        "deliveredAt": 100,
+        "actionAt": 100
+      },
+      "pass": true
+    },
+    {
+      "id": "order.actions",
+      "kind": "assert",
+      "claim": "timers fire by due time, equal due times in registration order: C at 110, then A and B at 130",
+      "expected": [
+        [
+          "mount",
+          0
+        ],
+        [
+          "saving",
+          100
+        ],
+        [
+          "c.text",
+          110
+        ],
+        [
+          "c.attr",
+          110
+        ],
+        [
+          "a.attr",
+          130
+        ],
+        [
+          "a.append",
+          130
+        ],
+        [
+          "b.remove",
+          130
+        ],
+        [
+          "b.attr",
+          130
+        ]
+      ],
+      "actual": [
+        [
+          "mount",
+          0
+        ],
+        [
+          "saving",
+          100
+        ],
+        [
+          "c.text",
+          110
+        ],
+        [
+          "c.attr",
+          110
+        ],
+        [
+          "a.attr",
+          130
+        ],
+        [
+          "a.append",
+          130
+        ],
+        [
+          "b.remove",
+          130
+        ],
+        [
+          "b.attr",
+          130
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "order.records",
+      "kind": "assert",
+      "claim": "the delivered records match the mutations one to one, in the same order",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "order.delivered-with-task",
+      "kind": "assert",
+      "claim": "every record is delivered at the emulated time of the task that made it",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "order.batches",
+      "kind": "observe",
+      "claim": "MutationObserver callback batches: [batch, emulated time, record count]",
+      "actual": [
+        [
+          1,
+          0,
+          1
+        ],
+        [
+          2,
+          100,
+          1
+        ],
+        [
+          3,
+          110,
+          2
+        ],
+        [
+          4,
+          130,
+          2
+        ],
+        [
+          5,
+          130,
+          2
+        ]
+      ]
+    },
+    {
+      "id": "detached.not-observed",
+      "kind": "assert",
+      "claim": "negative control: a mutation of a detached element produces no record",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "cancelled.no-text",
+      "kind": "assert",
+      "claim": "negative control: the timer cleared at 50 ms never writes; the region is empty at 50 and at 200 ms",
+      "expected": {
+        "at50": 50,
+        "region50": "",
+        "at200": 200,
+        "region200": "",
+        "text": 0
+      },
+      "actual": {
+        "at50": 50,
+        "region50": "",
+        "at200": 200,
+        "region200": "",
+        "text": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "reproducible",
+      "kind": "assert",
+      "claim": "a second run in a fresh context gives identical checkpoints, records and actions",
+      "expected": [
+        {
+          "label": "mount",
+          "at": 0,
+          "perfAt": 0,
+          "region": "",
+          "regionConnected": true,
+          "undelivered": 0,
+          "records": [
+            {
+              "batch": 1,
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null,
+              "oldValue": null,
+              "added": [
+                "region"
+              ],
+              "removed": []
+            }
+          ],
+          "actions": [
+            {
+              "label": "mount",
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null
+            }
+          ]
+        },
+        {
+          "label": "paused-real-wait",
+          "at": 0,
+          "perfAt": 0,
+          "region": "",
+          "regionConnected": true,
+          "undelivered": 0,
+          "records": [
+            {
+              "batch": 1,
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null,
+              "oldValue": null,
+              "added": [
+                "region"
+              ],
+              "removed": []
+            }
+          ],
+          "actions": [
+            {
+              "label": "mount",
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null
+            }
+          ]
+        },
+        {
+          "label": "99",
+          "at": 99,
+          "perfAt": 99,
+          "region": "",
+          "regionConnected": true,
+          "undelivered": 0,
+          "records": [
+            {
+              "batch": 1,
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null,
+              "oldValue": null,
+              "added": [
+                "region"
+              ],
+              "removed": []
+            }
+          ],
+          "actions": [
+            {
+              "label": "mount",
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null
+            }
+          ]
+        },
+        {
+          "label": "100",
+          "at": 100,
+          "perfAt": 100,
+          "region": "Saving",
+          "regionConnected": true,
+          "undelivered": 0,
+          "records": [
+            {
+              "batch": 1,
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null,
+              "oldValue": null,
+              "added": [
+                "region"
+              ],
+              "removed": []
+            },
+            {
+              "batch": 2,
+              "at": 100,
+              "type": "childList",
+              "target": "region",
+              "attributeName": null,
+              "oldValue": null,
+              "added": [
+                "region/#text"
+              ],
+              "removed": []
+            }
+          ],
+          "actions": [
+            {
+              "label": "mount",
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null
+            },
+            {
+              "label": "saving",
+              "at": 100,
+              "type": "childList",
+              "target": "region",
+              "attributeName": null
+            }
+          ]
+        },
+        {
+          "label": "150",
+          "at": 150,
+          "perfAt": 150,
+          "region": "Saving c",
+          "regionConnected": true,
+          "undelivered": 0,
+          "records": [
+            {
+              "batch": 1,
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null,
+              "oldValue": null,
+              "added": [
+                "region"
+              ],
+              "removed": []
+            },
+            {
+              "batch": 2,
+              "at": 100,
+              "type": "childList",
+              "target": "region",
+              "attributeName": null,
+              "oldValue": null,
+              "added": [
+                "region/#text"
+              ],
+              "removed": []
+            },
+            {
+              "batch": 3,
+              "at": 110,
+              "type": "characterData",
+              "target": "region/#text",
+              "attributeName": null,
+              "oldValue": "Saving",
+              "added": [],
+              "removed": []
+            },
+            {
+              "batch": 3,
+              "at": 110,
+              "type": "attributes",
+              "target": "region",
+              "attributeName": "data-k",
+              "oldValue": null,
+              "added": [],
+              "removed": []
+            },
+            {
+              "batch": 4,
+              "at": 130,
+              "type": "attributes",
+              "target": "region",
+              "attributeName": "data-k",
+              "oldValue": "c",
+              "added": [],
+              "removed": []
+            },
+            {
+              "batch": 4,
+              "at": 130,
+              "type": "childList",
+              "target": "region",
+              "attributeName": null,
+              "oldValue": null,
+              "added": [
+                "a"
+              ],
+              "removed": []
+            },
+            {
+              "batch": 5,
+              "at": 130,
+              "type": "childList",
+              "target": "region",
+              "attributeName": null,
+              "oldValue": null,
+              "added": [],
+              "removed": [
+                "a"
+              ]
+            },
+            {
+              "batch": 5,
+              "at": 130,
+              "type": "attributes",
+              "target": "region",
+              "attributeName": "data-k",
+              "oldValue": "a",
+              "added": [],
+              "removed": []
+            }
+          ],
+          "actions": [
+            {
+              "label": "mount",
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null
+            },
+            {
+              "label": "saving",
+              "at": 100,
+              "type": "childList",
+              "target": "region",
+              "attributeName": null
+            },
+            {
+              "label": "c.text",
+              "at": 110,
+              "type": "characterData",
+              "target": "region/#text",
+              "attributeName": null
+            },
+            {
+              "label": "c.attr",
+              "at": 110,
+              "type": "attributes",
+              "target": "region",
+              "attributeName": "data-k"
+            },
+            {
+              "label": "a.attr",
+              "at": 130,
+              "type": "attributes",
+              "target": "region",
+              "attributeName": "data-k"
+            },
+            {
+              "label": "a.append",
+              "at": 130,
+              "type": "childList",
+              "target": "region",
+              "attributeName": null
+            },
+            {
+              "label": "b.remove",
+              "at": 130,
+              "type": "childList",
+              "target": "region",
+              "attributeName": null
+            },
+            {
+              "label": "b.attr",
+              "at": 130,
+              "type": "attributes",
+              "target": "region",
+              "attributeName": "data-k"
+            }
+          ]
+        }
+      ],
+      "actual": [
+        {
+          "label": "mount",
+          "at": 0,
+          "perfAt": 0,
+          "region": "",
+          "regionConnected": true,
+          "undelivered": 0,
+          "records": [
+            {
+              "batch": 1,
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null,
+              "oldValue": null,
+              "added": [
+                "region"
+              ],
+              "removed": []
+            }
+          ],
+          "actions": [
+            {
+              "label": "mount",
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null
+            }
+          ]
+        },
+        {
+          "label": "paused-real-wait",
+          "at": 0,
+          "perfAt": 0,
+          "region": "",
+          "regionConnected": true,
+          "undelivered": 0,
+          "records": [
+            {
+              "batch": 1,
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null,
+              "oldValue": null,
+              "added": [
+                "region"
+              ],
+              "removed": []
+            }
+          ],
+          "actions": [
+            {
+              "label": "mount",
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null
+            }
+          ]
+        },
+        {
+          "label": "99",
+          "at": 99,
+          "perfAt": 99,
+          "region": "",
+          "regionConnected": true,
+          "undelivered": 0,
+          "records": [
+            {
+              "batch": 1,
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null,
+              "oldValue": null,
+              "added": [
+                "region"
+              ],
+              "removed": []
+            }
+          ],
+          "actions": [
+            {
+              "label": "mount",
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null
+            }
+          ]
+        },
+        {
+          "label": "100",
+          "at": 100,
+          "perfAt": 100,
+          "region": "Saving",
+          "regionConnected": true,
+          "undelivered": 0,
+          "records": [
+            {
+              "batch": 1,
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null,
+              "oldValue": null,
+              "added": [
+                "region"
+              ],
+              "removed": []
+            },
+            {
+              "batch": 2,
+              "at": 100,
+              "type": "childList",
+              "target": "region",
+              "attributeName": null,
+              "oldValue": null,
+              "added": [
+                "region/#text"
+              ],
+              "removed": []
+            }
+          ],
+          "actions": [
+            {
+              "label": "mount",
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null
+            },
+            {
+              "label": "saving",
+              "at": 100,
+              "type": "childList",
+              "target": "region",
+              "attributeName": null
+            }
+          ]
+        },
+        {
+          "label": "150",
+          "at": 150,
+          "perfAt": 150,
+          "region": "Saving c",
+          "regionConnected": true,
+          "undelivered": 0,
+          "records": [
+            {
+              "batch": 1,
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null,
+              "oldValue": null,
+              "added": [
+                "region"
+              ],
+              "removed": []
+            },
+            {
+              "batch": 2,
+              "at": 100,
+              "type": "childList",
+              "target": "region",
+              "attributeName": null,
+              "oldValue": null,
+              "added": [
+                "region/#text"
+              ],
+              "removed": []
+            },
+            {
+              "batch": 3,
+              "at": 110,
+              "type": "characterData",
+              "target": "region/#text",
+              "attributeName": null,
+              "oldValue": "Saving",
+              "added": [],
+              "removed": []
+            },
+            {
+              "batch": 3,
+              "at": 110,
+              "type": "attributes",
+              "target": "region",
+              "attributeName": "data-k",
+              "oldValue": null,
+              "added": [],
+              "removed": []
+            },
+            {
+              "batch": 4,
+              "at": 130,
+              "type": "attributes",
+              "target": "region",
+              "attributeName": "data-k",
+              "oldValue": "c",
+              "added": [],
+              "removed": []
+            },
+            {
+              "batch": 4,
+              "at": 130,
+              "type": "childList",
+              "target": "region",
+              "attributeName": null,
+              "oldValue": null,
+              "added": [
+                "a"
+              ],
+              "removed": []
+            },
+            {
+              "batch": 5,
+              "at": 130,
+              "type": "childList",
+              "target": "region",
+              "attributeName": null,
+              "oldValue": null,
+              "added": [],
+              "removed": [
+                "a"
+              ]
+            },
+            {
+              "batch": 5,
+              "at": 130,
+              "type": "attributes",
+              "target": "region",
+              "attributeName": "data-k",
+              "oldValue": "a",
+              "added": [],
+              "removed": []
+            }
+          ],
+          "actions": [
+            {
+              "label": "mount",
+              "at": 0,
+              "type": "childList",
+              "target": "F",
+              "attributeName": null
+            },
+            {
+              "label": "saving",
+              "at": 100,
+              "type": "childList",
+              "target": "region",
+              "attributeName": null
+            },
+            {
+              "label": "c.text",
+              "at": 110,
+              "type": "characterData",
+              "target": "region/#text",
+              "attributeName": null
+            },
+            {
+              "label": "c.attr",
+              "at": 110,
+              "type": "attributes",
+              "target": "region",
+              "attributeName": "data-k"
+            },
+            {
+              "label": "a.attr",
+              "at": 130,
+              "type": "attributes",
+              "target": "region",
+              "attributeName": "data-k"
+            },
+            {
+              "label": "a.append",
+              "at": 130,
+              "type": "childList",
+              "target": "region",
+              "attributeName": null
+            },
+            {
+              "label": "b.remove",
+              "at": 130,
+              "type": "childList",
+              "target": "region",
+              "attributeName": null
+            },
+            {
+              "label": "b.attr",
+              "at": 130,
+              "type": "attributes",
+              "target": "region",
+              "attributeName": "data-k"
+            }
+          ]
+        }
+      ],
+      "pass": true
+    }
+  ],
+  "status": "PASS"
+}

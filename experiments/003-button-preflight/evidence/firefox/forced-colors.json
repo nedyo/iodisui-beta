@@ -1,0 +1,910 @@
+{
+  "probe": "forced-colors",
+  "route": "firefox",
+  "engine": "firefox",
+  "browserVersion": "159.0",
+  "cases": [
+    {
+      "id": "baseline",
+      "setup": {},
+      "media": {
+        "mm": {
+          "forcedActive": false,
+          "forcedNone": true,
+          "invalidQuery": false
+        },
+        "css": {
+          "forcedColors": "0"
+        }
+      },
+      "fc": {
+        "color": "rgb(1, 2, 3)",
+        "backgroundColor": "rgb(4, 5, 6)",
+        "borderTopColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(7, 8, 9) 0px 0px 0px 2px",
+        "forcedColorAdjust": "auto"
+      },
+      "fcNone": {
+        "color": "rgb(1, 2, 3)",
+        "backgroundColor": "rgb(4, 5, 6)",
+        "borderTopColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(7, 8, 9) 0px 0px 0px 2px",
+        "forcedColorAdjust": "none"
+      },
+      "swatches": {
+        "Canvas": "rgb(255, 255, 255)",
+        "CanvasText": "rgb(0, 0, 0)",
+        "ButtonFace": "rgb(233, 233, 237)",
+        "ButtonText": "rgb(0, 0, 0)",
+        "ButtonBorder": "rgb(129, 127, 132)",
+        "GrayText": "rgb(109, 109, 109)",
+        "Highlight": "rgb(51, 153, 255)",
+        "HighlightText": "rgb(255, 255, 255)",
+        "LinkText": "rgb(0, 0, 238)",
+        "Field": "rgb(255, 255, 255)",
+        "FieldText": "rgb(0, 0, 0)"
+      },
+      "c3": {
+        "color": "rgb(109, 109, 109)",
+        "backgroundColor": "rgba(233, 233, 237, 0.5)",
+        "borderTopColor": "rgb(129, 127, 132)"
+      },
+      "bodyBackground": "rgb(255, 255, 255)",
+      "ring": {
+        "active": "sp1",
+        "focusVisible": true,
+        "ring": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(90, 63, 240)",
+        "outlineOffset": "2px",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+        "forcedColorAdjust": "auto"
+      },
+      "names": {
+        "fcColor": [],
+        "fcBackground": [],
+        "fcBorder": [],
+        "ringOutline": [],
+        "c3Color": [
+          "GrayText"
+        ]
+      }
+    },
+    {
+      "id": "emulate-active",
+      "setup": {
+        "emulate": [
+          {
+            "forcedColors": "active"
+          }
+        ]
+      },
+      "media": {
+        "mm": {
+          "forcedActive": true,
+          "forcedNone": false,
+          "invalidQuery": false
+        },
+        "css": {
+          "forcedColors": "1"
+        }
+      },
+      "fc": {
+        "color": "rgb(0, 0, 0)",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "borderTopColor": "rgb(0, 0, 0)",
+        "boxShadow": "none",
+        "forcedColorAdjust": "auto"
+      },
+      "fcNone": {
+        "color": "rgb(1, 2, 3)",
+        "backgroundColor": "rgb(4, 5, 6)",
+        "borderTopColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(7, 8, 9) 0px 0px 0px 2px",
+        "forcedColorAdjust": "none"
+      },
+      "swatches": {
+        "Canvas": "rgb(255, 255, 255)",
+        "CanvasText": "rgb(0, 0, 0)",
+        "ButtonFace": "rgb(233, 233, 237)",
+        "ButtonText": "rgb(0, 0, 0)",
+        "ButtonBorder": "rgb(129, 127, 132)",
+        "GrayText": "rgb(109, 109, 109)",
+        "Highlight": "rgb(51, 153, 255)",
+        "HighlightText": "rgb(255, 255, 255)",
+        "LinkText": "rgb(0, 0, 238)",
+        "Field": "rgb(255, 255, 255)",
+        "FieldText": "rgb(0, 0, 0)"
+      },
+      "c3": {
+        "color": "rgb(109, 109, 109)",
+        "backgroundColor": "rgba(233, 233, 237, 0.5)",
+        "borderTopColor": "rgb(129, 127, 132)"
+      },
+      "bodyBackground": "rgb(255, 255, 255)",
+      "ring": {
+        "active": "sp1",
+        "focusVisible": true,
+        "ring": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(0, 0, 0)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "forcedColorAdjust": "auto"
+      },
+      "names": {
+        "fcColor": [
+          "CanvasText",
+          "ButtonText",
+          "FieldText"
+        ],
+        "fcBackground": [
+          "Canvas",
+          "HighlightText",
+          "Field"
+        ],
+        "fcBorder": [
+          "CanvasText",
+          "ButtonText",
+          "FieldText"
+        ],
+        "ringOutline": [
+          "CanvasText",
+          "ButtonText",
+          "FieldText"
+        ],
+        "c3Color": [
+          "GrayText"
+        ]
+      }
+    },
+    {
+      "id": "context-active",
+      "setup": {
+        "context": {
+          "forcedColors": "active"
+        }
+      },
+      "media": {
+        "mm": {
+          "forcedActive": true,
+          "forcedNone": false,
+          "invalidQuery": false
+        },
+        "css": {
+          "forcedColors": "1"
+        }
+      },
+      "fc": {
+        "color": "rgb(0, 0, 0)",
+        "backgroundColor": "rgb(255, 255, 255)",
+        "borderTopColor": "rgb(0, 0, 0)",
+        "boxShadow": "none",
+        "forcedColorAdjust": "auto"
+      },
+      "fcNone": {
+        "color": "rgb(1, 2, 3)",
+        "backgroundColor": "rgb(4, 5, 6)",
+        "borderTopColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(7, 8, 9) 0px 0px 0px 2px",
+        "forcedColorAdjust": "none"
+      },
+      "swatches": {
+        "Canvas": "rgb(255, 255, 255)",
+        "CanvasText": "rgb(0, 0, 0)",
+        "ButtonFace": "rgb(233, 233, 237)",
+        "ButtonText": "rgb(0, 0, 0)",
+        "ButtonBorder": "rgb(129, 127, 132)",
+        "GrayText": "rgb(109, 109, 109)",
+        "Highlight": "rgb(51, 153, 255)",
+        "HighlightText": "rgb(255, 255, 255)",
+        "LinkText": "rgb(0, 0, 238)",
+        "Field": "rgb(255, 255, 255)",
+        "FieldText": "rgb(0, 0, 0)"
+      },
+      "c3": {
+        "color": "rgb(109, 109, 109)",
+        "backgroundColor": "rgba(233, 233, 237, 0.5)",
+        "borderTopColor": "rgb(129, 127, 132)"
+      },
+      "bodyBackground": "rgb(255, 255, 255)",
+      "ring": {
+        "active": "sp1",
+        "focusVisible": true,
+        "ring": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(0, 0, 0)",
+        "outlineOffset": "2px",
+        "boxShadow": "none",
+        "forcedColorAdjust": "auto"
+      },
+      "names": {
+        "fcColor": [
+          "CanvasText",
+          "ButtonText",
+          "FieldText"
+        ],
+        "fcBackground": [
+          "Canvas",
+          "HighlightText",
+          "Field"
+        ],
+        "fcBorder": [
+          "CanvasText",
+          "ButtonText",
+          "FieldText"
+        ],
+        "ringOutline": [
+          "CanvasText",
+          "ButtonText",
+          "FieldText"
+        ],
+        "c3Color": [
+          "GrayText"
+        ]
+      }
+    },
+    {
+      "id": "emulate-reset",
+      "setup": {
+        "emulate": [
+          {
+            "forcedColors": "active"
+          },
+          {
+            "forcedColors": "none"
+          }
+        ]
+      },
+      "media": {
+        "mm": {
+          "forcedActive": false,
+          "forcedNone": true,
+          "invalidQuery": false
+        },
+        "css": {
+          "forcedColors": "0"
+        }
+      },
+      "fc": {
+        "color": "rgb(1, 2, 3)",
+        "backgroundColor": "rgb(4, 5, 6)",
+        "borderTopColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(7, 8, 9) 0px 0px 0px 2px",
+        "forcedColorAdjust": "auto"
+      },
+      "fcNone": {
+        "color": "rgb(1, 2, 3)",
+        "backgroundColor": "rgb(4, 5, 6)",
+        "borderTopColor": "rgba(0, 0, 0, 0)",
+        "boxShadow": "rgb(7, 8, 9) 0px 0px 0px 2px",
+        "forcedColorAdjust": "none"
+      },
+      "swatches": {
+        "Canvas": "rgb(255, 255, 255)",
+        "CanvasText": "rgb(0, 0, 0)",
+        "ButtonFace": "rgb(233, 233, 237)",
+        "ButtonText": "rgb(0, 0, 0)",
+        "ButtonBorder": "rgb(129, 127, 132)",
+        "GrayText": "rgb(109, 109, 109)",
+        "Highlight": "rgb(51, 153, 255)",
+        "HighlightText": "rgb(255, 255, 255)",
+        "LinkText": "rgb(0, 0, 238)",
+        "Field": "rgb(255, 255, 255)",
+        "FieldText": "rgb(0, 0, 0)"
+      },
+      "c3": {
+        "color": "rgb(109, 109, 109)",
+        "backgroundColor": "rgba(233, 233, 237, 0.5)",
+        "borderTopColor": "rgb(129, 127, 132)"
+      },
+      "bodyBackground": "rgb(255, 255, 255)",
+      "ring": {
+        "active": "sp1",
+        "focusVisible": true,
+        "ring": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "outlineColor": "rgb(90, 63, 240)",
+        "outlineOffset": "2px",
+        "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+        "forcedColorAdjust": "auto"
+      },
+      "names": {
+        "fcColor": [],
+        "fcBackground": [],
+        "fcBorder": [],
+        "ringOutline": [],
+        "c3Color": [
+          "GrayText"
+        ]
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "baseline.consistent",
+      "kind": "assert",
+      "claim": "matchMedia and CSS agree, forced-color-adjust: none keeps author values, and colours are forced only with the media match",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "baseline.invalid-query",
+      "kind": "assert",
+      "claim": "control: an invalid forced-colors value never matches",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "baseline.ring-present",
+      "kind": "assert",
+      "claim": "the R2 outline is present on #sp1 reached by Tab, with :focus-visible",
+      "expected": {
+        "active": "sp1",
+        "focusVisible": true,
+        "ring": true,
+        "outlineWidth": "2px"
+      },
+      "actual": {
+        "active": "sp1",
+        "focusVisible": true,
+        "ring": true,
+        "outlineWidth": "2px"
+      },
+      "pass": true
+    },
+    {
+      "id": "baseline.computed",
+      "kind": "observe",
+      "claim": "computed values and the system colours they equal",
+      "actual": {
+        "media": {
+          "mm": {
+            "forcedActive": false,
+            "forcedNone": true,
+            "invalidQuery": false
+          },
+          "css": {
+            "forcedColors": "0"
+          }
+        },
+        "fc": {
+          "color": "rgb(1, 2, 3)",
+          "backgroundColor": "rgb(4, 5, 6)",
+          "borderTopColor": "rgba(0, 0, 0, 0)",
+          "boxShadow": "rgb(7, 8, 9) 0px 0px 0px 2px",
+          "forcedColorAdjust": "auto"
+        },
+        "names": {
+          "fcColor": [],
+          "fcBackground": [],
+          "fcBorder": [],
+          "ringOutline": [],
+          "c3Color": [
+            "GrayText"
+          ]
+        },
+        "ring": {
+          "active": "sp1",
+          "focusVisible": true,
+          "ring": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(90, 63, 240)",
+          "outlineOffset": "2px",
+          "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "forcedColorAdjust": "auto"
+        },
+        "c3": {
+          "color": "rgb(109, 109, 109)",
+          "backgroundColor": "rgba(233, 233, 237, 0.5)",
+          "borderTopColor": "rgb(129, 127, 132)"
+        }
+      }
+    },
+    {
+      "id": "emulate-active.consistent",
+      "kind": "assert",
+      "claim": "matchMedia and CSS agree, forced-color-adjust: none keeps author values, and colours are forced only with the media match",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "emulate-active.invalid-query",
+      "kind": "assert",
+      "claim": "control: an invalid forced-colors value never matches",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "emulate-active.ring-present",
+      "kind": "assert",
+      "claim": "the R2 outline is present on #sp1 reached by Tab, with :focus-visible",
+      "expected": {
+        "active": "sp1",
+        "focusVisible": true,
+        "ring": true,
+        "outlineWidth": "2px"
+      },
+      "actual": {
+        "active": "sp1",
+        "focusVisible": true,
+        "ring": true,
+        "outlineWidth": "2px"
+      },
+      "pass": true
+    },
+    {
+      "id": "emulate-active.computed",
+      "kind": "observe",
+      "claim": "computed values and the system colours they equal",
+      "actual": {
+        "media": {
+          "mm": {
+            "forcedActive": true,
+            "forcedNone": false,
+            "invalidQuery": false
+          },
+          "css": {
+            "forcedColors": "1"
+          }
+        },
+        "fc": {
+          "color": "rgb(0, 0, 0)",
+          "backgroundColor": "rgb(255, 255, 255)",
+          "borderTopColor": "rgb(0, 0, 0)",
+          "boxShadow": "none",
+          "forcedColorAdjust": "auto"
+        },
+        "names": {
+          "fcColor": [
+            "CanvasText",
+            "ButtonText",
+            "FieldText"
+          ],
+          "fcBackground": [
+            "Canvas",
+            "HighlightText",
+            "Field"
+          ],
+          "fcBorder": [
+            "CanvasText",
+            "ButtonText",
+            "FieldText"
+          ],
+          "ringOutline": [
+            "CanvasText",
+            "ButtonText",
+            "FieldText"
+          ],
+          "c3Color": [
+            "GrayText"
+          ]
+        },
+        "ring": {
+          "active": "sp1",
+          "focusVisible": true,
+          "ring": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(0, 0, 0)",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "forcedColorAdjust": "auto"
+        },
+        "c3": {
+          "color": "rgb(109, 109, 109)",
+          "backgroundColor": "rgba(233, 233, 237, 0.5)",
+          "borderTopColor": "rgb(129, 127, 132)"
+        }
+      }
+    },
+    {
+      "id": "context-active.consistent",
+      "kind": "assert",
+      "claim": "matchMedia and CSS agree, forced-color-adjust: none keeps author values, and colours are forced only with the media match",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "context-active.invalid-query",
+      "kind": "assert",
+      "claim": "control: an invalid forced-colors value never matches",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "context-active.ring-present",
+      "kind": "assert",
+      "claim": "the R2 outline is present on #sp1 reached by Tab, with :focus-visible",
+      "expected": {
+        "active": "sp1",
+        "focusVisible": true,
+        "ring": true,
+        "outlineWidth": "2px"
+      },
+      "actual": {
+        "active": "sp1",
+        "focusVisible": true,
+        "ring": true,
+        "outlineWidth": "2px"
+      },
+      "pass": true
+    },
+    {
+      "id": "context-active.computed",
+      "kind": "observe",
+      "claim": "computed values and the system colours they equal",
+      "actual": {
+        "media": {
+          "mm": {
+            "forcedActive": true,
+            "forcedNone": false,
+            "invalidQuery": false
+          },
+          "css": {
+            "forcedColors": "1"
+          }
+        },
+        "fc": {
+          "color": "rgb(0, 0, 0)",
+          "backgroundColor": "rgb(255, 255, 255)",
+          "borderTopColor": "rgb(0, 0, 0)",
+          "boxShadow": "none",
+          "forcedColorAdjust": "auto"
+        },
+        "names": {
+          "fcColor": [
+            "CanvasText",
+            "ButtonText",
+            "FieldText"
+          ],
+          "fcBackground": [
+            "Canvas",
+            "HighlightText",
+            "Field"
+          ],
+          "fcBorder": [
+            "CanvasText",
+            "ButtonText",
+            "FieldText"
+          ],
+          "ringOutline": [
+            "CanvasText",
+            "ButtonText",
+            "FieldText"
+          ],
+          "c3Color": [
+            "GrayText"
+          ]
+        },
+        "ring": {
+          "active": "sp1",
+          "focusVisible": true,
+          "ring": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(0, 0, 0)",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "forcedColorAdjust": "auto"
+        },
+        "c3": {
+          "color": "rgb(109, 109, 109)",
+          "backgroundColor": "rgba(233, 233, 237, 0.5)",
+          "borderTopColor": "rgb(129, 127, 132)"
+        }
+      }
+    },
+    {
+      "id": "emulate-reset.consistent",
+      "kind": "assert",
+      "claim": "matchMedia and CSS agree, forced-color-adjust: none keeps author values, and colours are forced only with the media match",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "emulate-reset.invalid-query",
+      "kind": "assert",
+      "claim": "control: an invalid forced-colors value never matches",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "emulate-reset.ring-present",
+      "kind": "assert",
+      "claim": "the R2 outline is present on #sp1 reached by Tab, with :focus-visible",
+      "expected": {
+        "active": "sp1",
+        "focusVisible": true,
+        "ring": true,
+        "outlineWidth": "2px"
+      },
+      "actual": {
+        "active": "sp1",
+        "focusVisible": true,
+        "ring": true,
+        "outlineWidth": "2px"
+      },
+      "pass": true
+    },
+    {
+      "id": "emulate-reset.computed",
+      "kind": "observe",
+      "claim": "computed values and the system colours they equal",
+      "actual": {
+        "media": {
+          "mm": {
+            "forcedActive": false,
+            "forcedNone": true,
+            "invalidQuery": false
+          },
+          "css": {
+            "forcedColors": "0"
+          }
+        },
+        "fc": {
+          "color": "rgb(1, 2, 3)",
+          "backgroundColor": "rgb(4, 5, 6)",
+          "borderTopColor": "rgba(0, 0, 0, 0)",
+          "boxShadow": "rgb(7, 8, 9) 0px 0px 0px 2px",
+          "forcedColorAdjust": "auto"
+        },
+        "names": {
+          "fcColor": [],
+          "fcBackground": [],
+          "fcBorder": [],
+          "ringOutline": [],
+          "c3Color": [
+            "GrayText"
+          ]
+        },
+        "ring": {
+          "active": "sp1",
+          "focusVisible": true,
+          "ring": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(90, 63, 240)",
+          "outlineOffset": "2px",
+          "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "forcedColorAdjust": "auto"
+        },
+        "c3": {
+          "color": "rgb(109, 109, 109)",
+          "backgroundColor": "rgba(233, 233, 237, 0.5)",
+          "borderTopColor": "rgb(129, 127, 132)"
+        }
+      }
+    },
+    {
+      "id": "baseline.not-active",
+      "kind": "assert",
+      "claim": "negative control: without emulation (forced-colors: active) does not match",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "baseline.author",
+      "kind": "assert",
+      "claim": "negative control: without emulation the author colours, border and box-shadow are kept",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "reset.equals-baseline",
+      "kind": "assert",
+      "claim": "control: emulation set back to none restores the baseline media and computed values",
+      "expected": {
+        "media": {
+          "mm": {
+            "forcedActive": false,
+            "forcedNone": true,
+            "invalidQuery": false
+          },
+          "css": {
+            "forcedColors": "0"
+          }
+        },
+        "fc": {
+          "color": "rgb(1, 2, 3)",
+          "backgroundColor": "rgb(4, 5, 6)",
+          "borderTopColor": "rgba(0, 0, 0, 0)",
+          "boxShadow": "rgb(7, 8, 9) 0px 0px 0px 2px",
+          "forcedColorAdjust": "auto"
+        },
+        "ring": {
+          "active": "sp1",
+          "focusVisible": true,
+          "ring": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(90, 63, 240)",
+          "outlineOffset": "2px",
+          "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "forcedColorAdjust": "auto"
+        },
+        "c3": {
+          "color": "rgb(109, 109, 109)",
+          "backgroundColor": "rgba(233, 233, 237, 0.5)",
+          "borderTopColor": "rgb(129, 127, 132)"
+        }
+      },
+      "actual": {
+        "media": {
+          "mm": {
+            "forcedActive": false,
+            "forcedNone": true,
+            "invalidQuery": false
+          },
+          "css": {
+            "forcedColors": "0"
+          }
+        },
+        "fc": {
+          "color": "rgb(1, 2, 3)",
+          "backgroundColor": "rgb(4, 5, 6)",
+          "borderTopColor": "rgba(0, 0, 0, 0)",
+          "boxShadow": "rgb(7, 8, 9) 0px 0px 0px 2px",
+          "forcedColorAdjust": "auto"
+        },
+        "ring": {
+          "active": "sp1",
+          "focusVisible": true,
+          "ring": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(90, 63, 240)",
+          "outlineOffset": "2px",
+          "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+          "forcedColorAdjust": "auto"
+        },
+        "c3": {
+          "color": "rgb(109, 109, 109)",
+          "backgroundColor": "rgba(233, 233, 237, 0.5)",
+          "borderTopColor": "rgb(129, 127, 132)"
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "routes-agree",
+      "kind": "assert",
+      "claim": "emulateMedia and the context option give the same media and computed values",
+      "expected": {
+        "media": {
+          "mm": {
+            "forcedActive": true,
+            "forcedNone": false,
+            "invalidQuery": false
+          },
+          "css": {
+            "forcedColors": "1"
+          }
+        },
+        "fc": {
+          "color": "rgb(0, 0, 0)",
+          "backgroundColor": "rgb(255, 255, 255)",
+          "borderTopColor": "rgb(0, 0, 0)",
+          "boxShadow": "none",
+          "forcedColorAdjust": "auto"
+        },
+        "ring": {
+          "active": "sp1",
+          "focusVisible": true,
+          "ring": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(0, 0, 0)",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "forcedColorAdjust": "auto"
+        },
+        "c3": {
+          "color": "rgb(109, 109, 109)",
+          "backgroundColor": "rgba(233, 233, 237, 0.5)",
+          "borderTopColor": "rgb(129, 127, 132)"
+        }
+      },
+      "actual": {
+        "media": {
+          "mm": {
+            "forcedActive": true,
+            "forcedNone": false,
+            "invalidQuery": false
+          },
+          "css": {
+            "forcedColors": "1"
+          }
+        },
+        "fc": {
+          "color": "rgb(0, 0, 0)",
+          "backgroundColor": "rgb(255, 255, 255)",
+          "borderTopColor": "rgb(0, 0, 0)",
+          "boxShadow": "none",
+          "forcedColorAdjust": "auto"
+        },
+        "ring": {
+          "active": "sp1",
+          "focusVisible": true,
+          "ring": true,
+          "outlineStyle": "solid",
+          "outlineWidth": "2px",
+          "outlineColor": "rgb(0, 0, 0)",
+          "outlineOffset": "2px",
+          "boxShadow": "none",
+          "forcedColorAdjust": "auto"
+        },
+        "c3": {
+          "color": "rgb(109, 109, 109)",
+          "backgroundColor": "rgba(233, 233, 237, 0.5)",
+          "borderTopColor": "rgb(129, 127, 132)"
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "emulate-active.media",
+      "kind": "assert",
+      "claim": "(forced-colors: active) matches in matchMedia and CSS",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "emulate-active.computed-forcing",
+      "kind": "assert",
+      "claim": "colours are forced: author colour and background replaced, box-shadow none, transparent border made visible",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "emulate-active.ring-not-author",
+      "kind": "assert",
+      "claim": "the ring's outline colour is replaced by a system colour",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "context-active.media",
+      "kind": "assert",
+      "claim": "(forced-colors: active) matches in matchMedia and CSS",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "context-active.computed-forcing",
+      "kind": "assert",
+      "claim": "colours are forced: author colour and background replaced, box-shadow none, transparent border made visible",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "context-active.ring-not-author",
+      "kind": "assert",
+      "claim": "the ring's outline colour is replaced by a system colour",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    }
+  ],
+  "status": "PASS"
+}
