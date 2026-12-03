@@ -109,14 +109,18 @@ await runProbe("touch-hover",
     rec.observe("touch-context.media", "media features in the hasTouch context", touch.media);
     let hoverNone = false;
     if (touch.hovered) {
-      rec.observe("touch-context.pseudo-class", ":hover and the ungated --hv-any of #ref under the mouse in the hasTouch context",
-        { hover: touch.hovered.hover, any: touch.hovered.any });
-      const v = classifyTouchHover({ media: touch.media, hoveredGated: touch.hovered.gated, hoveredNoneRule: touch.hovered.noneRule,
+      // 009B.2 correction: asserted, not observed, so a loss of :hover cannot pass as the media gate's work.
+      rec.assert("touch-context.ungated-hover", "the mouse gives #ref :hover and the ungated --hv-any in the hasTouch context, so the gate alone keeps the look off",
+        { hover: true, any: "1" }, { hover: touch.hovered.hover, any: touch.hovered.any });
+      const v = classifyTouchHover({ media: touch.media, hoveredPseudo: touch.hovered.hover, hoveredAny: touch.hovered.any, hoveredGated: touch.hovered.gated, hoveredNoneRule: touch.hovered.noneRule,
         hoveredUnderline: touch.hovered.underline });
       hoverNone = touch.media.mm.hoverNone;
       if (v.status === "UNSUPPORTED") rec.unsupported("touch-context.hover-none", "(hover: none) emulation through hasTouch", v.reasons);
       else rec.assert("touch-context.hover-none-behavior", "under (hover: none) the mouse over #ref leaves the (hover: hover) look off and the (hover: none) rule on",
         "PASS", v.status, v.status === "PASS");
+      if (v.status === "PASS") rec.assert("touch-context.gate-isolated", "with :hover active, the (hover: hover)-gated look stays off",
+        { hover: true, any: "1", gated: "0", underline: "none" },
+        { hover: touch.hovered.hover, any: touch.hovered.any, gated: touch.hovered.gated, underline: touch.hovered.underline });
       if (v.status === "FAIL") rec.observe("touch-context.reasons", "classification reasons", v.reasons);
     }
     const tap = await tapCase(browser, rec, hoverNone);

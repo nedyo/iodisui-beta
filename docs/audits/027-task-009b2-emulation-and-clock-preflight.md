@@ -1,6 +1,6 @@
 # Audit 027 — Task 009B.2 browser emulation and plain JavaScript clock preflight
 
-**Status** Completed, awaiting Creative Director review · **Date** December 3, 2026 · **Owner** Claude Code · **Task** [009B.2](../tasks/009b-technical-preflight.md#checkpoint-009b2--browser-emulation-and-plain-javascript-clock-preflight) · **Base** `4c94f5a5ee9abdb1964df441a45298bf39234cc7` · **Experiment** [`experiments/003-button-preflight/`](../../experiments/003-button-preflight/README.md)
+**Status** Completed; corrective pass after the independent Codex FAIL ([§8](#8-corrective-pass-after-the-independent-codex-fail)), awaiting targeted independent verification · **Date** December 3, 2026 · **Owner** Claude Code · **Task** [009B.2](../tasks/009b-technical-preflight.md#checkpoint-009b2--browser-emulation-and-plain-javascript-clock-preflight) · **Base** `4c94f5a5ee9abdb1964df441a45298bf39234cc7` · **Experiment** [`experiments/003-button-preflight/`](../../experiments/003-button-preflight/README.md)
 
 ## 1. Scope
 
@@ -18,11 +18,11 @@ As in [Audit 025 §2](025-task-009b1-native-browser-probes.md#2-environment): Wi
 
 ## 3. Method
 
-- **Readiness gate.** `run-probes.mjs` deletes the previous readiness record and runs `environment-check.mjs` first. Each probe admits a route only if that record shows the approved-version check with no departure, every managed build present, and the route ready at its approved version, and if the browser it launches reports the approved version. Otherwise the route is **NOT RUN**, with the reason in its evidence, and the probe exits 1. This also applies to the 009B.1 probes; it closes the Audit 026 §5 limitation that probes did not refuse another browser version.
+- **Readiness gate.** `run-probes.mjs` deletes the previous readiness record and runs `environment-check.mjs` first. Each probe admits a route only if that record passes the fail-closed gate of [§8](#8-corrective-pass-after-the-independent-codex-fail): the complete record is revalidated against the canonical approved values, without trusting its own departures list, and the route is ready. The browser it launches must also report the approved version. Otherwise the route is **NOT RUN**, with the reason in its evidence, and the probe exits 1. This also applies to the 009B.1 probes; it closes the Audit 026 §5 limitation that probes did not refuse another browser version.
 - **Statuses.** Per route and probe: **PASS** (every assertion passes, at least one case and one assertion); **UNSUPPORTED** (a capability is absent, established with every control passing); **FAIL** (any failed assertion or invalid case; an unsupported capability with no assertion also fails); **NOT RUN** (the gate refused the route). A probe exits 0 when every route is PASS or UNSUPPORTED.
 - **Classifiers.** The decisions between PASS, UNSUPPORTED and FAIL are pure functions in [`lib/classify.mjs`](../../experiments/003-button-preflight/scripts/lib/classify.mjs), so the self-test feeds them the failing conditions (§6).
 - **Fixture.** The 009B.1 fixture is unchanged. Each probe injects its own stylesheet and probe elements per case. Every case uses a fresh context.
-- **Runs.** Three runs: the full run below, a run of the three 009B.2 probes alone, and a final full run, which is the committed evidence. The 246 recorded results of the 009B.2 probes (assertions, observations and unsupported records, by identifier, kind, outcome, expected and actual value) were identical in all three.
+- **Runs** (original pass; the corrective runs are in §8). Three runs: the full run below, a run of the three 009B.2 probes alone, and a final full run, which is the committed evidence. The 246 recorded results of the 009B.2 probes (assertions, observations and unsupported records, by identifier, kind, outcome, expected and actual value) were identical in all three.
 
 ```powershell
 node experiments/003-button-preflight/scripts/run-probes.mjs
@@ -34,10 +34,12 @@ node experiments/003-button-preflight/scripts/run-probes.mjs
 |---|---|---|---|---|
 | Readiness, approved versions | ready | ready | ready | ready |
 | 009B.1 probes (unchanged) | PASS 140/140 | PASS 140/140 | PASS 140/140 | PASS 140/140 |
-| `touch-hover` (3 cases) | **PASS** 18/18 | **PASS** 18/18 | **PASS** 18/18 | **PASS** 18/18 |
+| `touch-hover` (3 cases) | **PASS** 20/20 | **PASS** 20/20 | **PASS** 20/20 | **PASS** 20/20 |
 | `forced-colors` (4 cases) | **PASS** 22/22 | **PASS** 22/22 | **PASS** 22/22 | **UNSUPPORTED** 18/18: computed forcing |
-| `clock-mutations` (3 cases) | **PASS** 13/13 | **PASS** 13/13 | **PASS** 13/13 | **PASS** 13/13 |
-| Self-test | 82/82 (41 from 009B.1, 41 for 009B.2) | | | |
+| `clock-mutations` (3 cases) | **PASS** 15/15 | **PASS** 15/15 | **PASS** 15/15 | **PASS** 15/15 |
+| Self-test | 149/149 (41 from 009B.1, 41 for 009B.2, 67 corrective) | | | |
+
+Counts after the §8 corrective pass. The original pass gave `touch-hover` 18/18 and `clock-mutations` 13/13 on every route and a self-test of 82/82; the added assertions are observations of that pass promoted to assertions.
 
 No route is FAIL or NOT RUN. The 009B.1 probes reproduced all 764 results of [Audit 025](025-task-009b1-native-browser-probes.md) and [Audit 026](026-task-009b1-corrective-maintenance.md); their evidence files gain only a `status` field.
 
@@ -103,7 +105,7 @@ Identical on all four routes:
 
 ## 6. Regression and control checks
 
-[`selftest.mjs`](../../experiments/003-button-preflight/scripts/selftest.mjs) keeps the 41 checks of Audit 026 and adds 41 for 009B.2, written to `evidence/selftest.json`:
+[`selftest.mjs`](../../experiments/003-button-preflight/scripts/selftest.mjs) keeps the 41 checks of Audit 026 and adds 41 for 009B.2, written to `evidence/selftest.json`. The 67 corrective checks are listed in [§8](#8-corrective-pass-after-the-independent-codex-fail).
 
 | Area | Checks |
 |---|---|
@@ -120,5 +122,45 @@ Identical on all four routes:
 - Playwright-managed builds on Windows, headless, one viewport. Playwright WebKit is not Safari. Touch and hover capability are emulated by `hasTouch`; `isMobile` is not used (Firefox does not support it). No touch hardware, no real forced-colours mode.
 - Forced colours are measured on computed styles, not on rendered pixels. Chromium's and Firefox's emulated palettes are not a user's Contrast Theme.
 - The clock probe covers `setTimeout`, `clearTimeout`, `Date.now()` and `performance.now()` under `runFor()` only. Not tested: `requestAnimationFrame` (item 4, 009B.3), `fastForward()`, `setInterval`, promise-heavy or React scheduling, and MutationObserver delivery across iframes or shadow roots.
-- The readiness gate trusts the readiness record written by `environment-check.mjs`; the live check covers the launched browser version only. `run-probes.mjs` removes the old record first; a probe run on its own uses whatever record is present.
+- The readiness gate revalidates the record's structure and versions (§8) but cannot prove that `environment-check.mjs` wrote it: a hand-made record that is complete and approved in every field is admitted, and the live check then covers the launched browser version only. `run-probes.mjs` removes the old record first; a probe run on its own uses whatever record is present.
 - The 009B.2 probes inject their probe styles and elements per case; they do not test component CSS. The 009B.1 limitations of Audit 025 §6 apply unchanged.
+
+## 8. Corrective pass after the independent Codex FAIL
+
+**Base** `b35ac095ead1866057c95cd7ac60e06fb179cdb0`. The independent Codex review reproduced every result above, matched all 246 recorded 009B.2 results and the 82/82 self-test, and failed the checkpoint on one material blocker and three minor findings. The Creative Director authorized fixing those four items only. No dependency, fixture or 009B.1 probe changed; 009B.3 and 009B.4 were not started.
+
+### Findings and corrections
+
+| # | Codex finding | Correction |
+|---|---|---|
+| C1, material | **Readiness bypass.** A record with `departures: []`, `expectedBuilds: []`, one ready route and no Playwright details gave Chrome Headless Shell **PASS 18/18, exit 0**: the empty build list passed `.every()` and the gate trusted the recorded departures. A record with `routes: {}` made the gate throw before the probe could report NOT RUN. | [`readinessBlock`](../../experiments/003-button-preflight/scripts/lib/engines.mjs) fails closed. It refuses a record that is not an object, a route outside the approved set, another installed Playwright, a departures value that is not an empty list, an `approved` block that differs from the canonical `APPROVED`, missing Playwright versions, an empty or non-list build or route list, and a route row without a boolean readiness result. It then reruns [`checkApproved`](../../experiments/003-button-preflight/scripts/lib/approved.mjs) on the record instead of trusting its departures list: every Playwright version, and exactly the approved build set and route set, each entry once, at its approved revision or version, with every build present. `checkApproved` now reports non-list, malformed, unapproved and duplicate entries instead of throwing. `runProbe` turns any gate exception into NOT RUN with the reason. A refused route launches no browser and the probe exits 1. |
+| C2, minor | The ungated hover marker was only observed, so a lost `:hover` in the `hasTouch` mouse case could pass without isolating the media gate. | `touch-context.ungated-hover` asserts `:hover` and `--hv-any: 1`, and `touch-context.gate-isolated` asserts them together with the gated look and underline off. `classifyTouchHover` returns PASS only with `:hover` and the ungated marker active. |
+| C3, minor | A zero-alpha border such as `rgba(1, 2, 3, 0)` passed the forced-colours visibility check. | [`alphaOf`](../../experiments/003-button-preflight/scripts/lib/classify.mjs) reads the alpha from the keyword `transparent`, from the value after `/` (`rgb(1 2 3 / 0)`, `color(srgb 0 0 0 / 0%)`) or from the fourth comma-separated value. A border counts as visible only with a readable alpha above 0 and as transparent only with alpha 0; an unreadable value is neither, so it fails both checks. |
+| C4, minor | `performance.now()` advancement and the callback batch boundaries were recorded observations. | `clock.performance-now` asserts that `Date.now()` and `performance.now()` both read the expected emulated time at every checkpoint of the main and the cancelled scenario (`clockMatches`). `order.batches` asserts the callback batches with `callbackBatches`: one callback per task, `[0: mount]`, `[100: saving]`, `[110: c.text, c.attr]`, `[130: a.attr, a.append]`, `[130: b.remove, b.attr]`, numbered 1 to 5 with no gap and one emulated time per batch. |
+
+### Reproduction of the bypass, before and after
+
+`probe-touch-hover.mjs` was run with each Codex record in a temporary evidence directory, from an export of the base commit and from the corrected tree:
+
+| Record | Base `b35ac09` | Corrected |
+|---|---|---|
+| C1 record, route filter `chromium-headless-shell` | **PASS 18/18**, exit 0 | NOT RUN, exit 1: not checked against the canonical approved versions |
+| C1 record, all routes | Chrome Headless Shell **PASS 18/18**; others NOT RUN; exit 1 | all four NOT RUN, exit 1 |
+| Recorded readiness evidence with `routes: {}` | `TypeError: env.routes?.find is not a function`; no summary | all four NOT RUN, exit 1: the record lists no route |
+
+### Corrective regression checks (67)
+
+| Area | Checks |
+|---|---|
+| Readiness gate, unit (25) | Each refused for every route, with a reason and without throwing: both Codex records; an empty object, an array, a string; departures not a list; no Playwright versions; another locked Playwright with no departure recorded; no or an altered `approved` block; an empty build list, a build list that is an object, a missing, duplicated, unapproved or null build, another build revision with no departure recorded; an empty route list, a duplicated, unapproved or null route, another route version with no departure recorded, a route without a readiness result. Also: an unapproved route id is refused; a route not ready blocks only itself |
+| Readiness gate, end to end (3) | Both Codex records and an unparseable record, through `probe-touch-hover.mjs` in a temporary directory: exit 1, all four routes NOT RUN with a reason, no browser started, no PASS printed, committed evidence untouched. The two earlier end-to-end checks (recorded departure, no record) now also require the reason and no PASS |
+| Hover classifier (3) | FAIL when the ungated marker is off, when `:hover` is absent, and when both are lost with every gated value off |
+| Forced classifier (16) | Seven zero-alpha serializations (`rgba(1, 2, 3, 0)`, `rgb(1 2 3 / 0)`, `rgb(1 2 3 / 0%)`, `color(srgb 0 0 0 / 0)`, `hsl(0 0% 0% / 0.0)`, `TRANSPARENT`, `rgba(0,0,0,0)`): each is FAIL as a forced border and counts as transparent as an author border. An unreadable value is neither visible nor transparent; a non-zero alpha stays visible |
+| Clock (12) | `clockMatches` passes the expected checkpoints and fails a frozen `performance.now()`, one off by 1 ms, one advanced by real time while paused, a missing and a reordered checkpoint. `callbackBatches` gives the expected batches and fails A and B merged, a task split across callbacks, a skipped batch number, one batch at two times, and records not matching the actions |
+| Evidence (8) | On every route, the committed `touch-hover` evidence asserts `touch-context.ungated-hover` and `touch-context.gate-isolated`, and the `clock-mutations` evidence asserts `clock.performance-now` and `order.batches`, all passing |
+
+### Runs and results
+
+Three full runs of `run-probes.mjs`, each exit 0: readiness passed; the counts are those of §4, with no route FAIL or NOT RUN; self-test **149/149**. All 1,018 recorded results (764 from 009B.1 and 254 from 009B.2) were identical in the three runs. Against the committed base evidence, all 764 009B.1 results are unchanged. Of the 246 base 009B.2 results, 234 are unchanged; the other 12 are the observations promoted to assertions (C2 and C4), with the same measured values. The new results are 4 `touch-context.ungated-hover`, 4 `touch-context.gate-isolated` and 4 `clock.performance-now.values` observations. WebKit stays **UNSUPPORTED** for computed colour forcing, with media emulation PASS. Findings 1 to 6 of §5 are unchanged.
+
+The committed evidence is the third run for the 009B.2 probes, the readiness record and the self-test. The 009B.1 evidence files are left as committed, because their results were identical and only real-time trace timestamps differed; the self-test was rerun against that committed set (149/149).

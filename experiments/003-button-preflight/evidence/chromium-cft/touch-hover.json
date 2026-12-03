@@ -546,13 +546,18 @@
       }
     },
     {
-      "id": "touch-context.pseudo-class",
-      "kind": "observe",
-      "claim": ":hover and the ungated --hv-any of #ref under the mouse in the hasTouch context",
+      "id": "touch-context.ungated-hover",
+      "kind": "assert",
+      "claim": "the mouse gives #ref :hover and the ungated --hv-any in the hasTouch context, so the gate alone keeps the look off",
+      "expected": {
+        "hover": true,
+        "any": "1"
+      },
       "actual": {
         "hover": true,
         "any": "1"
-      }
+      },
+      "pass": true
     },
     {
       "id": "touch-context.hover-none-behavior",
@@ -560,6 +565,24 @@
       "claim": "under (hover: none) the mouse over #ref leaves the (hover: hover) look off and the (hover: none) rule on",
       "expected": "PASS",
       "actual": "PASS",
+      "pass": true
+    },
+    {
+      "id": "touch-context.gate-isolated",
+      "kind": "assert",
+      "claim": "with :hover active, the (hover: hover)-gated look stays off",
+      "expected": {
+        "hover": true,
+        "any": "1",
+        "gated": "0",
+        "underline": "none"
+      },
+      "actual": {
+        "hover": true,
+        "any": "1",
+        "gated": "0",
+        "underline": "none"
+      },
       "pass": true
     },
     {

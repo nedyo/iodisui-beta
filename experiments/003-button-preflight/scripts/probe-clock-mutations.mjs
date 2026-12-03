@@ -8,7 +8,7 @@
 // at each checkpoint must find nothing undelivered.
 //   node experiments/003-button-preflight/scripts/probe-clock-mutations.mjs [route-or-engine ...]
 import { fixtureUrl, runProbe } from "./lib/engines.mjs";
-import { recordsMatchActions } from "./lib/classify.mjs";
+import { EXPECTED_BATCHES, EXPECTED_CLOCK, EXPECTED_CLOCK_CANCELLED, callbackBatches, clockMatches, recordsMatchActions } from "./lib/classify.mjs";
 
 const T0 = Date.UTC(2026, 0, 1, 0, 0, 0);
 const PAUSE = T0 + 10_000;   // the clock is paused here before any timer is created; emulated 0 is measured from it
@@ -135,7 +135,12 @@ await runProbe("clock-mutations",
     // Controlled advancement and the 100 ms boundary.
     rec.assert("clock.times", "emulated time at each checkpoint equals the sum of runFor() advances, and real waiting adds nothing",
       { mount: 0, "paused-real-wait": 0, 99: 99, 100: 100, 150: 150 }, Object.fromEntries(first.checkpoints.map((c) => [c.label, c.at])));
-    rec.observe("clock.performance-now", "performance.now() advance at each checkpoint (emulated)", Object.fromEntries(first.checkpoints.map((c) => [c.label, c.perfAt])));
+    // 009B.2 correction: performance.now() advancement is asserted, not observed.
+    rec.assert("clock.performance-now", "performance.now() advances with the emulated clock: at each checkpoint it equals Date.now(), the sum of runFor() advances",
+      { scenario: true, cancelled: true },
+      { scenario: clockMatches(first.checkpoints, EXPECTED_CLOCK), cancelled: clockMatches(cancelled.checkpoints, EXPECTED_CLOCK_CANCELLED) });
+    rec.observe("clock.performance-now.values", "[checkpoint, Date.now(), performance.now()] in emulated ms, per scenario",
+      { scenario: first.checkpoints.map((c) => [c.label, c.at, c.perfAt]), cancelled: cancelled.checkpoints.map((c) => [c.label, c.at, c.perfAt]) });
     rec.assert("paused.no-fire", "negative control: 300 ms of real time with the clock paused fires nothing; the region stays empty",
       { region: "", text: 0 }, { region: at["paused-real-wait"].region, text: textRecords(at["paused-real-wait"]).length });
     rec.assert("boundary.99", "negative control: at 99 ms the region is still empty and has no text record", { region: "", text: 0 },
@@ -154,8 +159,9 @@ await runProbe("clock-mutations",
       recordsMatchActions(c150.records, c150.actions));
     rec.assert("order.delivered-with-task", "every record is delivered at the emulated time of the task that made it", [],
       c150.records.map((r, i) => [r.at, c150.actions[i]?.at]).filter(([d, a]) => d !== a));
-    rec.observe("order.batches", "MutationObserver callback batches: [batch, emulated time, record count]",
-      Object.values(c150.records.reduce((m, r) => { (m[r.batch] ??= [r.batch, r.at, 0])[2]++; return m; }, {})));
+    // 009B.2 correction: the callback batch boundaries are asserted: one callback per task, A and B separately at 130.
+    rec.assert("order.batches", "MutationObserver callback batches, [emulated time, mutations]: one callback per timer task, A and B in separate callbacks at 130 ms",
+      EXPECTED_BATCHES, callbackBatches(c150.records, c150.actions));
     rec.assert("detached.not-observed", "negative control: a mutation of a detached element produces no record", 0, first.detached);
 
     // Early end (L2d shape): the timer is cleared at 50 ms; nothing is written through 200 ms.

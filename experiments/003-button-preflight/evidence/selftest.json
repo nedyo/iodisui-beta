@@ -434,6 +434,294 @@
       "pass": true
     },
     {
+      "id": "gate.refuse.codex-empty-builds",
+      "finding": "009B.2",
+      "claim": "refused for every route, with a reason and without throwing: Codex case: empty departures, empty build list, one ready route and no Playwright details",
+      "pass": true,
+      "detail": [
+        "the readiness record was not checked against the canonical approved versions",
+        "the readiness record was not checked against the canonical approved versions",
+        "the readiness record was not checked against the canonical approved versions",
+        "the readiness record was not checked against the canonical approved versions"
+      ]
+    },
+    {
+      "id": "gate.refuse.codex-routes-object",
+      "finding": "009B.2",
+      "claim": "refused for every route, with a reason and without throwing: Codex case: a parseable record whose routes is an object",
+      "pass": true,
+      "detail": [
+        "the readiness record lists no route",
+        "the readiness record lists no route",
+        "the readiness record lists no route",
+        "the readiness record lists no route"
+      ]
+    },
+    {
+      "id": "gate.refuse.empty-object",
+      "finding": "009B.2",
+      "claim": "refused for every route, with a reason and without throwing: an empty record",
+      "pass": true,
+      "detail": [
+        "the readiness record has no approved-version check (departures list)",
+        "the readiness record has no approved-version check (departures list)",
+        "the readiness record has no approved-version check (departures list)",
+        "the readiness record has no approved-version check (departures list)"
+      ]
+    },
+    {
+      "id": "gate.refuse.array",
+      "finding": "009B.2",
+      "claim": "refused for every route, with a reason and without throwing: a record that is an array",
+      "pass": true,
+      "detail": [
+        "no readable readiness record: run environment-check.mjs first",
+        "no readable readiness record: run environment-check.mjs first",
+        "no readable readiness record: run environment-check.mjs first",
+        "no readable readiness record: run environment-check.mjs first"
+      ]
+    },
+    {
+      "id": "gate.refuse.string",
+      "finding": "009B.2",
+      "claim": "refused for every route, with a reason and without throwing: a record that is a string",
+      "pass": true,
+      "detail": [
+        "no readable readiness record: run environment-check.mjs first",
+        "no readable readiness record: run environment-check.mjs first",
+        "no readable readiness record: run environment-check.mjs first",
+        "no readable readiness record: run environment-check.mjs first"
+      ]
+    },
+    {
+      "id": "gate.refuse.departures-string",
+      "finding": "009B.2",
+      "claim": "refused for every route, with a reason and without throwing: a departures value that is not a list",
+      "pass": true,
+      "detail": [
+        "the readiness record has no approved-version check (departures list)",
+        "the readiness record has no approved-version check (departures list)",
+        "the readiness record has no approved-version check (departures list)",
+        "the readiness record has no approved-version check (departures list)"
+      ]
+    },
+    {
+      "id": "gate.refuse.no-playwright",
+      "finding": "009B.2",
+      "claim": "refused for every route, with a reason and without throwing: no Playwright versions",
+      "pass": true,
+      "detail": [
+        "the readiness record has no Playwright versions",
+        "the readiness record has no Playwright versions",
+        "the readiness record has no Playwright versions",
+        "the readiness record has no Playwright versions"
+      ]
+    },
+    {
+      "id": "gate.refuse.playwright-locked",
+      "finding": "009B.2",
+      "claim": "refused for every route, with a reason and without throwing: a locked Playwright other than the approved one, with no departure recorded",
+      "pass": true,
+      "detail": [
+        "the readiness record departs from the approved versions although it records none: playwright.locked: 1.66.0 (approved 1.65.1)",
+        "the readiness record departs from the approved versions although it records none: playwright.locked: 1.66.0 (approved 1.65.1)",
+        "the readiness record departs from the approved versions although it records none: playwright.locked: 1.66.0 (approved 1.65.1)",
+        "the readiness record departs from the approved versions although it records none: playwright.locked: 1.66.0 (approved 1.65.1)"
+      ]
+    },
+    {
+      "id": "gate.refuse.no-approved",
+      "finding": "009B.2",
+      "claim": "refused for every route, with a reason and without throwing: no approved block",
+      "pass": true,
+      "detail": [
+        "the readiness record was not checked against the canonical approved versions",
+        "the readiness record was not checked against the canonical approved versions",
+        "the readiness record was not checked against the canonical approved versions",
+        "the readiness record was not checked against the canonical approved versions"
+      ]
+    },
+    {
+      "id": "gate.refuse.approved-altered",
+      "finding": "009B.2",
+      "claim": "refused for every route, with a reason and without throwing: an approved block other than the canonical values",
+      "pass": true,
+      "detail": [
+        "the readiness record was not checked against the canonical approved versions",
+        "the readiness record was not checked against the canonical approved versions",
+        "the readiness record was not checked against the canonical approved versions",
+        "the readiness record was not checked against the canonical approved versions"
+      ]
+    },
+    {
+      "id": "gate.refuse.builds-empty",
+      "finding": "009B.2",
+      "claim": "refused for every route, with a reason and without throwing: an empty build list",
+      "pass": true,
+      "detail": [
+        "the readiness record lists no managed build",
+        "the readiness record lists no managed build",
+        "the readiness record lists no managed build",
+        "the readiness record lists no managed build"
+      ]
+    },
+    {
+      "id": "gate.refuse.builds-object",
+      "finding": "009B.2",
+      "claim": "refused for every route, with a reason and without throwing: a build list that is an object",
+      "pass": true,
+      "detail": [
+        "the readiness record lists no managed build",
+        "the readiness record lists no managed build",
+        "the readiness record lists no managed build",
+        "the readiness record lists no managed build"
+      ]
+    },
+    {
+      "id": "gate.refuse.build-missing",
+      "finding": "009B.2",
+      "claim": "refused for every route, with a reason and without throwing: a missing build",
+      "pass": true,
+      "detail": [
+        "the readiness record departs from the approved versions although it records none: build webkit: missing",
+        "the readiness record departs from the approved versions although it records none: build webkit: missing",
+        "the readiness record departs from the approved versions although it records none: build webkit: missing",
+        "the readiness record departs from the approved versions although it records none: build webkit: missing"
+      ]
+    },
+    {
+      "id": "gate.refuse.build-duplicate",
+      "finding": "009B.2",
+      "claim": "refused for every route, with a reason and without throwing: a duplicated build",
+      "pass": true,
+      "detail": [
+        "the readiness record departs from the approved versions although it records none: build chromium: recorded 2 times",
+        "the readiness record departs from the approved versions although it records none: build chromium: recorded 2 times",
+        "the readiness record departs from the approved versions although it records none: build chromium: recorded 2 times",
+        "the readiness record departs from the approved versions although it records none: build chromium: recorded 2 times"
+      ]
+    },
+    {
+      "id": "gate.refuse.build-extra",
+      "finding": "009B.2",
+      "claim": "refused for every route, with a reason and without throwing: an unapproved build",
+      "pass": true,
+      "detail": [
+        "the readiness record departs from the approved versions although it records none: build chromium-tip-of-tree: not approved",
+        "the readiness record departs from the approved versions although it records none: build chromium-tip-of-tree: not approved",
+        "the readiness record departs from the approved versions although it records none: build chromium-tip-of-tree: not approved",
+        "the readiness record departs from the approved versions although it records none: build chromium-tip-of-tree: not approved"
+      ]
+    },
+    {
+      "id": "gate.refuse.build-revision",
+      "finding": "009B.2",
+      "claim": "refused for every route, with a reason and without throwing: another build revision, with no departure recorded",
+      "pass": true,
+      "detail": [
+        "the readiness record departs from the approved versions although it records none: build chromium revision: 1256 (approved 1255)",
+        "the readiness record departs from the approved versions although it records none: build chromium revision: 1256 (approved 1255)",
+        "the readiness record departs from the approved versions although it records none: build chromium revision: 1256 (approved 1255)",
+        "the readiness record departs from the approved versions although it records none: build chromium revision: 1256 (approved 1255)"
+      ]
+    },
+    {
+      "id": "gate.refuse.build-null",
+      "finding": "009B.2",
+      "claim": "refused for every route, with a reason and without throwing: a null build entry",
+      "pass": true,
+      "detail": [
+        "the readiness record departs from the approved versions although it records none: build: 1 malformed entries",
+        "the readiness record departs from the approved versions although it records none: build: 1 malformed entries",
+        "the readiness record departs from the approved versions although it records none: build: 1 malformed entries",
+        "the readiness record departs from the approved versions although it records none: build: 1 malformed entries"
+      ]
+    },
+    {
+      "id": "gate.refuse.routes-empty",
+      "finding": "009B.2",
+      "claim": "refused for every route, with a reason and without throwing: an empty route list",
+      "pass": true,
+      "detail": [
+        "the readiness record lists no route",
+        "the readiness record lists no route",
+        "the readiness record lists no route",
+        "the readiness record lists no route"
+      ]
+    },
+    {
+      "id": "gate.refuse.route-duplicate",
+      "finding": "009B.2",
+      "claim": "refused for every route, with a reason and without throwing: a duplicated route",
+      "pass": true,
+      "detail": [
+        "the readiness record departs from the approved versions although it records none: route chromium-headless-shell: recorded 2 times",
+        "the readiness record departs from the approved versions although it records none: route chromium-headless-shell: recorded 2 times",
+        "the readiness record departs from the approved versions although it records none: route chromium-headless-shell: recorded 2 times",
+        "the readiness record departs from the approved versions although it records none: route chromium-headless-shell: recorded 2 times"
+      ]
+    },
+    {
+      "id": "gate.refuse.route-extra",
+      "finding": "009B.2",
+      "claim": "refused for every route, with a reason and without throwing: an unapproved route",
+      "pass": true,
+      "detail": [
+        "the readiness record departs from the approved versions although it records none: route chrome-stable: not approved",
+        "the readiness record departs from the approved versions although it records none: route chrome-stable: not approved",
+        "the readiness record departs from the approved versions although it records none: route chrome-stable: not approved",
+        "the readiness record departs from the approved versions although it records none: route chrome-stable: not approved"
+      ]
+    },
+    {
+      "id": "gate.refuse.route-version",
+      "finding": "009B.2",
+      "claim": "refused for every route, with a reason and without throwing: another route version, with no departure recorded",
+      "pass": true,
+      "detail": [
+        "the readiness record departs from the approved versions although it records none: route webkit version: 27.3 (approved 27.2)",
+        "the readiness record departs from the approved versions although it records none: route webkit version: 27.3 (approved 27.2)",
+        "the readiness record departs from the approved versions although it records none: route webkit version: 27.3 (approved 27.2)",
+        "the readiness record departs from the approved versions although it records none: route webkit version: 27.3 (approved 27.2)"
+      ]
+    },
+    {
+      "id": "gate.refuse.route-null",
+      "finding": "009B.2",
+      "claim": "refused for every route, with a reason and without throwing: a null route entry",
+      "pass": true,
+      "detail": [
+        "the readiness record departs from the approved versions although it records none: route: 1 malformed entries",
+        "the readiness record departs from the approved versions although it records none: route: 1 malformed entries",
+        "the readiness record departs from the approved versions although it records none: route: 1 malformed entries",
+        "the readiness record departs from the approved versions although it records none: route: 1 malformed entries"
+      ]
+    },
+    {
+      "id": "gate.refuse.ready-missing",
+      "finding": "009B.2",
+      "claim": "refused for every route, with a reason and without throwing: a route row without a readiness result",
+      "pass": true,
+      "detail": [
+        "a route in the readiness record has no readiness result",
+        "a route in the readiness record has no readiness result",
+        "a route in the readiness record has no readiness result",
+        "a route in the readiness record has no readiness result"
+      ]
+    },
+    {
+      "id": "gate.unknown-route",
+      "finding": "009B.2",
+      "claim": "a route id outside the approved set is refused",
+      "pass": true
+    },
+    {
+      "id": "gate.other-not-ready",
+      "finding": "009B.2",
+      "claim": "another route that was not ready blocks only that route",
+      "pass": true
+    },
+    {
       "id": "gate.live-version",
       "finding": "009B.2",
       "claim": "a launched browser at another version is blocked; the approved one is admitted",
@@ -472,7 +760,7 @@
     {
       "id": "gate.e2e.departure",
       "finding": "009B.2",
-      "claim": "with a recorded departure, the probe exits 1, every route is NOT RUN, no browser starts and the committed evidence is untouched",
+      "claim": "with a recorded departure, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
       "pass": true,
       "detail": {
         "status": 1,
@@ -503,7 +791,7 @@
     {
       "id": "gate.e2e.no-record",
       "finding": "009B.2",
-      "claim": "with no readiness record, the probe exits 1, every route is NOT RUN, no browser starts and the committed evidence is untouched",
+      "claim": "with no readiness record, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
       "pass": true,
       "detail": {
         "status": 1,
@@ -511,22 +799,115 @@
           [
             "chromium-headless-shell",
             "NOT RUN",
-            "no readiness evidence: run environment-check.mjs first"
+            "no readable readiness record: run environment-check.mjs first"
           ],
           [
             "chromium-cft",
             "NOT RUN",
-            "no readiness evidence: run environment-check.mjs first"
+            "no readable readiness record: run environment-check.mjs first"
           ],
           [
             "firefox",
             "NOT RUN",
-            "no readiness evidence: run environment-check.mjs first"
+            "no readable readiness record: run environment-check.mjs first"
           ],
           [
             "webkit",
             "NOT RUN",
-            "no readiness evidence: run environment-check.mjs first"
+            "no readable readiness record: run environment-check.mjs first"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.codex-empty-builds",
+      "finding": "009B.2",
+      "claim": "with the Codex record (empty departures and builds, one ready route, no Playwright details), the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "the readiness record was not checked against the canonical approved versions"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "the readiness record was not checked against the canonical approved versions"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "the readiness record was not checked against the canonical approved versions"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "the readiness record was not checked against the canonical approved versions"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.codex-routes-object",
+      "finding": "009B.2",
+      "claim": "with the Codex record whose routes is an object, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "the readiness record lists no route"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "the readiness record lists no route"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "the readiness record lists no route"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "the readiness record lists no route"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.malformed-json",
+      "finding": "009B.2",
+      "claim": "with an unparseable record, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "no readable readiness record: run environment-check.mjs first"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "no readable readiness record: run environment-check.mjs first"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "no readable readiness record: run environment-check.mjs first"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "no readable readiness record: run environment-check.mjs first"
           ]
         ]
       }
@@ -559,6 +940,24 @@
       "id": "hover.none-rule",
       "finding": "009B.2",
       "claim": "a missing (hover: none) rule is FAIL",
+      "pass": true
+    },
+    {
+      "id": "hover.ungated-off",
+      "finding": "009B.2",
+      "claim": "the ungated :hover marker off (gate not isolated) is FAIL, not PASS",
+      "pass": true
+    },
+    {
+      "id": "hover.pseudo-off",
+      "finding": "009B.2",
+      "claim": "no :hover under the mouse (gate not isolated) is FAIL, not PASS",
+      "pass": true
+    },
+    {
+      "id": "hover.lost-hover",
+      "finding": "009B.2",
+      "claim": "a lost :hover with every gated value off is FAIL",
       "pass": true
     },
     {
@@ -610,6 +1009,102 @@
       "pass": true
     },
     {
+      "id": "forced.zero-alpha.rgba(1, 2, 3, 0)",
+      "finding": "009B.2",
+      "claim": "a forced border of rgba(1, 2, 3, 0) is not visible: FAIL",
+      "pass": true
+    },
+    {
+      "id": "forced.author-zero-alpha.rgba(1, 2, 3, 0)",
+      "finding": "009B.2",
+      "claim": "an author border of rgba(1, 2, 3, 0) counts as transparent",
+      "pass": true
+    },
+    {
+      "id": "forced.zero-alpha.rgb(1 2 3 / 0)",
+      "finding": "009B.2",
+      "claim": "a forced border of rgb(1 2 3 / 0) is not visible: FAIL",
+      "pass": true
+    },
+    {
+      "id": "forced.author-zero-alpha.rgb(1 2 3 / 0)",
+      "finding": "009B.2",
+      "claim": "an author border of rgb(1 2 3 / 0) counts as transparent",
+      "pass": true
+    },
+    {
+      "id": "forced.zero-alpha.rgb(1 2 3 / 0%)",
+      "finding": "009B.2",
+      "claim": "a forced border of rgb(1 2 3 / 0%) is not visible: FAIL",
+      "pass": true
+    },
+    {
+      "id": "forced.author-zero-alpha.rgb(1 2 3 / 0%)",
+      "finding": "009B.2",
+      "claim": "an author border of rgb(1 2 3 / 0%) counts as transparent",
+      "pass": true
+    },
+    {
+      "id": "forced.zero-alpha.color(srgb 0 0 0 / 0)",
+      "finding": "009B.2",
+      "claim": "a forced border of color(srgb 0 0 0 / 0) is not visible: FAIL",
+      "pass": true
+    },
+    {
+      "id": "forced.author-zero-alpha.color(srgb 0 0 0 / 0)",
+      "finding": "009B.2",
+      "claim": "an author border of color(srgb 0 0 0 / 0) counts as transparent",
+      "pass": true
+    },
+    {
+      "id": "forced.zero-alpha.hsl(0 0% 0% / 0.0)",
+      "finding": "009B.2",
+      "claim": "a forced border of hsl(0 0% 0% / 0.0) is not visible: FAIL",
+      "pass": true
+    },
+    {
+      "id": "forced.author-zero-alpha.hsl(0 0% 0% / 0.0)",
+      "finding": "009B.2",
+      "claim": "an author border of hsl(0 0% 0% / 0.0) counts as transparent",
+      "pass": true
+    },
+    {
+      "id": "forced.zero-alpha.TRANSPARENT",
+      "finding": "009B.2",
+      "claim": "a forced border of TRANSPARENT is not visible: FAIL",
+      "pass": true
+    },
+    {
+      "id": "forced.author-zero-alpha.TRANSPARENT",
+      "finding": "009B.2",
+      "claim": "an author border of TRANSPARENT counts as transparent",
+      "pass": true
+    },
+    {
+      "id": "forced.zero-alpha.rgba(0,0,0,0)",
+      "finding": "009B.2",
+      "claim": "a forced border of rgba(0,0,0,0) is not visible: FAIL",
+      "pass": true
+    },
+    {
+      "id": "forced.author-zero-alpha.rgba(0,0,0,0)",
+      "finding": "009B.2",
+      "claim": "an author border of rgba(0,0,0,0) counts as transparent",
+      "pass": true
+    },
+    {
+      "id": "forced.unreadable-border",
+      "finding": "009B.2",
+      "claim": "an unreadable border value is neither visible nor transparent",
+      "pass": true
+    },
+    {
+      "id": "forced.visible-alpha",
+      "finding": "009B.2",
+      "claim": "a border with non-zero alpha stays visible",
+      "pass": true
+    },
+    {
       "id": "forced.adjust-none-forced",
       "finding": "009B.2",
       "claim": "a forced-color-adjust: none element that is forced is FAIL",
@@ -650,6 +1145,158 @@
       "finding": "009B.2",
       "claim": "a record for another attribute fails",
       "pass": true
+    },
+    {
+      "id": "clock.match",
+      "finding": "009B.2",
+      "claim": "checkpoints at the expected emulated times in Date.now() and performance.now() pass",
+      "pass": true
+    },
+    {
+      "id": "clock.perf-frozen",
+      "finding": "009B.2",
+      "claim": "performance.now() not advancing fails",
+      "pass": true
+    },
+    {
+      "id": "clock.perf-off",
+      "finding": "009B.2",
+      "claim": "performance.now() off by 1 ms at one checkpoint fails",
+      "pass": true
+    },
+    {
+      "id": "clock.perf-real",
+      "finding": "009B.2",
+      "claim": "performance.now() advancing with real time while paused fails",
+      "pass": true
+    },
+    {
+      "id": "clock.missing",
+      "finding": "009B.2",
+      "claim": "a missing checkpoint fails",
+      "pass": true
+    },
+    {
+      "id": "clock.reordered",
+      "finding": "009B.2",
+      "claim": "reordered checkpoints fail",
+      "pass": true
+    },
+    {
+      "id": "batches.match",
+      "finding": "009B.2",
+      "claim": "records in one callback per task give the expected batches",
+      "pass": true
+    },
+    {
+      "id": "batches.merged",
+      "finding": "009B.2",
+      "claim": "A and B merged into one callback fail",
+      "pass": true
+    },
+    {
+      "id": "batches.split",
+      "finding": "009B.2",
+      "claim": "one task's mutations split across two callbacks fail",
+      "pass": true
+    },
+    {
+      "id": "batches.skipped",
+      "finding": "009B.2",
+      "claim": "a skipped batch number is rejected",
+      "pass": true
+    },
+    {
+      "id": "batches.time",
+      "finding": "009B.2",
+      "claim": "one batch delivered at two emulated times is rejected",
+      "pass": true
+    },
+    {
+      "id": "batches.mismatch",
+      "finding": "009B.2",
+      "claim": "records that do not match the actions are rejected",
+      "pass": true
+    },
+    {
+      "id": "evidence.touch-hover.chromium-headless-shell.corrective",
+      "finding": "009B.2",
+      "claim": "the touch-hover evidence of chromium-headless-shell asserts touch-context.ungated-hover and touch-context.gate-isolated, passing",
+      "pass": true,
+      "detail": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "evidence.touch-hover.chromium-cft.corrective",
+      "finding": "009B.2",
+      "claim": "the touch-hover evidence of chromium-cft asserts touch-context.ungated-hover and touch-context.gate-isolated, passing",
+      "pass": true,
+      "detail": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "evidence.touch-hover.firefox.corrective",
+      "finding": "009B.2",
+      "claim": "the touch-hover evidence of firefox asserts touch-context.ungated-hover and touch-context.gate-isolated, passing",
+      "pass": true,
+      "detail": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "evidence.touch-hover.webkit.corrective",
+      "finding": "009B.2",
+      "claim": "the touch-hover evidence of webkit asserts touch-context.ungated-hover and touch-context.gate-isolated, passing",
+      "pass": true,
+      "detail": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "evidence.clock-mutations.chromium-headless-shell.corrective",
+      "finding": "009B.2",
+      "claim": "the clock-mutations evidence of chromium-headless-shell asserts clock.performance-now and order.batches, passing",
+      "pass": true,
+      "detail": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "evidence.clock-mutations.chromium-cft.corrective",
+      "finding": "009B.2",
+      "claim": "the clock-mutations evidence of chromium-cft asserts clock.performance-now and order.batches, passing",
+      "pass": true,
+      "detail": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "evidence.clock-mutations.firefox.corrective",
+      "finding": "009B.2",
+      "claim": "the clock-mutations evidence of firefox asserts clock.performance-now and order.batches, passing",
+      "pass": true,
+      "detail": [
+        true,
+        true
+      ]
+    },
+    {
+      "id": "evidence.clock-mutations.webkit.corrective",
+      "finding": "009B.2",
+      "claim": "the clock-mutations evidence of webkit asserts clock.performance-now and order.batches, passing",
+      "pass": true,
+      "detail": [
+        true,
+        true
+      ]
     },
     {
       "id": "evidence.touch-hover",
@@ -724,6 +1371,6 @@
       ]
     }
   ],
-  "passed": 82,
-  "total": 82
+  "passed": 149,
+  "total": 149
 }

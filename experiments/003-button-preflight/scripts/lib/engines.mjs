@@ -5,7 +5,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import os from "node:os";
-import { APPROVED } from "./approved.mjs";
+import { APPROVED, checkApproved, sameJson } from "./approved.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const experiment = resolve(here, "../..");
@@ -123,16 +123,25 @@ export function routeVerdict(items, cases, notRun = null) {
 // Readiness gate (Task 009B.2): evidence is collected on a route only after a successful readiness check of the
 // approved versions. Pure, so the self-test can feed it failing records. Returns null when the route may run, else
 // the reason it is not run. env: evidence/environment.json as written by environment-check.mjs.
-export function readinessBlock(env, routeId, installedPlaywright = playwrightVersion) {
-  if (!env || typeof env !== "object") return "no readiness evidence: run environment-check.mjs first";
-  if (!Array.isArray(env.departures)) return "readiness evidence records no approved-version check";
+// Fails closed (009B.2 correction after the independent Codex FAIL): the record's own departures list is not trusted.
+// The complete record is revalidated against the canonical APPROVED values: the approved block itself, every Playwright
+// version, exactly the approved build set (each present) and exactly the approved route set (each at its approved
+// version, each with a readiness result). A missing, empty, incomplete, malformed or inconsistent record blocks.
+const isRecord = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+export function readinessBlock(env, routeId, installedPlaywright = playwrightVersion, approved = APPROVED) {
+  if (!isRecord(env)) return "no readable readiness record: run environment-check.mjs first";
+  if (!Object.hasOwn(approved.routes, routeId)) return `${routeId} is not an approved route`;
+  if (installedPlaywright !== approved.playwright) return `Playwright ${installedPlaywright} is not the approved ${approved.playwright}`;
+  if (!Array.isArray(env.departures)) return "the readiness record has no approved-version check (departures list)";
   if (env.departures.length) return `readiness recorded departures: ${env.departures.join("; ")}`;
-  if (installedPlaywright !== APPROVED.playwright) return `Playwright ${installedPlaywright} is not the approved ${APPROVED.playwright}`;
-  if (!Array.isArray(env.expectedBuilds) || !env.expectedBuilds.every((b) => b.present === true)) return "readiness recorded an absent managed build";
-  const row = env.routes?.find((r) => r.id === routeId);
-  if (!row) return `readiness recorded no route ${routeId}`;
-  if (row.ready !== true) return `route ${routeId} was not ready`;
-  if (row.version !== APPROVED.routes[routeId]) return `route ${routeId} readiness version ${row.version} is not the approved ${APPROVED.routes[routeId]}`;
+  if (!sameJson(env.approved, approved)) return "the readiness record was not checked against the canonical approved versions";
+  if (!isRecord(env.playwright)) return "the readiness record has no Playwright versions";
+  if (!Array.isArray(env.expectedBuilds) || env.expectedBuilds.length === 0) return "the readiness record lists no managed build";
+  if (!Array.isArray(env.routes) || env.routes.length === 0) return "the readiness record lists no route";
+  const d = checkApproved(env, approved);
+  if (d.length) return `the readiness record departs from the approved versions although it records none: ${d.join("; ")}`;
+  if (!env.routes.every((r) => typeof r.ready === "boolean")) return "a route in the readiness record has no readiness result";
+  if (env.routes.find((r) => r.id === routeId).ready !== true) return `route ${routeId} was not ready`;
   return null;
 }
 // Live check after launch: the browser this run actually launched reports the approved version.
@@ -162,7 +171,9 @@ export async function runProbe(name, description, probe) {
   for (const route of selected) {
     const rec = recorder();
     const out = { probe: name, route: route.id, engine: route.engine };
-    let browser, notRun = readinessBlock(env, route.id);
+    let browser, notRun;
+    // A gate that throws on a malformed record blocks the route; it never lets the probe run or crashes the summary.
+    try { notRun = readinessBlock(env, route.id); } catch (e) { notRun = `readiness check failed: ${String(e.message).split("\n")[0]}`; }
     if (notRun === null) {
       try {
         browser = await route.type.launch({ headless: true, timeout: 30000, ...route.opts });

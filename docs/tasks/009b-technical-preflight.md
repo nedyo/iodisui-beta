@@ -122,11 +122,11 @@ Readiness passed with no departure. Statuses, from [Audit 027](../audits/027-tas
 
 | Probe | Chromium (shell) | Chromium (CfT) | Firefox | WebKit |
 |---|---|---|---|---|
-| `touch-hover` | PASS 18/18 | PASS 18/18 | PASS 18/18 | PASS 18/18 |
+| `touch-hover` | PASS 20/20 | PASS 20/20 | PASS 20/20 | PASS 20/20 |
 | `forced-colors` | PASS 22/22 | PASS 22/22 | PASS 22/22 | UNSUPPORTED 18/18 (computed forcing) |
-| `clock-mutations` | PASS 13/13 | PASS 13/13 | PASS 13/13 | PASS 13/13 |
+| `clock-mutations` | PASS 15/15 | PASS 15/15 | PASS 15/15 | PASS 15/15 |
 
-009B.1 probes: 140/140 on each route, all 764 recorded results reproduced. Self-test 82/82. Three runs gave identical results for all 246 recorded results of the three probes. `(hover: none)` matches in a `hasTouch` context on every route and suppresses the gated hover look, while `:hover` itself still matches under the mouse and after a tap. Forced-colours media emulation works on every route; computed colour forcing works on both Chromium routes and Firefox, not on WebKit. The emulated clock, MutationObserver delivery and ordering are deterministic on every route.
+009B.1 probes: 140/140 on each route, all 764 recorded results reproduced. Self-test 149/149. Counts after the corrective pass for the independent Codex FAIL ([Audit 027 §8](../audits/027-task-009b2-emulation-and-clock-preflight.md#8-corrective-pass-after-the-independent-codex-fail)): a fail-closed readiness gate, and the ungated hover marker, `performance.now()` advancement and the observer batch boundaries asserted; the original pass gave 18/18, 13/13 and 82/82. Three corrective runs gave identical results for all 1,018 recorded results. `(hover: none)` matches in a `hasTouch` context on every route and suppresses the gated hover look, while `:hover` itself still matches under the mouse and after a tap. Forced-colours media emulation works on every route; computed colour forcing works on both Chromium routes and Firefox, not on WebKit. The emulated clock, MutationObserver delivery and ordering are deterministic on every route.
 
 ## Later checkpoints (proposed, not authorized)
 

@@ -10,7 +10,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ROUTES, experiment, ordered, readinessBlock, routeVerdict, selectRoutes, versionBlock } from "./lib/engines.mjs";
 import { APPROVED, checkApproved } from "./lib/approved.mjs";
-import { classifyForced, classifyTouchHover, recordsMatchActions } from "./lib/classify.mjs";
+import { EXPECTED_BATCHES, EXPECTED_CLOCK, alphaOf, callbackBatches, classifyForced, classifyTouchHover, clockMatches, isAuthor, isForced, recordsMatchActions } from "./lib/classify.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const evidenceDir = join(experiment, "evidence");
@@ -104,9 +104,13 @@ check("verdict.positive", 3, "a route with cases and passing assertions passes",
 // Task 009B.2: the readiness gate, the route statuses and the classifiers, each fed the conditions that must not pass.
 {
   const F = "009B.2";
+  // A complete compliant record, as environment-check.mjs writes it (009B.2 correction: the gate revalidates all of it).
+  const p = APPROVED.playwright;
   const compliantEnv = {
-    departures: [], expectedBuilds: Object.keys(APPROVED.builds).map((name) => ({ name, present: true })),
+    playwright: { pinned: p, locked: p, lockedCore: p, installed: p, coreInstalled: p },
+    expectedBuilds: Object.entries(APPROVED.builds).map(([name, b]) => ({ name, ...b, present: true })),
     routes: Object.entries(APPROVED.routes).map(([id, version]) => ({ id, version, ready: true })),
+    approved: structuredClone(APPROVED), departures: [],
   };
   const block = (fn, routeId = "firefox", pw = APPROVED.playwright) => { const c = structuredClone(compliantEnv); fn(c); return readinessBlock(c, routeId, pw); };
   check("gate.compliant", F, "a compliant readiness record admits every route", ROUTES.every((r) => readinessBlock(compliantEnv, r.id, APPROVED.playwright) === null));
@@ -122,6 +126,41 @@ check("verdict.positive", 3, "a route with cases and passing assertions passes",
   check("gate.route-not-ready", F, "a route that was not ready is blocked", block((c) => { c.routes.find((r) => r.id === "firefox").ready = false; }) !== null);
   check("gate.route-missing", F, "a route missing from the record is blocked", block((c) => { c.routes = c.routes.filter((r) => r.id !== "firefox"); }) !== null);
   check("gate.route-version", F, "a route recorded at another version is blocked", block((c) => { c.routes.find((r) => r.id === "firefox").version = "160.0"; }) !== null);
+
+  // 009B.2 correction (independent Codex FAIL): the gate fails closed. Each record below has an empty departures list,
+  // or is malformed, and must be refused with a reason, without throwing, for every route.
+  const refusedEverywhere = (env) => { const r = ROUTES.map((x) => { try { return readinessBlock(env, x.id, APPROVED.playwright); } catch (e) { return { threw: e.message }; } });
+    return [r.every((b) => typeof b === "string" && b.length > 0), r]; };
+  const variant = (fn) => { const c = structuredClone(compliantEnv); fn(c); return c; };
+  const codexEmptyBuilds = { departures: [], expectedBuilds: [], routes: [{ id: "chromium-headless-shell", version: APPROVED.routes["chromium-headless-shell"], ready: true }] };
+  for (const [id, claim, env] of [
+    ["codex-empty-builds", "Codex case: empty departures, empty build list, one ready route and no Playwright details", codexEmptyBuilds],
+    ["codex-routes-object", "Codex case: a parseable record whose routes is an object", variant((c) => { c.routes = {}; })],
+    ["empty-object", "an empty record", {}],
+    ["array", "a record that is an array", []],
+    ["string", "a record that is a string", "ready"],
+    ["departures-string", "a departures value that is not a list", variant((c) => { c.departures = ""; })],
+    ["no-playwright", "no Playwright versions", variant((c) => { delete c.playwright; })],
+    ["playwright-locked", "a locked Playwright other than the approved one, with no departure recorded", variant((c) => { c.playwright.locked = "1.66.0"; })],
+    ["no-approved", "no approved block", variant((c) => { delete c.approved; })],
+    ["approved-altered", "an approved block other than the canonical values", variant((c) => { c.approved.routes.webkit = "27.3"; })],
+    ["builds-empty", "an empty build list", variant((c) => { c.expectedBuilds = []; })],
+    ["builds-object", "a build list that is an object", variant((c) => { c.expectedBuilds = {}; })],
+    ["build-missing", "a missing build", variant((c) => { c.expectedBuilds.pop(); })],
+    ["build-duplicate", "a duplicated build", variant((c) => { c.expectedBuilds.push(structuredClone(c.expectedBuilds[0])); })],
+    ["build-extra", "an unapproved build", variant((c) => { c.expectedBuilds.push({ name: "chromium-tip-of-tree", revision: "1", browserVersion: "1", present: true }); })],
+    ["build-revision", "another build revision, with no departure recorded", variant((c) => { c.expectedBuilds[0].revision = "1256"; })],
+    ["build-null", "a null build entry", variant((c) => { c.expectedBuilds.push(null); })],
+    ["routes-empty", "an empty route list", variant((c) => { c.routes = []; })],
+    ["route-duplicate", "a duplicated route", variant((c) => { c.routes.push(structuredClone(c.routes[0])); })],
+    ["route-extra", "an unapproved route", variant((c) => { c.routes.push({ id: "chrome-stable", version: "1", ready: true }); })],
+    ["route-version", "another route version, with no departure recorded", variant((c) => { c.routes[3].version = "27.3"; })],
+    ["route-null", "a null route entry", variant((c) => { c.routes.push(null); })],
+    ["ready-missing", "a route row without a readiness result", variant((c) => { delete c.routes[2].ready; })],
+  ]) checkFn(`gate.refuse.${id}`, F, `refused for every route, with a reason and without throwing: ${claim}`, () => refusedEverywhere(env));
+  check("gate.unknown-route", F, "a route id outside the approved set is refused", typeof readinessBlock(compliantEnv, "chrome-stable", APPROVED.playwright) === "string");
+  check("gate.other-not-ready", F, "another route that was not ready blocks only that route",
+    (() => { const c = variant((x) => { x.routes.find((r) => r.id === "webkit").ready = false; }); return readinessBlock(c, "webkit", APPROVED.playwright) !== null && readinessBlock(c, "firefox", APPROVED.playwright) === null; })());
   check("gate.live-version", F, "a launched browser at another version is blocked; the approved one is admitted",
     versionBlock("webkit", "27.3") !== null && versionBlock("webkit", APPROVED.routes.webkit) === null);
 
@@ -134,29 +173,42 @@ check("verdict.positive", 3, "a route with cases and passing assertions passes",
 
   // End to end: a probe run against a failed readiness record launches no browser, reports every route NOT RUN,
   // exits non-zero and leaves the committed evidence untouched.
-  for (const [label, env] of [["departure", { departures: ["synthetic departure"], expectedBuilds: [], routes: [] }], ["no-record", null]]) {
+  // 009B.2 correction: both readiness bypasses reported by the independent Codex review are reproduced end to end, with
+  // a malformed record; each must give NOT RUN on every route and a non-zero exit, with no browser launched.
+  const e2e = [
+    ["departure", "a recorded departure", JSON.stringify({ departures: ["synthetic departure"], expectedBuilds: [], routes: [] })],
+    ["no-record", "no readiness record", null],
+    ["codex-empty-builds", "the Codex record (empty departures and builds, one ready route, no Playwright details)", JSON.stringify(codexEmptyBuilds)],
+    ["codex-routes-object", "the Codex record whose routes is an object", JSON.stringify(variant((c) => { c.routes = {}; }))],
+    ["malformed-json", "an unparseable record", "{ \"departures\": [] "],
+  ];
+  for (const [label, what, raw] of e2e) {
     const dir = mkdtempSync(join(tmpdir(), "preflight-selftest-"));
     try {
-      if (env) writeFileSync(join(dir, "environment.json"), JSON.stringify(env));
+      if (raw !== null) writeFileSync(join(dir, "environment.json"), raw);
       const committed = join(evidenceDir, "touch-hover.summary.json");
       const before = existsSync(committed) ? statSync(committed).mtimeMs : null;
       const run = spawnSync(process.execPath, [join(here, "probe-touch-hover.mjs")], { encoding: "utf8", env: { ...process.env, PREFLIGHT_EVIDENCE_DIR: dir } });
       let s = null; try { s = JSON.parse(readFileSync(join(dir, "touch-hover.summary.json"), "utf8")); } catch {}
       const after = existsSync(committed) ? statSync(committed).mtimeMs : null;
-      check(`gate.e2e.${label}`, F, `with ${label === "no-record" ? "no readiness record" : "a recorded departure"}, the probe exits 1, every route is NOT RUN, no browser starts and the committed evidence is untouched`,
-        run.status === 1 && s?.routes?.length === 4 && s.routes.every((r) => r.status === "NOT RUN" && r.browserVersion === null) && before === after,
+      check(`gate.e2e.${label}`, F, `with ${what}, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched`,
+        run.status === 1 && s?.routes?.length === 4 && s.routes.every((r) => r.status === "NOT RUN" && r.browserVersion === null && typeof r.notRun === "string" && r.notRun.length > 0)
+          && !/PASS/.test(run.stdout) && before === after,
         { status: run.status, routes: s?.routes?.map((r) => [r.route, r.status, r.notRun]) ?? null });
     } finally { rmSync(dir, { recursive: true, force: true }); }
   }
 
   // Hover classifier.
   const mm = (hoverNone) => ({ mm: { hoverNone, hoverHover: !hoverNone }, css: { hoverNone: hoverNone ? "1" : "0" } });
-  const good = { media: mm(true), hoveredGated: "0", hoveredNoneRule: "1", hoveredUnderline: "none" };
+  const good = { media: mm(true), hoveredPseudo: true, hoveredAny: "1", hoveredGated: "0", hoveredNoneRule: "1", hoveredUnderline: "none" };
   check("hover.pass", F, "(hover: none) with the gated look off and the none rule on is PASS", classifyTouchHover(good).status === "PASS");
   check("hover.unsupported", F, "no (hover: none) in a hasTouch context is UNSUPPORTED, not PASS", classifyTouchHover({ ...good, media: mm(false), hoveredGated: "1", hoveredNoneRule: "0", hoveredUnderline: "underline" }).status === "UNSUPPORTED");
   check("hover.gated-look", F, "the (hover: hover) look under (hover: none) is FAIL", classifyTouchHover({ ...good, hoveredGated: "1" }).status === "FAIL");
   check("hover.underline", F, "the gated underline under (hover: none) is FAIL", classifyTouchHover({ ...good, hoveredUnderline: "underline" }).status === "FAIL");
   check("hover.none-rule", F, "a missing (hover: none) rule is FAIL", classifyTouchHover({ ...good, hoveredNoneRule: "0" }).status === "FAIL");
+  check("hover.ungated-off", F, "the ungated :hover marker off (gate not isolated) is FAIL, not PASS", classifyTouchHover({ ...good, hoveredAny: "0" }).status === "FAIL");
+  check("hover.pseudo-off", F, "no :hover under the mouse (gate not isolated) is FAIL, not PASS", classifyTouchHover({ ...good, hoveredPseudo: false }).status === "FAIL");
+  check("hover.lost-hover", F, "a lost :hover with every gated value off is FAIL", classifyTouchHover({ ...good, hoveredPseudo: false, hoveredAny: "0" }).status === "FAIL");
   check("hover.css-disagrees", F, "matchMedia and CSS disagreeing is FAIL", classifyTouchHover({ ...good, media: { mm: { hoverNone: true, hoverHover: false }, css: { hoverNone: "0" } } }).status === "FAIL");
   check("hover.both-match", F, "hover and none both matching is FAIL", classifyTouchHover({ ...good, media: { mm: { hoverNone: true, hoverHover: true }, css: { hoverNone: "1" } } }).status === "FAIL");
 
@@ -173,6 +225,15 @@ check("verdict.positive", 3, "a route with cases and passing assertions passes",
   check("forced.without-media", F, "forced colours without the media match are FAIL", eq(cf(fm(false), forcedFc), "FAIL", "FAIL"));
   check("forced.partial", F, "partial forcing (box-shadow kept) is FAIL", eq(cf(fm(true), { ...forcedFc, boxShadow: AUTHOR.boxShadow }), "FAIL", "FAIL"));
   check("forced.border-kept", F, "forcing that leaves the transparent border invisible is FAIL", eq(cf(fm(true), { ...forcedFc, borderTopColor: "rgba(0, 0, 0, 0)" }), "FAIL", "FAIL"));
+  // 009B.2 correction: a transparent border is rejected whatever its serialization; an unreadable one is not visible.
+  for (const border of ["rgba(1, 2, 3, 0)", "rgb(1 2 3 / 0)", "rgb(1 2 3 / 0%)", "color(srgb 0 0 0 / 0)", "hsl(0 0% 0% / 0.0)", "TRANSPARENT", "rgba(0,0,0,0)"]) {
+    check(`forced.zero-alpha.${border}`, F, `a forced border of ${border} is not visible: FAIL`,
+      alphaOf(border) === 0 && !isForced({ ...forcedFc, borderTopColor: border }, AUTHOR) && eq(cf(fm(true), { ...forcedFc, borderTopColor: border }), "FAIL", "FAIL"));
+    check(`forced.author-zero-alpha.${border}`, F, `an author border of ${border} counts as transparent`, isAuthor({ ...AUTHOR, borderTopColor: border }, AUTHOR));
+  }
+  check("forced.unreadable-border", F, "an unreadable border value is neither visible nor transparent",
+    alphaOf("rgba(1, 2, 3, none)") === null && !isForced({ ...forcedFc, borderTopColor: "rgba(1, 2, 3, none)" }, AUTHOR) && !isAuthor({ ...AUTHOR, borderTopColor: "bogus" }, AUTHOR));
+  check("forced.visible-alpha", F, "a border with non-zero alpha stays visible", isForced({ ...forcedFc, borderTopColor: "rgba(1, 2, 3, 0.5)" }, AUTHOR) && isForced({ ...forcedFc, borderTopColor: "rgb(0 0 0 / 1%)" }, AUTHOR));
   check("forced.adjust-none-forced", F, "a forced-color-adjust: none element that is forced is FAIL", eq(cf(fm(true), forcedFc, forcedFc), "FAIL", "FAIL"));
   check("forced.css-disagrees", F, "matchMedia and CSS disagreeing is FAIL", eq(cf({ mm: { forcedActive: true, forcedNone: false }, css: { forcedColors: "0" } }, forcedFc), "FAIL", "FAIL"));
 
@@ -184,6 +245,32 @@ check("verdict.positive", 3, "a route with cases and passing assertions passes",
   check("order.missing", F, "a missing record fails", !recordsMatchActions(recs.slice(0, 2), acts));
   check("order.extra", F, "an extra record fails", !recordsMatchActions([...recs, recs[0]], acts));
   check("order.attribute", F, "a record for another attribute fails", !recordsMatchActions([recs[0], { ...recs[1], attributeName: "data-x" }, recs[2]], acts));
+
+  // 009B.2 correction: performance.now() advancement and the callback batch boundaries.
+  const cps = EXPECTED_CLOCK.map(([label, ms]) => ({ label, at: ms, perfAt: ms }));
+  check("clock.match", F, "checkpoints at the expected emulated times in Date.now() and performance.now() pass", clockMatches(cps, EXPECTED_CLOCK));
+  check("clock.perf-frozen", F, "performance.now() not advancing fails", !clockMatches(cps.map((c) => ({ ...c, perfAt: 0 })), EXPECTED_CLOCK));
+  check("clock.perf-off", F, "performance.now() off by 1 ms at one checkpoint fails", !clockMatches(cps.map((c) => c.label === "100" ? { ...c, perfAt: 101 } : c), EXPECTED_CLOCK));
+  check("clock.perf-real", F, "performance.now() advancing with real time while paused fails", !clockMatches(cps.map((c) => c.label === "paused-real-wait" ? { ...c, perfAt: 300 } : c), EXPECTED_CLOCK));
+  check("clock.missing", F, "a missing checkpoint fails", !clockMatches(cps.slice(1), EXPECTED_CLOCK));
+  check("clock.reordered", F, "reordered checkpoints fail", !clockMatches([cps[1], cps[0], ...cps.slice(2)], EXPECTED_CLOCK));
+  const bActs = EXPECTED_BATCHES.flatMap(([at, labels]) => labels.map((label, k) => ({ label, at, type: "attributes", target: "region", attributeName: `${label}.${k}` })));
+  const bRecs = (batchOf) => bActs.map((a, i) => ({ type: a.type, target: a.target, attributeName: a.attributeName, at: a.at, batch: batchOf(i) }));
+  const goodBatch = (i) => [1, 2, 3, 3, 4, 4, 5, 5][i];
+  check("batches.match", F, "records in one callback per task give the expected batches", JSON.stringify(callbackBatches(bRecs(goodBatch), bActs)) === JSON.stringify(EXPECTED_BATCHES));
+  check("batches.merged", F, "A and B merged into one callback fail", JSON.stringify(callbackBatches(bRecs((i) => [1, 2, 3, 3, 4, 4, 4, 4][i]), bActs)) !== JSON.stringify(EXPECTED_BATCHES));
+  check("batches.split", F, "one task's mutations split across two callbacks fail", JSON.stringify(callbackBatches(bRecs((i) => [1, 2, 3, 4, 5, 5, 6, 6][i]), bActs)) !== JSON.stringify(EXPECTED_BATCHES));
+  check("batches.skipped", F, "a skipped batch number is rejected", callbackBatches(bRecs((i) => [1, 2, 3, 3, 4, 4, 6, 6][i]), bActs) === null);
+  check("batches.time", F, "one batch delivered at two emulated times is rejected", callbackBatches(bRecs(goodBatch).map((r, i) => i === 3 ? { ...r, at: 111 } : r), bActs) === null);
+  check("batches.mismatch", F, "records that do not match the actions are rejected", callbackBatches(bRecs(goodBatch).slice(1), bActs) === null);
+
+  // The committed evidence holds the corrective assertions, passing, on every route.
+  for (const [probe, ids] of [["touch-hover", ["touch-context.ungated-hover", "touch-context.gate-isolated"]], ["clock-mutations", ["clock.performance-now", "order.batches"]]]) {
+    for (const r of ROUTES) checkFn(`evidence.${probe}.${r.id}.corrective`, F, `the ${probe} evidence of ${r.id} asserts ${ids.join(" and ")}, passing`, () => {
+      const j = JSON.parse(readFileSync(join(evidenceDir, r.id, `${probe}.json`), "utf8"));
+      const got = ids.map((id) => j.results.find((x) => x.id === id && x.kind === "assert")?.pass === true); return [got.every(Boolean), got];
+    });
+  }
 
   // The committed 009B.2 evidence records a status for every route, and no FAIL or NOT RUN.
   for (const p of ["touch-hover", "forced-colors", "clock-mutations"]) {

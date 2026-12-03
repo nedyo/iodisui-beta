@@ -832,14 +832,72 @@
     },
     {
       "id": "clock.performance-now",
-      "kind": "observe",
-      "claim": "performance.now() advance at each checkpoint (emulated)",
+      "kind": "assert",
+      "claim": "performance.now() advances with the emulated clock: at each checkpoint it equals Date.now(), the sum of runFor() advances",
+      "expected": {
+        "scenario": true,
+        "cancelled": true
+      },
       "actual": {
-        "99": 99,
-        "100": 100,
-        "150": 150,
-        "mount": 0,
-        "paused-real-wait": 0
+        "scenario": true,
+        "cancelled": true
+      },
+      "pass": true
+    },
+    {
+      "id": "clock.performance-now.values",
+      "kind": "observe",
+      "claim": "[checkpoint, Date.now(), performance.now()] in emulated ms, per scenario",
+      "actual": {
+        "scenario": [
+          [
+            "mount",
+            0,
+            0
+          ],
+          [
+            "paused-real-wait",
+            0,
+            0
+          ],
+          [
+            "99",
+            99,
+            99
+          ],
+          [
+            "100",
+            100,
+            100
+          ],
+          [
+            "150",
+            150,
+            150
+          ]
+        ],
+        "cancelled": [
+          [
+            "mount",
+            0,
+            0
+          ],
+          [
+            "paused-real-wait",
+            0,
+            0
+          ],
+          [
+            "cancel-50",
+            50,
+            50
+          ],
+          [
+            "200",
+            200,
+            200
+          ]
+        ]
       }
     },
     {
@@ -980,35 +1038,79 @@
     },
     {
       "id": "order.batches",
-      "kind": "observe",
-      "claim": "MutationObserver callback batches: [batch, emulated time, record count]",
+      "kind": "assert",
+      "claim": "MutationObserver callback batches, [emulated time, mutations]: one callback per timer task, A and B in separate callbacks at 130 ms",
+      "expected": [
+        [
+          0,
+          [
+            "mount"
+          ]
+        ],
+        [
+          100,
+          [
+            "saving"
+          ]
+        ],
+        [
+          110,
+          [
+            "c.text",
+            "c.attr"
+          ]
+        ],
+        [
+          130,
+          [
+            "a.attr",
+            "a.append"
+          ]
+        ],
+        [
+          130,
+          [
+            "b.remove",
+            "b.attr"
+          ]
+        ]
+      ],
       "actual": [
         [
-          1,
           0,
-          1
+          [
+            "mount"
+          ]
         ],
         [
-          2,
           100,
-          1
+          [
+            "saving"
+          ]
         ],
         [
-          3,
           110,
-          2
+          [
+            "c.text",
+            "c.attr"
+          ]
         ],
         [
-          4,
           130,
-          2
+          [
+            "a.attr",
+            "a.append"
+          ]
         ],
         [
-          5,
           130,
-          2
+          [
+            "b.remove",
+            "b.attr"
+          ]
         ]
-      ]
+      ],
+      "pass": true
     },
     {
       "id": "detached.not-observed",

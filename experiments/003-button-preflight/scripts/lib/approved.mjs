@@ -19,24 +19,41 @@ export const APPROVED = {
 };
 
 // Returns the list of departures from APPROVED in a readiness evidence object; empty means compliant. Missing values
-// count as departures, so an absent route or build cannot pass.
+// count as departures, so an absent route or build cannot pass. Task 009B.2 correction: the build and route lists must
+// be lists holding exactly the approved set, each entry once; a non-list, an unapproved entry or a duplicate is a
+// departure, and a malformed record is reported, never thrown on.
 export function checkApproved(evidence, approved = APPROVED) {
   const out = [];
   for (const key of ["pinned", "locked", "lockedCore", "installed", "coreInstalled"]) {
     const v = evidence?.playwright?.[key];
     if (v !== approved.playwright) out.push(`playwright.${key}: ${v ?? "missing"} (approved ${approved.playwright})`);
   }
+  const exactSet = (list, label, key, names) => {
+    if (!Array.isArray(list)) { out.push(`${label}: not a list`); return []; }
+    const rows = list.filter((x) => x !== null && typeof x === "object" && !Array.isArray(x));
+    if (rows.length !== list.length) out.push(`${label}: ${list.length - rows.length} malformed entries`);
+    for (const x of rows) if (!names.includes(x[key])) out.push(`${label} ${x[key] ?? "unnamed"}: not approved`);
+    for (const n of names) { const k = rows.filter((x) => x[key] === n).length; if (k > 1) out.push(`${label} ${n}: recorded ${k} times`); }
+    return rows;
+  };
+  const builds = exactSet(evidence?.expectedBuilds, "build", "name", Object.keys(approved.builds));
   for (const [name, want] of Object.entries(approved.builds)) {
-    const b = evidence?.expectedBuilds?.find((x) => x.name === name);
+    const b = builds.find((x) => x.name === name);
     if (!b) { out.push(`build ${name}: missing`); continue; }
     if (b.revision !== want.revision) out.push(`build ${name} revision: ${b.revision} (approved ${want.revision})`);
     if (b.browserVersion !== want.browserVersion) out.push(`build ${name} browserVersion: ${b.browserVersion} (approved ${want.browserVersion})`);
     if (b.present !== true) out.push(`build ${name}: not present in the Playwright cache`);
   }
+  const routes = exactSet(evidence?.routes, "route", "id", Object.keys(approved.routes));
   for (const [id, want] of Object.entries(approved.routes)) {
-    const r = evidence?.routes?.find((x) => x.id === id);
+    const r = routes.find((x) => x.id === id);
     if (!r) { out.push(`route ${id}: missing`); continue; }
     if (r.version !== want) out.push(`route ${id} version: ${r.version ?? "missing"} (approved ${want})`);
   }
   return out;
 }
+
+// Key-order-independent JSON equality, for comparing a recorded approved block with APPROVED.
+const canon = (v) => Array.isArray(v) ? v.map(canon)
+  : v !== null && typeof v === "object" ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, canon(v[k])])) : v;
+export const sameJson = (a, b) => JSON.stringify(canon(a)) === JSON.stringify(canon(b));
