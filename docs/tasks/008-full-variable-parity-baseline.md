@@ -1,8 +1,8 @@
 # 008 — Full variable parity baseline
 
-**Status** In progress. Authorized by the Creative Director on December 3, 2026.
+**Status** Completed by the owner and awaiting independent Codex review. Authorized by the Creative Director on December 3, 2026.
 
-**Owner** Claude Code · **Base** `feec40c6cd112411264141c4d0a8b9ca3a4857e1` on `master` (Task 007 acceptance) · **Findings** Audit 022 (pending) · **Review** independent Codex review (pending)
+**Owner** Claude Code · **Base** `feec40c6cd112411264141c4d0a8b9ca3a4857e1` on `master` (Task 007 acceptance) · **Findings** [Audit 022](../audits/022-task-008-full-variable-parity-baseline.md), evidence in [`audits/evidence/022-task-008/`](../audits/evidence/022-task-008/) · **Review** independent Codex review (pending)
 
 ## Objective
 
@@ -66,3 +66,14 @@ Finding discrepancies is not task failure. Unexplained or incomplete evidence is
 - The evidence records source file keys, repository revision, extraction date, normalization rules and snapshot limitations, and an independent reviewer can rerun the comparison from the repository alone.
 - The repository diff contains only task documentation and audit evidence.
 - Update the project state, commit and push, report, then stop for independent Codex review. No migration or other task is started.
+
+## Outcome
+
+Full parity, recorded in [Audit 022](../audits/022-task-008-full-variable-parity-baseline.md):
+
+- **Coverage.** All 553 Beta variables, 6 collections and 17 modes, and all 120 cross-collection contexts.
+- **Classes.** 0 genuine discrepancies, 0 missing mappings and 0 unresolved items. 363 intentional export omissions, 208 approved representation differences and 1 float32 storage difference, each with its basis.
+- **Controls.** All 18 negative controls are detected.
+- **Legacy screening.** All 553 Legacy record bodies are equal to Beta's, and no key is equal.
+- **Recommendation.** No variable migration or rebinding is necessary.
+- **Open for the reviewer.** Confirm the classification of the effect-style description suffix (Audit 022 §4).

@@ -18,11 +18,11 @@ Operational checkpoint for agents. The full narrative of Phases 0A to 2 is in th
 |---|---|
 | Task | 008 — Full variable parity baseline ([brief](tasks/008-full-variable-parity-baseline.md)) |
 | Owner | Claude Code |
-| Status | In progress: read-only extraction and comparison |
+| Status | Completed by the owner; awaiting independent Codex review |
 | Base commit | `feec40c6cd112411264141c4d0a8b9ca3a4857e1` (Task 007 acceptance) |
-| Done | Task 007 acceptance recorded; Task 008 brief registered |
-| Next step | Extract the Beta variable graph and Legacy screening hashes read-only, compare against `tokens/` and `src/tokens/`, write Audit 022 |
-| Blockers | None. No Figma write, migration or implementation is authorized |
+| Done | Task 007 acceptance recorded. Beta graph extracted read-only (553 variables, 6 collections, 17 modes) with in-Figma hashes, Legacy screened, compared in both directions over 120 contexts. 0 genuine discrepancies, missing mappings or unresolved items. All 18 negative controls detected. [Audit 022](audits/022-task-008-full-variable-parity-baseline.md) · [evidence](audits/evidence/022-task-008/) |
+| Next step | Independent Codex review of Audit 022 and its evidence (rerun: `python -I docs/audits/evidence/022-task-008/verify_integrity.py`, then `compare.py`). Then Creative Director acceptance. No migration is recommended |
+| Blockers | None. Open for review: the classification of the effect-style description suffix (Audit 022 §4). No Figma write, migration or implementation is authorized |
 
 - **Unresolved design-review question.** The opaque inner focus band on coloured surfaces ([decision register](DECISIONS.md#unresolved-design-review-questions)). The approved focus recipe is unchanged.
 - **Advisory workstream: Figma Library Architecture.** Advisory only. Figma writes, Figma-to-code mapping and any implementation need a separate authorized task with its own brief.

@@ -1,0 +1,5731 @@
+{
+ "schema": "iodisui.task-008.parity/1",
+ "figma": {
+  "beta_file": "VJL5k5tsvOXUysEA3pgVNC",
+  "legacy_file": "O4Zl7Rog77r6MCzweL6z03",
+  "variables": 553,
+  "collections": {
+   "Primitives": 271,
+   "Semantic": 94,
+   "Brand": 78,
+   "Density": 84,
+   "Viewport": 5,
+   "Surface": 21
+  },
+  "modes": {
+   "Primitives": [
+    "Value"
+   ],
+   "Semantic": [
+    "Light",
+    "Dark"
+   ],
+   "Brand": [
+    "iodis"
+   ],
+   "Density": [
+    "Default",
+    "Compact"
+   ],
+   "Viewport": [
+    "base",
+    "sm",
+    "md",
+    "lg",
+    "xl",
+    "2xl"
+   ],
+   "Surface": [
+    "page",
+    "info",
+    "success",
+    "warning",
+    "danger"
+   ]
+  },
+  "effect_styles": [
+   "Elevation/Raised",
+   "Elevation/Floating",
+   "Elevation/Overlay"
+  ],
+  "remote_alias_targets": {}
+ },
+ "canonical": {
+  "files": 17,
+  "tokens": {
+   "primitives": 271,
+   "brand.iodis": 78,
+   "semantic.light": 97,
+   "semantic.dark": 97,
+   "density.default": 84,
+   "density.compact": 84,
+   "viewport.base": 3,
+   "viewport.sm": 3,
+   "viewport.md": 3,
+   "viewport.lg": 3,
+   "viewport.xl": 3,
+   "viewport.2xl": 3,
+   "surface.page": 21,
+   "surface.info": 21,
+   "surface.success": 21,
+   "surface.warning": 21,
+   "surface.danger": 21
+  },
+  "public_properties": 205,
+  "resolver_gaps": [
+   "primitive.duration.1000 is absent (ADR-0031 Spinner); reported, not invented",
+   "primitive.easing.linear is absent (ADR-0031 Spinner); reported, not invented",
+   "motion.duration.spin is absent (ADR-0031 Spinner); reported, not invented",
+   "motion.easing.linear is absent (ADR-0031 Spinner); reported, not invented"
+  ],
+  "resolver_notes": [
+   "breakpoint.min: absent from the inputs (ADR-0013)",
+   "grid.offset: absent from the inputs (ADR-0013)"
+  ],
+  "spinner_paths_in_figma": {
+   "primitive.duration.1000": false,
+   "primitive.easing.linear": false,
+   "motion.duration.spin": false,
+   "motion.easing.linear": false
+  }
+ },
+ "coverage": {
+  "inventory": {
+   "compared": 555,
+   "matched": 555
+  },
+  "modes": {
+   "compared": 17,
+   "matched": 17
+  },
+  "coverage": {
+   "compared": 846,
+   "matched": 828
+  },
+  "records": {
+   "compared": 1656,
+   "matched": 1650
+  },
+  "descriptions": {
+   "compared": 828,
+   "matched": 806
+  },
+  "web": {
+   "compared": 553,
+   "matched": 202
+  },
+  "web-reverse": {
+   "compared": 205,
+   "matched": 205
+  },
+  "effects": {
+   "compared": 66,
+   "matched": 36
+  },
+  "resolution": {
+   "compared": 6876,
+   "matched": 6804
+  },
+  "static-css": {
+   "compared": 6876,
+   "matched": 6804
+  },
+  "surfaces": {
+   "compared": 105,
+   "matched": 104
+  }
+ },
+ "classes": {
+  "intentional export omission": 363,
+  "approved representation difference": 208,
+  "unsupported Figma representation": 1,
+  "missing mapping": 0,
+  "genuine discrepancy": 0,
+  "unresolved": 0
+ },
+ "by_check": {
+  "records": {
+   "approved representation difference": 5,
+   "unsupported Figma representation": 1
+  },
+  "descriptions": {
+   "approved representation difference": 22
+  },
+  "coverage": {
+   "intentional export omission": 12,
+   "approved representation difference": 6
+  },
+  "web": {
+   "intentional export omission": 351
+  },
+  "effects": {
+   "approved representation difference": 30
+  },
+  "resolution": {
+   "approved representation difference": 72
+  },
+  "static-css": {
+   "approved representation difference": 72
+  },
+  "surfaces": {
+   "approved representation difference": 1
+  }
+ },
+ "groups": [
+  {
+   "check": "coverage",
+   "class": "intentional export omission",
+   "rule": "ADR-0013 Figma-only variable, not exported (legacy NOT_EXPORTED); value checked against ADR-0013",
+   "n": 12,
+   "examples": [
+    {
+     "subject": "Viewport/breakpoint/min [base]",
+     "detail": {
+      "value_px": 0,
+      "adr_0013_px": 0,
+      "alias": "breakpoint/0"
+     }
+    },
+    {
+     "subject": "Viewport/breakpoint/min [sm]",
+     "detail": {
+      "value_px": 640,
+      "adr_0013_px": 640,
+      "alias": "breakpoint/640"
+     }
+    },
+    {
+     "subject": "Viewport/breakpoint/min [md]",
+     "detail": {
+      "value_px": 768,
+      "adr_0013_px": 768,
+      "alias": "breakpoint/768"
+     }
+    }
+   ]
+  },
+  {
+   "check": "coverage",
+   "class": "approved representation difference",
+   "rule": "ADR-0011; legacy export-tokens.py shadow composites",
+   "n": 6,
+   "examples": [
+    {
+     "subject": "semantic.light:shadow.floating",
+     "detail": "composite built from an Elevation/* effect style (checked under effects)"
+    },
+    {
+     "subject": "semantic.light:shadow.overlay",
+     "detail": "composite built from an Elevation/* effect style (checked under effects)"
+    },
+    {
+     "subject": "semantic.light:shadow.raised",
+     "detail": "composite built from an Elevation/* effect style (checked under effects)"
+    }
+   ]
+  },
+  {
+   "check": "descriptions",
+   "class": "approved representation difference",
+   "rule": "Figma stores descriptions HTML-escaped; the exporter unescapes",
+   "n": 22,
+   "examples": [
+    {
+     "subject": "Semantic/color/border/input [Light]",
+     "detail": {
+      "escaped": true
+     }
+    },
+    {
+     "subject": "Semantic/color/border/input [Dark]",
+     "detail": {
+      "escaped": true
+     }
+    },
+    {
+     "subject": "Semantic/color/status/info/border [Light]",
+     "detail": {
+      "escaped": true
+     }
+    }
+   ]
+  },
+  {
+   "check": "effects",
+   "class": "approved representation difference",
+   "rule": "style description = token description + ' Code: var(--io-...).'",
+   "n": 6,
+   "examples": [
+    {
+     "subject": "shadow.floating [light] description",
+     "detail": {
+      "code": "--io-shadow-floating"
+     }
+    },
+    {
+     "subject": "shadow.overlay [light] description",
+     "detail": {
+      "code": "--io-shadow-overlay"
+     }
+    },
+    {
+     "subject": "shadow.raised [light] description",
+     "detail": {
+      "code": "--io-shadow-raised"
+     }
+    }
+   ]
+  },
+  {
+   "check": "effects",
+   "class": "approved representation difference",
+   "rule": "unbound effect field holds the referenced value (Figma binds no variable here)",
+   "n": 24,
+   "examples": [
+    {
+     "subject": "shadow.floating [light] layer 0 offsetX",
+     "detail": {
+      "figma_literal": 0,
+      "dtcg": "primitive.space.0"
+     }
+    },
+    {
+     "subject": "shadow.floating [light] layer 0 spread",
+     "detail": {
+      "figma_literal": 0,
+      "dtcg": "primitive.space.0"
+     }
+    },
+    {
+     "subject": "shadow.floating [light] layer 1 offsetX",
+     "detail": {
+      "figma_literal": 0,
+      "dtcg": "primitive.space.0"
+     }
+    }
+   ]
+  },
+  {
+   "check": "records",
+   "class": "approved representation difference",
+   "rule": "easing: Figma STRING cubic-bezier() text, DTCG cubicBezier array (legacy exporter)",
+   "n": 3,
+   "examples": [
+    {
+     "subject": "Primitives/easing/standard [Value]",
+     "detail": {
+      "figma": "cubic-bezier(0.2, 0, 0, 1)",
+      "dtcg": [
+       0.2,
+       0,
+       0,
+       1
+      ]
+     }
+    },
+    {
+     "subject": "Primitives/easing/enter [Value]",
+     "detail": {
+      "figma": "cubic-bezier(0, 0, 0.2, 1)",
+      "dtcg": [
+       0,
+       0,
+       0.2,
+       1
+      ]
+     }
+    },
+    {
+     "subject": "Primitives/easing/exit [Value]",
+     "detail": {
+      "figma": "cubic-bezier(0.4, 0, 1, 1)",
+      "dtcg": [
+       0.4,
+       0,
+       1,
+       1
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "check": "records",
+   "class": "approved representation difference",
+   "rule": "family matches; the io.iodis.fallback list exists only in DTCG (Figma STRING, ADR-0020)",
+   "n": 2,
+   "examples": [
+    {
+     "subject": "Primitives/font/family/sans [Value]",
+     "detail": {
+      "family": "Sofia Sans",
+      "canonical_fallback": [
+       "system-ui",
+       "sans-serif"
+      ]
+     }
+    },
+    {
+     "subject": "Primitives/font/family/mono [Value]",
+     "detail": {
+      "family": "JetBrains Mono",
+      "canonical_fallback": [
+       "monospace"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "check": "records",
+   "class": "unsupported Figma representation",
+   "rule": "Figma FLOAT is 32-bit: the stored value is exactly the float32 of the canonical value",
+   "n": 1,
+   "examples": [
+    {
+     "subject": "Primitives/scale/98 [Value]",
+     "detail": {
+      "figma": 0.9800000190734863,
+      "dtcg": 0.98
+     }
+    }
+   ]
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "rule": "ADR-0020 family fallback",
+   "n": 48,
+   "examples": [
+    {
+     "subject": "Density/font/family/text @ light/default/base/page",
+     "detail": {
+      "value": "\"Sofia Sans\", system-ui, sans-serif",
+      "note": "fallback list from canonical (Figma STRING holds the family only)"
+     }
+    },
+    {
+     "subject": "Density/font/family/code @ light/default/base/page",
+     "detail": {
+      "value": "\"JetBrains Mono\", monospace",
+      "note": "fallback list from canonical (Figma STRING holds the family only)"
+     }
+    },
+    {
+     "subject": "Density/font/family/text @ light/default/sm/page",
+     "detail": {
+      "value": "\"Sofia Sans\", system-ui, sans-serif",
+      "note": "fallback list from canonical (Figma STRING holds the family only)"
+     }
+    }
+   ]
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "rule": "ADR-0041 page initial",
+   "n": 24,
+   "examples": [
+    {
+     "subject": "Surface/context/link/inline-weight @ light/default/base/page",
+     "detail": {
+      "figma": "400",
+      "expected": "initial (inherits the host weight)"
+     }
+    },
+    {
+     "subject": "Surface/context/link/inline-weight @ light/default/sm/page",
+     "detail": {
+      "figma": "400",
+      "expected": "initial (inherits the host weight)"
+     }
+    },
+    {
+     "subject": "Surface/context/link/inline-weight @ light/default/md/page",
+     "detail": {
+      "figma": "400",
+      "expected": "initial (inherits the host weight)"
+     }
+    }
+   ]
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "rule": "ADR-0020 family fallback",
+   "n": 48,
+   "examples": [
+    {
+     "subject": "Density/font/family/text @ light/default/base/page",
+     "detail": {
+      "value": "\"Sofia Sans\", system-ui, sans-serif",
+      "note": "fallback list from canonical (Figma STRING holds the family only)"
+     }
+    },
+    {
+     "subject": "Density/font/family/code @ light/default/base/page",
+     "detail": {
+      "value": "\"JetBrains Mono\", monospace",
+      "note": "fallback list from canonical (Figma STRING holds the family only)"
+     }
+    },
+    {
+     "subject": "Density/font/family/text @ light/default/sm/page",
+     "detail": {
+      "value": "\"Sofia Sans\", system-ui, sans-serif",
+      "note": "fallback list from canonical (Figma STRING holds the family only)"
+     }
+    }
+   ]
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "rule": "ADR-0041 page initial",
+   "n": 24,
+   "examples": [
+    {
+     "subject": "Surface/context/link/inline-weight @ light/default/base/page",
+     "detail": {
+      "figma": "400",
+      "css": "initial (inherits the host weight)"
+     }
+    },
+    {
+     "subject": "Surface/context/link/inline-weight @ light/default/sm/page",
+     "detail": {
+      "figma": "400",
+      "css": "initial (inherits the host weight)"
+     }
+    },
+    {
+     "subject": "Surface/context/link/inline-weight @ light/default/md/page",
+     "detail": {
+      "figma": "400",
+      "css": "initial (inherits the host weight)"
+     }
+    }
+   ]
+  },
+  {
+   "check": "surfaces",
+   "class": "approved representation difference",
+   "rule": "ADR-0041 page initial",
+   "n": 1,
+   "examples": [
+    {
+     "subject": "page --io-context-link-inline-weight",
+     "detail": {
+      "figma_alias": "font/weight/regular",
+      "css": "initial"
+     }
+    }
+   ]
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "rule": "ADR-0006/0016 private",
+   "n": 349,
+   "examples": [
+    {
+     "subject": "Primitives/color/gray/light/1",
+     "detail": "no code syntax and no CSS property"
+    },
+    {
+     "subject": "Primitives/color/gray/light/2",
+     "detail": "no code syntax and no CSS property"
+    },
+    {
+     "subject": "Primitives/color/gray/light/3",
+     "detail": "no code syntax and no CSS property"
+    }
+   ]
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "rule": "ADR-0013 not exported",
+   "n": 2,
+   "examples": [
+    {
+     "subject": "Viewport/breakpoint/min",
+     "detail": "no code syntax and no CSS property"
+    },
+    {
+     "subject": "Viewport/grid/offset",
+     "detail": "no code syntax and no CSS property"
+    }
+   ]
+  }
+ ],
+ "findings": [
+  {
+   "check": "records",
+   "class": "approved representation difference",
+   "subject": "Primitives/font/family/sans [Value]",
+   "detail": {
+    "family": "Sofia Sans",
+    "canonical_fallback": [
+     "system-ui",
+     "sans-serif"
+    ]
+   },
+   "rule": "family matches; the io.iodis.fallback list exists only in DTCG (Figma STRING, ADR-0020)"
+  },
+  {
+   "check": "records",
+   "class": "approved representation difference",
+   "subject": "Primitives/font/family/mono [Value]",
+   "detail": {
+    "family": "JetBrains Mono",
+    "canonical_fallback": [
+     "monospace"
+    ]
+   },
+   "rule": "family matches; the io.iodis.fallback list exists only in DTCG (Figma STRING, ADR-0020)"
+  },
+  {
+   "check": "records",
+   "class": "approved representation difference",
+   "subject": "Primitives/easing/standard [Value]",
+   "detail": {
+    "figma": "cubic-bezier(0.2, 0, 0, 1)",
+    "dtcg": [
+     0.2,
+     0,
+     0,
+     1
+    ]
+   },
+   "rule": "easing: Figma STRING cubic-bezier() text, DTCG cubicBezier array (legacy exporter)"
+  },
+  {
+   "check": "records",
+   "class": "approved representation difference",
+   "subject": "Primitives/easing/enter [Value]",
+   "detail": {
+    "figma": "cubic-bezier(0, 0, 0.2, 1)",
+    "dtcg": [
+     0,
+     0,
+     0.2,
+     1
+    ]
+   },
+   "rule": "easing: Figma STRING cubic-bezier() text, DTCG cubicBezier array (legacy exporter)"
+  },
+  {
+   "check": "records",
+   "class": "approved representation difference",
+   "subject": "Primitives/easing/exit [Value]",
+   "detail": {
+    "figma": "cubic-bezier(0.4, 0, 1, 1)",
+    "dtcg": [
+     0.4,
+     0,
+     1,
+     1
+    ]
+   },
+   "rule": "easing: Figma STRING cubic-bezier() text, DTCG cubicBezier array (legacy exporter)"
+  },
+  {
+   "check": "records",
+   "class": "unsupported Figma representation",
+   "subject": "Primitives/scale/98 [Value]",
+   "detail": {
+    "figma": 0.9800000190734863,
+    "dtcg": 0.98
+   },
+   "rule": "Figma FLOAT is 32-bit: the stored value is exactly the float32 of the canonical value"
+  },
+  {
+   "check": "descriptions",
+   "class": "approved representation difference",
+   "subject": "Semantic/color/border/input [Light]",
+   "detail": {
+    "escaped": true
+   },
+   "rule": "Figma stores descriptions HTML-escaped; the exporter unescapes"
+  },
+  {
+   "check": "descriptions",
+   "class": "approved representation difference",
+   "subject": "Semantic/color/border/input [Dark]",
+   "detail": {
+    "escaped": true
+   },
+   "rule": "Figma stores descriptions HTML-escaped; the exporter unescapes"
+  },
+  {
+   "check": "descriptions",
+   "class": "approved representation difference",
+   "subject": "Semantic/color/status/info/border [Light]",
+   "detail": {
+    "escaped": true
+   },
+   "rule": "Figma stores descriptions HTML-escaped; the exporter unescapes"
+  },
+  {
+   "check": "descriptions",
+   "class": "approved representation difference",
+   "subject": "Semantic/color/status/info/border [Dark]",
+   "detail": {
+    "escaped": true
+   },
+   "rule": "Figma stores descriptions HTML-escaped; the exporter unescapes"
+  },
+  {
+   "check": "descriptions",
+   "class": "approved representation difference",
+   "subject": "Semantic/color/status/success/border [Light]",
+   "detail": {
+    "escaped": true
+   },
+   "rule": "Figma stores descriptions HTML-escaped; the exporter unescapes"
+  },
+  {
+   "check": "descriptions",
+   "class": "approved representation difference",
+   "subject": "Semantic/color/status/success/border [Dark]",
+   "detail": {
+    "escaped": true
+   },
+   "rule": "Figma stores descriptions HTML-escaped; the exporter unescapes"
+  },
+  {
+   "check": "descriptions",
+   "class": "approved representation difference",
+   "subject": "Semantic/color/status/warning/border [Light]",
+   "detail": {
+    "escaped": true
+   },
+   "rule": "Figma stores descriptions HTML-escaped; the exporter unescapes"
+  },
+  {
+   "check": "descriptions",
+   "class": "approved representation difference",
+   "subject": "Semantic/color/status/warning/border [Dark]",
+   "detail": {
+    "escaped": true
+   },
+   "rule": "Figma stores descriptions HTML-escaped; the exporter unescapes"
+  },
+  {
+   "check": "descriptions",
+   "class": "approved representation difference",
+   "subject": "Semantic/color/status/danger/border [Light]",
+   "detail": {
+    "escaped": true
+   },
+   "rule": "Figma stores descriptions HTML-escaped; the exporter unescapes"
+  },
+  {
+   "check": "descriptions",
+   "class": "approved representation difference",
+   "subject": "Semantic/color/status/danger/border [Dark]",
+   "detail": {
+    "escaped": true
+   },
+   "rule": "Figma stores descriptions HTML-escaped; the exporter unescapes"
+  },
+  {
+   "check": "descriptions",
+   "class": "approved representation difference",
+   "subject": "Density/size/control/sm [Default]",
+   "detail": {
+    "escaped": true
+   },
+   "rule": "Figma stores descriptions HTML-escaped; the exporter unescapes"
+  },
+  {
+   "check": "descriptions",
+   "class": "approved representation difference",
+   "subject": "Density/size/control/sm [Compact]",
+   "detail": {
+    "escaped": true
+   },
+   "rule": "Figma stores descriptions HTML-escaped; the exporter unescapes"
+  },
+  {
+   "check": "descriptions",
+   "class": "approved representation difference",
+   "subject": "Density/size/control/md [Default]",
+   "detail": {
+    "escaped": true
+   },
+   "rule": "Figma stores descriptions HTML-escaped; the exporter unescapes"
+  },
+  {
+   "check": "descriptions",
+   "class": "approved representation difference",
+   "subject": "Density/size/control/md [Compact]",
+   "detail": {
+    "escaped": true
+   },
+   "rule": "Figma stores descriptions HTML-escaped; the exporter unescapes"
+  },
+  {
+   "check": "descriptions",
+   "class": "approved representation difference",
+   "subject": "Density/size/control/lg [Default]",
+   "detail": {
+    "escaped": true
+   },
+   "rule": "Figma stores descriptions HTML-escaped; the exporter unescapes"
+  },
+  {
+   "check": "descriptions",
+   "class": "approved representation difference",
+   "subject": "Density/size/control/lg [Compact]",
+   "detail": {
+    "escaped": true
+   },
+   "rule": "Figma stores descriptions HTML-escaped; the exporter unescapes"
+  },
+  {
+   "check": "descriptions",
+   "class": "approved representation difference",
+   "subject": "Density/radius/control/sm [Default]",
+   "detail": {
+    "escaped": true
+   },
+   "rule": "Figma stores descriptions HTML-escaped; the exporter unescapes"
+  },
+  {
+   "check": "descriptions",
+   "class": "approved representation difference",
+   "subject": "Density/radius/control/sm [Compact]",
+   "detail": {
+    "escaped": true
+   },
+   "rule": "Figma stores descriptions HTML-escaped; the exporter unescapes"
+  },
+  {
+   "check": "descriptions",
+   "class": "approved representation difference",
+   "subject": "Density/radius/control/md [Default]",
+   "detail": {
+    "escaped": true
+   },
+   "rule": "Figma stores descriptions HTML-escaped; the exporter unescapes"
+  },
+  {
+   "check": "descriptions",
+   "class": "approved representation difference",
+   "subject": "Density/radius/control/md [Compact]",
+   "detail": {
+    "escaped": true
+   },
+   "rule": "Figma stores descriptions HTML-escaped; the exporter unescapes"
+  },
+  {
+   "check": "descriptions",
+   "class": "approved representation difference",
+   "subject": "Density/radius/control/lg [Default]",
+   "detail": {
+    "escaped": true
+   },
+   "rule": "Figma stores descriptions HTML-escaped; the exporter unescapes"
+  },
+  {
+   "check": "descriptions",
+   "class": "approved representation difference",
+   "subject": "Density/radius/control/lg [Compact]",
+   "detail": {
+    "escaped": true
+   },
+   "rule": "Figma stores descriptions HTML-escaped; the exporter unescapes"
+  },
+  {
+   "check": "coverage",
+   "class": "intentional export omission",
+   "subject": "Viewport/breakpoint/min [base]",
+   "detail": {
+    "value_px": 0,
+    "adr_0013_px": 0,
+    "alias": "breakpoint/0"
+   },
+   "rule": "ADR-0013 Figma-only variable, not exported (legacy NOT_EXPORTED); value checked against ADR-0013"
+  },
+  {
+   "check": "coverage",
+   "class": "intentional export omission",
+   "subject": "Viewport/breakpoint/min [sm]",
+   "detail": {
+    "value_px": 640,
+    "adr_0013_px": 640,
+    "alias": "breakpoint/640"
+   },
+   "rule": "ADR-0013 Figma-only variable, not exported (legacy NOT_EXPORTED); value checked against ADR-0013"
+  },
+  {
+   "check": "coverage",
+   "class": "intentional export omission",
+   "subject": "Viewport/breakpoint/min [md]",
+   "detail": {
+    "value_px": 768,
+    "adr_0013_px": 768,
+    "alias": "breakpoint/768"
+   },
+   "rule": "ADR-0013 Figma-only variable, not exported (legacy NOT_EXPORTED); value checked against ADR-0013"
+  },
+  {
+   "check": "coverage",
+   "class": "intentional export omission",
+   "subject": "Viewport/breakpoint/min [lg]",
+   "detail": {
+    "value_px": 1024,
+    "adr_0013_px": 1024,
+    "alias": "breakpoint/1024"
+   },
+   "rule": "ADR-0013 Figma-only variable, not exported (legacy NOT_EXPORTED); value checked against ADR-0013"
+  },
+  {
+   "check": "coverage",
+   "class": "intentional export omission",
+   "subject": "Viewport/breakpoint/min [xl]",
+   "detail": {
+    "value_px": 1280,
+    "adr_0013_px": 1280,
+    "alias": "breakpoint/1280"
+   },
+   "rule": "ADR-0013 Figma-only variable, not exported (legacy NOT_EXPORTED); value checked against ADR-0013"
+  },
+  {
+   "check": "coverage",
+   "class": "intentional export omission",
+   "subject": "Viewport/breakpoint/min [2xl]",
+   "detail": {
+    "value_px": 1536,
+    "adr_0013_px": 1536,
+    "alias": "breakpoint/1536"
+   },
+   "rule": "ADR-0013 Figma-only variable, not exported (legacy NOT_EXPORTED); value checked against ADR-0013"
+  },
+  {
+   "check": "coverage",
+   "class": "intentional export omission",
+   "subject": "Viewport/grid/offset [base]",
+   "detail": {
+    "value_px": 0,
+    "adr_0013_px": 0,
+    "alias": "space/0"
+   },
+   "rule": "ADR-0013 Figma-only variable, not exported (legacy NOT_EXPORTED); value checked against ADR-0013"
+  },
+  {
+   "check": "coverage",
+   "class": "intentional export omission",
+   "subject": "Viewport/grid/offset [sm]",
+   "detail": {
+    "value_px": 0,
+    "adr_0013_px": 0,
+    "alias": "space/0"
+   },
+   "rule": "ADR-0013 Figma-only variable, not exported (legacy NOT_EXPORTED); value checked against ADR-0013"
+  },
+  {
+   "check": "coverage",
+   "class": "intentional export omission",
+   "subject": "Viewport/grid/offset [md]",
+   "detail": {
+    "value_px": 0,
+    "adr_0013_px": 0,
+    "alias": "space/0"
+   },
+   "rule": "ADR-0013 Figma-only variable, not exported (legacy NOT_EXPORTED); value checked against ADR-0013"
+  },
+  {
+   "check": "coverage",
+   "class": "intentional export omission",
+   "subject": "Viewport/grid/offset [lg]",
+   "detail": {
+    "value_px": 0,
+    "adr_0013_px": 0,
+    "alias": "space/0"
+   },
+   "rule": "ADR-0013 Figma-only variable, not exported (legacy NOT_EXPORTED); value checked against ADR-0013"
+  },
+  {
+   "check": "coverage",
+   "class": "intentional export omission",
+   "subject": "Viewport/grid/offset [xl]",
+   "detail": {
+    "value_px": 0,
+    "adr_0013_px": 0,
+    "alias": "space/0"
+   },
+   "rule": "ADR-0013 Figma-only variable, not exported (legacy NOT_EXPORTED); value checked against ADR-0013"
+  },
+  {
+   "check": "coverage",
+   "class": "intentional export omission",
+   "subject": "Viewport/grid/offset [2xl]",
+   "detail": {
+    "value_px": 0,
+    "adr_0013_px": 0,
+    "alias": "space/0"
+   },
+   "rule": "ADR-0013 Figma-only variable, not exported (legacy NOT_EXPORTED); value checked against ADR-0013"
+  },
+  {
+   "check": "coverage",
+   "class": "approved representation difference",
+   "subject": "semantic.light:shadow.floating",
+   "detail": "composite built from an Elevation/* effect style (checked under effects)",
+   "rule": "ADR-0011; legacy export-tokens.py shadow composites"
+  },
+  {
+   "check": "coverage",
+   "class": "approved representation difference",
+   "subject": "semantic.light:shadow.overlay",
+   "detail": "composite built from an Elevation/* effect style (checked under effects)",
+   "rule": "ADR-0011; legacy export-tokens.py shadow composites"
+  },
+  {
+   "check": "coverage",
+   "class": "approved representation difference",
+   "subject": "semantic.light:shadow.raised",
+   "detail": "composite built from an Elevation/* effect style (checked under effects)",
+   "rule": "ADR-0011; legacy export-tokens.py shadow composites"
+  },
+  {
+   "check": "coverage",
+   "class": "approved representation difference",
+   "subject": "semantic.dark:shadow.floating",
+   "detail": "composite built from an Elevation/* effect style (checked under effects)",
+   "rule": "ADR-0011; legacy export-tokens.py shadow composites"
+  },
+  {
+   "check": "coverage",
+   "class": "approved representation difference",
+   "subject": "semantic.dark:shadow.overlay",
+   "detail": "composite built from an Elevation/* effect style (checked under effects)",
+   "rule": "ADR-0011; legacy export-tokens.py shadow composites"
+  },
+  {
+   "check": "coverage",
+   "class": "approved representation difference",
+   "subject": "semantic.dark:shadow.raised",
+   "detail": "composite built from an Elevation/* effect style (checked under effects)",
+   "rule": "ADR-0011; legacy export-tokens.py shadow composites"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/gray/light/1",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/gray/light/2",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/gray/light/3",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/gray/light/4",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/gray/light/5",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/gray/light/6",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/gray/light/7",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/gray/light/8",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/gray/light/9",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/gray/light/10",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/gray/light/11",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/gray/light/12",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/gray/dark/1",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/gray/dark/2",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/gray/dark/3",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/gray/dark/4",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/gray/dark/5",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/gray/dark/6",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/gray/dark/7",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/gray/dark/8",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/gray/dark/9",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/gray/dark/10",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/gray/dark/11",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/gray/dark/12",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/ink/light/1",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/ink/light/2",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/ink/light/3",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/ink/light/4",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/ink/light/5",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/ink/light/6",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/ink/light/7",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/ink/light/8",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/ink/light/9",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/ink/light/10",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/ink/light/11",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/ink/light/12",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/ink/dark/1",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/ink/dark/2",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/ink/dark/3",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/ink/dark/4",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/ink/dark/5",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/ink/dark/6",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/ink/dark/7",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/ink/dark/8",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/ink/dark/9",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/ink/dark/10",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/ink/dark/11",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/ink/dark/12",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/violet/light/1",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/violet/light/2",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/violet/light/3",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/violet/light/4",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/violet/light/5",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/violet/light/6",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/violet/light/7",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/violet/light/8",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/violet/light/9",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/violet/light/10",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/violet/light/11",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/violet/light/12",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/violet/dark/1",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/violet/dark/2",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/violet/dark/3",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/violet/dark/4",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/violet/dark/5",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/violet/dark/6",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/violet/dark/7",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/violet/dark/8",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/violet/dark/9",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/violet/dark/10",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/violet/dark/11",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/violet/dark/12",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/blue/light/1",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/blue/light/2",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/blue/light/3",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/blue/light/4",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/blue/light/5",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/blue/light/6",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/blue/light/7",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/blue/light/8",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/blue/light/9",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/blue/light/10",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/blue/light/11",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/blue/light/12",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/blue/dark/1",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/blue/dark/2",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/blue/dark/3",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/blue/dark/4",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/blue/dark/5",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/blue/dark/6",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/blue/dark/7",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/blue/dark/8",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/blue/dark/9",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/blue/dark/10",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/blue/dark/11",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/blue/dark/12",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/green/light/1",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/green/light/2",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/green/light/3",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/green/light/4",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/green/light/5",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/green/light/6",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/green/light/7",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/green/light/8",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/green/light/9",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/green/light/10",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/green/light/11",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/green/light/12",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/green/dark/1",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/green/dark/2",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/green/dark/3",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/green/dark/4",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/green/dark/5",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/green/dark/6",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/green/dark/7",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/green/dark/8",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/green/dark/9",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/green/dark/10",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/green/dark/11",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/green/dark/12",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/amber/light/1",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/amber/light/2",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/amber/light/3",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/amber/light/4",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/amber/light/5",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/amber/light/6",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/amber/light/7",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/amber/light/8",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/amber/light/9",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/amber/light/10",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/amber/light/11",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/amber/light/12",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/amber/dark/1",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/amber/dark/2",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/amber/dark/3",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/amber/dark/4",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/amber/dark/5",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/amber/dark/6",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/amber/dark/7",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/amber/dark/8",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/amber/dark/9",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/amber/dark/10",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/amber/dark/11",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/amber/dark/12",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/red/light/1",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/red/light/2",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/red/light/3",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/red/light/4",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/red/light/5",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/red/light/6",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/red/light/7",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/red/light/8",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/red/light/9",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/red/light/10",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/red/light/11",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/red/light/12",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/red/dark/1",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/red/dark/2",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/red/dark/3",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/red/dark/4",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/red/dark/5",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/red/dark/6",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/red/dark/7",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/red/dark/8",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/red/dark/9",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/red/dark/10",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/red/dark/11",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/red/dark/12",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/white",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/black",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/shadow/light/key",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/shadow/light/ambient/raised",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/shadow/light/ambient/floating",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/shadow/light/ambient/overlay",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/shadow/dark/key",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/shadow/dark/ambient/raised",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/shadow/dark/ambient/floating",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/shadow/dark/ambient/overlay",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/scrim/light",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/color/scrim/dark",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/space/0",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/space/4",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/space/8",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/space/12",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/space/16",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/space/20",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/space/24",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/space/28",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/space/32",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/space/40",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/space/48",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/space/64",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/space/96",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/space/128",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/size/16",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/size/20",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/size/24",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/size/28",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/size/36",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/size/44",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/size/52",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/size/640",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/size/1280",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/radius/0",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/radius/6",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/radius/8",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/radius/10",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/radius/12",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/radius/14",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/radius/16",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/radius/full",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/stroke/1",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/stroke/2",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/font/family/sans",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/font/family/mono",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/font/size/14",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/font/size/16",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/font/size/18",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/font/size/20",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/font/size/24",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/font/size/28",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/font/size/32",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/font/size/40",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/font/line-height/20",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/font/line-height/24",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/font/line-height/28",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/font/line-height/32",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/font/line-height/36",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/font/line-height/40",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/font/line-height/48",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/font/weight/400",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/font/weight/500",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/font/weight/600",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/font/letter-spacing/0",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/duration/120",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/duration/200",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/duration/280",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/easing/standard",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/easing/enter",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/easing/exit",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/scale/98",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/breakpoint/0",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/breakpoint/640",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/breakpoint/768",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/breakpoint/1024",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/breakpoint/1280",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/breakpoint/1536",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/grid/columns/4",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/grid/columns/8",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/grid/columns/12",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/shadow/raised/key/y",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/shadow/raised/key/blur",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/shadow/raised/ambient/y",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/shadow/raised/ambient/blur",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/shadow/floating/key/y",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/shadow/floating/key/blur",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/shadow/floating/ambient/y",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/shadow/floating/ambient/blur",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/shadow/overlay/key/y",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/shadow/overlay/key/blur",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/shadow/overlay/ambient/y",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/shadow/overlay/ambient/blur",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/layer/0",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/layer/100",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/layer/200",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/layer/300",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/layer/400",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/layer/500",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/stroke/4",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/font/size/56",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Primitives/font/line-height/64",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/neutral/light/1",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/neutral/light/2",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/neutral/light/3",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/neutral/light/4",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/neutral/light/5",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/neutral/light/6",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/neutral/light/7",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/neutral/light/8",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/neutral/light/9",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/neutral/light/10",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/neutral/light/11",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/neutral/light/12",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/neutral/light/contrast",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/neutral/dark/1",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/neutral/dark/2",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/neutral/dark/3",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/neutral/dark/4",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/neutral/dark/5",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/neutral/dark/6",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/neutral/dark/7",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/neutral/dark/8",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/neutral/dark/9",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/neutral/dark/10",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/neutral/dark/11",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/neutral/dark/12",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/neutral/dark/contrast",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/primary/light/1",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/primary/light/2",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/primary/light/3",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/primary/light/4",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/primary/light/5",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/primary/light/6",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/primary/light/7",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/primary/light/8",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/primary/light/9",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/primary/light/10",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/primary/light/11",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/primary/light/12",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/primary/light/contrast",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/primary/dark/1",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/primary/dark/2",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/primary/dark/3",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/primary/dark/4",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/primary/dark/5",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/primary/dark/6",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/primary/dark/7",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/primary/dark/8",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/primary/dark/9",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/primary/dark/10",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/primary/dark/11",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/primary/dark/12",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/primary/dark/contrast",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/accent/light/1",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/accent/light/2",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/accent/light/3",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/accent/light/4",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/accent/light/5",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/accent/light/6",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/accent/light/7",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/accent/light/8",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/accent/light/9",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/accent/light/10",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/accent/light/11",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/accent/light/12",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/accent/light/contrast",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/accent/dark/1",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/accent/dark/2",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/accent/dark/3",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/accent/dark/4",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/accent/dark/5",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/accent/dark/6",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/accent/dark/7",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/accent/dark/8",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/accent/dark/9",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/accent/dark/10",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/accent/dark/11",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/accent/dark/12",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Brand/brand/accent/dark/contrast",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0006/0016 private"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Viewport/breakpoint/min",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0013 not exported"
+  },
+  {
+   "check": "web",
+   "class": "intentional export omission",
+   "subject": "Viewport/grid/offset",
+   "detail": "no code syntax and no CSS property",
+   "rule": "ADR-0013 not exported"
+  },
+  {
+   "check": "effects",
+   "class": "approved representation difference",
+   "subject": "shadow.floating [light] layer 0 offsetX",
+   "detail": {
+    "figma_literal": 0,
+    "dtcg": "primitive.space.0"
+   },
+   "rule": "unbound effect field holds the referenced value (Figma binds no variable here)"
+  },
+  {
+   "check": "effects",
+   "class": "approved representation difference",
+   "subject": "shadow.floating [light] layer 0 spread",
+   "detail": {
+    "figma_literal": 0,
+    "dtcg": "primitive.space.0"
+   },
+   "rule": "unbound effect field holds the referenced value (Figma binds no variable here)"
+  },
+  {
+   "check": "effects",
+   "class": "approved representation difference",
+   "subject": "shadow.floating [light] layer 1 offsetX",
+   "detail": {
+    "figma_literal": 0,
+    "dtcg": "primitive.space.0"
+   },
+   "rule": "unbound effect field holds the referenced value (Figma binds no variable here)"
+  },
+  {
+   "check": "effects",
+   "class": "approved representation difference",
+   "subject": "shadow.floating [light] layer 1 spread",
+   "detail": {
+    "figma_literal": 0,
+    "dtcg": "primitive.space.0"
+   },
+   "rule": "unbound effect field holds the referenced value (Figma binds no variable here)"
+  },
+  {
+   "check": "effects",
+   "class": "approved representation difference",
+   "subject": "shadow.floating [light] description",
+   "detail": {
+    "code": "--io-shadow-floating"
+   },
+   "rule": "style description = token description + ' Code: var(--io-...).'"
+  },
+  {
+   "check": "effects",
+   "class": "approved representation difference",
+   "subject": "shadow.overlay [light] layer 0 offsetX",
+   "detail": {
+    "figma_literal": 0,
+    "dtcg": "primitive.space.0"
+   },
+   "rule": "unbound effect field holds the referenced value (Figma binds no variable here)"
+  },
+  {
+   "check": "effects",
+   "class": "approved representation difference",
+   "subject": "shadow.overlay [light] layer 0 spread",
+   "detail": {
+    "figma_literal": 0,
+    "dtcg": "primitive.space.0"
+   },
+   "rule": "unbound effect field holds the referenced value (Figma binds no variable here)"
+  },
+  {
+   "check": "effects",
+   "class": "approved representation difference",
+   "subject": "shadow.overlay [light] layer 1 offsetX",
+   "detail": {
+    "figma_literal": 0,
+    "dtcg": "primitive.space.0"
+   },
+   "rule": "unbound effect field holds the referenced value (Figma binds no variable here)"
+  },
+  {
+   "check": "effects",
+   "class": "approved representation difference",
+   "subject": "shadow.overlay [light] layer 1 spread",
+   "detail": {
+    "figma_literal": 0,
+    "dtcg": "primitive.space.0"
+   },
+   "rule": "unbound effect field holds the referenced value (Figma binds no variable here)"
+  },
+  {
+   "check": "effects",
+   "class": "approved representation difference",
+   "subject": "shadow.overlay [light] description",
+   "detail": {
+    "code": "--io-shadow-overlay"
+   },
+   "rule": "style description = token description + ' Code: var(--io-...).'"
+  },
+  {
+   "check": "effects",
+   "class": "approved representation difference",
+   "subject": "shadow.raised [light] layer 0 offsetX",
+   "detail": {
+    "figma_literal": 0,
+    "dtcg": "primitive.space.0"
+   },
+   "rule": "unbound effect field holds the referenced value (Figma binds no variable here)"
+  },
+  {
+   "check": "effects",
+   "class": "approved representation difference",
+   "subject": "shadow.raised [light] layer 0 spread",
+   "detail": {
+    "figma_literal": 0,
+    "dtcg": "primitive.space.0"
+   },
+   "rule": "unbound effect field holds the referenced value (Figma binds no variable here)"
+  },
+  {
+   "check": "effects",
+   "class": "approved representation difference",
+   "subject": "shadow.raised [light] layer 1 offsetX",
+   "detail": {
+    "figma_literal": 0,
+    "dtcg": "primitive.space.0"
+   },
+   "rule": "unbound effect field holds the referenced value (Figma binds no variable here)"
+  },
+  {
+   "check": "effects",
+   "class": "approved representation difference",
+   "subject": "shadow.raised [light] layer 1 spread",
+   "detail": {
+    "figma_literal": 0,
+    "dtcg": "primitive.space.0"
+   },
+   "rule": "unbound effect field holds the referenced value (Figma binds no variable here)"
+  },
+  {
+   "check": "effects",
+   "class": "approved representation difference",
+   "subject": "shadow.raised [light] description",
+   "detail": {
+    "code": "--io-shadow-raised"
+   },
+   "rule": "style description = token description + ' Code: var(--io-...).'"
+  },
+  {
+   "check": "effects",
+   "class": "approved representation difference",
+   "subject": "shadow.floating [dark] layer 0 offsetX",
+   "detail": {
+    "figma_literal": 0,
+    "dtcg": "primitive.space.0"
+   },
+   "rule": "unbound effect field holds the referenced value (Figma binds no variable here)"
+  },
+  {
+   "check": "effects",
+   "class": "approved representation difference",
+   "subject": "shadow.floating [dark] layer 0 spread",
+   "detail": {
+    "figma_literal": 0,
+    "dtcg": "primitive.space.0"
+   },
+   "rule": "unbound effect field holds the referenced value (Figma binds no variable here)"
+  },
+  {
+   "check": "effects",
+   "class": "approved representation difference",
+   "subject": "shadow.floating [dark] layer 1 offsetX",
+   "detail": {
+    "figma_literal": 0,
+    "dtcg": "primitive.space.0"
+   },
+   "rule": "unbound effect field holds the referenced value (Figma binds no variable here)"
+  },
+  {
+   "check": "effects",
+   "class": "approved representation difference",
+   "subject": "shadow.floating [dark] layer 1 spread",
+   "detail": {
+    "figma_literal": 0,
+    "dtcg": "primitive.space.0"
+   },
+   "rule": "unbound effect field holds the referenced value (Figma binds no variable here)"
+  },
+  {
+   "check": "effects",
+   "class": "approved representation difference",
+   "subject": "shadow.floating [dark] description",
+   "detail": {
+    "code": "--io-shadow-floating"
+   },
+   "rule": "style description = token description + ' Code: var(--io-...).'"
+  },
+  {
+   "check": "effects",
+   "class": "approved representation difference",
+   "subject": "shadow.overlay [dark] layer 0 offsetX",
+   "detail": {
+    "figma_literal": 0,
+    "dtcg": "primitive.space.0"
+   },
+   "rule": "unbound effect field holds the referenced value (Figma binds no variable here)"
+  },
+  {
+   "check": "effects",
+   "class": "approved representation difference",
+   "subject": "shadow.overlay [dark] layer 0 spread",
+   "detail": {
+    "figma_literal": 0,
+    "dtcg": "primitive.space.0"
+   },
+   "rule": "unbound effect field holds the referenced value (Figma binds no variable here)"
+  },
+  {
+   "check": "effects",
+   "class": "approved representation difference",
+   "subject": "shadow.overlay [dark] layer 1 offsetX",
+   "detail": {
+    "figma_literal": 0,
+    "dtcg": "primitive.space.0"
+   },
+   "rule": "unbound effect field holds the referenced value (Figma binds no variable here)"
+  },
+  {
+   "check": "effects",
+   "class": "approved representation difference",
+   "subject": "shadow.overlay [dark] layer 1 spread",
+   "detail": {
+    "figma_literal": 0,
+    "dtcg": "primitive.space.0"
+   },
+   "rule": "unbound effect field holds the referenced value (Figma binds no variable here)"
+  },
+  {
+   "check": "effects",
+   "class": "approved representation difference",
+   "subject": "shadow.overlay [dark] description",
+   "detail": {
+    "code": "--io-shadow-overlay"
+   },
+   "rule": "style description = token description + ' Code: var(--io-...).'"
+  },
+  {
+   "check": "effects",
+   "class": "approved representation difference",
+   "subject": "shadow.raised [dark] layer 0 offsetX",
+   "detail": {
+    "figma_literal": 0,
+    "dtcg": "primitive.space.0"
+   },
+   "rule": "unbound effect field holds the referenced value (Figma binds no variable here)"
+  },
+  {
+   "check": "effects",
+   "class": "approved representation difference",
+   "subject": "shadow.raised [dark] layer 0 spread",
+   "detail": {
+    "figma_literal": 0,
+    "dtcg": "primitive.space.0"
+   },
+   "rule": "unbound effect field holds the referenced value (Figma binds no variable here)"
+  },
+  {
+   "check": "effects",
+   "class": "approved representation difference",
+   "subject": "shadow.raised [dark] layer 1 offsetX",
+   "detail": {
+    "figma_literal": 0,
+    "dtcg": "primitive.space.0"
+   },
+   "rule": "unbound effect field holds the referenced value (Figma binds no variable here)"
+  },
+  {
+   "check": "effects",
+   "class": "approved representation difference",
+   "subject": "shadow.raised [dark] layer 1 spread",
+   "detail": {
+    "figma_literal": 0,
+    "dtcg": "primitive.space.0"
+   },
+   "rule": "unbound effect field holds the referenced value (Figma binds no variable here)"
+  },
+  {
+   "check": "effects",
+   "class": "approved representation difference",
+   "subject": "shadow.raised [dark] description",
+   "detail": {
+    "code": "--io-shadow-raised"
+   },
+   "rule": "style description = token description + ' Code: var(--io-...).'"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ light/default/base/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ light/default/base/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ light/default/base/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ light/default/base/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ light/default/base/page",
+   "detail": {
+    "figma": "400",
+    "expected": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ light/default/base/page",
+   "detail": {
+    "figma": "400",
+    "css": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ light/default/sm/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ light/default/sm/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ light/default/sm/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ light/default/sm/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ light/default/sm/page",
+   "detail": {
+    "figma": "400",
+    "expected": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ light/default/sm/page",
+   "detail": {
+    "figma": "400",
+    "css": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ light/default/md/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ light/default/md/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ light/default/md/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ light/default/md/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ light/default/md/page",
+   "detail": {
+    "figma": "400",
+    "expected": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ light/default/md/page",
+   "detail": {
+    "figma": "400",
+    "css": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ light/default/lg/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ light/default/lg/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ light/default/lg/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ light/default/lg/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ light/default/lg/page",
+   "detail": {
+    "figma": "400",
+    "expected": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ light/default/lg/page",
+   "detail": {
+    "figma": "400",
+    "css": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ light/default/xl/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ light/default/xl/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ light/default/xl/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ light/default/xl/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ light/default/xl/page",
+   "detail": {
+    "figma": "400",
+    "expected": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ light/default/xl/page",
+   "detail": {
+    "figma": "400",
+    "css": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ light/default/2xl/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ light/default/2xl/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ light/default/2xl/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ light/default/2xl/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ light/default/2xl/page",
+   "detail": {
+    "figma": "400",
+    "expected": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ light/default/2xl/page",
+   "detail": {
+    "figma": "400",
+    "css": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ light/compact/base/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ light/compact/base/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ light/compact/base/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ light/compact/base/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ light/compact/base/page",
+   "detail": {
+    "figma": "400",
+    "expected": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ light/compact/base/page",
+   "detail": {
+    "figma": "400",
+    "css": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ light/compact/sm/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ light/compact/sm/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ light/compact/sm/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ light/compact/sm/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ light/compact/sm/page",
+   "detail": {
+    "figma": "400",
+    "expected": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ light/compact/sm/page",
+   "detail": {
+    "figma": "400",
+    "css": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ light/compact/md/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ light/compact/md/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ light/compact/md/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ light/compact/md/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ light/compact/md/page",
+   "detail": {
+    "figma": "400",
+    "expected": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ light/compact/md/page",
+   "detail": {
+    "figma": "400",
+    "css": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ light/compact/lg/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ light/compact/lg/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ light/compact/lg/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ light/compact/lg/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ light/compact/lg/page",
+   "detail": {
+    "figma": "400",
+    "expected": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ light/compact/lg/page",
+   "detail": {
+    "figma": "400",
+    "css": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ light/compact/xl/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ light/compact/xl/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ light/compact/xl/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ light/compact/xl/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ light/compact/xl/page",
+   "detail": {
+    "figma": "400",
+    "expected": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ light/compact/xl/page",
+   "detail": {
+    "figma": "400",
+    "css": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ light/compact/2xl/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ light/compact/2xl/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ light/compact/2xl/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ light/compact/2xl/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ light/compact/2xl/page",
+   "detail": {
+    "figma": "400",
+    "expected": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ light/compact/2xl/page",
+   "detail": {
+    "figma": "400",
+    "css": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ dark/default/base/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ dark/default/base/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ dark/default/base/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ dark/default/base/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ dark/default/base/page",
+   "detail": {
+    "figma": "400",
+    "expected": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ dark/default/base/page",
+   "detail": {
+    "figma": "400",
+    "css": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ dark/default/sm/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ dark/default/sm/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ dark/default/sm/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ dark/default/sm/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ dark/default/sm/page",
+   "detail": {
+    "figma": "400",
+    "expected": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ dark/default/sm/page",
+   "detail": {
+    "figma": "400",
+    "css": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ dark/default/md/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ dark/default/md/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ dark/default/md/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ dark/default/md/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ dark/default/md/page",
+   "detail": {
+    "figma": "400",
+    "expected": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ dark/default/md/page",
+   "detail": {
+    "figma": "400",
+    "css": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ dark/default/lg/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ dark/default/lg/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ dark/default/lg/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ dark/default/lg/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ dark/default/lg/page",
+   "detail": {
+    "figma": "400",
+    "expected": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ dark/default/lg/page",
+   "detail": {
+    "figma": "400",
+    "css": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ dark/default/xl/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ dark/default/xl/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ dark/default/xl/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ dark/default/xl/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ dark/default/xl/page",
+   "detail": {
+    "figma": "400",
+    "expected": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ dark/default/xl/page",
+   "detail": {
+    "figma": "400",
+    "css": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ dark/default/2xl/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ dark/default/2xl/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ dark/default/2xl/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ dark/default/2xl/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ dark/default/2xl/page",
+   "detail": {
+    "figma": "400",
+    "expected": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ dark/default/2xl/page",
+   "detail": {
+    "figma": "400",
+    "css": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ dark/compact/base/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ dark/compact/base/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ dark/compact/base/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ dark/compact/base/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ dark/compact/base/page",
+   "detail": {
+    "figma": "400",
+    "expected": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ dark/compact/base/page",
+   "detail": {
+    "figma": "400",
+    "css": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ dark/compact/sm/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ dark/compact/sm/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ dark/compact/sm/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ dark/compact/sm/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ dark/compact/sm/page",
+   "detail": {
+    "figma": "400",
+    "expected": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ dark/compact/sm/page",
+   "detail": {
+    "figma": "400",
+    "css": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ dark/compact/md/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ dark/compact/md/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ dark/compact/md/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ dark/compact/md/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ dark/compact/md/page",
+   "detail": {
+    "figma": "400",
+    "expected": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ dark/compact/md/page",
+   "detail": {
+    "figma": "400",
+    "css": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ dark/compact/lg/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ dark/compact/lg/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ dark/compact/lg/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ dark/compact/lg/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ dark/compact/lg/page",
+   "detail": {
+    "figma": "400",
+    "expected": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ dark/compact/lg/page",
+   "detail": {
+    "figma": "400",
+    "css": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ dark/compact/xl/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ dark/compact/xl/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ dark/compact/xl/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ dark/compact/xl/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ dark/compact/xl/page",
+   "detail": {
+    "figma": "400",
+    "expected": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ dark/compact/xl/page",
+   "detail": {
+    "figma": "400",
+    "css": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ dark/compact/2xl/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/text @ dark/compact/2xl/page",
+   "detail": {
+    "value": "\"Sofia Sans\", system-ui, sans-serif",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ dark/compact/2xl/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Density/font/family/code @ dark/compact/2xl/page",
+   "detail": {
+    "value": "\"JetBrains Mono\", monospace",
+    "note": "fallback list from canonical (Figma STRING holds the family only)"
+   },
+   "rule": "ADR-0020 family fallback"
+  },
+  {
+   "check": "resolution",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ dark/compact/2xl/page",
+   "detail": {
+    "figma": "400",
+    "expected": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "static-css",
+   "class": "approved representation difference",
+   "subject": "Surface/context/link/inline-weight @ dark/compact/2xl/page",
+   "detail": {
+    "figma": "400",
+    "css": "initial (inherits the host weight)"
+   },
+   "rule": "ADR-0041 page initial"
+  },
+  {
+   "check": "surfaces",
+   "class": "approved representation difference",
+   "subject": "page --io-context-link-inline-weight",
+   "detail": {
+    "figma_alias": "font/weight/regular",
+    "css": "initial"
+   },
+   "rule": "ADR-0041 page initial"
+  }
+ ],
+ "legacy_screen": {
+  "records": 553,
+  "legacy_records": 553,
+  "body_hash_equal": 553,
+  "key_hash_equal": 0,
+  "collections": [
+   {
+    "collection": "Primitives",
+    "body_equal": true,
+    "key_equal": false
+   },
+   {
+    "collection": "Semantic",
+    "body_equal": true,
+    "key_equal": false
+   },
+   {
+    "collection": "Brand",
+    "body_equal": true,
+    "key_equal": false
+   },
+   {
+    "collection": "Density",
+    "body_equal": true,
+    "key_equal": false
+   },
+   {
+    "collection": "Viewport",
+    "body_equal": true,
+    "key_equal": false
+   },
+   {
+    "collection": "Surface",
+    "body_equal": true,
+    "key_equal": false
+   }
+  ],
+  "beta_whole_graph_sha256": "5dfcc0eb451b61bb74d138ca4e9e8bb9aa3ca563205b1689f13248c12171c2ba",
+  "legacy_whole_graph_sha256": "ada347c1fa3a60fb59e7c8239aa43aa909f60a30cd746d07c5ad513b746e0038"
+ },
+ "negative_controls": [
+  {
+   "control": "wrong_alias",
+   "detected": true,
+   "count": 25,
+   "by": [
+    "records: genuine discrepancy",
+    "resolution: genuine discrepancy",
+    "static-css: genuine discrepancy"
+   ],
+   "example": {
+    "check": "records",
+    "class": "genuine discrepancy",
+    "subject": "Semantic/color/text/default [Light]",
+    "detail": {
+     "figma_alias": "Brand/brand/neutral/light/11",
+     "figma_ref": "{brand.neutral.light.11}",
+     "dtcg": "{brand.neutral.light.12}"
+    },
+    "rule": "alias edge"
+   },
+   "resolver_refused": null
+  },
+  {
+   "control": "wrong_value",
+   "detected": true,
+   "count": 25,
+   "by": [
+    "records: genuine discrepancy",
+    "resolution: genuine discrepancy",
+    "static-css: genuine discrepancy"
+   ],
+   "example": {
+    "check": "records",
+    "class": "genuine discrepancy",
+    "subject": "Primitives/color/gray/light/2 [Value]",
+    "detail": {
+     "figma": {
+      "r": 0.9686274530840855,
+      "g": 0.9647058844566345,
+      "b": 0.9686274528503418,
+      "a": 1
+     },
+     "figma_as_dtcg": {
+      "components": [
+       0.9686,
+       0.9647,
+       0.9686
+      ],
+      "hex": "#F7F6F7",
+      "alpha": null
+     },
+     "dtcg": {
+      "colorSpace": "srgb",
+      "components": [
+       0.9647,
+       0.9647,
+       0.9686
+      ],
+      "hex": "#F6F6F7"
+     }
+    },
+    "rule": "colour"
+   },
+   "resolver_refused": null
+  },
+  {
+   "control": "wrong_alpha",
+   "detected": true,
+   "count": 25,
+   "by": [
+    "records: genuine discrepancy",
+    "resolution: genuine discrepancy",
+    "static-css: genuine discrepancy"
+   ],
+   "example": {
+    "check": "records",
+    "class": "genuine discrepancy",
+    "subject": "Primitives/color/scrim/light [Value]",
+    "detail": {
+     "figma": {
+      "r": 0.0470588244497776,
+      "g": 0.0470588244497776,
+      "b": 0.062745101749897,
+      "a": 0.5
+     },
+     "figma_as_dtcg": {
+      "components": [
+       0.0471,
+       0.0471,
+       0.0627
+      ],
+      "hex": "#0C0C10",
+      "alpha": 0.5
+     },
+     "dtcg": {
+      "colorSpace": "srgb",
+      "components": [
+       0.0471,
+       0.0471,
+       0.0627
+      ],
+      "alpha": 0.4,
+      "hex": "#0C0C10"
+     }
+    },
+    "rule": "colour"
+   },
+   "resolver_refused": null
+  },
+  {
+   "control": "wrong_number",
+   "detected": true,
+   "count": 49,
+   "by": [
+    "records: genuine discrepancy",
+    "resolution: genuine discrepancy",
+    "static-css: genuine discrepancy"
+   ],
+   "example": {
+    "check": "records",
+    "class": "genuine discrepancy",
+    "subject": "Primitives/scale/98 [Value]",
+    "detail": {
+     "figma": 0.9700000286102295,
+     "dtcg": 0.98
+    },
+    "rule": "number"
+   },
+   "resolver_refused": null
+  },
+  {
+   "control": "wrong_type",
+   "detected": true,
+   "count": 2,
+   "by": [
+    "records: genuine discrepancy"
+   ],
+   "example": {
+    "check": "records",
+    "class": "genuine discrepancy",
+    "subject": "Primitives/space/4 [Value]",
+    "detail": {
+     "exporter_rule": "dimension",
+     "dtcg": "number"
+    },
+    "rule": "type"
+   },
+   "resolver_refused": "motion.distance.sm (dimension) aliases a number"
+  },
+  {
+   "control": "wrong_unit",
+   "detected": true,
+   "count": 1,
+   "by": [
+    "records: genuine discrepancy"
+   ],
+   "example": {
+    "check": "records",
+    "class": "genuine discrepancy",
+    "subject": "Primitives/radius/8 [Value]",
+    "detail": {
+     "figma": 8,
+     "dtcg": {
+      "value": 8,
+      "unit": "ms"
+     }
+    },
+    "rule": "dimension unit px"
+   },
+   "resolver_refused": "radius.control.sm: dimension input must be {value, unit: px} (ADR-0024)"
+  },
+  {
+   "control": "mode_swap",
+   "detected": true,
+   "count": 50,
+   "by": [
+    "records: genuine discrepancy",
+    "resolution: genuine discrepancy",
+    "static-css: genuine discrepancy"
+   ],
+   "example": {
+    "check": "records",
+    "class": "genuine discrepancy",
+    "subject": "Density/size/control/md [Default]",
+    "detail": {
+     "figma_alias": "Primitives/size/36",
+     "figma_ref": "{primitive.size.36}",
+     "dtcg": "{primitive.size.44}"
+    },
+    "rule": "alias edge"
+   },
+   "resolver_refused": null
+  },
+  {
+   "control": "surface_mode_swap",
+   "detected": true,
+   "count": 100,
+   "by": [
+    "records: genuine discrepancy",
+    "resolution: genuine discrepancy",
+    "static-css: genuine discrepancy",
+    "surfaces: genuine discrepancy"
+   ],
+   "example": {
+    "check": "records",
+    "class": "genuine discrepancy",
+    "subject": "Surface/context/link/default [info]",
+    "detail": {
+     "figma_alias": "Semantic/color/status/success/text",
+     "figma_ref": "{color.status.success.text}",
+     "dtcg": "{color.status.info.text}"
+    },
+    "rule": "alias edge"
+   },
+   "resolver_refused": null
+  },
+  {
+   "control": "missing_variable",
+   "detected": true,
+   "count": 3,
+   "by": [
+    "coverage: missing mapping",
+    "web-reverse: missing mapping"
+   ],
+   "example": {
+    "check": "coverage",
+    "class": "missing mapping",
+    "subject": "density.default:font.body.md.size",
+    "detail": "no Figma variable",
+    "rule": "token -> variable"
+   },
+   "resolver_refused": null
+  },
+  {
+   "control": "missing_token",
+   "detected": true,
+   "count": 1,
+   "by": [
+    "coverage: missing mapping"
+   ],
+   "example": {
+    "check": "coverage",
+    "class": "missing mapping",
+    "subject": "Semantic/color/border/input [Dark]",
+    "detail": {
+     "path": "color.border.input",
+     "file": "semantic.dark"
+    },
+    "rule": "variable -> token"
+   },
+   "resolver_refused": "semantic.light and semantic.dark differ in paths or types: [('color.border.input', 'color')]"
+  },
+  {
+   "control": "renamed",
+   "detected": true,
+   "count": 29,
+   "by": [
+    "coverage: missing mapping",
+    "resolution: missing mapping",
+    "web: genuine discrepancy"
+   ],
+   "example": {
+    "check": "coverage",
+    "class": "missing mapping",
+    "subject": "Semantic/color/icon/subtle [Light]",
+    "detail": {
+     "path": "color.icon.subtle",
+     "file": "semantic.light"
+    },
+    "rule": "variable -> token"
+   },
+   "resolver_refused": null
+  },
+  {
+   "control": "detached",
+   "detected": true,
+   "count": 25,
+   "by": [
+    "records: genuine discrepancy",
+    "resolution: genuine discrepancy",
+    "static-css: genuine discrepancy"
+   ],
+   "example": {
+    "check": "records",
+    "class": "genuine discrepancy",
+    "subject": "Density/radius/inline [Default]",
+    "detail": {
+     "figma_literal": 4,
+     "dtcg": "{primitive.radius.6}"
+    },
+    "rule": "alias edge"
+   },
+   "resolver_refused": null
+  },
+  {
+   "control": "wrong_web",
+   "detected": true,
+   "count": 2,
+   "by": [
+    "web-reverse: missing mapping",
+    "web: genuine discrepancy"
+   ],
+   "example": {
+    "check": "web",
+    "class": "genuine discrepancy",
+    "subject": "Semantic/color/text/muted",
+    "detail": {
+     "web": "var(--io-color-text-mute)",
+     "problems": [
+      "not declared in tokens.css",
+      "not in properties.json",
+      "maps to None in the canonical expectations, not color.text.muted"
+     ]
+    },
+    "rule": "WEB code syntax"
+   },
+   "resolver_refused": null
+  },
+  {
+   "control": "leaked_web",
+   "detected": true,
+   "count": 1,
+   "by": [
+    "web: genuine discrepancy"
+   ],
+   "example": {
+    "check": "web",
+    "class": "genuine discrepancy",
+    "subject": "Brand/brand/accent/light/9",
+    "detail": {
+     "codeSyntax": {
+      "WEB": "var(--io-brand-accent-light-9)"
+     },
+     "in_css": false
+    },
+    "rule": "private stays private"
+   },
+   "resolver_refused": null
+  },
+  {
+   "control": "wrong_css",
+   "detected": true,
+   "count": 12,
+   "by": [
+    "static-css: genuine discrepancy"
+   ],
+   "example": {
+    "check": "static-css",
+    "class": "genuine discrepancy",
+    "subject": "Semantic/color/text/default @ dark/default/base/page",
+    "detail": {
+     "figma": "#ececf2",
+     "css": "#000000",
+     "chain": [
+      "color/text/default",
+      "brand/neutral/dark/12",
+      "color/gray/dark/12"
+     ]
+    },
+    "rule": "terminal value"
+   },
+   "resolver_refused": null
+  },
+  {
+   "control": "wrong_surface_rule",
+   "detected": true,
+   "count": 25,
+   "by": [
+    "static-css: genuine discrepancy",
+    "surfaces: genuine discrepancy"
+   ],
+   "example": {
+    "check": "static-css",
+    "class": "genuine discrepancy",
+    "subject": "Surface/context/link/default @ light/default/base/warning",
+    "detail": {
+     "figma": "#855904",
+     "css": "#b32423",
+     "chain": [
+      "context/link/default",
+      "color/status/warning/text",
+      "color/amber/light/11"
+     ]
+    },
+    "rule": "terminal value"
+   },
+   "resolver_refused": null
+  },
+  {
+   "control": "wrong_effect",
+   "detected": true,
+   "count": 10,
+   "by": [
+    "effects: genuine discrepancy",
+    "resolution: genuine discrepancy",
+    "static-css: genuine discrepancy"
+   ],
+   "example": {
+    "check": "effects",
+    "class": "genuine discrepancy",
+    "subject": "shadow.floating [light] layer 1 blur",
+    "detail": {
+     "figma": "primitive.shadow.raised.key.blur",
+     "dtcg": "primitive.shadow.floating.ambient.blur"
+    },
+    "rule": "bound variable = composite reference"
+   },
+   "resolver_refused": null
+  },
+  {
+   "control": "wrong_description",
+   "detected": true,
+   "count": 2,
+   "by": [
+    "descriptions: genuine discrepancy"
+   ],
+   "example": {
+    "check": "descriptions",
+    "class": "genuine discrepancy",
+    "subject": "Density/space/gap/lg [Default]",
+    "detail": {
+     "figma": "Use for something else.",
+     "dtcg": "Use for stacked form fields and list items. Not for groups of fields (use space/gap/xl)."
+    },
+    "rule": "description"
+   },
+   "resolver_refused": null
+  }
+ ],
+ "inputs": {
+  "figma": {
+   "figma/beta/graph.json": "3aa8e5aff6ed00107d3698cb1f9c52d6222199817c7e1aa9a4e8980dff7d6c06",
+   "figma/beta/plan.json": "e500084c9aaef8ab38ddd79e7ca11c692d5809af3b49641c921e7c2e0a34308f",
+   "figma/beta/records-0.json": "15127a6a25295ca7955e93c9f0f072134976de9af2d163d6f2fb2a30184db8da",
+   "figma/beta/records-1.json": "47e47e28cad58e57e7cb1960f16e07907fd43552af65725bfd11ac53e57c5c00",
+   "figma/beta/records-2.json": "8fe69924f7d5df668873865f9a80583ea6cdbfc6ba0b8bebd93ae0c9b7b26cb5",
+   "figma/beta/records-3.json": "9ec5171fdbaa9f173d88d6cc0e316fe442d95b90e7e22f298e171e5430ee3bfd",
+   "figma/beta/records-4.json": "188012718f2dc95b25e54e9ce30d5798f056e06260629bae029cfd1c4730a643",
+   "figma/beta/records-5.json": "3c6397f684b289badc92665b872a39ced5cb2e8fed89bc2d2741b77fcf66bec6",
+   "figma/legacy/plan.json": "c7e4f65c4e4d7eaf2590f5f4ee7545e179591bc714a67b0e769b6a575e7f3b37",
+   "figma/legacy/screen.json": "b6cf7f8ebda7ecb7735ce79b6564f35a9100cfbebff3fb2c15390d30e066d369"
+  },
+  "tokens": {
+   ".gitattributes": "36c5653e8d7e5a5bd182e4b5ef8019060e91ab35351248c3878033371ef98d00",
+   "brand.iodis.json": "2da0919e8a822d5b64f1030b15d8473a88d90db07fe58344579687da11b6cf42",
+   "density.compact.json": "18c0029887ac055b3ed58c9a0ea67cc9e28ff073d61e92f1648cf5ac7299842f",
+   "density.default.json": "19ece9f3208659d080b210fdca035ba4ad7901ca560e5608f61df6b0285a9fb4",
+   "primitives.json": "1026df18c3c5dfbe645746cf3ef69ad1286b6984bd95c2f8a99c1914a7dd7672",
+   "provenance.json": "87ec980cb4282fdf10712631c74b920663a3daa97140cb66b688673de7a3f091",
+   "semantic.dark.json": "31eb56a2a997ec3ad46a34cdf6535899dcdf7a2fb2cfec053d7c16a1920ad59d",
+   "semantic.light.json": "834f031c8e95f5ab19cfc4c42fb8187681ebe742096e9fe491ecacfd477cfbda",
+   "surface.danger.json": "e5978e5fb1a8276fcfa262b3ea8dcd832255cd4e087dd402886b17e20852290e",
+   "surface.info.json": "c2dca3e87c34567f0ce37dbbf6a4b7a60e4c27963720430d0e24e27aa143e6e3",
+   "surface.page.json": "5d74a5336792a4c13089ff682947882ef60dffaa75d4b6fc5322ff93af0a33bf",
+   "surface.success.json": "9dcba91bbd923489b7624e76cc05602a7f78953c45fd880bd565c8946614ae0d",
+   "surface.warning.json": "9dae586a84c87433d2016b1f2ade523968ebe64b755775bf268d1051ad8a29be",
+   "viewport.2xl.json": "bfc9aa6fd6ff16d8ecd456dcc705133a9cb8481a110ab2cd8409fab163ae936e",
+   "viewport.base.json": "389765c95bdad87f698cef2de5f60d9a67630b4a7af1d2d0679d4342ba0211f2",
+   "viewport.lg.json": "ff3219501ca1f21a37a83a1197dfa6a056294c2661d9cf3f4ef5474dd15daec6",
+   "viewport.md.json": "39ecdaf94f87ec989bd9918d9b80d68508d318b748f7e7739528373c988029b6",
+   "viewport.sm.json": "39ecdaf94f87ec989bd9918d9b80d68508d318b748f7e7739528373c988029b6",
+   "viewport.xl.json": "ff3219501ca1f21a37a83a1197dfa6a056294c2661d9cf3f4ef5474dd15daec6"
+  },
+  "artifacts": {
+   "tokens.css": "29db26a7e443045d0695ce7a4486043e823d2736a22d5136f4767d162f29af1a",
+   "properties.json": "1f2928fa11275ae3728575b7e4f77dd0802ff0806079f535bc884c64b1724ccb"
+  },
+  "imported_tooling": {
+   "resolver.py": "d51d1f829afa5fc005834bb1126cc2b64295a6b44cc1bc6bd770ab36e76fbb31",
+   "cascade.py": "8c37b031f00c59e13400d59d1455607439fdb1e4473c5e07b800e084ad02c1c5",
+   "verify.py": "5acf0a95aa303a9b1265a73c24c9d758419ad0c4db7dc09fb1f11c06a38be26b"
+  }
+ }
+}
