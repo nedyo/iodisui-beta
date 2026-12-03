@@ -1,0 +1,16 @@
+<!doctype html>
+<!-- Phase 2D.2 probe page. Plain HTML: the tokens.css under test is linked directly, with no build step. The theme
+     attributes in the markup are read before any script changes them. probe.js only defines functions and builds probe
+     elements on request; it adds no token CSS. Test markup, not component markup. -->
+<html lang="en" data-brand="iodis" data-mode="dark" data-density="compact">
+<head>
+<meta charset="utf-8">
+<title>iodisUI token browser regression probe</title>
+<link rel="stylesheet" href="tokens.css">
+<script src="/probe.js"></script>
+</head>
+<body>
+<div id="probes"></div>
+<div id="trees"></div>
+</body>
+</html>

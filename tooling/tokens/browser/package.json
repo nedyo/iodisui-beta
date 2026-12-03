@@ -1,0 +1,12 @@
+{
+  "name": "iodisui-token-browser-validation",
+  "private": true,
+  "type": "module",
+  "description": "Phase 2D.2 validation-only tooling: Playwright WebKit for the token browser regression suite. Same exact pin as the Phase 0C approval. Not a production dependency.",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
+  }
+}

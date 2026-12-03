@@ -2,7 +2,7 @@
 
 **Last updated** December 3, 2026
 
-**Phase** 2 — Token and Foundations Infrastructure, approved by the Creative Director. Checkpoints 2A (repository structure and canonical token migration), 2B (compiler integration and input validation) and 2C (canonical generated artifacts) are complete. The Creative Director accepted 2B and 2C as implementation checkpoints. Independent review of 2B and 2C is pending. Checkpoint 2D is in progress: subtask 2D.1 (independent expected-value validation) is complete, and 2D.2 (browser regression validation) is pending. Phases 0C and 1B are closed.
+**Phase** 2 — Token and Foundations Infrastructure, approved by the Creative Director. Checkpoints 2A (repository structure and canonical token migration), 2B (compiler integration and input validation) and 2C (canonical generated artifacts) are complete. The Creative Director accepted 2B and 2C as implementation checkpoints. Independent review of 2B and 2C is pending. Checkpoint 2D is in progress: subtasks 2D.1 (independent expected-value validation) and 2D.2 (browser regression validation) are complete, and work stops before 2D.3. Phases 0C and 1B are closed.
 
 ## Objectives and completed work
 
@@ -134,6 +134,27 @@ The Creative Director accepted 2C as an implementation checkpoint and authorized
 - **Source gaps.** The four ADR-0031 Spinner paths are absent and are reported, not invented. `breakpoint.min` and `grid.offset` are absent from the inputs.
 - **Unchanged.** The compiler, the canonical inputs, the generated artifacts, Style Dictionary and its lockfile, the experiments and audits 000 to 012.
 
+### Phase 2D.2 browser regression validation
+
+Claude Code completed subtask 2D.2 at Beta base `0955d6d` within the Creative Director's specification. [Audit 014](audits/014-phase-2d2-browser-regression.md) records it. Phase 2D is not complete.
+
+- **Suite.** `tooling/tokens/browser/` loads the tracked `src/tokens/tokens.css` (`29db26a7…`) in plain HTML in three engines: Chrome 158 over CDP, Firefox 161 over WebDriver BiDi and Playwright WebKit 27.2. Each engine loads it as tracked and with its rules reversed. Every expected value and context comes from the 2D.1 resolver through the new `independent/export.py`. The harness reads no compiler code or output.
+- **Coverage.** The checks cover:
+  - both modes and densities;
+  - valid, missing and invalid attributes, including empty and wrong-case values;
+  - system colour-scheme and brand fallbacks, and the fallback rule alone;
+  - all six viewport ranges and both sides of each boundary at 16px and 32px default fonts, and an author root font size that must not move the ranges;
+  - all 21 roles on 28 surface trees, including nested, unknown and sibling surfaces, and the ADR-0041 weight fallback;
+  - exclusivity of six rule kinds, and reverse-order identity;
+  - the three composite shadows, with four-decimal source alphas.
+- **Result.** `npm run browsers --prefix tooling/tokens` passed 5,840,726/5,840,726 checks: 2,239,918 each in Chromium and Firefox and 1,360,890 in WebKit. Each property is compared raw and as an engine-computed typed value. Serialization differences such as 8-bit computed alpha are neutral in that comparison, so no semantic assertion is weakened.
+- **Gaps and findings.**
+  - Playwright WebKit cannot emulate a 32px default font size. Its 2,304 contexts at 32px are reported as not covered.
+  - In Firefox, media-query `em` follows the document's language group, from the charset and locale, not `lang="en"`. The harness sets every group and asserts media-query `em` as a precondition.
+- **Controls.** The 8 pilot controls (adapted) and 13 targeted mutations fail in exactly their expected groups in each engine, and a harness self-control shows the Firefox precondition works. One expected non-detection: the `px` interval control in WebKit, because of the 32px gap. `npm test --prefix tooling/tokens` passes 99/99: the 94 earlier tests and 5 new ones.
+- **Dependency.** Validation-only `playwright` `1.65.1` in its own package, with the Phase 0C pin and lockfile integrity. The placement is proposed. Style Dictionary and its lockfile are unchanged.
+- **Unchanged.** The compiler, the canonical inputs, the generated artifacts (the check and the 313,733 independent checks still pass), the 2D.1 resolver and verifier, the experiments and audits 000 to 013. The ADR-0013 PostCSS `@custom-media` checks were outside the 2D.2 specification and remain open.
+
 ## Approved and pending decisions
 
 The Creative Director approved native CSS and CSS Custom Properties as the canonical foundation for a framework-independent core. Preserve the approved visual, token, component, and accessibility contracts, including the existing theme and surface concepts. React and TypeScript are reference implementation candidates. CSS Modules are optional. Base UI and React Aria remain behavior candidates. Phase 2 approves the token repository structure, tracked generated artifacts and `px` shadow geometry, and authorizes Style Dictionary `5.8.0` for the integration, pending independent review and final production adoption approval. Package boundaries, the wider migration sequence and the workflow for changing canonical inputs remain open. See the [beta architecture ADR](adr/ADR-0001-native-css-and-framework-independent-core.md) and [decision register](DECISIONS.md).
@@ -153,4 +174,4 @@ The workspace is connected to the private GitHub repository [nedyo/iodisui-beta]
 
 ## Next task
 
-**Pending: Phase 2D.2, browser regression validation.** It runs the exclusivity and reverse-order checks in Chromium, Firefox and WebKit against the same independent expectations, loads `tokens.css` in plain HTML and runs the ADR-0013 `@custom-media` development and production checks. It starts on the Creative Director's go-ahead. Phase 2D is not complete. Checkpoints 2B and 2C await independent review of [Audit 011](audits/011-phase-2b-compiler-integration.md) and [Audit 012](audits/012-phase-2c-generated-artifacts.md), and 2D.1 awaits review of [Audit 013](audits/013-phase-2d1-independent-resolution.md). Production readiness is not declared. See the [Phase 2 brief](tasks/004-phase-2-token-foundations.md#checkpoints). Terrazzo evaluation is deferred unless a concrete limitation warrants reconsideration. Production component work requires separate approval. The Audit 010 remaining validation, the npm findings and the deferred Phase 0C evidence remain open.
+**Pending: Phase 2D.3, on the Creative Director's go-ahead.** Work stopped after 2D.2. Phase 2D is not complete. The ADR-0013 PostCSS `@custom-media` development and production checks remain open. Checkpoints 2B and 2C await independent review of [Audit 011](audits/011-phase-2b-compiler-integration.md) and [Audit 012](audits/012-phase-2c-generated-artifacts.md). Subtasks 2D.1 and 2D.2 await review of [Audit 013](audits/013-phase-2d1-independent-resolution.md) and [Audit 014](audits/014-phase-2d2-browser-regression.md). Production readiness is not declared. See the [Phase 2 brief](tasks/004-phase-2-token-foundations.md#checkpoints). Terrazzo evaluation is deferred unless a concrete limitation warrants reconsideration. Production component work requires separate approval. The Audit 010 remaining validation, the npm findings and the deferred Phase 0C evidence remain open.
