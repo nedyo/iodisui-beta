@@ -1,6 +1,6 @@
 # Audit 025 — Task 009B.1 native browser probes
 
-**Date** December 3, 2026 · **Owner** Claude Code · **Task** [009B.1](../tasks/009b-technical-preflight.md#native-browser-probes-extension) · **Base** `8348b406c75e23d957c9d58c57353ac40de5a383` · **Experiment** [`experiments/003-button-preflight/`](../../experiments/003-button-preflight/README.md)
+**Status** Accepted by the Creative Director on December 3, 2026 at `a07e94a` ([decision](../DECISIONS.md#task-009b1-acceptance)) · **Date** December 3, 2026 · **Owner** Claude Code · **Task** [009B.1](../tasks/009b-technical-preflight.md#native-browser-probes-extension) · **Base** `8348b406c75e23d957c9d58c57353ac40de5a383` · **Experiment** [`experiments/003-button-preflight/`](../../experiments/003-button-preflight/README.md)
 
 ## 1. Scope
 

@@ -1,6 +1,6 @@
 # 009B — Technical preflight (Button pilot)
 
-**Status** Checkpoint **009B.1 — Browser and tooling preflight: authorized** by the Creative Director on December 3, 2026, extended the same day to the download of the Playwright-managed browser builds and then to [native browser probes](#native-browser-probes-extension), and completed pending acceptance. Later checkpoints are **proposed, not authorized**. Task 009A is accepted and is not reopened.
+**Status** Checkpoint **009B.1 — Browser and tooling preflight: authorized** by the Creative Director on December 3, 2026, extended the same day to the download of the Playwright-managed browser builds and then to [native browser probes](#native-browser-probes-extension). **Completed and accepted** by the Creative Director on December 3, 2026 at `a07e94a` ([decision](../DECISIONS.md#task-009b1-acceptance)). Later checkpoints are **proposed, not authorized**. Task 009A is accepted and is not reopened.
 
 **Owner** Claude Code · **Base** `c2a8b5abb055277be354e02b6079a3f24beda8ca` on `master` · **Proposal** [decision register](../DECISIONS.md#proposed-task-009b-technical-preflight) · **Prerequisites** [Audit 024 §9](../audits/024-task-009a-button-behavior-pilot-contract.md#9-blockers-missing-inputs-and-open-questions) · **Experiment** [`experiments/003-button-preflight/`](../../experiments/003-button-preflight/README.md)
 
@@ -8,7 +8,7 @@
 
 Establish, before the Button pilot runs, whether the Audit 024 fixture is feasible with the approved validation tooling: the preflight prerequisites of Audit 024 §9. Task 009B does not select a behavior engine and does not implement a component.
 
-## Checkpoint 009B.1 — Browser and tooling preflight (authorized)
+## Checkpoint 009B.1 — Browser and tooling preflight (accepted)
 
 ### Scope
 

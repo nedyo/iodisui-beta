@@ -142,6 +142,16 @@ Behavior engine selection and integration boundaries remain [unresolved](#unreso
 - The four ADR-0031 Spinner paths remain a known source gap. The opaque inner focus band remains an unresolved design-review question. The Phase 0C obligations remain open.
 - No implementation, dependency installation, runtime experiment or engine selection is authorized.
 
+## Task 009B.1 acceptance
+
+**Approved.** On December 3, 2026 the Creative Director accepted Checkpoint 009B.1, Browser and tooling preflight, with its native browser probes extension, as completed, at `a07e94a6b9cccfd17bba5e3344db5e974d1be33b`, on the basis of the 009B.1 result and [Audit 025](audits/025-task-009b1-native-browser-probes.md). There was no separate independent review. [Brief](tasks/009b-technical-preflight.md) · [Task record](PROJECT_HISTORY.md#task-009b1-browser-and-tooling-preflight)
+
+- Accept the Playwright-managed builds of the `1.65.1` pin as the Task 009B routes: Chrome Headless Shell and Chrome for Testing 159.0.8154.6, Firefox 159.0 and WebKit 27.2, installed from an ordinary user shell. Playwright, the package manifests, lockfiles and existing validation suites are unchanged.
+- Accept the native baselines of Audit 025: 140/140 assertions on each route for coordinate mouse and touch input, pointer-enter, Tab, Shift+Tab and `:focus-visible`, Enter and Space activation, explicit and implicit submission, `SubmitEvent.submitter` and `FormData(form, submitter)`. This covers Audit 024 §9 items 2a, 2d, 2e and the touch-delivery half of 2b, natively.
+- Carry forward the Audit 025 findings to later checkpoints: enter events need element-level listeners in Chromium and WebKit; Playwright WebKit does not focus buttons on click or tap; WebKit drops an author `box-shadow` on a native-appearance button, so R2's inner band is checked on the component surface; touch details differ by browser; an omitted `type` submits natively.
+- No Audit 024 criterion has been run. **Unresolved:** runtime feasibility of the fixture with a candidate engine, production accessibility validation and behavior engine selection.
+- Checkpoints 009B.2 (remainder: `(hover: none)` and forced colours), 009B.3 and 009B.4 remain proposed, not authorized.
+
 ## Approved repository workflow
 
 - Synchronize the workspace with the private GitHub repository [nedyo/iodisui-beta](https://github.com/nedyo/iodisui-beta) as `origin`. All agents follow the [repository synchronization rules](../AGENTS.md#repository-synchronization): no force-pushes, no history rewrites, no automatic conflict resolution, and commits limited to authorized, validated, task-related changes.
@@ -156,7 +166,7 @@ Behavior engine selection and integration boundaries remain [unresolved](#unreso
 
 **Task 009B browser builds: approved** by the Creative Director on December 3, 2026. Download the official Playwright-managed browser builds that match the existing Playwright `1.65.1` pin, and use the Playwright-managed Chromium, Firefox and WebKit for Task 009B. Playwright is not upgraded, and no package manifest, lockfile or existing validation suite changes. Installed: Chrome Headless Shell and Chrome for Testing 159.0.8154.6, Firefox 159.0 and WebKit 27.2. [Versions and commands](tasks/009b-technical-preflight.md#result)
 
-**Checkpoint 009B.1 native browser probes: approved** by the Creative Director on December 3, 2026, as a continuation of 009B.1: minimal native-control and native-reference probes of coordinate mouse and touch input, focus and `:focus-visible`, keyboard activation, and form submission with `SubmitEvent.submitter` and `FormData(form, submitter)`, on the managed builds, with no new dependency. Result pending acceptance: [Audit 025](audits/025-task-009b1-native-browser-probes.md). [Brief](tasks/009b-technical-preflight.md#native-browser-probes-extension)
+**Checkpoint 009B.1 native browser probes: approved** by the Creative Director on December 3, 2026, as a continuation of 009B.1: minimal native-control and native-reference probes of coordinate mouse and touch input, focus and `:focus-visible`, keyboard activation, and form submission with `SubmitEvent.submitter` and `FormData(form, submitter)`, on the managed builds, with no new dependency. Accepted: see [Task 009B.1 acceptance](#task-009b1-acceptance). [Audit 025](audits/025-task-009b1-native-browser-probes.md). [Brief](tasks/009b-technical-preflight.md#native-browser-probes-extension)
 
 ### Other proposed directions
 
@@ -168,7 +178,7 @@ Behavior engine selection and integration boundaries remain [unresolved](#unreso
 ## Unresolved technical decisions
 
 - Behavior engine selection and integration boundaries.
-- Runtime feasibility of the Task 009A Button fixture and its tooling, to be assessed by the [proposed Task 009B](#proposed-task-009b-technical-preflight).
+- Runtime feasibility of the Task 009A Button fixture and its tooling, to be assessed by [Task 009B](#proposed-task-009b-technical-preflight). The browsers, tooling and native baselines were established in [Checkpoint 009B.1](#task-009b1-acceptance); feasibility with a candidate engine is not.
 - Production accessibility validation: real assistive technology, axe, real Safari and real forced-colours modes ([Audit 024 §8](audits/024-task-009a-button-behavior-pilot-contract.md#8-exclusions-and-deferred-evidence)).
 - Selection and scope of a reference implementation.
 - The complete contract for authoring future tokens, beyond the frozen-snapshot alias profile accepted in Phase 2.
