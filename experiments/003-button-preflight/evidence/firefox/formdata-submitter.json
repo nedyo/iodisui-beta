@@ -103,7 +103,7 @@
           {
             "type": "pointerout",
             "target": "MAIN",
-            "t": 59,
+            "t": 75,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -115,7 +115,7 @@
           {
             "type": "pointerover",
             "target": "sp1",
-            "t": 59,
+            "t": 75,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -127,7 +127,7 @@
           {
             "type": "pointerenter",
             "target": "sp1",
-            "t": 59,
+            "t": 75,
             "listener": "element",
             "trusted": true,
             "pointerType": "mouse",
@@ -139,7 +139,7 @@
           {
             "type": "mouseover",
             "target": "sp1",
-            "t": 59,
+            "t": 75,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -151,7 +151,7 @@
           {
             "type": "mouseenter",
             "target": "sp1",
-            "t": 59,
+            "t": 75,
             "listener": "element",
             "trusted": true,
             "pointerType": null,
@@ -163,7 +163,7 @@
           {
             "type": "pointerdown",
             "target": "sp1",
-            "t": 61,
+            "t": 79,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -175,7 +175,7 @@
           {
             "type": "mousedown",
             "target": "sp1",
-            "t": 61,
+            "t": 79,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -187,7 +187,7 @@
           {
             "type": "focus",
             "target": "sp1",
-            "t": 63,
+            "t": 82,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -199,7 +199,7 @@
           {
             "type": "focusin",
             "target": "sp1",
-            "t": 68,
+            "t": 87,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -211,7 +211,7 @@
           {
             "type": "pointerup",
             "target": "sp1",
-            "t": 69,
+            "t": 88,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -223,7 +223,7 @@
           {
             "type": "mouseup",
             "target": "sp1",
-            "t": 69,
+            "t": 88,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -235,7 +235,7 @@
           {
             "type": "click",
             "target": "sp1",
-            "t": 69,
+            "t": 88,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -247,7 +247,7 @@
           {
             "type": "submit",
             "target": "F",
-            "t": 70,
+            "t": 89,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -298,7 +298,7 @@
           {
             "type": "pointerout",
             "target": "MAIN",
-            "t": 47,
+            "t": 54,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -310,7 +310,7 @@
           {
             "type": "pointerover",
             "target": "sp2",
-            "t": 47,
+            "t": 54,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -322,7 +322,7 @@
           {
             "type": "pointerenter",
             "target": "sp2",
-            "t": 47,
+            "t": 54,
             "listener": "element",
             "trusted": true,
             "pointerType": "mouse",
@@ -334,7 +334,7 @@
           {
             "type": "mouseover",
             "target": "sp2",
-            "t": 47,
+            "t": 54,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -346,7 +346,7 @@
           {
             "type": "mouseenter",
             "target": "sp2",
-            "t": 47,
+            "t": 54,
             "listener": "element",
             "trusted": true,
             "pointerType": null,
@@ -358,7 +358,7 @@
           {
             "type": "pointerdown",
             "target": "sp2",
-            "t": 48,
+            "t": 56,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -370,7 +370,7 @@
           {
             "type": "mousedown",
             "target": "sp2",
-            "t": 48,
+            "t": 56,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -382,7 +382,7 @@
           {
             "type": "focus",
             "target": "sp2",
-            "t": 50,
+            "t": 59,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -394,7 +394,7 @@
           {
             "type": "focusin",
             "target": "sp2",
-            "t": 54,
+            "t": 64,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -406,7 +406,7 @@
           {
             "type": "pointerup",
             "target": "sp2",
-            "t": 56,
+            "t": 65,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -418,7 +418,7 @@
           {
             "type": "mouseup",
             "target": "sp2",
-            "t": 56,
+            "t": 66,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -430,7 +430,7 @@
           {
             "type": "click",
             "target": "sp2",
-            "t": 56,
+            "t": 66,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "mouse",
@@ -442,7 +442,7 @@
           {
             "type": "submit",
             "target": "F",
-            "t": 56,
+            "t": 67,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -486,7 +486,7 @@
           {
             "type": "submit",
             "target": "F",
-            "t": 31,
+            "t": 38,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -530,7 +530,7 @@
           {
             "type": "submit",
             "target": "F",
-            "t": 33,
+            "t": 41,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -575,7 +575,7 @@
           {
             "type": "keydown",
             "target": "field",
-            "t": 37,
+            "t": 45,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -587,7 +587,7 @@
           {
             "type": "click",
             "target": "sp1",
-            "t": 38,
+            "t": 45,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "",
@@ -599,7 +599,7 @@
           {
             "type": "submit",
             "target": "F",
-            "t": 38,
+            "t": 46,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -611,7 +611,7 @@
           {
             "type": "keyup",
             "target": "field",
-            "t": 41,
+            "t": 49,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -660,7 +660,7 @@
           {
             "type": "keydown",
             "target": "field-g",
-            "t": 43,
+            "t": 45,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -672,7 +672,7 @@
           {
             "type": "keyup",
             "target": "field-g",
-            "t": 47,
+            "t": 49,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -697,7 +697,7 @@
           {
             "type": "keydown",
             "target": "field-h",
-            "t": 39,
+            "t": 65,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -709,7 +709,7 @@
           {
             "type": "click",
             "target": "c5h",
-            "t": 39,
+            "t": 65,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "",
@@ -721,7 +721,7 @@
           {
             "type": "submit",
             "target": "H",
-            "t": 40,
+            "t": 65,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -733,7 +733,7 @@
           {
             "type": "keyup",
             "target": "field-h",
-            "t": 42,
+            "t": 69,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -782,7 +782,7 @@
           {
             "type": "keydown",
             "target": "field-h",
-            "t": 42,
+            "t": 55,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -794,7 +794,7 @@
           {
             "type": "click",
             "target": "c5h",
-            "t": 42,
+            "t": 55,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": "",
@@ -806,7 +806,7 @@
           {
             "type": "keyup",
             "target": "field-h",
-            "t": 45,
+            "t": 57,
             "listener": "window-capture",
             "trusted": true,
             "pointerType": null,
@@ -1192,7 +1192,7 @@
     {
       "id": "implicit.field.order",
       "kind": "assert",
-      "claim": "trace order keydown < click on the default button < submit",
+      "claim": "keydown on the field, click on the default button and submit are all present, in that order",
       "expected": true,
       "actual": true,
       "pass": true
@@ -1281,7 +1281,7 @@
     {
       "id": "implicit.field-h.order",
       "kind": "assert",
-      "claim": "trace order keydown < click on the default button < submit",
+      "claim": "keydown on the field, click on the default button and submit are all present, in that order",
       "expected": true,
       "actual": true,
       "pass": true

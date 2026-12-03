@@ -4,7 +4,7 @@
 // default button (#c3 in G) and an aria-disabled default button (#c5h in H). Keyboard activation of the submit
 // buttons is in probe-keyboard-activation.mjs.
 //   node experiments/003-button-preflight/scripts/probe-formdata-submitter.mjs [route-or-engine ...]
-import { NEUTRAL, active, attemptAt, cancelNext, count, fd, log, openFixture, reset, runProbe } from "./lib/engines.mjs";
+import { NEUTRAL, active, attemptAt, cancelNext, count, fd, log, openFixture, ordered, reset, runProbe } from "./lib/engines.mjs";
 
 async function constructorCases(browser, rec) {
   const { context, page } = await openFixture(browser);
@@ -102,9 +102,8 @@ async function implicit(browser, rec, field, defaultButton, expect, cancelClick 
       } else {
         const form = { field: "F", "field-h": "H" }[field];
         assertSubmit(rec, id, `Enter in #${field} submits ${form} once with submitter #${defaultButton}`, tr, form, defaultButton, ["intent", "save"]);
-        const i = (t, tg) => ev.findIndex((e) => e.type === t && (tg === undefined || e.target === tg));
-        rec.assert(`${id}.order`, "trace order keydown < click on the default button < submit", true,
-          i("keydown", field) < i("click", defaultButton) && i("click", defaultButton) < i("submit"));
+        rec.assert(`${id}.order`, "keydown on the field, click on the default button and submit are all present, in that order", true,
+          ordered(ev, ["keydown", field], ["click", defaultButton], ["submit"]));
       }
       rec.observe(`${id}.click-trusted`, "isTrusted and detail of the implicit-submission click", click ? { trusted: click.trusted, detail: click.detail } : null);
     } else {

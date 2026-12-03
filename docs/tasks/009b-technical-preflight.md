@@ -67,6 +67,15 @@ Upgrading Playwright, new npm dependencies, changes to package manifests, lockfi
 - **Validation.** `node experiments/003-button-preflight/scripts/run-probes.mjs` exits 0. Nothing under `tooling/`, `tokens/`, `src/` or `.github/` changes.
 - **Result.** 140/140 assertions on each of Chrome Headless Shell, Chrome for Testing, Firefox and WebKit; no invalid case; 51 observations per route. [Audit 025](../audits/025-task-009b1-native-browser-probes.md) has the per-browser results, findings and limitations. This covers Audit 024 §9 items 2a, 2d, 2e and the touch-delivery half of 2b, natively.
 
+### Corrective maintenance after the independent review
+
+**Authorized** by the Creative Director on December 3, 2026, as a bounded corrective pass on the accepted checkpoint. The acceptance stands.
+
+- **Scope.** Correct only the five findings of the independent Codex review (PASS WITH FINDINGS): order assertions that passed with missing events, unstored click hit-test proofs, unmatched route filters and zero-case runs that exited 0, readiness without version enforcement, and the Audit 025 any-hover description. Add regression checks for the false-pass conditions; rerun the readiness check and all four routes.
+- **Out of scope.** New dependencies, architecture changes, additional checkpoints and 009B.2.
+- **Validation.** `node experiments/003-button-preflight/scripts/run-probes.mjs` exits 0, including the self-test.
+- **Result.** Readiness passes with zero departures from the approved versions; 140/140 assertions on each route; self-test 41/41 (17 of 41 failed on the accepted evidence before the correction); all 764 recorded results reproduce Audit 025. [Audit 026](../audits/026-task-009b1-corrective-maintenance.md)
+
 ### Blockers and open points
 
 1. **Dependencies.** §9 items 1 and 3 need React, React Aria Components and Base UI, which need separate dependency authorization.

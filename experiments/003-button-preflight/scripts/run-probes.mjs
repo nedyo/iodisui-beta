@@ -6,11 +6,12 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
+// selftest.mjs runs last: it reads the evidence the probes have just written.
 const steps = ["environment-check.mjs", "probe-coordinate-input.mjs", "probe-focus-sequence.mjs",
-  "probe-keyboard-activation.mjs", "probe-formdata-submitter.mjs"];
+  "probe-keyboard-activation.mjs", "probe-formdata-submitter.mjs", "selftest.mjs"];
 let ok = true;
 for (const s of steps) {
-  const args = s === "environment-check.mjs" ? [] : process.argv.slice(2);
+  const args = ["environment-check.mjs", "selftest.mjs"].includes(s) ? [] : process.argv.slice(2);
   const r = spawnSync(process.execPath, [join(here, s), ...args], { stdio: "inherit" });
   ok &&= r.status === 0;
 }

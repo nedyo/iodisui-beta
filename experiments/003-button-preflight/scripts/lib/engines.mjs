@@ -25,9 +25,15 @@ export const ROUTES = [
 
 export const fixtureUrl = pathToFileURL(join(experiment, "fixture/index.html")).href;
 
-// Optional route filter: node probe-x.mjs firefox webkit
-const only = process.argv.slice(2);
-const selected = only.length ? ROUTES.filter((r) => only.includes(r.id) || only.includes(r.engine)) : ROUTES;
+// Optional route filter: node probe-x.mjs firefox webkit. Every argument must name a route id or an engine; an
+// unmatched argument, or a selection of no route, is an error (a typo must not run nothing and exit 0).
+export function selectRoutes(args) {
+  const unmatched = args.filter((a) => !ROUTES.some((r) => r.id === a || r.engine === a));
+  if (unmatched.length) throw new Error(`unknown route or engine: ${unmatched.join(", ")} (known: ${ROUTES.map((r) => r.id).join(", ")}, chromium)`);
+  const routes = args.length ? ROUTES.filter((r) => args.includes(r.id) || args.includes(r.engine)) : ROUTES;
+  if (!routes.length) throw new Error("no route selected");
+  return routes;
+}
 
 // A fresh context and page per case, so no focus, hover or log state leaks between cases.
 export async function openFixture(browser, contextOptions = {}) {
@@ -65,6 +71,13 @@ export const cancelNext = (page, type, key = null) => page.evaluate(([t, k]) => 
 export const count = (events, type, target = undefined) =>
   events.filter((e) => e.type === type && (target === undefined || e.target === target)).length;
 export const types = (events, target) => events.filter((e) => e.target === target).map((e) => e.type);
+
+// Trace order: true only when every step's event is present and they occur in the given order. A missing event
+// (index -1) fails, so an absent keydown or keyup cannot pass an order check. steps: [[type, target?], ...]
+export function ordered(events, ...steps) {
+  const at = steps.map(([type, target]) => events.findIndex((e) => e.type === type && (target === undefined || e.target === target)));
+  return at.every((i) => i >= 0) && at.every((i, k) => k === 0 || at[k - 1] < i);
+}
 const has = (entries, k, v) => !!entries?.some(([a, b]) => a === k && b === v);
 const hasKey = (entries, k) => !!entries?.some(([a]) => a === k);
 export const fd = { has, hasKey };
@@ -83,10 +96,28 @@ export function recorder() {
   };
 }
 
+// Verdict for one route. It fails on any failed assertion or invalid case, and also when the probe produced no case
+// or no assertion, so a run that executed nothing cannot pass.
+export function routeVerdict(items, cases) {
+  const asserts = items.filter((i) => i.kind === "assert");
+  const failed = items.filter((i) => i.kind !== "observe" && !i.pass).map((i) => i.id);
+  if (!Array.isArray(cases) || cases.length === 0) failed.push("no-cases");
+  if (asserts.length === 0) failed.push("no-assertions");
+  return { assertions: asserts.length, passed: asserts.filter((i) => i.pass).length, failed,
+    observations: items.filter((i) => i.kind === "observe").length, cases: Array.isArray(cases) ? cases.length : 0 };
+}
+
 // Runs a probe on every selected route. The probe function receives (browser, rec, route) and returns case traces.
-// Writes evidence/<route>/<probe>.json and evidence/<probe>.summary.json; exit 0 only if every assertion passes and
-// no case is invalid.
+// Writes evidence/<route>/<probe>.json and evidence/<probe>.summary.json; exit 0 only if every assertion passes, no
+// case is invalid, and every route ran at least one case and one assertion. An invalid route filter exits 2 before
+// any browser starts or any evidence is written.
 export async function runProbe(name, description, probe) {
+  let selected;
+  try { selected = selectRoutes(process.argv.slice(2)); } catch (e) {
+    console.error(`${name}: ${e.message}`);
+    process.exitCode = 2;
+    return null;
+  }
   const summary = { probe: name, description, playwright: playwrightVersion, node: process.version,
     platform: `${os.platform()} ${os.release()}`, routes: [] };
   let allPass = true;
@@ -104,16 +135,12 @@ export async function runProbe(name, description, probe) {
       await browser?.close().catch(() => {});
     }
     out.results = rec.items;
-    const asserts = rec.items.filter((i) => i.kind === "assert");
-    const failed = rec.items.filter((i) => i.kind !== "observe" && !i.pass);
-    const row = { route: route.id, browserVersion: out.browserVersion ?? null, assertions: asserts.length,
-      passed: asserts.filter((i) => i.pass).length, failed: failed.map((i) => i.id),
-      observations: rec.items.filter((i) => i.kind === "observe").length };
+    const row = { route: route.id, browserVersion: out.browserVersion ?? null, ...routeVerdict(rec.items, out.cases) };
     summary.routes.push(row);
-    allPass &&= failed.length === 0;
+    allPass &&= row.failed.length === 0;
     mkdirSync(join(experiment, "evidence", route.id), { recursive: true });
     writeFileSync(join(experiment, "evidence", route.id, `${name}.json`), JSON.stringify(out, null, 2) + "\n");
-    console.log(`${failed.length ? "FAIL" : "PASS"} ${name} ${route.id.padEnd(24)} ${row.passed}/${row.assertions} asserted, ${row.observations} observed${failed.length ? `  failed: ${row.failed.join(", ")}` : ""}`);
+    console.log(`${row.failed.length ? "FAIL" : "PASS"} ${name} ${route.id.padEnd(24)} ${row.passed}/${row.assertions} asserted, ${row.observations} observed, ${row.cases} cases${row.failed.length ? `  failed: ${row.failed.join(", ")}` : ""}`);
   }
   summary.allPass = allPass;
   writeFileSync(join(experiment, "evidence", `${name}.summary.json`), JSON.stringify(summary, null, 2) + "\n");

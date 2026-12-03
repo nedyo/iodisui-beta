@@ -4,7 +4,7 @@
 // (document.activeElement is the button, reached by Tab) is the attempt proof. Cancellation controls on #sp1 record
 // which cancelled event suppresses the native activation.
 //   node experiments/003-button-preflight/scripts/probe-keyboard-activation.mjs [route-or-engine ...]
-import { active, cancelNext, count, fd, log, openFixture, reset, runProbe } from "./lib/engines.mjs";
+import { active, cancelNext, count, fd, log, openFixture, ordered, reset, runProbe } from "./lib/engines.mjs";
 
 const TARGETS = ["sp1", "sp2", "c5", "ref"];
 // Native submit expected per target. #sp2: an omitted type is submit natively (F1's "never submits" is the component's
@@ -16,8 +16,6 @@ async function focusByTab(page, target) {
   for (let i = 0; i < 12 && (await active(page)) !== target; i++) await page.keyboard.press("Tab");
   return { method: "Tab", active: await active(page), proof: (await active(page)) === target };
 }
-
-const idx = (events, type, target) => events.findIndex((e) => e.type === type && e.target === target);
 
 async function press(browser, rec, target, keyName, cancel = null) {
   const id = `${cancel ? `cancel-${cancel.type}${cancel.key ? "-" + keyName : ""}` : "press"}.${keyName}.${target}`;
@@ -45,10 +43,13 @@ async function press(browser, rec, target, keyName, cancel = null) {
       rec.assert(`${id}.timing`, keyName === "Enter"
         ? `Enter on #${target}: one click after keydown and before keyup, none after keyup`
         : `Space on #${target}: no click after keydown, one click after keyup`, expected, counts);
+      // ordered() requires every event to be present: a missing keydown or keyup fails instead of passing.
       const order = keyName === "Enter"
-        ? idx(ev, "keydown", target) < idx(ev, "click", target) && idx(ev, "click", target) < idx(ev, "keyup", target)
-        : idx(ev, "keyup", target) < idx(ev, "click", target);
-      rec.assert(`${id}.order`, keyName === "Enter" ? "trace order keydown < click < keyup" : "trace order keyup < click", true, order);
+        ? ordered(ev, ["keydown", target], ["click", target], ["keyup", target])
+        : ordered(ev, ["keydown", target], ["keyup", target], ["click", target]);
+      rec.assert(`${id}.order`, keyName === "Enter"
+        ? "keydown, click and keyup on the button are all present, in the order keydown < click < keyup"
+        : "keydown, keyup and click on the button are all present, in the order keydown < keyup < click", true, order);
       const click = ev.find((e) => e.type === "click" && e.target === target);
       rec.assert(`${id}.click-trusted`, "the activation click is trusted", true, click?.trusted ?? null);
       rec.observe(`${id}.click-detail`, "click.detail of the keyboard activation", click?.detail ?? null);

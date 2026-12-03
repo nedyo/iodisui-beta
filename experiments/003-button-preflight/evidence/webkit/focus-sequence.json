@@ -242,6 +242,13 @@
           "ring": null,
           "innerBand": null,
           "focus": null,
+          "attempt": {
+            "target": "sp2",
+            "x": 304.4375,
+            "y": 36.5,
+            "hit": "sp2",
+            "proof": true
+          },
           "all": {
             "active": "BODY",
             "buttons": {
@@ -472,6 +479,13 @@
           "ring": null,
           "innerBand": null,
           "focus": null,
+          "attempt": {
+            "target": "sp1",
+            "x": 227.1953125,
+            "y": 36.5,
+            "hit": "sp1",
+            "proof": true
+          },
           "all": {
             "active": "BODY",
             "buttons": {
@@ -1283,6 +1297,13 @@
           "ring": null,
           "innerBand": null,
           "focus": null,
+          "attempt": {
+            "target": "sp2",
+            "x": 304.4375,
+            "y": 36.5,
+            "hit": "sp2",
+            "proof": true
+          },
           "all": {
             "active": "BODY",
             "buttons": {
@@ -1513,6 +1534,13 @@
           "ring": null,
           "innerBand": null,
           "focus": null,
+          "attempt": {
+            "target": "c5",
+            "x": 311.8671875,
+            "y": 85.5,
+            "hit": "c5",
+            "proof": true
+          },
           "all": {
             "active": "BODY",
             "buttons": {
@@ -2661,7 +2689,12 @@
           "active": "BODY",
           "focusVisible": null,
           "ring": null,
-          "innerBand": null
+          "innerBand": null,
+          "attempt": {
+            "target": "sp2",
+            "hit": "sp2",
+            "proof": true
+          }
         },
         {
           "step": "tab-from-sp2",
@@ -2675,7 +2708,12 @@
           "active": "BODY",
           "focusVisible": null,
           "ring": null,
-          "innerBand": null
+          "innerBand": null,
+          "attempt": {
+            "target": "sp1",
+            "hit": "sp1",
+            "proof": true
+          }
         },
         {
           "step": "space",
@@ -2845,7 +2883,12 @@
           "active": "BODY",
           "focusVisible": null,
           "ring": null,
-          "innerBand": null
+          "innerBand": null,
+          "attempt": {
+            "target": "sp2",
+            "hit": "sp2",
+            "proof": true
+          }
         },
         {
           "step": "tab-from-sp2",
@@ -2859,7 +2902,12 @@
           "active": "BODY",
           "focusVisible": null,
           "ring": null,
-          "innerBand": null
+          "innerBand": null,
+          "attempt": {
+            "target": "c5",
+            "hit": "c5",
+            "proof": true
+          }
         },
         {
           "step": "space",

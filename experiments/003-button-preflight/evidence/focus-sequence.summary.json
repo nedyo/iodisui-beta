@@ -11,7 +11,8 @@
       "assertions": 43,
       "passed": 43,
       "failed": [],
-      "observations": 6
+      "observations": 6,
+      "cases": 4
     },
     {
       "route": "chromium-cft",
@@ -19,7 +20,8 @@
       "assertions": 43,
       "passed": 43,
       "failed": [],
-      "observations": 6
+      "observations": 6,
+      "cases": 4
     },
     {
       "route": "firefox",
@@ -27,7 +29,8 @@
       "assertions": 43,
       "passed": 43,
       "failed": [],
-      "observations": 6
+      "observations": 6,
+      "cases": 4
     },
     {
       "route": "webkit",
@@ -35,7 +38,8 @@
       "assertions": 43,
       "passed": 43,
       "failed": [],
-      "observations": 6
+      "observations": 6,
+      "cases": 4
     }
   ],
   "allPass": true

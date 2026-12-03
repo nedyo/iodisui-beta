@@ -151,6 +151,7 @@ Behavior engine selection and integration boundaries remain [unresolved](#unreso
 - Carry forward the Audit 025 findings to later checkpoints: enter events need element-level listeners in Chromium and WebKit; Playwright WebKit does not focus buttons on click or tap; WebKit drops an author `box-shadow` on a native-appearance button, so R2's inner band is checked on the component surface; touch details differ by browser; an omitted `type` submits natively.
 - No Audit 024 criterion has been run. **Unresolved:** runtime feasibility of the fixture with a candidate engine, production accessibility validation and behavior engine selection.
 - Checkpoints 009B.2 (remainder: `(hover: none)` and forced colours), 009B.3 and 009B.4 remain proposed, not authorized.
+- **Independent review and corrective maintenance.** An independent Codex review returned PASS WITH FINDINGS. The Creative Director authorized a bounded corrective pass on December 3, 2026, limited to its five findings; the acceptance stands. The order checks now require every event, R1's click proofs are stored, unmatched route filters and zero-case runs fail, the readiness check enforces the approved versions, and Audit 025's any-hover description is corrected. Regression checks cover each false-pass condition. The corrective run reproduced every Audit 025 result. [Audit 026](audits/026-task-009b1-corrective-maintenance.md)
 
 ## Approved repository workflow
 

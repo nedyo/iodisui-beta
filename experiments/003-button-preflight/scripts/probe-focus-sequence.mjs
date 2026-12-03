@@ -96,8 +96,9 @@ async function r1Sequence(browser, rec, T) {
       { active: s1.active, focusVisible: s1.buttons[T].focusVisible });
 
     const a2 = await clickAt(page, "sp2");
+    // The hit-test proof is persisted with the step, pass or fail, and a failed proof makes the case invalid.
     if (!a2.proof) rec.invalid(`r1.${T}.click-sp2.attempt`, "coordinates hit-test to #sp2", a2);
-    await step("click-sp2");
+    await step("click-sp2", { attempt: a2 });
 
     await page.keyboard.press("Tab");
     const s3 = await step("tab-from-sp2");
@@ -105,7 +106,7 @@ async function r1Sequence(browser, rec, T) {
 
     const a4 = await clickAt(page, T);
     if (!a4.proof) rec.invalid(`r1.${T}.click-target.attempt`, `coordinates hit-test to #${T}`, a4);
-    await step("click-target");
+    await step("click-target", { attempt: a4 });
 
     await page.keyboard.press(" ");
     await step("space");
@@ -125,7 +126,8 @@ async function r1Sequence(browser, rec, T) {
     rec.assert(`r1.${T}.script-focus-after-pointer.active`, `script focus() moves focus to #${T}`, T, s7.active);
 
     rec.observe(`r1.${T}.sequence`, "active element, :focus-visible, outline and inner band of the active button at each step",
-      steps.map(({ step: s, active, focusVisible, ring, innerBand }) => ({ step: s, active, focusVisible, ring, innerBand })));
+      steps.map(({ step: s, active, focusVisible, ring, innerBand, attempt }) => ({ step: s, active, focusVisible, ring, innerBand,
+        ...(attempt ? { attempt: { target: attempt.target, hit: attempt.hit, proof: attempt.proof } } : {}) })));
     return { id: `r1.${T}`, steps };
   } finally { await context.close(); }
 }

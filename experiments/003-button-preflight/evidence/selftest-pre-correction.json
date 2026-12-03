@@ -1,0 +1,282 @@
+{
+  "task": "009B.1 corrective maintenance",
+  "checks": [
+    {
+      "id": "order.enter-missing-keydown",
+      "finding": 1,
+      "claim": "Enter order fails when keydown is absent",
+      "pass": true
+    },
+    {
+      "id": "order.enter-missing-keyup",
+      "finding": 1,
+      "claim": "Enter order fails when keyup is absent",
+      "pass": true
+    },
+    {
+      "id": "order.space-missing-keyup",
+      "finding": 1,
+      "claim": "Space order fails when keyup is absent",
+      "pass": true
+    },
+    {
+      "id": "order.space-missing-keydown",
+      "finding": 1,
+      "claim": "Space order fails when keydown is absent",
+      "pass": true
+    },
+    {
+      "id": "order.implicit-missing-submit",
+      "finding": 1,
+      "claim": "implicit-submission order fails when submit is absent",
+      "pass": true
+    },
+    {
+      "id": "order.implicit-missing-keydown",
+      "finding": 1,
+      "claim": "implicit-submission order fails when keydown is absent",
+      "pass": true
+    },
+    {
+      "id": "order.wrong-order",
+      "finding": 1,
+      "claim": "a present but reversed order fails",
+      "pass": true
+    },
+    {
+      "id": "order.positive",
+      "finding": 1,
+      "claim": "a complete trace in order passes",
+      "pass": true
+    },
+    {
+      "id": "proofs.chromium-headless-shell.sp1.click-sp2",
+      "finding": 2,
+      "claim": "the click-sp2 step of r1.sp1 stores a hit-test proof for #sp2 that holds",
+      "pass": false,
+      "detail": null
+    },
+    {
+      "id": "proofs.chromium-headless-shell.sp1.click-target",
+      "finding": 2,
+      "claim": "the click-target step of r1.sp1 stores a hit-test proof for #sp1 that holds",
+      "pass": false,
+      "detail": null
+    },
+    {
+      "id": "proofs.chromium-headless-shell.c5.click-sp2",
+      "finding": 2,
+      "claim": "the click-sp2 step of r1.c5 stores a hit-test proof for #sp2 that holds",
+      "pass": false,
+      "detail": null
+    },
+    {
+      "id": "proofs.chromium-headless-shell.c5.click-target",
+      "finding": 2,
+      "claim": "the click-target step of r1.c5 stores a hit-test proof for #c5 that holds",
+      "pass": false,
+      "detail": null
+    },
+    {
+      "id": "proofs.chromium-cft.sp1.click-sp2",
+      "finding": 2,
+      "claim": "the click-sp2 step of r1.sp1 stores a hit-test proof for #sp2 that holds",
+      "pass": false,
+      "detail": null
+    },
+    {
+      "id": "proofs.chromium-cft.sp1.click-target",
+      "finding": 2,
+      "claim": "the click-target step of r1.sp1 stores a hit-test proof for #sp1 that holds",
+      "pass": false,
+      "detail": null
+    },
+    {
+      "id": "proofs.chromium-cft.c5.click-sp2",
+      "finding": 2,
+      "claim": "the click-sp2 step of r1.c5 stores a hit-test proof for #sp2 that holds",
+      "pass": false,
+      "detail": null
+    },
+    {
+      "id": "proofs.chromium-cft.c5.click-target",
+      "finding": 2,
+      "claim": "the click-target step of r1.c5 stores a hit-test proof for #c5 that holds",
+      "pass": false,
+      "detail": null
+    },
+    {
+      "id": "proofs.firefox.sp1.click-sp2",
+      "finding": 2,
+      "claim": "the click-sp2 step of r1.sp1 stores a hit-test proof for #sp2 that holds",
+      "pass": false,
+      "detail": null
+    },
+    {
+      "id": "proofs.firefox.sp1.click-target",
+      "finding": 2,
+      "claim": "the click-target step of r1.sp1 stores a hit-test proof for #sp1 that holds",
+      "pass": false,
+      "detail": null
+    },
+    {
+      "id": "proofs.firefox.c5.click-sp2",
+      "finding": 2,
+      "claim": "the click-sp2 step of r1.c5 stores a hit-test proof for #sp2 that holds",
+      "pass": false,
+      "detail": null
+    },
+    {
+      "id": "proofs.firefox.c5.click-target",
+      "finding": 2,
+      "claim": "the click-target step of r1.c5 stores a hit-test proof for #c5 that holds",
+      "pass": false,
+      "detail": null
+    },
+    {
+      "id": "proofs.webkit.sp1.click-sp2",
+      "finding": 2,
+      "claim": "the click-sp2 step of r1.sp1 stores a hit-test proof for #sp2 that holds",
+      "pass": false,
+      "detail": null
+    },
+    {
+      "id": "proofs.webkit.sp1.click-target",
+      "finding": 2,
+      "claim": "the click-target step of r1.sp1 stores a hit-test proof for #sp1 that holds",
+      "pass": false,
+      "detail": null
+    },
+    {
+      "id": "proofs.webkit.c5.click-sp2",
+      "finding": 2,
+      "claim": "the click-sp2 step of r1.c5 stores a hit-test proof for #sp2 that holds",
+      "pass": false,
+      "detail": null
+    },
+    {
+      "id": "proofs.webkit.c5.click-target",
+      "finding": 2,
+      "claim": "the click-target step of r1.c5 stores a hit-test proof for #c5 that holds",
+      "pass": false,
+      "detail": null
+    },
+    {
+      "id": "routes.unknown",
+      "finding": 3,
+      "claim": "an unknown route name is rejected",
+      "pass": true
+    },
+    {
+      "id": "routes.partly-unknown",
+      "finding": 3,
+      "claim": "one unknown name among known ones is rejected",
+      "pass": true
+    },
+    {
+      "id": "routes.all",
+      "finding": 3,
+      "claim": "no filter selects all four routes",
+      "pass": true
+    },
+    {
+      "id": "routes.engine",
+      "finding": 3,
+      "claim": "an engine name selects its routes",
+      "pass": true
+    },
+    {
+      "id": "verdict.no-cases",
+      "finding": 3,
+      "claim": "a route with no case fails",
+      "pass": true
+    },
+    {
+      "id": "verdict.cases-missing",
+      "finding": 3,
+      "claim": "a route whose probe returned no case list fails",
+      "pass": true
+    },
+    {
+      "id": "verdict.no-assertions",
+      "finding": 3,
+      "claim": "a route with cases but no assertion fails",
+      "pass": true
+    },
+    {
+      "id": "verdict.positive",
+      "finding": 3,
+      "claim": "a route with cases and passing assertions passes",
+      "pass": true
+    },
+    {
+      "id": "cli.unknown-route",
+      "finding": 3,
+      "claim": "probe-focus-sequence.mjs chromuim exits 2 and writes no evidence",
+      "pass": true,
+      "detail": {
+        "status": 2,
+        "stderr": "focus-sequence: unknown route or engine: chromuim (known: chromium-headless-shell, chromium-cft, firefox, webkit, chromium)"
+      }
+    },
+    {
+      "id": "approved.current",
+      "finding": 4,
+      "claim": "the recorded readiness evidence complies with the approved versions",
+      "pass": false,
+      "detail": {
+        "departures": [
+          "route chromium-headless-shell: missing",
+          "route chromium-cft: missing",
+          "route firefox: missing",
+          "route webkit: missing"
+        ],
+        "recorded": null
+      }
+    },
+    {
+      "id": "approved.synthetic",
+      "finding": 4,
+      "claim": "the synthetic compliant record has no departure",
+      "pass": true
+    },
+    {
+      "id": "approved.playwright",
+      "finding": 4,
+      "claim": "an installed Playwright other than 1.65.1 is a departure",
+      "pass": true
+    },
+    {
+      "id": "approved.lock",
+      "finding": 4,
+      "claim": "a locked playwright-core other than 1.65.1 is a departure",
+      "pass": true
+    },
+    {
+      "id": "approved.route-version",
+      "finding": 4,
+      "claim": "a route reporting another browser version is a departure",
+      "pass": true
+    },
+    {
+      "id": "approved.route-missing",
+      "finding": 4,
+      "claim": "a missing route is a departure",
+      "pass": true
+    },
+    {
+      "id": "approved.build-revision",
+      "finding": 4,
+      "claim": "another build revision is a departure",
+      "pass": true
+    },
+    {
+      "id": "approved.build-absent",
+      "finding": 4,
+      "claim": "an absent managed build is a departure",
+      "pass": true
+    }
+  ],
+  "passed": 24,
+  "total": 41
+}

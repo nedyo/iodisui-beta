@@ -1,6 +1,6 @@
 # Audit 025 — Task 009B.1 native browser probes
 
-**Status** Accepted by the Creative Director on December 3, 2026 at `a07e94a` ([decision](../DECISIONS.md#task-009b1-acceptance)) · **Date** December 3, 2026 · **Owner** Claude Code · **Task** [009B.1](../tasks/009b-technical-preflight.md#native-browser-probes-extension) · **Base** `8348b406c75e23d957c9d58c57353ac40de5a383` · **Experiment** [`experiments/003-button-preflight/`](../../experiments/003-button-preflight/README.md)
+**Status** Accepted by the Creative Director on December 3, 2026 at `a07e94a` ([decision](../DECISIONS.md#task-009b1-acceptance)); corrected after the independent review, see §7 and [Audit 026](026-task-009b1-corrective-maintenance.md) · **Date** December 3, 2026 · **Owner** Claude Code · **Task** [009B.1](../tasks/009b-technical-preflight.md#native-browser-probes-extension) · **Base** `8348b406c75e23d957c9d58c57353ac40de5a383` · **Experiment** [`experiments/003-button-preflight/`](../../experiments/003-button-preflight/README.md)
 
 ## 1. Scope
 
@@ -78,7 +78,7 @@ The two Chromium routes gave identical assertions and observations.
 | `pointerType` of the tap's `click` | `touch` | `touch` | `mouse` |
 | Mouse click or tap focuses `#ref`, `#sp1`, `#c5` | yes, on `mousedown` | yes, on `mousedown` | **no** (focus stays on `BODY`) |
 | Pointer-enter on `#c3`: `pointerover` / `pointerenter` / `mouseover` / `mouseenter`, `:hover` | 1 / 1 / 1 / 1, `:hover` | 1 / 1 / 1 / 1, `:hover` | 1 / 1 / 1 / 1, `:hover` |
-| `hasTouch` context: `(hover: none)`, `(any-hover: none)`, `(pointer: coarse)` (matchMedia and CSS); `maxTouchPoints` | all match; 1 | all match; 0 | all match; 0 |
+| `hasTouch` context: `(hover: none)` and `(pointer: coarse)` (matchMedia and the CSS probe), `(any-hover: none)` (matchMedia only; the CSS probe has no any-hover property); `maxTouchPoints` | all match; 1 | all match; 0 | all match; 0 |
 
 Pointer-enter on the enabled and `aria-disabled` buttons was asserted: each of the four boundary events once. On `#c3` it is recorded, not asserted (Audit 024 §9); in these builds it is uniform. The `hasTouch` media row is metadata; `(hover: none)` is not assessed.
 
@@ -148,3 +148,15 @@ Observed, identical on all routes: cancelling Enter's `keydown`, Space's `keydow
 - Timestamps are recorded but not compared; order is the log order.
 - Not run: `(hover: none)` behavior, forced colours, render clock, accessibility evidence, candidate engines and React. Every result is a native baseline, not an Audit 024 criterion result.
 - Pointer-enter on `#c3` is uniform in these builds and may change with browser versions; it stays recorded, not asserted.
+
+## 7. Corrections after the independent review
+
+An independent Codex review returned PASS WITH FINDINGS. The five findings were corrected on December 3, 2026 in a bounded maintenance pass, with regression checks for each false-pass condition: [Audit 026](026-task-009b1-corrective-maintenance.md).
+
+- Keyboard and implicit-submission order assertions now require every event to be present (§4.4, §4.5). The Space order is now `keydown` < `keyup` < `click`.
+- R1's two click steps now store their hit-test proofs in the evidence (§4.3).
+- An unmatched route filter, or a route that runs no case or no assertion, now fails the run (§3).
+- The readiness check now enforces the approved Playwright and browser versions (§2).
+- The `(any-hover: none)` row of §4.2 is corrected: it was measured by `matchMedia` only.
+
+The corrective run reproduced every result of §4: 140/140 assertions on each route and the same 764 recorded results (assertions and observations, by kind, outcome, expected and actual value). The findings of §5 are unchanged.
