@@ -2,7 +2,7 @@
 
 **Last updated** December 3, 2026
 
-**Phase** 2 — Token and Foundations Infrastructure. Checkpoints 2A through 2D are implementation-complete. The Creative Director accepted 2B and 2C as implementation checkpoints. Codex completed the independent review in [Audit 016](audits/016-phase-2-independent-review.md) and verified the [Audit 017 corrections](audits/017-phase-2-publication-safeguard-corrections.md) in [Audit 018](audits/018-phase-2-publication-corrective-verification.md). The publication blocker is resolved, and no material blocker remains within the defined Phase 2 scope. Compiler adoption and Phase 2 acceptance remain Creative Director decisions. Phases 0C and 1B are closed.
+**Phase** 2 — Token and Foundations Infrastructure. **Completed and accepted.** On December 3, 2026 the Creative Director formally accepted Phase 2 within the scope independently verified by [Audit 016](audits/016-phase-2-independent-review.md) and [Audit 018](audits/018-phase-2-publication-corrective-verification.md), and adopted Style Dictionary `5.8.0` as the canonical build-time token compiler ([ADR-0002](adr/ADR-0002-style-dictionary-canonical-token-compiler.md)). See [Phase 2 closure](#phase-2-closure). No next phase is authorized. Phases 0C, 1B and 2 are closed.
 
 ## Objectives and completed work
 
@@ -183,9 +183,23 @@ The Creative Director authorized the corrections for the Audit 016 blocking find
 
 The publication tests passed 21/21 and the full npm suite passed 111/111. Provenance passed 20/20 offline and 22/22 against the pinned legacy objects. Freshness and 313,733/313,733 independent checks passed. Both fresh publications matched all three reviewed artifact hashes, and an unchanged build preserved the file times. The browser and custom-media evidence carries forward from Audit 016 because the inputs, artifacts and harnesses match that review.
 
+### Phase 2 closure
+
+On December 3, 2026 the Creative Director formally accepted Phase 2 as completed, at `75fcc8abb99716dabde56fbae8b9bd8089f85965`, within the scope independently verified by Audits 016 and 018: the reviewed canonical snapshot, the generated contract and the single-writer publication workflow. No validation suite was rerun for the acceptance. [Decision register](DECISIONS.md#phase-2-acceptance) · [Phase 2 brief](tasks/004-phase-2-token-foundations.md#acceptance)
+
+- **Compiler.** Style Dictionary `5.8.0` is the canonical build-time token compiler, with its exact pin and lockfile in `tooling/tokens/`. [ADR-0002](adr/ADR-0002-style-dictionary-canonical-token-compiler.md)
+- **Accepted.** The Phase 2 infrastructure and the generated artifacts in `src/tokens/` with their reviewed hashes. The conventions recommended in Audit 016, subject to the Audit 017 corrections and the Audit 018 limitations. The current alias validation rules as a frozen-snapshot compiler profile, not the complete contract for authoring future tokens. The documented single-writer publication model.
+- **Ongoing obligations.** Keep the exact dependency pins and reassess the advisories periodically. Every future application build that consumes `media.css` must include the ADR-0013 browser-facing output check.
+- **Still open, not waived.**
+  - Source gaps: the four ADR-0031 Spinner paths, `breakpoint.min`, `grid.offset`, the ADR-0038 foreground-pair check, authoring cross-checks and visual asset fidelity.
+  - Non-blocking findings: alias conformance tied to the reviewed pin, environment-dependent validation, and the publication limits (swap gap, no lock, time-of-check window, no power-loss durability, post-swap leftover-scan errors, Windows-only link controls).
+  - Dependency risks: four moderate npm findings in the Style Dictionary `glob` and `minimatch` chain, with low exposure in the reviewed build path.
+  - Deferred production validation: additional brands, real Safari, WebKit at a 32px default font, the browser support floor, a real application build and the [Phase 0C obligations](#phase-0c-closure).
+- **Separate pending work.** The CI implementation, the workflow for changing canonical inputs, Figma integration, and application and component readiness. Each needs its own authorization.
+
 ## Approved and pending decisions
 
-The Creative Director approved native CSS and CSS Custom Properties as the canonical foundation for a framework-independent core. Preserve the approved visual, token, component, and accessibility contracts, including the existing theme and surface concepts. React and TypeScript are reference implementation candidates. CSS Modules are optional. Base UI and React Aria remain behavior candidates. Phase 2 approves the token repository structure, tracked generated artifacts and `px` shadow geometry, and authorizes Style Dictionary `5.8.0` for the integration. Final compiler adoption remains pending. Phase 2D.3 approves PostCSS `8.5.34`, `postcss-custom-media` `12.0.4` and `@csstools/postcss-global-data` `4.0.0` as validation-only pins. The production build that consumes `media.css`, package boundaries, the wider migration sequence and the workflow for changing canonical inputs remain open. See the [beta architecture ADR](adr/ADR-0001-native-css-and-framework-independent-core.md) and [decision register](DECISIONS.md).
+The Creative Director approved native CSS and CSS Custom Properties as the canonical foundation for a framework-independent core. Preserve the approved visual, token, component, and accessibility contracts, including the existing theme and surface concepts. React and TypeScript are reference implementation candidates. CSS Modules are optional. Base UI and React Aria remain behavior candidates. Phase 2 approves the token repository structure, tracked generated artifacts and `px` shadow geometry. At Phase 2 acceptance the Creative Director adopted Style Dictionary `5.8.0` as the canonical build-time compiler and the Audit 016 conventions. Phase 2D.3 approves PostCSS `8.5.34`, `postcss-custom-media` `12.0.4` and `@csstools/postcss-global-data` `4.0.0` as validation-only pins. The production build that consumes `media.css`, package boundaries, the wider migration sequence, the workflow for changing canonical inputs and the complete token-authoring contract remain open. See the [beta architecture ADR](adr/ADR-0001-native-css-and-framework-independent-core.md), the [compiler ADR](adr/ADR-0002-style-dictionary-canonical-token-compiler.md) and the [decision register](DECISIONS.md).
 
 ## Reference availability and blockers
 
@@ -202,4 +216,4 @@ The workspace is connected to the private GitHub repository [nedyo/iodisui-beta]
 
 ## Next task
 
-**Pending Creative Director decisions on compiler adoption and Phase 2 acceptance.** [Audit 016](audits/016-phase-2-independent-review.md) recommends Style Dictionary `5.8.0` as the canonical build-time compiler and found low exposure to the four moderate compiler-tree npm findings in the reviewed build path. [Audit 018](audits/018-phase-2-publication-corrective-verification.md) closed the technical condition for accepting Phase 2 within its defined scope. Verification is complete. The application build, production component work and the deferred Phase 0C evidence remain subject to separate validation and authorization.
+**Pending Creative Director authorization.** Phase 2 is completed and accepted. No subsequent task is authorized. The CI implementation, the workflow for changing canonical inputs, Figma integration, and application and component readiness are separate pending work, each requiring its own authorization.

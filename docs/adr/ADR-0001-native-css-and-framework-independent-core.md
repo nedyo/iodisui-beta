@@ -26,3 +26,7 @@ This beta ADR partially supersedes legacy `decisions/ADR-0005-front-end-stack-an
 ## Validation and scope
 
 The Creative Director approved one disposable native HTML/CSS Link experiment. Claude Code owns its implementation. Production components and architecture migration require separate approval. See the [Phase 0B audit](../audits/001-legacy-architecture-audit.md) and [pilot brief](../tasks/002-native-link-pilot.md).
+
+## Subsequent decisions
+
+- December 3, 2026: [ADR-0002](ADR-0002-style-dictionary-canonical-token-compiler.md) adopts Style Dictionary `5.8.0` as the canonical build-time token compiler and resolves this ADR's open compiler choice. The behavior layer and the other production tooling selections remain open.

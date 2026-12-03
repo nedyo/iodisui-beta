@@ -54,6 +54,32 @@ On December 2, 2026 the Creative Director approved Phase 2, Token and Foundation
 - On December 3, 2026 the Creative Director accepted checkpoint 2C as a completed implementation checkpoint and authorized checkpoint 2D (independent resolution and browser validation). Subtask 2D.1 is complete, pending review ([Audit 013](audits/013-phase-2d1-independent-resolution.md)). Subtask 2D.2 (browser regression validation) is complete, pending review ([Audit 014](audits/014-phase-2d2-browser-regression.md)). Subtask 2D.3 (custom-media validation and finalization) is complete, pending review ([Audit 015](audits/015-phase-2d3-custom-media-and-2d-final.md)). Checkpoint 2D is implementation-complete and awaits independent Codex review. Production readiness is not declared.
 - On December 3, 2026 the Creative Director approved three validation-only dependencies for the Phase 2D.3 custom-media check, pinned exactly with their lockfile in `tooling/tokens/media/`: `postcss` `8.5.34`, `postcss-custom-media` `12.0.4` and `@csstools/postcss-global-data` `4.0.0` (10 packages in all). They are not production dependencies. The Creative Director also approved the minimal build model: PostCSS only, with per-file development processing and source maps, and per-file production processing bundled in import order. Minification and CSS Modules class hashing are not modelled. [Audit 015](audits/015-phase-2d3-custom-media-and-2d-final.md#dependency-approval)
 - Checkpoint 2A migrated the 17 canonical DTCG inputs from legacy `8ec83455c018ecb914affea4132c95381e7f85e0` byte for byte, read from hash-checked Git objects using the Audit 005 pattern, with recorded provenance and a verification script. Each later checkpoint requires its own start.
+- On December 3, 2026 the Creative Director authorized the corrections for the Audit 016 publication blocker ([Audit 017](audits/017-phase-2-publication-safeguard-corrections.md)), which [Audit 018](audits/018-phase-2-publication-corrective-verification.md) verified.
+
+## Phase 2 acceptance
+
+**Approved.** On December 3, 2026 the Creative Director formally accepted Phase 2, Token and Foundations Infrastructure, as completed, at `75fcc8abb99716dabde56fbae8b9bd8089f85965`. Acceptance covers the scope independently verified by [Audit 016](audits/016-phase-2-independent-review.md) and [Audit 018](audits/018-phase-2-publication-corrective-verification.md): the reviewed canonical snapshot, the generated contract and the single-writer publication workflow. [Phase 2 brief](tasks/004-phase-2-token-foundations.md#acceptance)
+
+- Adopt Style Dictionary `5.8.0` as the canonical build-time token compiler. [ADR-0002](adr/ADR-0002-style-dictionary-canonical-token-compiler.md)
+- Accept the Phase 2 infrastructure in `tokens/` and `tooling/tokens/`, and the generated artifacts in `src/tokens/` with their reviewed SHA-256 hashes (`tokens.css` `29db26a7…`, `media.css` `c43fbfb9…`, `properties.json` `1f2928fa…`).
+- Accept the current alias validation rules as a frozen-snapshot compiler profile, not as the complete future contract for authoring tokens.
+- Accept the documented single-writer publication model.
+- Retain the exact dependency pins and reassess the dependency advisories periodically.
+- Require the ADR-0013 browser-facing output check in every future application build that consumes `media.css`.
+- Adopt the conventions recommended in [Audit 016](audits/016-phase-2-independent-review.md#recommendations-on-proposed-conventions), subject to the corrections in Audit 017 and the limitations verified in Audit 018. They were proposed in Audits 011 to 015.
+  - **Checkpoints.** The 2A to 2E sequence, with artifacts tracked before independent validation.
+  - **Compiler output (2B).** Emit no `$description` CSS comments. Descriptions stay in the DTCG sources.
+  - **Alias rules (2B).** Keep "only Primitives hold literals" and the Brand, Semantic and Density alias rules, taken from the legacy exporter's output, as the frozen-snapshot profile. Carry the finer ADR-0006 constraints and their amendments into the review of any changed input. Keep the ADR-0013 Viewport-to-Primitives rule as an ADR requirement.
+  - **Surface aliases (2B).** Apply the ADR-0038 allowed-alias rule as sets of allowed targets for eligibility checks. Role-to-target correctness needs separate evidence.
+  - **Provenance (2B).** Run the offline provenance verification inside every compile, with Python 3 as a documented prerequisite. Keep the comparison with the pinned legacy objects for provenance reviews.
+  - **Commands (2C).** Keep the build and freshness commands in the private package in `tooling/tokens/`. Add no root package while package boundaries are unresolved.
+  - **Publication (2C, as corrected in Audit 017).** Skip publication when the output is identical. Otherwise stage and back up in directories allocated exclusively with `mkdtemp`, create staged files exclusively, move the previous output aside and remove it only after the new one is in place. Remove only what the current publication created, file by file. Never remove pre-existing or retained directories. Guard outputs by resolved location, through links and junctions, before the build and again before publication. One writer publishes a given physical destination at a time, and interruptions are recovered by hand.
+  - **Line endings and hashes (2C).** Disable end-of-line conversion for `src/tokens/**` and `tooling/tokens/media/fixture/**`. Assert the reviewed artifact hashes in the regression tests and update them only with a reviewed artifact diff when an output change is authorized.
+  - **Independent resolution (2D.1).** A Python resolver with only the standard library, sharing no code with the compiler, recomputes expectations on every run. Serialization equivalence ignores only hex case, quote style and whitespace, and units and numbers must match exactly. Reassess it if a future serializer emits another equivalent form. The static contexts are the ADR-0006 matrix with an explicit `default` density (96 states), the ADR-0013 test widths and the ADR-0038 surface trees.
+  - **Browser regression (2D.2).** Keep `playwright` `1.65.1` as validation-only tooling in `tooling/tokens/browser/`. Take every expectation from the resolver export. Compare raw custom properties exactly, including source alpha, and typed computed values within one 8-bit alpha step. Treat the emulated environment, including media-query `em`, as a precondition, and report uncovered contexts as not covered. Keep the browser suite out of `npm test`.
+  - **Custom media (2D.3).** Keep the small fixture reader and the three PostCSS pins in the validation-only package in `tooling/tokens/media/`. Keep the custom-media check out of `npm test`, with static-only runs available through `--browsers none`.
+- Carry forward, unwaived, the source gaps, non-blocking findings, dependency risks and deferred production validation obligations listed in the [Phase 2 brief](tasks/004-phase-2-token-foundations.md#outstanding-after-acceptance).
+- The following remain separate pending work, each needing Creative Director authorization: the CI implementation (Audit 016 recommends starting with a Git checkout, locked installs, freshness, static verification and the fast tests, with the browser and custom-media suites provisioned separately), the workflow for changing canonical inputs, Figma integration, and application and component readiness. No subsequent implementation task is authorized.
 
 ## Approved repository workflow
 
@@ -64,43 +90,13 @@ On December 2, 2026 the Creative Director approved Phase 2, Token and Foundation
 - Evaluate React Aria and Base UI as headless behavior candidates against iodisUI interaction and accessibility requirements.
 - Use kickstartDS to study deterministic token automation and Google DESIGN.md to evaluate AI-readable design documentation.
 - Consider the shadcn Universal Registry as optional distribution infrastructure.
-- The breakdown of Phase 2 checkpoints 2C to 2E in the [Phase 2 brief](tasks/004-phase-2-token-foundations.md#checkpoints).
-- Phase 2B conventions, pending review ([Audit 011](audits/011-phase-2b-compiler-integration.md)):
-  - Emit no `$description` CSS comments.
-  - Keep the alias rules for Brand, Semantic and Density, and "only Primitives hold literals". They are taken from the legacy exporter's output and are stricter than the ADR text.
-  - Apply the ADR-0038 allowed-alias rule as written (sets of allowed targets), not as a mapping per role.
-  - Run the offline provenance verification inside every compile, which requires Python 3.
-- Phase 2C conventions, pending review ([Audit 012](audits/012-phase-2c-generated-artifacts.md)):
-  - Keep the build and freshness commands in `tooling/tokens/package.json` (`npm run build` and `npm run check` with `--prefix tooling/tokens`). Add no root package, because package boundaries are unresolved.
-  - Publish by renaming the directory aside and back: the previous output is removed only after the new one is in place. Skip publication when the output is already identical.
-  - Proposed correction for the Audit 016 blocker, pending independent verification ([Audit 017](audits/017-phase-2-publication-safeguard-corrections.md)): allocate staging and backup directories exclusively with `mkdtemp`, and remove only what the current publication created, file by file. Never remove pre-existing or retained directories. Guard outputs by resolved location, through links and junctions, and refuse an output that is itself a link. Assume a single writer per output and recover manually after an interruption.
-  - Disable end-of-line conversion for `src/tokens/**` in the root `.gitattributes`.
-  - Assert the reviewed artifact hashes in the regression tests, so that any change to the generated output needs explicit approval.
-  - Add a CI workflow that runs the freshness check and the tests. Not yet implemented.
-- Phase 2D.1 conventions, pending review ([Audit 013](audits/013-phase-2d1-independent-resolution.md)):
-  - Write the independent resolver in Python with only the standard library, sharing no code with the JavaScript compiler. It reuses only the Phase 2A provenance verifier.
-  - Recompute expectations on every run instead of tracking an expected-values file.
-  - For the serialization equivalence approved in Phase 1A, ignore only hex case, quote style and whitespace. Units and numbers must match exactly.
-  - Use the ADR-0006 state matrix with an added explicit `default` density (96 states), the ADR-0013 test widths and the ADR-0038 surface trees as the static contexts.
-
-- Phase 2D.2 conventions, pending review ([Audit 014](audits/014-phase-2d2-browser-regression.md)):
-  - Keep `playwright` `1.65.1` as validation-only tooling in its own package, `tooling/tokens/browser/`, with the Phase 0C pin and lockfile integrity, so that the Style Dictionary package and lockfile stay unchanged. It is used only for WebKit. Chrome over CDP and Firefox over WebDriver BiDi need no dependency.
-  - Take every browser expectation and context from the 2D.1 resolver through `independent/export.py`, recomputed on each run.
-  - Compare each property twice: the raw custom property under the narrow equivalence, and a typed computed value against the same engine's computed literal. Assert alpha to four decimals in the custom property and within one 8-bit step in computed colours.
-  - Treat the emulated environment as a precondition, including media-query `em`, and report engines that cannot emulate a context as not covered rather than passed.
-  - Keep the browser suite out of `npm test`. It runs with `npm run browsers`, and the fast checks of its tooling run in `npm test`.
-
-- Phase 2D.3 conventions, pending review ([Audit 015](audits/015-phase-2d3-custom-media-and-2d-final.md)):
-  - Read the chain's output with the checker's own parser. Only `chain.mjs` loads PostCSS.
-  - Treat the ADR-0013 output check (no `--io-breakpoint-` in browser-facing CSS) as mandatory in any build that consumes `media.css`. `postcss-custom-media` `12.0.4` passes an undefined alias through without a warning.
-  - Keep the custom-media check out of `npm test`, like the browser suite. It runs with `npm run media`, or with `--browsers none` for the static groups only.
-  - Disable end-of-line conversion for `tooling/tokens/media/fixture/**`.
+- The Phase 2B to 2D.3 conventions proposed in Audits 011 to 015 were adopted at [Phase 2 acceptance](#phase-2-acceptance), subject to Audits 017 and 018.
 
 ## Unresolved technical decisions
 
 - Behavior engine selection and integration boundaries.
 - Selection and scope of a reference implementation.
-- Production adoption of Style Dictionary `5.8.0` and the final transformations and generated outputs. The Phase 2 integration is authorized pending independent review.
+- The complete contract for authoring future tokens, beyond the frozen-snapshot alias profile accepted in Phase 2.
 - Package boundaries and the migration sequence beyond the approved token directories.
 - The production build that consumes `media.css` (Vite or another chain, the minifier and CSS Modules) and production adoption of its PostCSS dependencies. Phase 2D.3 validated the ADR-0013 chain only on a minimal fixture.
 - The workflow for changing canonical token inputs after Phase 2A.

@@ -1,6 +1,6 @@
 # Token repository structure
 
-**Status** Approved by the Creative Director on December 2, 2026 for Phase 2. See the [decision register](../DECISIONS.md#approved-in-phase-2) and the [Phase 2 brief](../tasks/004-phase-2-token-foundations.md).
+**Status** Approved by the Creative Director on December 2, 2026 for Phase 2. Accepted with Phase 2 on December 3, 2026, with Style Dictionary `5.8.0` as the canonical build-time compiler ([ADR-0002](../adr/ADR-0002-style-dictionary-canonical-token-compiler.md)). See the [decision register](../DECISIONS.md#phase-2-acceptance) and the [Phase 2 brief](../tasks/004-phase-2-token-foundations.md#acceptance).
 
 ## Three layers
 
@@ -15,7 +15,7 @@ The [Audit 006 reconciliation](../audits/006-token-pipeline-assessment.md#input-
 ## Directories
 
 - **`tokens/`** holds the canonical DTCG inputs, `provenance.json` and a `.gitattributes` file that disables end-of-line conversion so the bytes match the pinned blobs on every platform.
-- **`tooling/tokens/`** holds the token tooling: the provenance reader, migration and verification scripts (2A), and since 2B the compiler (`compile.mjs`), its pinned contracts (`rules.mjs`), input validation (`validate.mjs`), tests (`tests/`) and the exact Style Dictionary `5.8.0` pin (`package.json`, `package-lock.json`). Since 2D it also holds the independent resolver and verifier (`independent/`, Python, no dependencies), which shares no code with the compiler, and the browser regression suite (`browser/`, 2D.2), whose own package pins the validation-only `playwright` `1.65.1` for WebKit. `node_modules/` is ignored.
+- **`tooling/tokens/`** holds the token tooling: the provenance reader, migration and verification scripts (2A), and since 2B the compiler (`compile.mjs`), its pinned contracts (`rules.mjs`), input validation (`validate.mjs`), tests (`tests/`) and the exact Style Dictionary `5.8.0` pin (`package.json`, `package-lock.json`). Since 2D it also holds the independent resolver and verifier (`independent/`, Python, no dependencies), which shares no code with the compiler, the browser regression suite (`browser/`, 2D.2), whose own package pins the validation-only `playwright` `1.65.1` for WebKit, and the custom-media check (`media/`, 2D.3), whose own package pins the validation-only PostCSS chain. `node_modules/` is ignored.
 - **`src/tokens/`** holds the three generated artifacts, tracked in Git since checkpoint 2C. It holds nothing else. The root `.gitattributes` disables end-of-line conversion for it, so the tracked bytes, a fresh build and the recorded hashes agree under any `core.autocrlf` or `core.eol` setting. A repository-local attribute override such as `.git/info/attributes` takes precedence and is not covered.
 
 ## Provenance
@@ -34,13 +34,15 @@ Verify against the pinned legacy revision as well:
 python -I tooling/tokens/verify-provenance.py --legacy "E:\Dev Vibe\iodisUI"
 ```
 
-The script exits 1 on any mismatch. `--tokens <dir>` checks a scratch copy instead, without the Git index check. The workflow for changing canonical inputs after Phase 2A is unresolved.
+The script exits 1 on any mismatch. `--tokens <dir>` checks a scratch copy instead, without the Git index check. The offline check confirms identity with the committed record and, in a Git checkout, the staged blobs. Only the `--legacy` check grounds the record in the pinned legacy objects.
+
+The workflow for changing canonical inputs after Phase 2A is unresolved. The input validation is accepted as a frozen-snapshot compiler profile, not as the complete contract for authoring tokens. When the workflow is first adopted, changed inputs need an ADR-level comparison, including the ADR-0006 role constraints and their amendments, or a Creative Director review of changed alias targets ([Audit 016](../audits/016-phase-2-independent-review.md#material-findings)).
 
 ## Build and check
 
 The compiler verifies provenance offline, validates every input and build run, then runs Style Dictionary. It formats all three files in memory and publishes them only when every step passes. See [Audit 011](../audits/011-phase-2b-compiler-integration.md) for the compiler and [Audit 012](../audits/012-phase-2c-generated-artifacts.md) for the generated artifacts.
 
-**Toolchain.** Node 22 or later with npm, Python 3 for the provenance step (`PYTHON` overrides the interpreter) and Git. The exact Style Dictionary `5.8.0` pin and its lockfile live in `tooling/tokens/`. After `npm ci`, building needs no network, legacy repository or Figma.
+**Toolchain.** Node 22 or later with npm, Python 3 for the provenance step (`PYTHON` overrides the interpreter) and Git. The Phase 2 reviews ran Node 24.13.0, npm 11.6.2, Python 3.13.8 and Git 2.52.0 on Windows. The exact Style Dictionary `5.8.0` pin and its lockfile live in `tooling/tokens/`. Keep the pins exact and run the locked `npm audit` periodically. After `npm ci`, building needs no network, legacy repository or Figma.
 
 Install the pinned dependency once:
 
@@ -73,18 +75,18 @@ npm test --prefix tooling/tokens
 ```
 
 - **Build** (`compile.mjs --canonical`) writes `src/tokens/` only from the provenance-verified inputs in `tokens/`. When the output is already identical, it rewrites nothing. Otherwise it writes the three files to a staging directory `src/tokens.partial-XXXXXX` that it allocates exclusively. It moves the previous `src/tokens/` into a backup directory `src/tokens.previous-XXXXXX` that it also allocates, renames the staging directory into place and only then removes the backup. A failed compilation writes nothing, and a failed publication leaves or restores the previous output. Publication removes only the directories it created, and only the three output files inside them. It never removes or writes a pre-existing directory, including a backup retained by an earlier run, and it reports any it finds ([Audit 017](../audits/017-phase-2-publication-safeguard-corrections.md)).
-- **Single writer and recovery** One process at a time builds a given output directory; nothing locks it. If a build is interrupted between the two renames, the output directory is absent and the previous output is intact in `<out>.previous-XXXXXX/<name>`. Rename it back or rebuild, then remove leftover `.partial-` and `.previous-` directories by hand.
+- **Single writer and recovery** One process at a time builds a given output directory; nothing locks it. If a build is interrupted between the two renames, the output directory is absent and the previous output is intact in `<out>.previous-XXXXXX/<name>`. Rename it back or rebuild, then remove leftover `.partial-` and `.previous-` directories by hand. Serialize publication to each physical destination, even when it can be reached through different aliases. [Audit 018](../audits/018-phase-2-publication-corrective-verification.md#single-writer-and-interruption-recovery) verified this model and recovery from process termination on Windows. Concurrent writers, durability through power loss and changes to links after the second guard are outside the verified contract. An error from the final scan for earlier leftovers can surface after a successful swap, and the new output can still be valid.
 - **Check** (`compile.mjs --check`) builds in memory and compares bytes. It reports a missing, differing (modified or stale) or unexpected file and exits 1. It never writes or creates anything, so it is suitable for CI. `--out <dir>` checks another directory.
 - **Elsewhere** `compile.mjs --out <dir>` builds into another directory, for example a temporary one. `--tokens <dir>` reads a scratch copy of the inputs. The compiler refuses `tokens/`, `tooling/tokens/`, any directory below `src/tokens/`, `src/tokens/` itself with any inputs other than the verified canonical ones, and any directory holding other files. It compares resolved locations, so these rules also hold through symbolic links and Windows junctions. It also refuses an output that is itself a link, and a path that passes through a link it cannot resolve.
 
-Never edit a generated file by hand. Regenerate and commit the artifacts together with the change that caused them. The workflow for changing canonical inputs is unresolved.
+Never edit a generated file by hand. Regenerate and commit the artifacts together with the change that caused them. The regression tests assert the reviewed artifact hashes. Update them only with a reviewed artifact diff when an output change is authorized. The workflow for changing canonical inputs is unresolved, and no CI workflow exists yet.
 
 ## Consuming the artifacts
 
 | File | Contents | Use |
 | --- | --- | --- |
 | `tokens.css` | Every `--io-*` custom property in 19 blocks: base, the Light fallback, the colour blocks for each mode (explicit and `prefers-color-scheme`), Default and Compact density, six exclusive viewport ranges and five surfaces | Load once, before any component CSS. It needs no build step. |
-| `media.css` | The five ADR-0013 `@custom-media --io-breakpoint-*` aliases | For authoring stylesheets. The build must run `@csstools/postcss-global-data` (with this file) before `postcss-custom-media` on every file, including each CSS Module, and must fail if any browser-facing output still contains `--io-breakpoint-`. The plugin passes an undefined alias through without a warning. Phase 2D.3 validated this chain on a minimal fixture in development and production ([Audit 015](../audits/015-phase-2d3-custom-media-and-2d-final.md)). |
+| `media.css` | The five ADR-0013 `@custom-media --io-breakpoint-*` aliases | For authoring stylesheets. The build must run `@csstools/postcss-global-data` (with this file) before `postcss-custom-media` on every file, including each CSS Module, and must fail if any browser-facing output still contains `--io-breakpoint-`. This ADR-0013 output check is required in every build mode of any application build that consumes this file ([ADR-0002](../adr/ADR-0002-style-dictionary-canonical-token-compiler.md)). The plugin passes an undefined, missing or misordered alias through without a warning. Phase 2D.3 validated this chain on a minimal fixture in development and production ([Audit 015](../audits/015-phase-2d3-custom-media-and-2d-final.md)). |
 | `properties.json` | Each of the 205 emitted property names mapped to its owner: `color`, `base`, `density`, `viewport` or `surface` | Tooling, linting, documentation and AI context. It is not loaded at runtime. |
 
 `tokens.css` is controlled by attributes on the root element. `data-mode="light"` or `"dark"` fixes the colour mode. Without the attribute, the mode follows `prefers-color-scheme`, falling back to Light. `data-density="compact"` selects Compact, and Default applies otherwise. The single `iodis` brand applies with or without `data-brand`. On any element, `data-surface="info"`, `"success"`, `"warning"` or `"danger"` remaps the `--io-context-*` roles. The page surface applies at `:root`. These notes describe the selectors as compiled. Phase 2D.2 validated this behaviour in Chromium, Firefox and WebKit ([Audit 014](../audits/014-phase-2d2-browser-regression.md)).
