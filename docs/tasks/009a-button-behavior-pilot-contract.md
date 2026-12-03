@@ -1,6 +1,6 @@
 # 009A — Behavior engine pilot contract assessment (Button)
 
-**Status** **Targeted assertion correction completed by the owner; awaiting targeted independent verification.** Not accepted. Authorized by the Creative Director on December 3, 2026 as a read-only assessment, then as a corrective assessment with documentation changes, then as a final targeted correction after the Codex corrective verification at `2508fd7`, then as a targeted assertion correction at `2fa90b9`.
+**Status** **Completed and accepted** by the Creative Director on December 3, 2026 at `f370111ee40e76f1a5f3b36a27d1b38c6195853d`, on the basis of the corrected Audit 024 and the final independent Codex PASS with no remaining material blockers ([decision](../DECISIONS.md#task-009a-acceptance)). Authorized by the Creative Director on December 3, 2026 as a read-only assessment, then as a corrective assessment with documentation changes, then as a final targeted correction after the Codex corrective verification at `2508fd7`, then as a targeted assertion correction at `2fa90b9`.
 
 **Owner** Claude Code · **Base** `4b727dddafce80ef4914e710031c2d9f56acfd43` on `master` · **Findings** [Audit 024](../audits/024-task-009a-button-behavior-pilot-contract.md) · **Pilot resolutions** [decision register](../DECISIONS.md#task-009a-pilot-resolutions)
 
@@ -51,3 +51,9 @@ Repository changes are limited to this brief, Audit 024, the decision register a
 ## Validation
 
 Documentation only. The relative links in the changed files resolve, the Markdown tables are well formed, `git diff --check` is clean, and no path outside `docs/` changes.
+
+## Outcome
+
+- **Acceptance.** The Creative Director accepted the task on December 3, 2026 at `f370111`, on the corrected Audit 024 and the final independent Codex PASS with no remaining material blockers. The Q1–Q8 pilot resolutions, the acceptance criteria, the deferred obligations (Audit 024 §8–§10) and the architectural constraints are preserved. No criterion has been run.
+- **Unresolved.** Runtime feasibility, production accessibility validation and behavior engine selection.
+- **Subsequent work.** Task 009B, Technical Preflight, is [proposed](../DECISIONS.md#proposed-task-009b-technical-preflight), pending separate Creative Director authorization. Implementation, dependency installation, runtime experiments and engine selection are not authorized.

@@ -1,11 +1,12 @@
 # Audit 024 — Task 009A Button behavior-engine pilot contract
 
 - **Date** December 3, 2026
-- **Owner** Claude Code. This is a contract assessment, not a review and not a test run. Targeted independent verification by Codex is pending.
+- **Owner** Claude Code. This is a contract assessment, not a review and not a test run.
 - **Mandate** [Task 009A](../tasks/009a-button-behavior-pilot-contract.md), authorized by the Creative Director as a read-only assessment, then as a corrective assessment with documentation changes only.
 - **Base** `4b727dddafce80ef4914e710031c2d9f56acfd43` on `master`, in sync with `origin/master`.
 - **Method** Targeted reads of the approved legacy Button specification and the directly relevant ADRs and reviews, and a targeted search of `src/tokens/tokens.css` for the properties Button consumes. No component, runtime experiment, dependency, token, Figma or legacy change. No test in this audit has been run: every verification method below is a design.
 - **Revisions** The first assessment was reported to the Creative Director in chat. Codex reassessed it as **FAIL**: three blockers and several verification clarifications (§2). The Creative Director accepted the Codex findings, the Q1–Q8 resolutions (§3) and the reduction to three parameterized specimens. A Codex corrective verification of this audit at `2508fd7` found four remaining blockers and four clarifications (§2.1); the Creative Director authorized documentation-only corrections, applied here. Four targeted assertion corrections at `2fa90b9` follow (§2.2). This audit is the complete corrected assessment.
+- **Acceptance** **Accepted** by the Creative Director on December 3, 2026 at `f370111ee40e76f1a5f3b36a27d1b38c6195853d`, after the final independent Codex PASS with no remaining material blockers ([decision](../DECISIONS.md#task-009a-acceptance)). The acceptance covers the contract as written; it runs no criterion and establishes no runtime feasibility.
 - **Legacy references** Citations refer to the read-only legacy checkout `E:\Dev Vibe\iodisUI` at `8ec83455c018ecb914affea4132c95381e7f85e0`. Line numbers are at that revision.
 
 ## Verdict

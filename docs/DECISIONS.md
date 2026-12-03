@@ -117,7 +117,7 @@ On December 2, 2026 the Creative Director approved Phase 2, Token and Foundation
 
 ## Task 009A pilot resolutions
 
-**Approved, pilot-scoped.** On December 3, 2026 the Creative Director authorized Task 009A, a read-only behavior-engine pilot contract assessment for Button, and then its corrective assessment. The Creative Director accepted the Codex reassessment's findings, the Q1–Q8 resolutions below, and the reduction of the fixture to three parameterized specimens. The task itself is **not accepted**: it awaits independent Codex review. [Brief](tasks/009a-button-behavior-pilot-contract.md) · [Audit 024](audits/024-task-009a-button-behavior-pilot-contract.md#3-pilot-resolutions-approved-by-the-creative-director)
+**Approved, pilot-scoped.** On December 3, 2026 the Creative Director authorized Task 009A, a read-only behavior-engine pilot contract assessment for Button, and then its corrective assessment. The Creative Director accepted the Codex reassessment's findings, the Q1–Q8 resolutions below, and the reduction of the fixture to three parameterized specimens. The task was later accepted: see [Task 009A acceptance](#task-009a-acceptance). [Brief](tasks/009a-button-behavior-pilot-contract.md) · [Audit 024](audits/024-task-009a-button-behavior-pilot-contract.md#3-pilot-resolutions-approved-by-the-creative-director)
 
 These resolutions govern only how the pilot reads the approved legacy Button contract. They change no legacy specification or ADR, select no behavior engine and make no permanent public API commitment.
 
@@ -132,11 +132,27 @@ These resolutions govern only how the pilot reads the approved legacy Button con
 
 Behavior engine selection and integration boundaries remain [unresolved](#unresolved-technical-decisions). Implementation, dependency installation and runtime experiments are not authorized.
 
+## Task 009A acceptance
+
+**Approved.** On December 3, 2026 the Creative Director formally accepted Task 009A, Behavior engine pilot contract assessment (Button), as completed, at `f370111ee40e76f1a5f3b36a27d1b38c6195853d`, on the basis of the corrected [Audit 024](audits/024-task-009a-button-behavior-pilot-contract.md) and the final independent Codex PASS with no remaining material blockers. The Codex verifications were reported to the Creative Director; there is no separate review audit in the repository. No criterion was run for the acceptance. [Brief](tasks/009a-button-behavior-pilot-contract.md) · [Task record](PROJECT_HISTORY.md#task-009a-button-behavior-pilot-contract)
+
+- Accept the engine-independent Button acceptance fixture as the pilot contract: three parameterized specimens, the same for native HTML within React, React Aria Components and Base UI; 41 criteria; the combined-state rows C0–C7; five negative controls for colour transitions; and the adapter responsibilities AD1–AD7, each with its own mandatory assertion.
+- Preserve, unchanged, the [Q1–Q8 pilot resolutions](#task-009a-pilot-resolutions), the Audit 024 acceptance criteria, its deferred obligations (§8 exclusions, §9 prerequisites and open questions, §10 limitations) and the architectural constraints: [ADR-0001](adr/ADR-0001-native-css-and-framework-independent-core.md), the approved legacy Button contract at `8ec83455`, the approved focus recipe and the validation-only Playwright `1.65.1` pin.
+- **Unresolved:** runtime feasibility of the fixture and its tooling, production accessibility validation, and behavior engine selection.
+- The four ADR-0031 Spinner paths remain a known source gap. The opaque inner focus band remains an unresolved design-review question. The Phase 0C obligations remain open.
+- No implementation, dependency installation, runtime experiment or engine selection is authorized.
+
 ## Approved repository workflow
 
 - Synchronize the workspace with the private GitHub repository [nedyo/iodisui-beta](https://github.com/nedyo/iodisui-beta) as `origin`. All agents follow the [repository synchronization rules](../AGENTS.md#repository-synchronization): no force-pushes, no history rewrites, no automatic conflict resolution, and commits limited to authorized, validated, task-related changes.
 
 ## Proposed directions
+
+### Proposed: Task 009B Technical Preflight
+
+**Proposed, pending separate Creative Director authorization.** Recorded at Task 009A acceptance on December 3, 2026. Not started and not authorized. Its intended content is the preflight prerequisites in [Audit 024 §9](audits/024-task-009a-button-behavior-pilot-contract.md#9-blockers-missing-inputs-and-open-questions): exact candidate versions of React, React Aria Components and Base UI; a native-control and native-reference preflight on the pinned Playwright `1.65.1` build in Chromium, Firefox and WebKit; React commit and mutation logging under the emulated clock; a real render clock for T4; and N1's accessible-name and accessibility evidence per engine. Its scope, any dependency installation or pin, and its brief need that authorization. It would not select a behavior engine.
+
+### Other proposed directions
 
 - Evaluate React Aria and Base UI as headless behavior candidates against iodisUI interaction and accessibility requirements.
 - Use kickstartDS to study deterministic token automation and Google DESIGN.md to evaluate AI-readable design documentation.
@@ -146,6 +162,8 @@ Behavior engine selection and integration boundaries remain [unresolved](#unreso
 ## Unresolved technical decisions
 
 - Behavior engine selection and integration boundaries.
+- Runtime feasibility of the Task 009A Button fixture and its tooling, to be assessed by the [proposed Task 009B](#proposed-task-009b-technical-preflight).
+- Production accessibility validation: real assistive technology, axe, real Safari and real forced-colours modes ([Audit 024 §8](audits/024-task-009a-button-behavior-pilot-contract.md#8-exclusions-and-deferred-evidence)).
 - Selection and scope of a reference implementation.
 - The complete contract for authoring future tokens, beyond the frozen-snapshot alias profile accepted in Phase 2.
 - Package boundaries and the migration sequence beyond the approved token directories.
