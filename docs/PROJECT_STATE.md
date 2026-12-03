@@ -2,7 +2,7 @@
 
 **Last updated** December 3, 2026
 
-**Phase** 2 — Token and Foundations Infrastructure, approved by the Creative Director. Checkpoints 2A (repository structure and canonical token migration), 2B (compiler integration and input validation) and 2C (canonical generated artifacts) are complete. The Creative Director accepted 2B and 2C as implementation checkpoints. Independent review of 2B and 2C is pending. Checkpoint 2D is implementation-complete: subtasks 2D.1 (independent expected-value validation), 2D.2 (browser regression validation) and 2D.3 (custom-media validation and finalization) are complete, and 2D awaits independent Codex review. Work stops before 2E. Production readiness is not declared. Phases 0C and 1B are closed.
+**Phase** 2 — Token and Foundations Infrastructure. Checkpoints 2A through 2D are implementation-complete. The Creative Director accepted 2B and 2C as implementation checkpoints. Codex completed the authorized independent review of 2A through 2D in [Audit 016](audits/016-phase-2-independent-review.md). Compiler adoption and Phase 2 acceptance remain Creative Director decisions. Phases 0C and 1B are closed.
 
 ## Objectives and completed work
 
@@ -108,7 +108,7 @@ The Creative Director accepted Phase 2A and authorized checkpoint 2B. Claude Cod
 
 ### Phase 2C canonical generated artifacts
 
-The Creative Director authorized checkpoint 2C on December 3, 2026. Claude Code completed it at Beta base `57f172d`. [Audit 012](audits/012-phase-2c-generated-artifacts.md) records the implementation, which awaits independent review.
+The Creative Director authorized checkpoint 2C on December 3, 2026. Claude Code completed it at Beta base `57f172d`. [Audit 012](audits/012-phase-2c-generated-artifacts.md) records the implementation.
 
 - **Artifacts.** `src/tokens/` tracks `tokens.css`, `media.css` and `properties.json`, generated only from the provenance-verified inputs in `tokens/`. The bytes equal the Audit 011 output (`29db26a7…`, `c43fbfb9…`, `1f2928fa…`), with 205 properties. Repeated builds are byte-identical.
 - **Commands.** Run `npm run build --prefix tooling/tokens` to regenerate; it rewrites nothing when the output is unchanged. Run `npm run check --prefix tooling/tokens` to build in memory and compare bytes. The check never writes, exits 1 on a missing, differing (modified or stale) or unexpected file, and is suitable for CI. No CI workflow exists yet.
@@ -169,7 +169,7 @@ Claude Code completed subtask 2D.3 at Beta base `f486ab0`. [Audit 015](audits/01
 
 ## Approved and pending decisions
 
-The Creative Director approved native CSS and CSS Custom Properties as the canonical foundation for a framework-independent core. Preserve the approved visual, token, component, and accessibility contracts, including the existing theme and surface concepts. React and TypeScript are reference implementation candidates. CSS Modules are optional. Base UI and React Aria remain behavior candidates. Phase 2 approves the token repository structure, tracked generated artifacts and `px` shadow geometry, and authorizes Style Dictionary `5.8.0` for the integration, pending independent review and final production adoption approval. Phase 2D.3 approves PostCSS `8.5.34`, `postcss-custom-media` `12.0.4` and `@csstools/postcss-global-data` `4.0.0` as validation-only pins. The production build that consumes `media.css`, package boundaries, the wider migration sequence and the workflow for changing canonical inputs remain open. See the [beta architecture ADR](adr/ADR-0001-native-css-and-framework-independent-core.md) and [decision register](DECISIONS.md).
+The Creative Director approved native CSS and CSS Custom Properties as the canonical foundation for a framework-independent core. Preserve the approved visual, token, component, and accessibility contracts, including the existing theme and surface concepts. React and TypeScript are reference implementation candidates. CSS Modules are optional. Base UI and React Aria remain behavior candidates. Phase 2 approves the token repository structure, tracked generated artifacts and `px` shadow geometry, and authorizes Style Dictionary `5.8.0` for the integration. Final compiler adoption remains pending. Phase 2D.3 approves PostCSS `8.5.34`, `postcss-custom-media` `12.0.4` and `@csstools/postcss-global-data` `4.0.0` as validation-only pins. The production build that consumes `media.css`, package boundaries, the wider migration sequence and the workflow for changing canonical inputs remain open. See the [beta architecture ADR](adr/ADR-0001-native-css-and-framework-independent-core.md) and [decision register](DECISIONS.md).
 
 ## Reference availability and blockers
 
@@ -186,4 +186,4 @@ The workspace is connected to the private GitHub repository [nedyo/iodisui-beta]
 
 ## Next task
 
-**Pending: independent Codex review of Phase 2D, then the Creative Director's decision on 2E.** Phase 2D is implementation-complete. Work stopped after 2D.3, and 2E has not started. Checkpoints 2B and 2C await independent review of [Audit 011](audits/011-phase-2b-compiler-integration.md) and [Audit 012](audits/012-phase-2c-generated-artifacts.md). Phase 2D awaits review of [Audit 013](audits/013-phase-2d1-independent-resolution.md), [Audit 014](audits/014-phase-2d2-browser-regression.md) and [Audit 015](audits/015-phase-2d3-custom-media-and-2d-final.md). Production readiness is not declared. See the [Phase 2 brief](tasks/004-phase-2-token-foundations.md#checkpoints). Terrazzo evaluation is deferred unless a concrete limitation warrants reconsideration. Production component work requires separate approval. The Audit 010 remaining validation, the npm findings and the deferred Phase 0C evidence remain open.
+**Pending: Creative Director decisions on compiler adoption and Phase 2 acceptance.** [Audit 016](audits/016-phase-2-independent-review.md) reviewed `848ffb7` against the pinned legacy inputs. It recommends Style Dictionary `5.8.0` as the canonical build-time compiler and recommends holding Phase 2 acceptance until the publication safeguards are corrected and independently verified. The review reproduced the artifact hashes and found low exposure to the four moderate compiler-tree npm findings in the reviewed build path. Work stops after the review. The application build, production component work and the deferred Phase 0C evidence remain subject to separate validation and authorization.
