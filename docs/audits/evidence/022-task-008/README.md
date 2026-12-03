@@ -2,6 +2,8 @@
 
 Machine-readable evidence for [Audit 022](../../022-task-008-full-variable-parity-baseline.md) under the [Task 008 brief](../../../tasks/008-full-variable-parity-baseline.md). Everything here is task-specific and isolated. Nothing here is production tooling, CI or a reusable automation.
 
+The independent review is [Audit 023](../../023-task-008-independent-review.md), with its own evidence in [`../023-task-008-review/`](../023-task-008-review/). It changed no file in this folder except this README. See [Corrections after independent review](#corrections-after-independent-review).
+
 ## Contents
 
 | Path | What it is |
@@ -9,7 +11,7 @@ Machine-readable evidence for [Audit 022](../../022-task-008-full-variable-parit
 | `figma/extract.js` | The read-only Plugin API script sent to the official Figma MCP `use_figma` tool. Only line 1 (`const RUN = { mode, part }`) changes between calls. It uses getters only: no setter, create, delete, publish or `setPluginData`. |
 | `figma/beta/plan.json`, `graph.json`, `records-0.json` … `records-5.json` | Beta payloads, stored exactly as the tool returned them: `{sha256, bytes, data}` |
 | `figma/legacy/plan.json`, `screen.json` | Legacy payloads: the inventory plan and the per-record screening hashes |
-| `verify_integrity.py` | Proves that every stored payload is what Figma returned, and reassembles the Beta graph |
+| `verify_integrity.py` | Checks that every stored payload reproduces the hash and byte length it carries, and reassembles the Beta record list. Its docstring says it *proves* the payloads are what Figma returned; it establishes payload consistency only (Audit 023 F2) |
 | `compare.py` | The parity comparison, classification and negative controls. It writes `results.json` |
 | `results.json` | The committed result: coverage counts, classes, every finding, Legacy screening, negative controls and input hashes |
 
@@ -31,7 +33,7 @@ python -I -c "import sys; a, b = (open(p, 'rb').read().replace(b'\r\n', b'\n') f
 
 Expected results:
 
-- `verify_integrity.py` reports `10 payloads checked; problems: 0`, and the 553 Beta records reassemble to the whole-graph SHA-256 `5dfcc0eb451b61bb…`. Its exit code is 0.
+- `verify_integrity.py` reports `10 payloads checked; problems: 0`, and the 553 Beta records reassemble to the record-list SHA-256 `5dfcc0eb451b61bb…`. Its exit code is 0. Check the count: the script also exits 0 when payload files are missing (Audit 023 F2).
 - `compare.py` prints the coverage table in Audit 022 and reports `detected` for all 18 controls. Its exit code is 0. The file it writes is identical to the committed `results.json`, which has the SHA-256 `b5321ce8ede41ef0397b72974a01a2c9cf6b6bcf2cbac080d933e9275fba9f3e` with LF line endings. Two consecutive runs gave identical bytes.
 - Without `--out`, `compare.py` overwrites `results.json` in place, and `git diff --exit-code` then shows no change.
 
@@ -58,9 +60,9 @@ Every call was read-only.
 | 10:11:45 | `use_figma` inventory probe | Beta | 553 local variables | not stored, superseded by `plan` |
 | 10:11:48 | `use_figma` inventory probe | Legacy | 553 local variables | not stored, superseded by `plan` |
 | 10:12:46 | `use_figma` return-size probe | Beta | **failed**: the return value exceeded the 48,000-byte limit (102,534 bytes). Nothing was returned. | — |
-| 10:13:52 | `use_figma` `plan` | Beta | inventory, part layout, whole-graph hash | `beta/plan.json` |
+| 10:13:52 | `use_figma` `plan` | Beta | inventory, part layout, record-list hash | `beta/plan.json` |
 | 10:14:47 | `use_figma` `graph` | Beta | collections, effect styles, remote alias targets | `beta/graph.json` |
-| 10:15:13 | `use_figma` `plan` | Legacy | inventory, part layout, whole-graph hash | `legacy/plan.json` |
+| 10:15:13 | `use_figma` `plan` | Legacy | inventory, part layout, record-list hash | `legacy/plan.json` |
 | 10:17:11 to 10:32:24 | `use_figma` `records` parts 0–5 | Beta | 553 records in six parts, all under 40,300 bytes | `beta/records-0.json` … `records-5.json` |
 | 10:33:41 | `use_figma` `screen` | Legacy | per-record and per-collection screening hashes | `legacy/screen.json` |
 | 10:43:17 | `get_libraries` | Beta | 9 subscribed community libraries | recorded in Audit 022 §6 |
@@ -72,7 +74,7 @@ Totals: 1 `create_session`, 13 `use_figma` (one failed and read nothing), 1 `get
 - the line-1 and header comments, which then listed no `graph` mode;
 - the `records` branch, which then attached collections, effect styles and remote alias targets to part 0 instead of a separate `graph` mode.
 
-The `plan` branch, the record builder and the hashing were identical in both revisions. The Beta and Legacy plans that resulted have the same structure and size (1,198 bytes), and every later Beta part reports the same whole-graph hash as the Beta plan. The diff against the committed file:
+The `plan` branch, the record builder and the hashing were identical in both revisions. The Beta and Legacy plans that resulted have the same structure and size (1,198 bytes), and every later Beta part reports the same record-list hash as the Beta plan. The diff against the committed file:
 
 ```diff
 @@ -1,8 +1,7 @@
@@ -108,6 +110,12 @@ Integrity is guarded in three ways:
 - **Inside Figma.** The script computes `sha256` and `bytes` over the UTF-8 bytes of `JSON.stringify(data)`. Every payload carries `meta.selfTest: true`, meaning the in-Figma SHA-256 implementation reproduced the standard test vector for `"abc"`.
 - **Locally.** `verify_integrity.py` re-serializes `data` with compact separators, no ASCII escaping and insertion order kept. It requires the same SHA-256 and byte length.
 - **Across calls.** Every Beta call reports the same `allRecordsSha256`, computed over the full ordered record list, and the six stored parts must reassemble to it. A transcription error in any stored byte therefore fails the check.
+
+What these guards do not establish (Audit 023 F2):
+
+- **Provenance.** The hashes are computed by the same script that produced the data, and nothing signs them. They establish payload consistency, not independent Figma provenance.
+- **Completeness.** `verify_integrity.py` checks the files present. With both `plan.json` files removed, it exits 0 on eight payloads.
+- **Collections and effect styles.** `allRecordsSha256` covers the variable records only. Collection descriptors, including default modes, and effect styles are covered only by `graph.json`'s own payload hash.
 
 **What a record holds.**
 
@@ -145,7 +153,7 @@ Records are ordered by collection order, then by the collection's `variableIds` 
 **CSS**
 
 - **Units.** CSS values use the resolver's ADR rules: `resolver.dimension_unit` (`rem` = px / 16 where the public path requires it), `resolver.fmt` and `resolver.colour`.
-- **WEB syntax.** The compared string is the extracted `codeSyntax.WEB`. It must match `var(--io-…)`, the property must be declared in `tokens.css` and listed in `properties.json`, and `properties.json` must map it back to the same path. In the other direction, each of the 205 properties must have exactly one Figma source: either a variable's WEB value or an effect style's `Code: var(--io-…)` description suffix.
+- **WEB syntax.** The compared string is the extracted `codeSyntax.WEB`. It must match `var(--io-…)`, the property must be declared in `tokens.css` and listed in `properties.json`, and `properties.json` must map it back to the same path. In the other direction, each of the 205 properties must have exactly one Figma source: either a variable's WEB value or an effect style's `Code: var(--io-…)` description suffix. The suffix is an observed convention, not an approved contract; ADR-0011 is the basis for the shadow mappings (Audit 023 F1).
 
 **Resolution contexts**
 
@@ -175,17 +183,32 @@ Detection in a negative control means at least one new **genuine discrepancy** o
 
 **Legacy screening**
 
-- Per record, the screen compares the first 16 hex characters of the SHA-256 of the record without its `key`, and separately of the key alone.
+- Per record, the screen compares the first 16 hex characters (64 bits) of the SHA-256 of the record without its `key`, and separately of the key alone. These are truncated screening hashes, not full hashes.
 - Per collection, it compares the body (name, modes, default mode, `hiddenFromPublishing`, variable order) and the key.
 - Equal hashes show that the extracted fields serialize identically. They do not prove that the files are linked or equivalent beyond those fields.
 
 ## Snapshot limits
 
-- **Point in time.** This is a snapshot of both files during the extraction window. Neither file exposes a version identifier through the Plugin API, so later edits are not detectable from this evidence. A fresh extraction compared against `allRecordsSha256` would detect a change to the extracted fields.
+- **Point in time.** This is a snapshot of both files during the extraction window. Neither file exposes a version identifier through the Plugin API, so later edits are not detectable from this evidence. A fresh extraction compared against `allRecordsSha256` would detect a change to the extracted variable records, but not to collection descriptors or effect styles.
 - **Fields extracted.** The extract covers local variables, their collections and the effect styles only. It does not cover:
   - published library state, components, nodes or bindings on nodes;
   - text, paint or grid styles;
   - variable `scopes`, which are extracted but not compared because they are Figma-only metadata with no DTCG counterpart;
   - `hidden`, which is compared only for the two ADR-0013 Figma-only variables.
-- **Legacy.** Legacy was screened, not compared against `tokens/`. Its plan was extracted only to confirm the inventory and the whole-graph hash.
+- **Legacy.** Legacy was screened, not compared against `tokens/`. Its plan was extracted only to confirm the inventory and the record-list hash.
 - **No runtime claims.** `static-css` is a Python cascade model, and the browser suites were not rerun. Nothing here supports a claim of visual, accessibility or runtime equivalence.
+
+## Corrections after independent review
+
+[Audit 023](../../023-task-008-independent-review.md) required four documentation corrections. They are applied to Audit 022 and to this README. `compare.py`, `verify_integrity.py`, `results.json` and the Figma payloads are unchanged, so the comments and docstrings in the scripts still carry the original wording.
+
+- **F1 — Description suffix.** The six effect-style descriptions ending in ` Code: var(--io-shadow-<level>).` are an observed convention, not an approved contract. No ADR defines the suffix. ADR-0011 is the basis for the shadow mappings. `results.json` still labels them *approved representation difference*.
+- **F2 — Integrity.** Covered under *Extraction procedure* above: payload consistency rather than provenance, an incomplete set of payloads accepted, a record-list hash that excludes collections and effect styles, and truncated Legacy screening hashes.
+- **F3 — Comparator blind spots.** These mutations produce no actionable finding:
+  - an ADR-0011 required effect binding (colour, y-offset or blur) removed while the equal literal is kept, because any unbound field that equals the referenced terminal is classified as an approved representation difference;
+  - a changed collection default mode;
+  - a changed registry owner in `properties.json`;
+  - a `--io-shadow-*` override in `tokens.css` above the `base` width, because shadow composites are compared only at 320px on `page`.
+
+  The fallback lists in the resolved `font/family/*` comparisons come from canonical DTCG, not from Figma. Codex confirmed the required bindings on all six committed shadow layers.
+- **F4 — Detached control.** The `detached` control (`compare.py` line 751, whose comment says *its own resolved literal*) sets Density `radius/inline` Default to 4, where the alias resolves to 6. It is a detachment plus a value change. Codex's equal-value variant, with 6, is still detected, by one *records* genuine discrepancy.

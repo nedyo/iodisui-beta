@@ -18,11 +18,11 @@ Operational checkpoint for agents. The full narrative of Phases 0A to 2 is in th
 |---|---|
 | Task | 008 — Full variable parity baseline ([brief](tasks/008-full-variable-parity-baseline.md)) |
 | Owner | Claude Code |
-| Status | Completed by the owner; awaiting independent Codex review |
-| Base commit | `feec40c6cd112411264141c4d0a8b9ca3a4857e1` (Task 007 acceptance) |
-| Done | Task 007 acceptance recorded. Beta graph extracted read-only (553 variables, 6 collections, 17 modes) with in-Figma hashes, Legacy screened, compared in both directions over 120 contexts. 0 genuine discrepancies, missing mappings or unresolved items. All 18 negative controls detected. [Audit 022](audits/022-task-008-full-variable-parity-baseline.md) · [evidence](audits/evidence/022-task-008/) |
-| Next step | Independent Codex review of Audit 022 and its evidence (rerun: `python -I docs/audits/evidence/022-task-008/verify_integrity.py`, then `compare.py`). Then Creative Director acceptance. No migration is recommended |
-| Blockers | None. Open for review: the classification of the effect-style description suffix (Audit 022 §4). No Figma write, migration or implementation is authorized |
+| Status | Completed by the owner; independent Codex review recorded and its corrections applied; awaiting Creative Director acceptance |
+| Base commit | `feec40c6cd112411264141c4d0a8b9ca3a4857e1` (Task 007 acceptance). Reviewed revision `8a572c6` |
+| Done | Beta graph extracted read-only (553 variables, 6 collections, 17 modes), compared in both directions over 120 contexts: 0 genuine discrepancies, missing mappings or unresolved items; all 18 negative controls detected. [Audit 022](audits/022-task-008-full-variable-parity-baseline.md) · [evidence](audits/evidence/022-task-008/). Codex confirmed the no-migration recommendation, with no actual binding discrepancy or high-severity issue; its corrections F1–F4 are applied in documentation only ([Audit 023](audits/023-task-008-independent-review.md) · [evidence](audits/evidence/023-task-008-review/)). The effect-style description suffix is an observed convention, not an approved contract; comparator blind spots are documented, not repaired |
+| Next step | Creative Director acceptance of Task 008 on Audits 022 and 023. No migration is recommended |
+| Blockers | None. No Figma write, migration, comparator repair or implementation is authorized. Missing from the review evidence: the live call log, the run transcript, the written report and evidence of ChatGPT's remote-HEAD check ([list](audits/evidence/023-task-008-review/README.md#missing-from-the-supplied-folder)) |
 
 - **Unresolved design-review question.** The opaque inner focus band on coloured surfaces ([decision register](DECISIONS.md#unresolved-design-review-questions)). The approved focus recipe is unchanged.
 - **Advisory workstream: Figma Library Architecture.** Advisory only. Figma writes, Figma-to-code mapping and any implementation need a separate authorized task with its own brief.

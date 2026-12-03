@@ -1,7 +1,7 @@
 # Audit 022 — Task 008 full variable parity baseline
 
 - **Date** December 3, 2026
-- **Owner** Claude Code. This is investigation evidence, not a review. An independent Codex review is pending.
+- **Owner** Claude Code. This is investigation evidence, not a review. The independent Codex review is [Audit 023](023-task-008-independent-review.md). Its four corrections, F1 to F4, are applied below; the evidence files are unchanged.
 - **Mandate** [Task 008](../tasks/008-full-variable-parity-baseline.md), approved by the Creative Director. Read-only.
 - **Base** `feec40c6cd112411264141c4d0a8b9ca3a4857e1`. Extraction ran on `5895df7348258226b4c803345508b6d5f1458c73` (`master`, in sync with `origin/master`), where Task 008 was registered.
 - **Targets** Beta `VJL5k5tsvOXUysEA3pgVNC` is the primary target. Legacy `O4Zl7Rog77r6MCzweL6z03` was screened only. Both were extracted on December 3, 2026, between 10:13:52Z and 10:33:45Z.
@@ -15,14 +15,18 @@
 
 - All 553 variables in all six collections and all 17 modes map to the 17 DTCG files in both directions.
 - Every alias edge, typed literal, WEB code syntax and description either matches or has a stated classification. The same holds for every terminal value in all 120 cross-collection contexts.
-- Every one of the 572 classified differences is either an omission the ADRs require, or a representation difference the ADRs or the legacy exporter define. One is float32 storage.
-- All 18 negative controls are detected.
+- Of the 572 classified differences, 565 are omissions the ADRs require or representation differences the ADRs or the legacy exporter define. Six are observations of an effect-style description convention that no ADR defines (§4, Audit 023 F1). One is float32 storage.
+- All 18 negative controls are detected. The comparator has documented blind spots (§8).
 - The existing variable architecture can be preserved. **No variable migration or rebinding is necessary** on this evidence.
 - The baseline does not establish visual, accessibility or runtime equivalence.
 
 ## 1. Evidence integrity
 
-- **The integrity chain.** Each payload carries a SHA-256 computed inside Figma over `JSON.stringify(data)`, and an in-Figma self-test on `"abc"` passed. `verify_integrity.py` re-serializes every stored payload and reproduces each hash and byte length: 10 payloads, 0 problems. The six Beta record parts reassemble to the whole-graph SHA-256 `5dfcc0eb451b61bb…`, which every Beta call reported. The data was not transcribed by hand.
+- **The integrity chain.** Each payload carries a SHA-256 computed inside Figma over `JSON.stringify(data)`, and an in-Figma self-test on `"abc"` passed. `verify_integrity.py` re-serializes every stored payload and reproduces each hash and byte length: 10 payloads, 0 problems. The six Beta record parts reassemble to the record-list SHA-256 `5dfcc0eb451b61bb…`, which every Beta call reported. The data was not transcribed by hand.
+- **What the hashes establish** (corrected by Audit 023 F2):
+  - **Payload consistency, not provenance.** The hashes come from the same script that produced the data, and nothing signs them. They show that each stored payload is internally consistent and unaltered since it was hashed. They do not independently establish that Figma produced it. Independent corroboration of the Figma source is limited to Codex's targeted live reads in Audit 023.
+  - **Present files only.** `verify_integrity.py` checks the payload files that are present. It does not require the expected set: with both `plan.json` files removed, it exits 0 on eight payloads.
+  - **Record list only.** `allRecordsSha256`, earlier called the whole-graph hash, covers the ordered variable records. It excludes the collection descriptors, including default modes, and the effect styles, which only `graph.json`'s own payload hash covers.
 - **One earlier script revision.** The Beta `plan` call used the revision of `extract.js` immediately before the committed one. Its `plan` branch, record builder and hashing were identical. The [README](evidence/022-task-008/README.md#figma-call-log) records the diff. Every other call used the committed script unchanged, apart from line 1.
 - **Reproducibility.** `compare.py` reproduces `results.json` byte for byte: SHA-256 `b5321ce8ede41ef0397b72974a01a2c9cf6b6bcf2cbac080d933e9275fba9f3e`, LF. Two consecutive runs gave identical bytes. `results.json` → `inputs` pins the hashes of every input:
   - the Figma payloads;
@@ -96,17 +100,19 @@ Each finding has exactly one class. `results.json` → `findings` lists every on
 | Primitives and Brand variables without WEB code syntax and without a CSS property | 349 | ADR-0006 and ADR-0016 make these collections private |
 | `breakpoint/min` and `grid/offset` without WEB code syntax | 2 | ADR-0013 |
 
-### Approved representation difference (208)
+### Approved representation difference (208 in `results.json`: 202, plus 6 observations of a convention)
+
+`results.json` labels all 208 *approved representation difference*. After Audit 023 F1, six of them are counted as observations of a convention, not as approved differences; the comparator and `results.json` are unchanged.
 
 | Group | n | Basis |
 |---|---|---|
 | `shadow.raised/floating/overlay` exist only in DTCG, in Light and Dark | 6 | ADR-0011: the exporter builds the composites from the `Elevation/*` effect styles. They are compared field by field under *effects* |
 | Effect fields `offsetX` and `spread` hold an unbound literal 0, where DTCG references `{primitive.space.0}` (3 styles × 2 layers × 2 fields × 2 modes) | 24 | ADR-0011 says x-offset and spread are 0 and are not bound. ADR-0024 and the exporter write `{primitive.space.0}`. The literal equals that primitive |
-| Effect-style description = the canonical description + ` Code: var(--io-shadow-<level>).` (3 styles × 2 modes) | 6 | The description text otherwise equals the canonical `$description`. Effect styles have no WEB code syntax field, so the suffix is the only Figma source of the three shadow property names, and *web-reverse* uses it. No ADR states the suffix explicitly. **The reviewer should confirm this classification** |
+| Effect-style description = the canonical description + ` Code: var(--io-shadow-<level>).` (3 styles × 2 modes) | 6 | **Observed convention, not an approved contract** (Audit 023 F1). No ADR defines the suffix, and the legacy exporter takes `$description` from its own `SHADOW_DESC` constant, not from the style. The basis for the shadow mappings is ADR-0011: the `Elevation/<Level>` styles, their bindings, and the composite `shadow/<level>` emitted as `--io-shadow-<level>`. The description text otherwise equals the canonical `$description`. *web-reverse* uses the suffix as the Figma source of the three shadow property names, so the comparator enforces the convention as if it were a contract |
 | Descriptions stored HTML-escaped (`&quot;`, `&gt;`) | 22 | ADR-0024 says `$description` is the Figma description with HTML entities decoded. The descriptions match after `html.unescape` |
 | `easing/*`: Figma STRING `cubic-bezier(…)`, DTCG `cubicBezier` array | 3 | ADR-0024. The four numbers are equal |
 | `font/family/sans` and `mono`: the family matches, and the fallback list exists only in DTCG `io.iodis.fallback` | 2 | ADR-0020: a Figma font-family variable holds one family |
-| Resolved `font/family/*` values carry the canonical fallback list (2 Density roles × 2 modes × 2 densities × 6 viewports, × 2 checks) | 96 | ADR-0020. The Figma STRING holds only the family. The comparison takes the fallback list from canonical and records that it did |
+| Resolved `font/family/*` values carry the canonical fallback list (2 Density roles × 2 modes × 2 densities × 6 viewports, × 2 checks) | 96 | ADR-0020. The Figma STRING holds only the family. The comparison takes the fallback list from canonical DTCG and records that it did, so on the Figma side these comparisons check the family name only |
 | `context/link/inline-weight` on `page`: Figma aliases `font/weight/regular` (400), CSS declares `initial` (2 modes × 2 densities × 6 viewports, × 2 checks) | 48 | ADR-0041: in code only, `page` emits `initial` so the link inherits the host's weight |
 | The same role in the `page` surface rule | 1 | ADR-0041 |
 
@@ -131,7 +137,7 @@ Each finding has exactly one class. `results.json` → `findings` lists every on
 | missing_variable | one Density variable removed from the extract | 3 | coverage, web-reverse |
 | missing_token | one canonical token removed from one mode file | 1 | coverage (the resolver also refused) |
 | renamed | a Figma variable renamed | 29 | coverage, resolution, web |
-| detached | an alias replaced by its own resolved literal | 25 | records, resolution, static-css |
+| detached | Density `radius/inline` Default: its alias replaced by the literal 4, where the alias resolves to 6, so a detachment plus a value change (corrected by Audit 023 F4) | 25 | records, resolution, static-css |
 | wrong_web | a WEB string pointing at another property | 2 | web, web-reverse |
 | leaked_web | a private Brand variable given WEB syntax | 1 | web |
 | wrong_css | one generated Dark rule value changed | 12 | static-css |
@@ -141,14 +147,17 @@ Each finding has exactly one class. `results.json` → `findings` lists every on
 
 The controls do not exhaust every possible error. They cover the classes the brief names: aliases, values, types, units, modes, missing mappings, WEB syntax and CSS.
 
+- **Equal-value detachment.** The committed `detached` control also changes the value. Codex replaced the same alias with its actual resolved literal, 6, and the comparator still detected it, by one *records* genuine discrepancy only (Audit 023 F4).
+- **Mutations that escape.** Codex's probes found four kinds of change that produce no actionable finding. They are listed in §8.
+
 ## 6. Legacy screening
 
-The check is screening only. For each record, it compares the hash of the record without its key, and separately the hash of the key:
+The check is screening only. For each record, it compares the hash of the record without its key, and separately the hash of the key. The screen uses truncated hashes: the first 16 hex characters (64 bits) of SHA-256 (Audit 023 F2).
 
 - **Record bodies.** All 553 Beta record-body hashes equal the Legacy hashes, matched by variable ID.
 - **Keys.** None of the 553 key hashes is equal.
 - **Collections.** The same holds for the six collections: each body is equal (name, modes, default mode, `hiddenFromPublishing`, variable order), and each key differs.
-- **Whole graph.** The two whole-graph hashes differ only because keys are part of each record: Beta `5dfcc0eb451b61bb…`, Legacy `ada347c1fa3a60fb…`.
+- **Record list.** The two full record-list hashes differ only because keys are part of each record: Beta `5dfcc0eb451b61bb…`, Legacy `ada347c1fa3a60fb…`.
 
 This extends Task 007's Link-scoped finding to the whole variable graph. Beta duplicates Legacy's extracted variable fields under new keys. Equal hashes show that these fields serialize identically. They do not prove that the files are linked, or equivalent beyond those fields. No Legacy difference needed investigation.
 
@@ -159,7 +168,15 @@ This extends Task 007's Link-scoped finding to the whole variable graph. Beta du
 
 ## 8. Limits
 
-- **Snapshot.** Both files were captured during the extraction window. The Plugin API exposes no file version, so a later edit is detectable only by re-extracting and comparing `allRecordsSha256`.
+- **Snapshot.** Both files were captured during the extraction window. The Plugin API exposes no file version, so a later edit to the variable records is detectable only by re-extracting and comparing `allRecordsSha256`. Collection descriptors and effect styles are not part of that hash.
+- **Integrity.** The hashes establish payload consistency, not independent provenance, and the verifier accepts an incomplete set of payloads (§1, Audit 023 F2).
+- **Comparator blind spots** (Audit 023 F3). These mutations produce no actionable finding:
+  - **Required effect bindings.** An unbound effect field whose literal equals the referenced terminal is classified as an approved representation difference, for any field. Removing a binding that ADR-0011 requires (colour, y-offset or blur) while keeping its value therefore goes undetected. Codex confirmed that all six committed shadow layers carry those bindings.
+  - **Collection default modes.** These are compared only inside the Legacy screen's collection hash.
+  - **Registry owners.** `properties.json` is checked for names and paths, not owners.
+  - **Shadow CSS above `base`.** Shadow composites are compared only at the `base` viewport (320px) on the `page` surface, so a `--io-shadow-*` override at a wider range escapes.
+  - **Font fallbacks.** The fallback lists in resolved `font/family/*` values come from canonical DTCG, not from Figma.
+  - **Suffix as contract.** The comparator treats a missing effect-style description suffix as a missing mapping and a genuine discrepancy, although the suffix is only an observed convention (§4).
 - **Scope of the extract.** It covers local variables, collections and effect styles only. It does not cover components, node bindings, other styles or published library state. No component anatomy was audited.
 - **Static CSS is not browser evidence.** *static-css* uses `cascade.py`, a Python model of the cascade, at fixed widths: 320, 640, 768, 1024, 1280 and 1536 px. The accepted browser and custom-media suites were not rerun, as the brief requires.
 - **Colour precision.** Raw Figma floats are kept in the evidence. Colours are compared in the representation ADR-0024 defines: 4-decimal components, 8-bit hex, and alpha to 4 decimals when below 1. No other tolerance applies.
@@ -170,5 +187,5 @@ This extends Task 007's Link-scoped finding to the whole variable graph. Beta du
 
 - **Preserve the architecture.** Preserve the existing Beta variable architecture as it is. No variable migration, rebinding or renaming is necessary to reach parity with `tokens/` and `src/tokens/`. Every difference has a classification and its basis, and none needs a Figma change.
 - **Representation differences.** The float32 storage and the representation differences are properties of Figma's value types, not defects.
-- **Points for review.** The only point that needs a decision is the review of the effect-style description suffix (§4).
-- **Next action.** Independent Codex review of this audit and its evidence. Migration or any other task needs separate authorization.
+- **Effect-style description suffix.** An observed convention, not an approved contract (§4). It needs no Figma change. Adopting it as a contract would need a separate decision.
+- **Next action.** The independent review is complete ([Audit 023](023-task-008-independent-review.md)), and Codex confirmed this recommendation. Creative Director acceptance is pending. Migration, a comparator repair or any other task needs separate authorization.

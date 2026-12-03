@@ -1,8 +1,8 @@
 # 008 — Full variable parity baseline
 
-**Status** Completed by the owner and awaiting independent Codex review. Authorized by the Creative Director on December 3, 2026.
+**Status** Completed by the owner. Independent Codex review recorded in Audit 023 and its corrections applied. Awaiting Creative Director acceptance. Authorized by the Creative Director on December 3, 2026.
 
-**Owner** Claude Code · **Base** `feec40c6cd112411264141c4d0a8b9ca3a4857e1` on `master` (Task 007 acceptance) · **Findings** [Audit 022](../audits/022-task-008-full-variable-parity-baseline.md), evidence in [`audits/evidence/022-task-008/`](../audits/evidence/022-task-008/) · **Review** independent Codex review (pending)
+**Owner** Claude Code · **Base** `feec40c6cd112411264141c4d0a8b9ca3a4857e1` on `master` (Task 007 acceptance) · **Findings** [Audit 022](../audits/022-task-008-full-variable-parity-baseline.md), evidence in [`audits/evidence/022-task-008/`](../audits/evidence/022-task-008/) · **Review** [Audit 023](../audits/023-task-008-independent-review.md), independent Codex review, evidence in [`audits/evidence/023-task-008-review/`](../audits/evidence/023-task-008-review/)
 
 ## Objective
 
@@ -72,8 +72,13 @@ Finding discrepancies is not task failure. Unexplained or incomplete evidence is
 Full parity, recorded in [Audit 022](../audits/022-task-008-full-variable-parity-baseline.md):
 
 - **Coverage.** All 553 Beta variables, 6 collections and 17 modes, and all 120 cross-collection contexts.
-- **Classes.** 0 genuine discrepancies, 0 missing mappings and 0 unresolved items. 363 intentional export omissions, 208 approved representation differences and 1 float32 storage difference, each with its basis.
+- **Classes.** 0 genuine discrepancies, 0 missing mappings and 0 unresolved items. 363 intentional export omissions, 208 findings labelled approved representation difference in `results.json`, and 1 float32 storage difference, each with its basis. Six of the 208 are an observed effect-style description convention, not an approved contract (Audit 023 F1).
 - **Controls.** All 18 negative controls are detected.
-- **Legacy screening.** All 553 Legacy record bodies are equal to Beta's, and no key is equal.
+- **Legacy screening.** All 553 Legacy record-body screening hashes (truncated to 64 bits) are equal to Beta's, and no key hash is equal.
 - **Recommendation.** No variable migration or rebinding is necessary.
-- **Open for the reviewer.** Confirm the classification of the effect-style description suffix (Audit 022 §4).
+- **Independent review.** [Audit 023](../audits/023-task-008-independent-review.md): Codex confirmed the no-migration recommendation and found no actual binding discrepancy and no high-severity issue. Its four documentation corrections are applied to Audit 022 and the evidence README:
+  - F1: the effect-style description suffix is an observed convention, with ADR-0011 as the basis for the shadow mappings.
+  - F2: the hashes establish payload consistency, not independent Figma provenance.
+  - F3: the comparator's blind spots are documented, not repaired.
+  - F4: the description of the detached control is corrected.
+- **Next.** Creative Director acceptance. A comparator repair, migration or any other task needs separate authorization.
