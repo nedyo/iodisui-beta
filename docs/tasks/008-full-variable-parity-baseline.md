@@ -1,6 +1,6 @@
 # 008 — Full variable parity baseline
 
-**Status** Completed by the owner. Independent Codex review recorded in Audit 023 and its corrections applied. Awaiting Creative Director acceptance. Authorized by the Creative Director on December 3, 2026.
+**Status** **Completed and accepted** by the Creative Director on December 3, 2026 at `6ac0d31f6eeea666dfd144ddff109a81b4c0007a`, on the basis of the corrected Audit 022 and the independent Audit 023 ([decision](../DECISIONS.md#task-008-acceptance)). Authorized by the Creative Director on December 3, 2026.
 
 **Owner** Claude Code · **Base** `feec40c6cd112411264141c4d0a8b9ca3a4857e1` on `master` (Task 007 acceptance) · **Findings** [Audit 022](../audits/022-task-008-full-variable-parity-baseline.md), evidence in [`audits/evidence/022-task-008/`](../audits/evidence/022-task-008/) · **Review** [Audit 023](../audits/023-task-008-independent-review.md), independent Codex review, evidence in [`audits/evidence/023-task-008-review/`](../audits/evidence/023-task-008-review/)
 
@@ -81,4 +81,5 @@ Full parity, recorded in [Audit 022](../audits/022-task-008-full-variable-parity
   - F2: the hashes establish payload consistency, not independent Figma provenance.
   - F3: the comparator's blind spots are documented, not repaired.
   - F4: the description of the detached control is corrected.
-- **Next.** Creative Director acceptance. A comparator repair, migration or any other task needs separate authorization.
+- **Acceptance.** The Creative Director accepted the task on December 3, 2026 at `6ac0d31`. The Audit 022 and 023 limits are carried forward unwaived. No further investigation or validation was made for the acceptance.
+- **Subsequent work.** None authorized. A comparator repair, migration or any other task needs separate authorization.

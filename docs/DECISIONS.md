@@ -101,6 +101,20 @@ On December 2, 2026 the Creative Director approved Phase 2, Token and Foundation
 - The opaque inner focus band on coloured surfaces is recorded as an [unresolved design-review question](#unresolved-design-review-questions).
 - The Creative Director authorized Task 008, a read-only full variable parity baseline of Beta, as a separate task.
 
+## Task 008 acceptance
+
+**Approved.** On December 3, 2026 the Creative Director formally accepted Task 008, Full variable parity baseline, as completed, at `6ac0d31f6eeea666dfd144ddff109a81b4c0007a`, on the basis of the corrected [Audit 022](audits/022-task-008-full-variable-parity-baseline.md) and the independent [Audit 023](audits/023-task-008-independent-review.md). Codex confirmed the no-migration recommendation and found no actual binding discrepancy and no high-severity issue. No further Task 008 investigation or validation was made for the acceptance. [Brief](tasks/008-full-variable-parity-baseline.md) · [Task record](PROJECT_HISTORY.md#task-008-full-variable-parity-baseline)
+
+- Accept the baseline at the strength the corrected Audit 022 states it. All 553 Beta variables, 6 collections and 17 modes map to the 17 canonical DTCG files in both directions, and every terminal value matches in all 120 contexts. There are 0 genuine discrepancies, 0 missing mappings and 0 unresolved items, and all 18 negative controls are detected.
+- Preserve the existing Beta variable architecture. No variable migration, rebinding or renaming is necessary on this evidence.
+- The effect-style description suffix ` Code: var(--io-shadow-<level>).` is an observed convention, not an approved contract. ADR-0011 is the basis for the shadow mappings. Adopting the suffix as a contract would need a separate decision.
+- Carry forward, unwaived, the Audit 022 and 023 limits:
+  - The hashes establish payload consistency, not independent Figma provenance. Independent corroboration of the Figma source is limited to Codex's targeted live reads.
+  - The comparator's blind spots are documented, not repaired: equal unbound effect values can hide a required binding, and collection default modes, registry owners and shadow CSS overrides above the `base` width escape detection. Font fallback lists come from canonical DTCG. Repairing the comparator needs separate authorization.
+  - The baseline is a snapshot of the extraction window and covers variables, collections and effect styles only. Components, node bindings, other styles, published library state, visual equivalence, accessibility and runtime behaviour are unverified. The browser and custom-media suites were not rerun.
+  - The four ADR-0031 Spinner paths remain a known source gap. The Phase 0C obligations remain open.
+- No Figma write, migration or subsequent task is authorized.
+
 ## Approved repository workflow
 
 - Synchronize the workspace with the private GitHub repository [nedyo/iodisui-beta](https://github.com/nedyo/iodisui-beta) as `origin`. All agents follow the [repository synchronization rules](../AGENTS.md#repository-synchronization): no force-pushes, no history rewrites, no automatic conflict resolution, and commits limited to authorized, validated, task-related changes.
