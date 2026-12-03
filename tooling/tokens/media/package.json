@@ -1,0 +1,14 @@
+{
+  "name": "iodisui-token-media-validation",
+  "private": true,
+  "type": "module",
+  "description": "Phase 2D.3 validation-only tooling: the ADR-0013 PostCSS chain (@csstools/postcss-global-data before postcss-custom-media) that consumes src/tokens/media.css in a minimal fixture. Exact pins approved by the Creative Director on December 3, 2026. Not a production dependency.",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "devDependencies": {
+    "@csstools/postcss-global-data": "4.0.0",
+    "postcss": "8.5.34",
+    "postcss-custom-media": "12.0.4"
+  }
+}

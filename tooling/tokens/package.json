@@ -2,7 +2,7 @@
   "name": "iodisui-token-tooling",
   "private": true,
   "type": "module",
-  "description": "iodisUI token compiler and input validation (Phases 2B, 2C), the independent verifier (Phase 2D.1) and the browser regression suite (Phase 2D.2, validation-only Playwright in browser/). Style Dictionary 5.8.0 is authorized for the integration, pending independent review and production adoption approval.",
+  "description": "iodisUI token compiler and input validation (Phases 2B, 2C), the independent verifier (Phase 2D.1), the browser regression suite (Phase 2D.2, validation-only Playwright in browser/) and the custom-media check (Phase 2D.3, validation-only PostCSS in media/). Style Dictionary 5.8.0 is authorized for the integration, pending independent review and production adoption approval.",
   "engines": {
     "node": ">=22.0.0"
   },
@@ -13,6 +13,9 @@
     "browsers:install": "npm ci --prefix browser",
     "browsers": "node browser/regression.mjs",
     "browsers:controls": "node browser/negative-controls.mjs",
+    "media:install": "npm ci --prefix media",
+    "media": "node media/consume.mjs",
+    "media:controls": "node media/negative-controls.mjs",
     "compile": "node compile.mjs",
     "test": "node --test --test-concurrency=1 \"tests/*.test.mjs\""
   },

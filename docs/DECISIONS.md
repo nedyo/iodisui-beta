@@ -51,7 +51,8 @@ On December 2, 2026 the Creative Director approved Phase 2, Token and Foundation
 - Use `px` shadow geometry consistent with legacy ADR-0011.
 - On December 2, 2026 the Creative Director accepted checkpoint 2A and authorized checkpoint 2B. [Audit 011](audits/011-phase-2b-compiler-integration.md) records the implementation, pending independent review.
 - On December 3, 2026 the Creative Director accepted checkpoint 2B as a completed implementation checkpoint and authorized checkpoint 2C (canonical generated artifacts in `src/tokens/`). Independent technical review of 2B and production adoption remain pending. [Audit 012](audits/012-phase-2c-generated-artifacts.md) records the 2C implementation, pending independent review.
-- On December 3, 2026 the Creative Director accepted checkpoint 2C as a completed implementation checkpoint and authorized checkpoint 2D (independent resolution and browser validation). Subtask 2D.1 is complete, pending review ([Audit 013](audits/013-phase-2d1-independent-resolution.md)). Subtask 2D.2 (browser regression validation) is complete, pending review ([Audit 014](audits/014-phase-2d2-browser-regression.md)), and 2D is not complete.
+- On December 3, 2026 the Creative Director accepted checkpoint 2C as a completed implementation checkpoint and authorized checkpoint 2D (independent resolution and browser validation). Subtask 2D.1 is complete, pending review ([Audit 013](audits/013-phase-2d1-independent-resolution.md)). Subtask 2D.2 (browser regression validation) is complete, pending review ([Audit 014](audits/014-phase-2d2-browser-regression.md)). Subtask 2D.3 (custom-media validation and finalization) is complete, pending review ([Audit 015](audits/015-phase-2d3-custom-media-and-2d-final.md)). Checkpoint 2D is implementation-complete and awaits independent Codex review. Production readiness is not declared.
+- On December 3, 2026 the Creative Director approved three validation-only dependencies for the Phase 2D.3 custom-media check, pinned exactly with their lockfile in `tooling/tokens/media/`: `postcss` `8.5.34`, `postcss-custom-media` `12.0.4` and `@csstools/postcss-global-data` `4.0.0` (10 packages in all). They are not production dependencies. The Creative Director also approved the minimal build model: PostCSS only, with per-file development processing and source maps, and per-file production processing bundled in import order. Minification and CSS Modules class hashing are not modelled. [Audit 015](audits/015-phase-2d3-custom-media-and-2d-final.md#dependency-approval)
 - Checkpoint 2A migrated the 17 canonical DTCG inputs from legacy `8ec83455c018ecb914affea4132c95381e7f85e0` byte for byte, read from hash-checked Git objects using the Audit 005 pattern, with recorded provenance and a verification script. Each later checkpoint requires its own start.
 
 ## Approved repository workflow
@@ -88,12 +89,19 @@ On December 2, 2026 the Creative Director approved Phase 2, Token and Foundation
   - Treat the emulated environment as a precondition, including media-query `em`, and report engines that cannot emulate a context as not covered rather than passed.
   - Keep the browser suite out of `npm test`. It runs with `npm run browsers`, and the fast checks of its tooling run in `npm test`.
 
+- Phase 2D.3 conventions, pending review ([Audit 015](audits/015-phase-2d3-custom-media-and-2d-final.md)):
+  - Read the chain's output with the checker's own parser. Only `chain.mjs` loads PostCSS.
+  - Treat the ADR-0013 output check (no `--io-breakpoint-` in browser-facing CSS) as mandatory in any build that consumes `media.css`. `postcss-custom-media` `12.0.4` passes an undefined alias through without a warning.
+  - Keep the custom-media check out of `npm test`, like the browser suite. It runs with `npm run media`, or with `--browsers none` for the static groups only.
+  - Disable end-of-line conversion for `tooling/tokens/media/fixture/**`.
+
 ## Unresolved technical decisions
 
 - Behavior engine selection and integration boundaries.
 - Selection and scope of a reference implementation.
 - Production adoption of Style Dictionary `5.8.0` and the final transformations and generated outputs. The Phase 2 integration is authorized pending independent review.
 - Package boundaries and the migration sequence beyond the approved token directories.
+- The production build that consumes `media.css` (Vite or another chain, the minifier and CSS Modules) and production adoption of its PostCSS dependencies. Phase 2D.3 validated the ADR-0013 chain only on a minimal fixture.
 - The workflow for changing canonical token inputs after Phase 2A.
 - Figma-to-code mapping and documentation workflows after the legacy audit.
 - Whether a registry is needed and what it would distribute.

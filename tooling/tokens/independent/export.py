@@ -10,6 +10,9 @@ Contexts added for browsers, all resolved by the same resolver functions:
   edge states  further invalid attribute values (empty, wrong case) at the surface width
   author font  an author font-size on <html>, which media queries must ignore (they use the initial font size)
 
+Phase 2D.3 reuses the same export for the PostCSS custom-media check (tooling/tokens/media/), adding only the
+resolver's five ADR-0013 alias queries (`custom_media`).
+
 Usage: python -I tooling/tokens/independent/export.py [--tokens <dir>] [--skip-provenance]
 Prints one JSON document on stdout. Exits 1 when provenance or resolution fails.
 """
@@ -111,6 +114,7 @@ def main():
         "markup": dict(MARKUP_STATE, key=key(dict(MARKUP_STATE, system="light"))),
         "author_font": author,
         "viewport_table": [{"range": n, "lo_em": lo, "hi_em": hi} for n, lo, hi in resolver.VIEWPORT_TABLE],
+        "custom_media": exp["custom_media"],  # Phase 2D.3: the five ADR-0013 alias queries
         "gaps": exp["gaps"],
     }
     print(json.dumps(doc, separators=(",", ":"), sort_keys=True))

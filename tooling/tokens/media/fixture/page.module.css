@@ -1,0 +1,22 @@
+/* Phase 2D.3 fixture: a page CSS Module. It is processed on its own, as CSS Modules are, so it sees the aliases only
+   when the chain injects src/tokens/media.css into it (ADR-0013, review A13-01). One alias sits inside @supports to show
+   that nested preludes expand too. Class names are not hashed: the fixture models the per-file processing that the
+   aliases depend on, not CSS Modules scoping. Test CSS, not component CSS. */
+.fixture-page { --fixture-range: base; }
+@media (--io-breakpoint-sm) {
+  .fixture-page { --fixture-range: sm; --fixture-sm: on; }
+}
+@media (--io-breakpoint-md) {
+  .fixture-page { --fixture-range: md; --fixture-md: on; }
+}
+@supports (display: grid) {
+  @media (--io-breakpoint-lg) {
+    .fixture-page { --fixture-range: lg; --fixture-lg: on; }
+  }
+}
+@media (--io-breakpoint-xl) {
+  .fixture-page { --fixture-range: xl; --fixture-xl: on; }
+}
+@media (--io-breakpoint-2xl) {
+  .fixture-page { --fixture-range: 2xl; --fixture-2xl: on; }
+}
