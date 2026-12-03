@@ -16,12 +16,12 @@ Operational checkpoint for agents. The full narrative of Phases 0A to 2 is in th
 
 | Field | Value |
 |---|---|
-| Task | 008 — Full variable parity baseline (authorized; brief to be registered) |
+| Task | 008 — Full variable parity baseline ([brief](tasks/008-full-variable-parity-baseline.md)) |
 | Owner | Claude Code |
-| Status | Authorized by the Creative Director on December 3, 2026. Not started |
-| Base commit | `34c98ec68be359958caadb62224b232633edff65` |
-| Done | Task 007 acceptance recorded |
-| Next step | Register the Task 008 brief and start the read-only baseline |
+| Status | In progress: read-only extraction and comparison |
+| Base commit | `feec40c6cd112411264141c4d0a8b9ca3a4857e1` (Task 007 acceptance) |
+| Done | Task 007 acceptance recorded; Task 008 brief registered |
+| Next step | Extract the Beta variable graph and Legacy screening hashes read-only, compare against `tokens/` and `src/tokens/`, write Audit 022 |
 | Blockers | None. No Figma write, migration or implementation is authorized |
 
 - **Unresolved design-review question.** The opaque inner focus band on coloured surfaces ([decision register](DECISIONS.md#unresolved-design-review-questions)). The approved focus recipe is unchanged.
