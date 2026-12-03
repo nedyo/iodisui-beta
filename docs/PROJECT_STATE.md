@@ -8,7 +8,7 @@ Operational checkpoint for agents. The full narrative of Phases 0A to 2 is in th
 
 - **Phase 2 — Token and Foundations Infrastructure: completed and accepted** on December 3, 2026 at `75fcc8a`, within the scope verified by [Audit 016](audits/016-phase-2-independent-review.md) and [Audit 018](audits/018-phase-2-publication-corrective-verification.md). [Acceptance](DECISIONS.md#phase-2-acceptance) · [Phase 2 brief](tasks/004-phase-2-token-foundations.md#acceptance)
 - **Task 005 — Lean agent context and workflow: completed and accepted** on December 3, 2026 at `63061e7`. Mandatory startup context is now `AGENTS.md` and this file, reduced about 70% (40,958 to 12,133 characters with `CLAUDE.md`). The Phase 0A–2 narrative moved to the [project history](PROJECT_HISTORY.md). `AGENTS.md` defines briefs, owner-maintained checkpoints, read-only reviewers and advisors, and handoff and completion rules. Documentation only; no decision changed.
-- Phases 0C, 1B and 2 and Task 005 are closed. **Task 006 — Minimal token validation CI** is authorized and in progress (below).
+- Phases 0C, 1B and 2 and Task 005 are closed. **Task 006 — Minimal token validation CI** is implemented and awaiting independent Codex review (below).
 
 ## Active task
 
@@ -17,13 +17,14 @@ Operational checkpoint for agents. The full narrative of Phases 0A to 2 is in th
 | Field | Value |
 |---|---|
 | Owner | Claude Code |
-| Status | In progress: workflow committed, awaiting the first GitHub Actions run |
+| Status | Implemented; awaiting independent Codex review and Creative Director acceptance |
 | Base commit | `9e0a264` |
 | Objective | Run the existing token validation automatically in one GitHub Actions workflow |
 | Scope | `.github/workflows/token-validation.yml`: GitHub-hosted Windows runner, indexed Git checkout, Node 24.13.0 and Python 3.13.8, official actions pinned to commit SHAs, read-only permissions, path-filtered push and pull-request triggers plus manual dispatch, bounded timeout. Runs `npm ci`, `npm run check`, `npm run verify` and `npm test` in `tooling/tokens/` unchanged |
 | Out of scope | Browser provisioning, full browser and custom-media suites, dependency changes, branch protection, new test frameworks, AI automation, Figma |
 | Acceptance | A green run on the committed revision (provenance, freshness, independent verification, 111/111 tests); a controlled stale-artifact run fails as expected without touching canonical files on `master`; documentation-only changes do not trigger; CI writes no tracked files; run URLs, tested commit, toolchain versions and duration recorded |
-| Next step | Observe the run, run the stale-artifact control on a temporary branch, record evidence |
+| Done | Workflow at `e984e46`. [Run 47069562510](https://github.com/nedyo/iodisui-beta/actions/runs/47069562510) passed on `e984e46` in 2 min 49 s: check, 313,733/313,733 verify, 111/111 tests, clean tree. The [stale-artifact control](https://github.com/nedyo/iodisui-beta/actions/runs/47070166056) failed at freshness on a temporary branch, since deleted. Evidence: [Audit 019](audits/019-task-006-token-validation-ci.md) |
+| Next step | Codex review of the workflow and Audit 019 |
 | Blockers | None |
 
 ## Authorization boundaries
@@ -50,7 +51,7 @@ Operational checkpoint for agents. The full narrative of Phases 0A to 2 is in th
 | `npm run media` | ADR-0013 custom-media chain | 2,480/2,480 |
 | `python -I tooling/tokens/verify-provenance.py` | Provenance | 20/20 offline, 22/22 with `--legacy` |
 
-Documentation-only changes do not require rerunning these suites.
+Documentation-only changes do not require rerunning these suites. The [token validation workflow](../.github/workflows/token-validation.yml) runs `check`, `verify` and `test` on Windows for pushes to `master` and pull requests that touch `tokens/`, `src/tokens/`, `tooling/tokens/`, `.gitattributes` or the workflow, and on manual dispatch ([Audit 019](audits/019-task-006-token-validation-ci.md)).
 
 ## Outstanding obligations
 
