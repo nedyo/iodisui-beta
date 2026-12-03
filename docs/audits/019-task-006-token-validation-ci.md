@@ -2,7 +2,8 @@
 
 - **Date** December 3, 2026
 - **Owner** Claude Code. Implementation evidence; not a review. Codex reviewed it independently ([below](#independent-review)).
-- **Mandate** Task 006, authorized by the Creative Director, following [Audit 016](016-phase-2-independent-review.md#recommendations-on-proposed-conventions) convention 2C. Brief: [project state](../PROJECT_STATE.md#active-task).
+- **Mandate** Task 006, authorized by the Creative Director, following [Audit 016](016-phase-2-independent-review.md#recommendations-on-proposed-conventions) convention 2C. Brief: [task record](../PROJECT_HISTORY.md#task-006-minimal-token-validation-ci).
+- **Status** Completed and accepted by the Creative Director at `f72684cd3968d009a70ccec9ac05f4af48618b12` ([acceptance](#acceptance)).
 - **Base** `9e0a2643bc7d111737aca6e2d9fba8ab8536df12`. **Workflow commit** `e984e46bca8102686d5637b6ecf45774a87cd55b`.
 
 ## Workflow
@@ -36,7 +37,11 @@ The SHAs were resolved from the official repositories' release tags and confirme
 
 ## Independent review
 
-Codex independently reviewed `45a99b4363fc30d51da499d28d5ae34e4e9396b6` and returned **PASS** with one non-blocking evidence correction: disclose the CRLF-only changes in the control commit, attribute npm to `setup-node` and CPython to `setup-python`, and state the scope of the cleanliness check. This revision of the audit applies that correction. It changes documentation only; no test was rerun and no run was triggered. Creative Director acceptance is pending.
+Codex independently reviewed `45a99b4363fc30d51da499d28d5ae34e4e9396b6` and returned **PASS** with one non-blocking evidence correction: disclose the CRLF-only changes in the control commit, attribute npm to `setup-node` and CPython to `setup-python`, and state the scope of the cleanliness check. This revision of the audit applies that correction. It changes documentation only; no test was rerun and no run was triggered. The corrected revision is `f72684c`.
+
+## Acceptance
+
+On December 3, 2026 the Creative Director formally accepted Task 006 as completed at `f72684cd3968d009a70ccec9ac05f4af48618b12`, on the evidence above and the Codex PASS. No test was rerun and no CI run was triggered for the acceptance. The reuse rules and limits below remain in force. [Decision](../DECISIONS.md#task-006-acceptance)
 
 ## Reuse of this CI evidence
 

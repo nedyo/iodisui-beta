@@ -81,6 +81,16 @@ On December 2, 2026 the Creative Director approved Phase 2, Token and Foundation
 - Carry forward, unwaived, the source gaps, non-blocking findings, dependency risks and deferred production validation obligations listed in the [Phase 2 brief](tasks/004-phase-2-token-foundations.md#outstanding-after-acceptance).
 - The following remain separate pending work, each needing Creative Director authorization: the CI implementation (Audit 016 recommends starting with a Git checkout, locked installs, freshness, static verification and the fast tests, with the browser and custom-media suites provisioned separately), the workflow for changing canonical inputs, Figma integration, and application and component readiness. No subsequent implementation task is authorized.
 
+## Task 006 acceptance
+
+**Approved.** On December 3, 2026 the Creative Director formally accepted Task 006, Minimal token validation CI, as completed, at `f72684cd3968d009a70ccec9ac05f4af48618b12`. Codex had independently reviewed `45a99b4` and returned PASS with one non-blocking evidence correction, applied at `f72684c`. No test was rerun and no CI run was triggered for the acceptance. [Audit 019](audits/019-task-006-token-validation-ci.md) · [Task record](PROJECT_HISTORY.md#task-006-minimal-token-validation-ci)
+
+- Adopt [`.github/workflows/token-validation.yml`](../.github/workflows/token-validation.yml) as the minimal token validation CI: `npm ci`, `npm run check`, `npm run verify` and `npm test` in `tooling/tokens/` on a GitHub-hosted Windows runner, with Node `24.13.0` (and its bundled npm) and Python `3.13.8`, official actions pinned to commit SHAs, read-only permissions, path-filtered push and pull-request triggers and manual dispatch.
+- Apply the [CI evidence reuse rules](audits/019-task-006-token-validation-ci.md#reuse-of-this-ci-evidence): a green run is evidence only for its tested tree and environment, and any change to `tokens/`, `src/tokens/`, `tooling/tokens/`, `.gitattributes` or the workflow needs its own green run.
+- Carry forward the [Audit 019 limits](audits/019-task-006-token-validation-ci.md#limits): the browser and custom-media suites and the `--legacy` provenance comparison are not in CI, no branch protection requires the check, CI does not gate on `npm audit`, and runner image updates can change the Git version.
+- Browser and custom-media CI provisioning and branch protection remain separate pending work, each needing Creative Director authorization.
+- **Next advisory workstream:** Figma Library Architecture. It is advisory only, not an authorized implementation task. Figma writes, Figma-to-code mapping and any implementation need a separate authorized task.
+
 ## Approved repository workflow
 
 - Synchronize the workspace with the private GitHub repository [nedyo/iodisui-beta](https://github.com/nedyo/iodisui-beta) as `origin`. All agents follow the [repository synchronization rules](../AGENTS.md#repository-synchronization): no force-pushes, no history rewrites, no automatic conflict resolution, and commits limited to authorized, validated, task-related changes.

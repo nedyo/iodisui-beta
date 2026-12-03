@@ -221,3 +221,17 @@ The workspace is connected to the private GitHub repository [nedyo/iodisui-beta]
 ## Next task
 
 **Pending Creative Director authorization.** Phase 2 is completed and accepted. No subsequent task is authorized. The CI implementation, the workflow for changing canonical inputs, Figma integration, and application and component readiness are separate pending work, each requiring its own authorization.
+
+## Task records
+
+Dated entries appended after the archive above, when a task's detail leaves the project state.
+
+### Task 006 minimal token validation CI
+
+**December 3, 2026. Completed and accepted** at `f72684cd3968d009a70ccec9ac05f4af48618b12`. Authorized by the Creative Director following [Audit 016](audits/016-phase-2-independent-review.md#recommendations-on-proposed-conventions) convention 2C. Owner Claude Code; base commit `9e0a264`. Evidence: [Audit 019](audits/019-task-006-token-validation-ci.md). [Decision](DECISIONS.md#task-006-acceptance)
+
+- **Objective.** Run the existing token validation automatically in one GitHub Actions workflow.
+- **Scope.** `.github/workflows/token-validation.yml`: GitHub-hosted Windows runner, indexed Git checkout, Node 24.13.0 and Python 3.13.8, official actions pinned to commit SHAs, read-only permissions, path-filtered push and pull-request triggers plus manual dispatch, bounded timeout. Runs `npm ci`, `npm run check`, `npm run verify` and `npm test` in `tooling/tokens/` unchanged.
+- **Out of scope.** Browser provisioning, full browser and custom-media suites, dependency changes, branch protection, new test frameworks, AI automation, Figma.
+- **Acceptance criteria.** A green run on the committed revision (provenance, freshness, independent verification, 111/111 tests); a controlled stale-artifact run fails as expected without touching canonical files on `master`; documentation-only changes do not trigger; CI writes no tracked files; run URLs, tested commit, toolchain versions and duration recorded.
+- **Outcome.** Workflow at `e984e46`. [Run 47069562510](https://github.com/nedyo/iodisui-beta/actions/runs/47069562510) passed on `e984e46` in 2 min 49 s: check, 313,733/313,733 verify, 111/111 tests, clean tree. The [stale-artifact control](https://github.com/nedyo/iodisui-beta/actions/runs/47070166056) failed at freshness on a temporary branch, since deleted; its commit also carried CRLF-only changes in 83 other files, disclosed in Audit 019. Documentation-only commits started no run. Codex reviewed `45a99b4` and returned PASS with one non-blocking evidence correction, applied at `f72684c` without rerunning tests or CI.

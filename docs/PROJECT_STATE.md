@@ -8,29 +8,19 @@ Operational checkpoint for agents. The full narrative of Phases 0A to 2 is in th
 
 - **Phase 2 — Token and Foundations Infrastructure: completed and accepted** on December 3, 2026 at `75fcc8a`, within the scope verified by [Audit 016](audits/016-phase-2-independent-review.md) and [Audit 018](audits/018-phase-2-publication-corrective-verification.md). [Acceptance](DECISIONS.md#phase-2-acceptance) · [Phase 2 brief](tasks/004-phase-2-token-foundations.md#acceptance)
 - **Task 005 — Lean agent context and workflow: completed and accepted** on December 3, 2026 at `63061e7`. Mandatory startup context is now `AGENTS.md` and this file, reduced about 70% (40,958 to 12,133 characters with `CLAUDE.md`). The Phase 0A–2 narrative moved to the [project history](PROJECT_HISTORY.md). `AGENTS.md` defines briefs, owner-maintained checkpoints, read-only reviewers and advisors, and handoff and completion rules. Documentation only; no decision changed.
-- Phases 0C, 1B and 2 and Task 005 are closed. **Task 006 — Minimal token validation CI** passed independent Codex review and awaits Creative Director acceptance (below).
+- **Task 006 — Minimal token validation CI: completed and accepted** on December 3, 2026 at `f72684c`, after an independent Codex PASS. The [token validation workflow](../.github/workflows/token-validation.yml) runs `check`, `verify` and `test` on Windows. [Acceptance](DECISIONS.md#task-006-acceptance) · [Audit 019](audits/019-task-006-token-validation-ci.md) · [Task record](PROJECT_HISTORY.md#task-006-minimal-token-validation-ci)
+- Phases 0C, 1B and 2 and Tasks 005 and 006 are closed.
 
 ## Active task
 
-**Task 006 — Minimal token validation CI.** Authorized by the Creative Director on December 3, 2026, following [Audit 016](audits/016-phase-2-independent-review.md) convention 2C.
+**None.** No task is authorized and no agent has an active assignment.
 
-| Field | Value |
-|---|---|
-| Owner | Claude Code |
-| Status | Independent Codex review: PASS at `45a99b4`, evidence correction applied; awaiting Creative Director acceptance |
-| Base commit | `9e0a264` |
-| Objective | Run the existing token validation automatically in one GitHub Actions workflow |
-| Scope | `.github/workflows/token-validation.yml`: GitHub-hosted Windows runner, indexed Git checkout, Node 24.13.0 and Python 3.13.8, official actions pinned to commit SHAs, read-only permissions, path-filtered push and pull-request triggers plus manual dispatch, bounded timeout. Runs `npm ci`, `npm run check`, `npm run verify` and `npm test` in `tooling/tokens/` unchanged |
-| Out of scope | Browser provisioning, full browser and custom-media suites, dependency changes, branch protection, new test frameworks, AI automation, Figma |
-| Acceptance | A green run on the committed revision (provenance, freshness, independent verification, 111/111 tests); a controlled stale-artifact run fails as expected without touching canonical files on `master`; documentation-only changes do not trigger; CI writes no tracked files; run URLs, tested commit, toolchain versions and duration recorded |
-| Done | Workflow at `e984e46`. [Run 47069562510](https://github.com/nedyo/iodisui-beta/actions/runs/47069562510) passed on `e984e46` in 2 min 49 s: check, 313,733/313,733 verify, 111/111 tests, clean tree. The [stale-artifact control](https://github.com/nedyo/iodisui-beta/actions/runs/47070166056) failed at freshness on a temporary branch, since deleted; its commit also carried CRLF-only changes in 83 other files, now disclosed. Codex reviewed `45a99b4` and returned PASS with one non-blocking evidence correction, applied in [Audit 019](audits/019-task-006-token-validation-ci.md#independent-review) without rerunning tests or CI |
-| Next step | Creative Director acceptance |
-| Blockers | None |
+- **Next advisory workstream: Figma Library Architecture.** Advisory only, not an authorized implementation task. Figma writes, Figma-to-code mapping and any implementation need a separate authorized task with its own brief.
 
 ## Authorization boundaries
 
 - Work only inside an authorized task. The Creative Director approves significant design and architecture changes.
-- **Not authorized:** CI beyond Task 006 (browser and custom-media suites, branch protection), the workflow for changing canonical inputs, Figma integration or writes, application or component work, and any change to `tokens/`, `src/tokens/` or the dependency pins.
+- **Not authorized:** any implementation task, including Figma Library Architecture beyond advisory work, CI beyond Task 006 (browser and custom-media suites, branch protection), the workflow for changing canonical inputs, Figma integration or writes, application or component work, and any change to `tokens/`, `src/tokens/` or the dependency pins.
 - Figma writes need an approved task that explicitly targets iodisUI Beta and verifies the IDs, aliases, dependencies and mappings in the [reference index](REFERENCES.md#figma-references-and-migration-target).
 - `.references/` and the legacy checkout `E:\Dev Vibe\iodisUI` (pinned `8ec83455c018ecb914affea4132c95381e7f85e0`) are read-only.
 
@@ -51,7 +41,7 @@ Operational checkpoint for agents. The full narrative of Phases 0A to 2 is in th
 | `npm run media` | ADR-0013 custom-media chain | 2,480/2,480 |
 | `python -I tooling/tokens/verify-provenance.py` | Provenance | 20/20 offline, 22/22 with `--legacy` |
 
-Documentation-only changes do not require rerunning these suites. The [token validation workflow](../.github/workflows/token-validation.yml) runs `check`, `verify` and `test` on Windows for pushes to `master` and pull requests that touch `tokens/`, `src/tokens/`, `tooling/tokens/`, `.gitattributes` or the workflow, and on manual dispatch ([Audit 019](audits/019-task-006-token-validation-ci.md)).
+Documentation-only changes do not require rerunning these suites. The [token validation workflow](../.github/workflows/token-validation.yml) runs `check`, `verify` and `test` on Windows for pushes to `master` and pull requests that touch `tokens/`, `src/tokens/`, `tooling/tokens/`, `.gitattributes` or the workflow, and on manual dispatch ([Audit 019](audits/019-task-006-token-validation-ci.md)). A green run is evidence only under the [CI evidence reuse rules](audits/019-task-006-token-validation-ci.md#reuse-of-this-ci-evidence): any change to those paths needs its own run.
 
 ## Outstanding obligations
 
@@ -60,6 +50,7 @@ Carried forward and not waived. Detail: [Phase 2 outstanding items](tasks/004-ph
 - **Ongoing.** Keep the exact dependency pins and reassess the advisories periodically. Every application build that consumes `media.css` must include the ADR-0013 browser-facing output check.
 - **Source gaps.** The four ADR-0031 Spinner paths, `breakpoint.min` and `grid.offset` are absent. The ADR-0038 foreground-pair check needs the colour plan. Authoring cross-checks and visual asset fidelity need source evidence.
 - **Non-blocking findings.** Alias conformance is tied to the reviewed pin; the first input-change workflow needs an ADR-level comparison or Creative Director review of changed targets. Validation depends on its environment (indexed Git checkout, browser executables, local debugging endpoints, Firefox locale and profile). Publication limits: swap gap, no lock, time-of-check window, no power-loss durability, post-swap leftover-scan errors, link and junction controls run only on Windows.
+- **CI limits (Task 006).** The browser and custom-media suites and the `--legacy` provenance comparison are not in CI, no branch protection requires the check, CI does not gate on `npm audit`, and runner image updates can change the Git version. [Audit 019](audits/019-task-006-token-validation-ci.md#limits)
 - **Dependency risks.** Four moderate npm findings in the Style Dictionary `glob` and `minimatch` chain, low exposure. A product adopting the PostCSS chain must review its own lock, final CSS and browser targets.
 - **Deferred production validation.** Additional brands, real Safari, WebKit at a 32px default font, the browser support floor, a real application build (Vite or another chain, CSS Modules class hashing, minification, ADR-0014 compatibility lints), and the Phase 0C obligations below.
 
@@ -73,7 +64,7 @@ Approved: native CSS and CSS Custom Properties as the framework-independent core
 
 ## Pending work needing authorization
 
-CI provisioning for the browser and custom-media suites, the workflow for changing canonical inputs, Figma integration, and application and component readiness.
+CI provisioning for the browser and custom-media suites and branch protection, the workflow for changing canonical inputs, Figma integration (including any implementation arising from the Figma Library Architecture advisory workstream), and application and component readiness.
 
 ## Environment and references
 
