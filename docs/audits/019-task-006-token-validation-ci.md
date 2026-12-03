@@ -32,7 +32,7 @@ The SHAs were resolved from the official repositories' release tags and confirme
 
 **Stale-artifact control.** A temporary branch `ci/task-006-stale-control` changed one byte in `src/tokens/tokens.css` (`--io-color-bg-default` `#ffffff` to `#fffffe`). The push to that branch did not start a run, because push triggers are limited to `master`. A manual dispatch ran the workflow on it. `npm run check` reported `tokens.css differs from a fresh build (modified or stale)` and exited 1, the verification and test steps were skipped, and the working-tree check still passed. The branch was then deleted from `origin` and locally. `master` and its canonical files were never changed. A locally prepared clean clone of `9e0a264`, installing only `tooling/tokens/`, had passed the same four commands before the workflow was committed.
 
-**Documentation-only changes.** Recorded below after the evidence commit is pushed.
+**Documentation-only changes.** The evidence commit `514e590`, which changed only `docs/`, was pushed to `master` and started no workflow run (checked 30 s after the push and again with `gh run list --commit`). This follow-up commit is documentation-only as well.
 
 ## Limits
 
