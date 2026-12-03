@@ -1,0 +1,42 @@
+{
+  "probe": "coordinate-input",
+  "description": "Coordinate mouse and touch on #ref, #sp1, #c3 (native disabled), #c5 (aria-disabled), hit test first; pointer-enter on each.",
+  "playwright": "1.65.1",
+  "node": "v24.13.0",
+  "platform": "win32 10.0.26200",
+  "routes": [
+    {
+      "route": "chromium-headless-shell",
+      "browserVersion": "159.0.8154.6",
+      "assertions": 33,
+      "passed": 33,
+      "failed": [],
+      "observations": 31
+    },
+    {
+      "route": "chromium-cft",
+      "browserVersion": "159.0.8154.6",
+      "assertions": 33,
+      "passed": 33,
+      "failed": [],
+      "observations": 31
+    },
+    {
+      "route": "firefox",
+      "browserVersion": "159.0",
+      "assertions": 33,
+      "passed": 33,
+      "failed": [],
+      "observations": 31
+    },
+    {
+      "route": "webkit",
+      "browserVersion": "27.2",
+      "assertions": 33,
+      "passed": 33,
+      "failed": [],
+      "observations": 31
+    }
+  ],
+  "allPass": true
+}

@@ -1,0 +1,42 @@
+{
+  "probe": "focus-sequence",
+  "description": "Tab and Shift+Tab order, native :focus-visible and the R2 ring at every stop, and R1's input sequence on #sp1 and #c5.",
+  "playwright": "1.65.1",
+  "node": "v24.13.0",
+  "platform": "win32 10.0.26200",
+  "routes": [
+    {
+      "route": "chromium-headless-shell",
+      "browserVersion": "159.0.8154.6",
+      "assertions": 43,
+      "passed": 43,
+      "failed": [],
+      "observations": 6
+    },
+    {
+      "route": "chromium-cft",
+      "browserVersion": "159.0.8154.6",
+      "assertions": 43,
+      "passed": 43,
+      "failed": [],
+      "observations": 6
+    },
+    {
+      "route": "firefox",
+      "browserVersion": "159.0",
+      "assertions": 43,
+      "passed": 43,
+      "failed": [],
+      "observations": 6
+    },
+    {
+      "route": "webkit",
+      "browserVersion": "27.2",
+      "assertions": 43,
+      "passed": 43,
+      "failed": [],
+      "observations": 6
+    }
+  ],
+  "allPass": true
+}

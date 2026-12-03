@@ -156,6 +156,8 @@ Behavior engine selection and integration boundaries remain [unresolved](#unreso
 
 **Task 009B browser builds: approved** by the Creative Director on December 3, 2026. Download the official Playwright-managed browser builds that match the existing Playwright `1.65.1` pin, and use the Playwright-managed Chromium, Firefox and WebKit for Task 009B. Playwright is not upgraded, and no package manifest, lockfile or existing validation suite changes. Installed: Chrome Headless Shell and Chrome for Testing 159.0.8154.6, Firefox 159.0 and WebKit 27.2. [Versions and commands](tasks/009b-technical-preflight.md#result)
 
+**Checkpoint 009B.1 native browser probes: approved** by the Creative Director on December 3, 2026, as a continuation of 009B.1: minimal native-control and native-reference probes of coordinate mouse and touch input, focus and `:focus-visible`, keyboard activation, and form submission with `SubmitEvent.submitter` and `FormData(form, submitter)`, on the managed builds, with no new dependency. Result pending acceptance: [Audit 025](audits/025-task-009b1-native-browser-probes.md). [Brief](tasks/009b-technical-preflight.md#native-browser-probes-extension)
+
 ### Other proposed directions
 
 - Evaluate React Aria and Base UI as headless behavior candidates against iodisUI interaction and accessibility requirements.

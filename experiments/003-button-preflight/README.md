@@ -9,11 +9,18 @@ folder is disposable and is not a production structure.
 
 | Path | Role |
 | --- | --- |
-| `fixture/index.html` | Form `F` with `#field`, SP1-shaped `#sp1` (submit, `intent=save`) and SP2-shaped `#sp2` (`type` omitted); form `G` with C3-shaped `#c3` (native `disabled`) and C5-shaped `#c5` (`aria-disabled`); native reference `#ref`; `#media-probe` |
+| `fixture/index.html` | Form `F` with `#field`, SP1-shaped `#sp1` (submit, `intent=save`) and SP2-shaped `#sp2` (`type` omitted); form `G` with C3-shaped `#c3` (native `disabled`, `G`'s default button) and C5-shaped `#c5` (`aria-disabled`); form `H` with `#field-h` and C5-shaped default submitter `#c5h`; native reference `#ref`; `#media-probe` |
 | `fixture/preflight.css` | Fixture page only. The R2 focus ring on native `:focus-visible`, and CSS-side media probes. Reads the canonical `--io-*` properties; defines no token values |
-| `fixture/harness.js` | `window.__preflight`: window capture log of pointer, mouse, touch, key and focus events; submit log with `event.submitter`, `new FormData(form, submitter)` and `new FormData(form)`; `media()`, `state()`, `centre(id)` with hit test, `formDataSubmitterSupport()`, `log()`, `reset()`. Cancels every submit; changes nothing else |
+| `fixture/harness.js` | `window.__preflight`: window capture log of pointer, mouse, touch, key, focus and submit events, and element listeners for enter and leave, with the final `defaultPrevented`; submit log with `event.submitter`, `new FormData(form, submitter)` and `new FormData(form)`; `media()`, `state()` (with the R2 outline and inner band apart), `centre(id)` with hit test, `formDataSubmitterSupport()`, `log()`, `reset()`. Cancels every submit; changes nothing else |
 | `scripts/environment-check.mjs` | Task 009B.1 readiness only. Launches every engine route through the locked Playwright, loads the fixture, confirms the harness and tokens. Writes `evidence/environment.json` |
+| `scripts/lib/engines.mjs` | Shared: the managed routes, a fresh context per case, attempt proofs, a one-shot canceller, the assert/observe recorder and evidence writing |
+| `scripts/probe-coordinate-input.mjs` | 2a and touch delivery (2b): `page.mouse` and `page.touchscreen.tap` at hit-tested coordinates on `#ref`, `#sp1`, `#c3`, `#c5`; pointer-enter on each; the enter-listener diagnostic |
+| `scripts/probe-focus-sequence.mjs` | 2d: Tab and Shift+Tab order, `:focus-visible` and the outline at every stop, R1's sequence on `#sp1` and `#c5`; the native-appearance inner-band diagnostic |
+| `scripts/probe-keyboard-activation.mjs` | K2/AD4 natively: Enter on key down, Space on key up, single activation and submitter on `#sp1`, `#sp2`, `#c5`, `#ref`; cancellation controls |
+| `scripts/probe-formdata-submitter.mjs` | 2e: `FormData(form, submitter)` cases, explicit submission by click and `requestSubmit`, implicit submission through enabled, native disabled and `aria-disabled` default buttons |
+| `scripts/run-probes.mjs` | Runs the environment check and the four probes; exit 0 only if all pass |
 | `evidence/environment.json` | Readiness evidence (no local paths) |
+| `evidence/<route>/<probe>.json`, `evidence/<probe>.summary.json` | Per route: cases with attempt proofs, full event traces and `state()` snapshots, every assertion and observation. Summary: counts per route. Results: [Audit 025](../../docs/audits/025-task-009b1-native-browser-probes.md) |
 
 The fixture links `../../../src/tokens/tokens.css` read-only. Playwright is loaded from the existing locked package in
 `tooling/tokens/browser/` (`1.65.1`, exact pin and lockfile); this folder has no `package.json`.
@@ -34,17 +41,15 @@ The script exits 0 only when all four builds are in the Playwright cache and eve
 
 ## Planned experiment files (not created; each needs authorization of its checkpoint)
 
+The 009B.1 probe extension created `lib/engines.mjs` and the coordinate-input, focus-sequence, keyboard-activation and
+FormData probes (above). Touch delivery is in `probe-coordinate-input.mjs`.
+
 | File | Audit 024 §9 item |
 | --- | --- |
-| `scripts/lib/engines.mjs` | Shared: the approved engine routes, fixture loading and evidence writing |
-| `scripts/probe-coordinate-input.mjs` | 2a. `page.mouse` at `centre()` coordinates on `#c3` and `#c5`, hit test first; events and submits delivered, against `#ref` |
-| `scripts/probe-touch-hover.mjs` | 2b. Touch delivery (`hasTouch`, `page.touchscreen.tap`) and `(hover: none)` checked separately, from both `matchMedia` and CSS |
+| `scripts/probe-touch-hover.mjs` | 2b. `(hover: none)` behavior, from both `matchMedia` and CSS, checked separately from touch delivery |
 | `scripts/probe-forced-colors.mjs` | 2c. `emulateMedia({ forcedColors: "active" })` per engine: `matchMedia`, CSS probe and computed ring |
-| `scripts/probe-focus-sequence.mjs` | 2d. R1's keyboard and pointer sequence on the native buttons: `state()` at every step |
-| `scripts/probe-formdata-submitter.mjs` | 2e. `formDataSubmitterSupport()`, then click, Enter, Space and implicit Enter from `#field` |
 | `scripts/probe-render-clock.mjs` | 4. Whether `requestAnimationFrame` runs on the real clock when the clock is not installed, and is replaced when it is |
 | `scripts/probe-accessibility.mjs` | 5. Accessible name and accessibility evidence available per engine (`ariaSnapshot` and others), on native buttons |
-| `evidence/<engine>/*.json` | Per-probe results |
 
 Item 1 (candidate versions) and item 3 (React commits under the emulated clock) need React and the candidate engines,
 which need separate dependency authorization.
@@ -60,6 +65,14 @@ node tooling/tokens/browser/node_modules/playwright/cli.js install chromium fire
 
 ```powershell
 node experiments/003-button-preflight/scripts/environment-check.mjs
+```
+
+Then run every probe on every route (rewrites `evidence/`; about two minutes). A single probe runs on its own, and
+route or engine names limit it, for example `probe-focus-sequence.mjs webkit`; a limited run rewrites the probe's
+summary with only those routes.
+
+```powershell
+node experiments/003-button-preflight/scripts/run-probes.mjs
 ```
 
 Run the install in an ordinary user shell. An install from a sandboxed agent shell can land in a private copy of

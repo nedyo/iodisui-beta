@@ -1,0 +1,42 @@
+{
+  "probe": "formdata-submitter",
+  "description": "FormData(form, submitter) cases; explicit submission by click and requestSubmit; implicit submission with enabled, native disabled and aria-disabled default buttons.",
+  "playwright": "1.65.1",
+  "node": "v24.13.0",
+  "platform": "win32 10.0.26200",
+  "routes": [
+    {
+      "route": "chromium-headless-shell",
+      "browserVersion": "159.0.8154.6",
+      "assertions": 32,
+      "passed": 32,
+      "failed": [],
+      "observations": 3
+    },
+    {
+      "route": "chromium-cft",
+      "browserVersion": "159.0.8154.6",
+      "assertions": 32,
+      "passed": 32,
+      "failed": [],
+      "observations": 3
+    },
+    {
+      "route": "firefox",
+      "browserVersion": "159.0",
+      "assertions": 32,
+      "passed": 32,
+      "failed": [],
+      "observations": 3
+    },
+    {
+      "route": "webkit",
+      "browserVersion": "27.2",
+      "assertions": 32,
+      "passed": 32,
+      "failed": [],
+      "observations": 3
+    }
+  ],
+  "allPass": true
+}

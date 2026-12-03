@@ -1,0 +1,2913 @@
+{
+  "probe": "focus-sequence",
+  "route": "firefox",
+  "engine": "firefox",
+  "browserVersion": "159.0",
+  "cases": [
+    {
+      "id": "tab-order",
+      "forward": [
+        {
+          "active": "field",
+          "focusVisible": null,
+          "ring": null,
+          "innerBand": null,
+          "focus": null
+        },
+        {
+          "active": "sp1",
+          "focusVisible": true,
+          "ring": true,
+          "innerBand": true,
+          "focus": true
+        },
+        {
+          "active": "sp2",
+          "focusVisible": true,
+          "ring": true,
+          "innerBand": true,
+          "focus": true
+        },
+        {
+          "active": "field-g",
+          "focusVisible": null,
+          "ring": null,
+          "innerBand": null,
+          "focus": null
+        },
+        {
+          "active": "c5",
+          "focusVisible": true,
+          "ring": true,
+          "innerBand": true,
+          "focus": true
+        },
+        {
+          "active": "field-h",
+          "focusVisible": null,
+          "ring": null,
+          "innerBand": null,
+          "focus": null
+        },
+        {
+          "active": "c5h",
+          "focusVisible": true,
+          "ring": true,
+          "innerBand": true,
+          "focus": true
+        },
+        {
+          "active": "ref",
+          "focusVisible": true,
+          "ring": true,
+          "innerBand": true,
+          "focus": true
+        }
+      ],
+      "backward": [
+        {
+          "active": "c5h",
+          "focusVisible": true,
+          "ring": true,
+          "innerBand": true,
+          "focus": true
+        },
+        {
+          "active": "field-h",
+          "focusVisible": null,
+          "ring": null,
+          "innerBand": null,
+          "focus": null
+        },
+        {
+          "active": "c5",
+          "focusVisible": true,
+          "ring": true,
+          "innerBand": true,
+          "focus": true
+        },
+        {
+          "active": "field-g",
+          "focusVisible": null,
+          "ring": null,
+          "innerBand": null,
+          "focus": null
+        },
+        {
+          "active": "sp2",
+          "focusVisible": true,
+          "ring": true,
+          "innerBand": true,
+          "focus": true
+        },
+        {
+          "active": "sp1",
+          "focusVisible": true,
+          "ring": true,
+          "innerBand": true,
+          "focus": true
+        },
+        {
+          "active": "field",
+          "focusVisible": null,
+          "ring": null,
+          "innerBand": null,
+          "focus": null
+        }
+      ]
+    },
+    {
+      "id": "r1.sp1",
+      "steps": [
+        {
+          "step": "tab-to-target",
+          "active": "sp1",
+          "focusVisible": true,
+          "ring": true,
+          "innerBand": true,
+          "focus": true,
+          "tabs": 2,
+          "all": {
+            "active": "sp1",
+            "buttons": {
+              "sp1": {
+                "focusVisible": true,
+                "focus": true,
+                "hover": false,
+                "active": false,
+                "ring": true,
+                "innerBand": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(90, 63, 240)",
+                "outlineOffset": "2px",
+                "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              },
+              "sp2": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              },
+              "c3": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(109, 109, 109)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": true,
+                "ariaDisabled": null
+              },
+              "c5": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": "true"
+              },
+              "c5h": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": "true"
+              },
+              "ref": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              }
+            }
+          }
+        },
+        {
+          "step": "click-sp2",
+          "active": "sp2",
+          "focusVisible": false,
+          "ring": false,
+          "innerBand": false,
+          "focus": true,
+          "all": {
+            "active": "sp2",
+            "buttons": {
+              "sp1": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              },
+              "sp2": {
+                "focusVisible": false,
+                "focus": true,
+                "hover": true,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              },
+              "c3": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(109, 109, 109)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": true,
+                "ariaDisabled": null
+              },
+              "c5": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": "true"
+              },
+              "c5h": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": "true"
+              },
+              "ref": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              }
+            }
+          }
+        },
+        {
+          "step": "tab-from-sp2",
+          "active": "field-g",
+          "focusVisible": null,
+          "ring": null,
+          "innerBand": null,
+          "focus": null,
+          "all": {
+            "active": "field-g",
+            "buttons": {
+              "sp1": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              },
+              "sp2": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": true,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              },
+              "c3": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(109, 109, 109)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": true,
+                "ariaDisabled": null
+              },
+              "c5": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": "true"
+              },
+              "c5h": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": "true"
+              },
+              "ref": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              }
+            }
+          }
+        },
+        {
+          "step": "click-target",
+          "active": "sp1",
+          "focusVisible": false,
+          "ring": false,
+          "innerBand": false,
+          "focus": true,
+          "all": {
+            "active": "sp1",
+            "buttons": {
+              "sp1": {
+                "focusVisible": false,
+                "focus": true,
+                "hover": true,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              },
+              "sp2": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              },
+              "c3": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(109, 109, 109)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": true,
+                "ariaDisabled": null
+              },
+              "c5": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": "true"
+              },
+              "c5h": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": "true"
+              },
+              "ref": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              }
+            }
+          }
+        },
+        {
+          "step": "space",
+          "active": "sp1",
+          "focusVisible": false,
+          "ring": false,
+          "innerBand": false,
+          "focus": true,
+          "all": {
+            "active": "sp1",
+            "buttons": {
+              "sp1": {
+                "focusVisible": false,
+                "focus": true,
+                "hover": true,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              },
+              "sp2": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              },
+              "c3": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(109, 109, 109)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": true,
+                "ariaDisabled": null
+              },
+              "c5": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": "true"
+              },
+              "c5h": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": "true"
+              },
+              "ref": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              }
+            }
+          }
+        },
+        {
+          "step": "key-event-before-script-focus",
+          "active": "sp2",
+          "focusVisible": true,
+          "ring": true,
+          "innerBand": true,
+          "focus": true,
+          "all": {
+            "active": "sp2",
+            "buttons": {
+              "sp1": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": true,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              },
+              "sp2": {
+                "focusVisible": true,
+                "focus": true,
+                "hover": false,
+                "active": false,
+                "ring": true,
+                "innerBand": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(90, 63, 240)",
+                "outlineOffset": "2px",
+                "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              },
+              "c3": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(109, 109, 109)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": true,
+                "ariaDisabled": null
+              },
+              "c5": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": "true"
+              },
+              "c5h": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": "true"
+              },
+              "ref": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              }
+            }
+          }
+        },
+        {
+          "step": "script-focus-after-key",
+          "active": "sp1",
+          "focusVisible": true,
+          "ring": true,
+          "innerBand": true,
+          "focus": true,
+          "all": {
+            "active": "sp1",
+            "buttons": {
+              "sp1": {
+                "focusVisible": true,
+                "focus": true,
+                "hover": true,
+                "active": false,
+                "ring": true,
+                "innerBand": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(90, 63, 240)",
+                "outlineOffset": "2px",
+                "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              },
+              "sp2": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              },
+              "c3": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(109, 109, 109)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": true,
+                "ariaDisabled": null
+              },
+              "c5": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": "true"
+              },
+              "c5h": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": "true"
+              },
+              "ref": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              }
+            }
+          }
+        },
+        {
+          "step": "pointer-event-before-script-focus",
+          "active": "BODY",
+          "focusVisible": null,
+          "ring": null,
+          "innerBand": null,
+          "focus": null,
+          "all": {
+            "active": "BODY",
+            "buttons": {
+              "sp1": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              },
+              "sp2": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              },
+              "c3": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(109, 109, 109)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": true,
+                "ariaDisabled": null
+              },
+              "c5": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": "true"
+              },
+              "c5h": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": "true"
+              },
+              "ref": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              }
+            }
+          }
+        },
+        {
+          "step": "script-focus-after-pointer",
+          "active": "sp1",
+          "focusVisible": true,
+          "ring": true,
+          "innerBand": true,
+          "focus": true,
+          "all": {
+            "active": "sp1",
+            "buttons": {
+              "sp1": {
+                "focusVisible": true,
+                "focus": true,
+                "hover": false,
+                "active": false,
+                "ring": true,
+                "innerBand": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(90, 63, 240)",
+                "outlineOffset": "2px",
+                "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              },
+              "sp2": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              },
+              "c3": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(109, 109, 109)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": true,
+                "ariaDisabled": null
+              },
+              "c5": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": "true"
+              },
+              "c5h": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": "true"
+              },
+              "ref": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "r1.c5",
+      "steps": [
+        {
+          "step": "tab-to-target",
+          "active": "c5",
+          "focusVisible": true,
+          "ring": true,
+          "innerBand": true,
+          "focus": true,
+          "tabs": 5,
+          "all": {
+            "active": "c5",
+            "buttons": {
+              "sp1": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              },
+              "sp2": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              },
+              "c3": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(109, 109, 109)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": true,
+                "ariaDisabled": null
+              },
+              "c5": {
+                "focusVisible": true,
+                "focus": true,
+                "hover": false,
+                "active": false,
+                "ring": true,
+                "innerBand": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(90, 63, 240)",
+                "outlineOffset": "2px",
+                "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": "true"
+              },
+              "c5h": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": "true"
+              },
+              "ref": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              }
+            }
+          }
+        },
+        {
+          "step": "click-sp2",
+          "active": "sp2",
+          "focusVisible": false,
+          "ring": false,
+          "innerBand": false,
+          "focus": true,
+          "all": {
+            "active": "sp2",
+            "buttons": {
+              "sp1": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              },
+              "sp2": {
+                "focusVisible": false,
+                "focus": true,
+                "hover": true,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              },
+              "c3": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(109, 109, 109)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": true,
+                "ariaDisabled": null
+              },
+              "c5": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": "true"
+              },
+              "c5h": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": "true"
+              },
+              "ref": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              }
+            }
+          }
+        },
+        {
+          "step": "tab-from-sp2",
+          "active": "field-g",
+          "focusVisible": null,
+          "ring": null,
+          "innerBand": null,
+          "focus": null,
+          "all": {
+            "active": "field-g",
+            "buttons": {
+              "sp1": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              },
+              "sp2": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": true,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              },
+              "c3": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(109, 109, 109)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": true,
+                "ariaDisabled": null
+              },
+              "c5": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": "true"
+              },
+              "c5h": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": "true"
+              },
+              "ref": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              }
+            }
+          }
+        },
+        {
+          "step": "click-target",
+          "active": "c5",
+          "focusVisible": false,
+          "ring": false,
+          "innerBand": false,
+          "focus": true,
+          "all": {
+            "active": "c5",
+            "buttons": {
+              "sp1": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              },
+              "sp2": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              },
+              "c3": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(109, 109, 109)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": true,
+                "ariaDisabled": null
+              },
+              "c5": {
+                "focusVisible": false,
+                "focus": true,
+                "hover": true,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": "true"
+              },
+              "c5h": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": "true"
+              },
+              "ref": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              }
+            }
+          }
+        },
+        {
+          "step": "space",
+          "active": "c5",
+          "focusVisible": false,
+          "ring": false,
+          "innerBand": false,
+          "focus": true,
+          "all": {
+            "active": "c5",
+            "buttons": {
+              "sp1": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              },
+              "sp2": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              },
+              "c3": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(109, 109, 109)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": true,
+                "ariaDisabled": null
+              },
+              "c5": {
+                "focusVisible": false,
+                "focus": true,
+                "hover": true,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": "true"
+              },
+              "c5h": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": "true"
+              },
+              "ref": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              }
+            }
+          }
+        },
+        {
+          "step": "key-event-before-script-focus",
+          "active": "field-h",
+          "focusVisible": null,
+          "ring": null,
+          "innerBand": null,
+          "focus": null,
+          "all": {
+            "active": "field-h",
+            "buttons": {
+              "sp1": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              },
+              "sp2": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              },
+              "c3": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(109, 109, 109)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": true,
+                "ariaDisabled": null
+              },
+              "c5": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": true,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": "true"
+              },
+              "c5h": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": "true"
+              },
+              "ref": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              }
+            }
+          }
+        },
+        {
+          "step": "script-focus-after-key",
+          "active": "c5",
+          "focusVisible": true,
+          "ring": true,
+          "innerBand": true,
+          "focus": true,
+          "all": {
+            "active": "c5",
+            "buttons": {
+              "sp1": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              },
+              "sp2": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              },
+              "c3": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(109, 109, 109)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": true,
+                "ariaDisabled": null
+              },
+              "c5": {
+                "focusVisible": true,
+                "focus": true,
+                "hover": true,
+                "active": false,
+                "ring": true,
+                "innerBand": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(90, 63, 240)",
+                "outlineOffset": "2px",
+                "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": "true"
+              },
+              "c5h": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": "true"
+              },
+              "ref": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              }
+            }
+          }
+        },
+        {
+          "step": "pointer-event-before-script-focus",
+          "active": "BODY",
+          "focusVisible": null,
+          "ring": null,
+          "innerBand": null,
+          "focus": null,
+          "all": {
+            "active": "BODY",
+            "buttons": {
+              "sp1": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              },
+              "sp2": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              },
+              "c3": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(109, 109, 109)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": true,
+                "ariaDisabled": null
+              },
+              "c5": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": "true"
+              },
+              "c5h": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": "true"
+              },
+              "ref": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              }
+            }
+          }
+        },
+        {
+          "step": "script-focus-after-pointer",
+          "active": "c5",
+          "focusVisible": true,
+          "ring": true,
+          "innerBand": true,
+          "focus": true,
+          "all": {
+            "active": "c5",
+            "buttons": {
+              "sp1": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              },
+              "sp2": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              },
+              "c3": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(109, 109, 109)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": true,
+                "ariaDisabled": null
+              },
+              "c5": {
+                "focusVisible": true,
+                "focus": true,
+                "hover": false,
+                "active": false,
+                "ring": true,
+                "innerBand": true,
+                "outlineStyle": "solid",
+                "outlineWidth": "2px",
+                "outlineColor": "rgb(90, 63, 240)",
+                "outlineOffset": "2px",
+                "boxShadow": "rgb(255, 255, 255) 0px 0px 0px 2px",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": "true"
+              },
+              "c5h": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": "true"
+              },
+              "ref": {
+                "focusVisible": false,
+                "focus": false,
+                "hover": false,
+                "active": false,
+                "ring": false,
+                "innerBand": false,
+                "outlineStyle": "none",
+                "outlineWidth": "3px",
+                "outlineColor": "rgb(0, 0, 0)",
+                "outlineOffset": "0px",
+                "boxShadow": "none",
+                "forcedColorAdjust": "auto",
+                "tabIndex": 0,
+                "disabled": false,
+                "ariaDisabled": null
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "inner-band.native-appearance",
+      "result": {
+        "fixtureButtonAppearance": "auto",
+        "appearanceAuto": "rgb(255, 255, 255) 0px 0px 0px 2px",
+        "appearanceNone": "rgb(255, 255, 255) 0px 0px 0px 2px",
+        "authorBackground": "rgb(255, 255, 255) 0px 0px 0px 2px"
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "tab.1.ring-iff-focus-visible",
+      "kind": "assert",
+      "claim": "R2 outline present exactly when :focus-visible matches, on every button",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "tab.2.ring-iff-focus-visible",
+      "kind": "assert",
+      "claim": "R2 outline present exactly when :focus-visible matches, on every button",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "tab.3.ring-iff-focus-visible",
+      "kind": "assert",
+      "claim": "R2 outline present exactly when :focus-visible matches, on every button",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "tab.4.ring-iff-focus-visible",
+      "kind": "assert",
+      "claim": "R2 outline present exactly when :focus-visible matches, on every button",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "tab.5.ring-iff-focus-visible",
+      "kind": "assert",
+      "claim": "R2 outline present exactly when :focus-visible matches, on every button",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "tab.6.ring-iff-focus-visible",
+      "kind": "assert",
+      "claim": "R2 outline present exactly when :focus-visible matches, on every button",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "tab.7.ring-iff-focus-visible",
+      "kind": "assert",
+      "claim": "R2 outline present exactly when :focus-visible matches, on every button",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "tab.8.ring-iff-focus-visible",
+      "kind": "assert",
+      "claim": "R2 outline present exactly when :focus-visible matches, on every button",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "shift-tab.1.ring-iff-focus-visible",
+      "kind": "assert",
+      "claim": "R2 outline present exactly when :focus-visible matches, on every button",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "shift-tab.2.ring-iff-focus-visible",
+      "kind": "assert",
+      "claim": "R2 outline present exactly when :focus-visible matches, on every button",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "shift-tab.3.ring-iff-focus-visible",
+      "kind": "assert",
+      "claim": "R2 outline present exactly when :focus-visible matches, on every button",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "shift-tab.4.ring-iff-focus-visible",
+      "kind": "assert",
+      "claim": "R2 outline present exactly when :focus-visible matches, on every button",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "shift-tab.5.ring-iff-focus-visible",
+      "kind": "assert",
+      "claim": "R2 outline present exactly when :focus-visible matches, on every button",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "shift-tab.6.ring-iff-focus-visible",
+      "kind": "assert",
+      "claim": "R2 outline present exactly when :focus-visible matches, on every button",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "shift-tab.7.ring-iff-focus-visible",
+      "kind": "assert",
+      "claim": "R2 outline present exactly when :focus-visible matches, on every button",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "tab.order",
+      "kind": "assert",
+      "claim": "Tab from the document start visits the tabbable controls in tree order, skipping #c3",
+      "expected": [
+        "field",
+        "sp1",
+        "sp2",
+        "field-g",
+        "c5",
+        "field-h",
+        "c5h",
+        "ref"
+      ],
+      "actual": [
+        "field",
+        "sp1",
+        "sp2",
+        "field-g",
+        "c5",
+        "field-h",
+        "c5h",
+        "ref"
+      ],
+      "pass": true
+    },
+    {
+      "id": "shift-tab.order",
+      "kind": "assert",
+      "claim": "Shift+Tab from #ref visits them in reverse",
+      "expected": [
+        "c5h",
+        "field-h",
+        "c5",
+        "field-g",
+        "sp2",
+        "sp1",
+        "field"
+      ],
+      "actual": [
+        "c5h",
+        "field-h",
+        "c5",
+        "field-g",
+        "sp2",
+        "sp1",
+        "field"
+      ],
+      "pass": true
+    },
+    {
+      "id": "tab.focus-visible",
+      "kind": "assert",
+      "claim": "every button reached by Tab or Shift+Tab matches :focus-visible and shows the ring",
+      "expected": [
+        {
+          "active": "sp1",
+          "focusVisible": true,
+          "ring": true
+        },
+        {
+          "active": "sp2",
+          "focusVisible": true,
+          "ring": true
+        },
+        {
+          "active": "c5",
+          "focusVisible": true,
+          "ring": true
+        },
+        {
+          "active": "c5h",
+          "focusVisible": true,
+          "ring": true
+        },
+        {
+          "active": "ref",
+          "focusVisible": true,
+          "ring": true
+        },
+        {
+          "active": "c5h",
+          "focusVisible": true,
+          "ring": true
+        },
+        {
+          "active": "c5",
+          "focusVisible": true,
+          "ring": true
+        },
+        {
+          "active": "sp2",
+          "focusVisible": true,
+          "ring": true
+        },
+        {
+          "active": "sp1",
+          "focusVisible": true,
+          "ring": true
+        }
+      ],
+      "actual": [
+        {
+          "active": "sp1",
+          "focusVisible": true,
+          "ring": true
+        },
+        {
+          "active": "sp2",
+          "focusVisible": true,
+          "ring": true
+        },
+        {
+          "active": "c5",
+          "focusVisible": true,
+          "ring": true
+        },
+        {
+          "active": "c5h",
+          "focusVisible": true,
+          "ring": true
+        },
+        {
+          "active": "ref",
+          "focusVisible": true,
+          "ring": true
+        },
+        {
+          "active": "c5h",
+          "focusVisible": true,
+          "ring": true
+        },
+        {
+          "active": "c5",
+          "focusVisible": true,
+          "ring": true
+        },
+        {
+          "active": "sp2",
+          "focusVisible": true,
+          "ring": true
+        },
+        {
+          "active": "sp1",
+          "focusVisible": true,
+          "ring": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "tab.c3-skipped",
+      "kind": "assert",
+      "claim": "native disabled #c3 is never focused",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "tab.inner-band",
+      "kind": "observe",
+      "claim": "inner box-shadow band computed at each button stop (R2 recipe; not a :focus-visible result)",
+      "actual": [
+        {
+          "active": "sp1",
+          "innerBand": true
+        },
+        {
+          "active": "sp2",
+          "innerBand": true
+        },
+        {
+          "active": "c5",
+          "innerBand": true
+        },
+        {
+          "active": "c5h",
+          "innerBand": true
+        },
+        {
+          "active": "ref",
+          "innerBand": true
+        },
+        {
+          "active": "c5h",
+          "innerBand": true
+        },
+        {
+          "active": "c5",
+          "innerBand": true
+        },
+        {
+          "active": "sp2",
+          "innerBand": true
+        },
+        {
+          "active": "sp1",
+          "innerBand": true
+        }
+      ]
+    },
+    {
+      "id": "r1.sp1.tab-to-target.ring-iff-focus-visible",
+      "kind": "assert",
+      "claim": "R2 outline present exactly when :focus-visible matches, on every button",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "r1.sp1.tab-to-target",
+      "kind": "assert",
+      "claim": "Tab reaches #sp1, which matches :focus-visible",
+      "expected": {
+        "active": "sp1",
+        "focusVisible": true
+      },
+      "actual": {
+        "active": "sp1",
+        "focusVisible": true
+      },
+      "pass": true
+    },
+    {
+      "id": "r1.sp1.click-sp2.ring-iff-focus-visible",
+      "kind": "assert",
+      "claim": "R2 outline present exactly when :focus-visible matches, on every button",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "r1.sp1.tab-from-sp2.ring-iff-focus-visible",
+      "kind": "assert",
+      "claim": "R2 outline present exactly when :focus-visible matches, on every button",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "r1.sp1.tab-from-sp2",
+      "kind": "observe",
+      "claim": "Tab after the pointer click on #sp2 (depends on whether the click focused #sp2)",
+      "actual": {
+        "active": "field-g",
+        "focusVisible": null,
+        "ring": null,
+        "innerBand": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "r1.sp1.click-target.ring-iff-focus-visible",
+      "kind": "assert",
+      "claim": "R2 outline present exactly when :focus-visible matches, on every button",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "r1.sp1.space.ring-iff-focus-visible",
+      "kind": "assert",
+      "claim": "R2 outline present exactly when :focus-visible matches, on every button",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "r1.sp1.key-event-before-script-focus.ring-iff-focus-visible",
+      "kind": "assert",
+      "claim": "R2 outline present exactly when :focus-visible matches, on every button",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "r1.sp1.script-focus-after-key.ring-iff-focus-visible",
+      "kind": "assert",
+      "claim": "R2 outline present exactly when :focus-visible matches, on every button",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "r1.sp1.script-focus-after-key.active",
+      "kind": "assert",
+      "claim": "script focus() moves focus to #sp1",
+      "expected": "sp1",
+      "actual": "sp1",
+      "pass": true
+    },
+    {
+      "id": "r1.sp1.pointer-event-before-script-focus.ring-iff-focus-visible",
+      "kind": "assert",
+      "claim": "R2 outline present exactly when :focus-visible matches, on every button",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "r1.sp1.script-focus-after-pointer.ring-iff-focus-visible",
+      "kind": "assert",
+      "claim": "R2 outline present exactly when :focus-visible matches, on every button",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "r1.sp1.script-focus-after-pointer.active",
+      "kind": "assert",
+      "claim": "script focus() moves focus to #sp1",
+      "expected": "sp1",
+      "actual": "sp1",
+      "pass": true
+    },
+    {
+      "id": "r1.sp1.sequence",
+      "kind": "observe",
+      "claim": "active element, :focus-visible, outline and inner band of the active button at each step",
+      "actual": [
+        {
+          "step": "tab-to-target",
+          "active": "sp1",
+          "focusVisible": true,
+          "ring": true,
+          "innerBand": true
+        },
+        {
+          "step": "click-sp2",
+          "active": "sp2",
+          "focusVisible": false,
+          "ring": false,
+          "innerBand": false
+        },
+        {
+          "step": "tab-from-sp2",
+          "active": "field-g",
+          "focusVisible": null,
+          "ring": null,
+          "innerBand": null
+        },
+        {
+          "step": "click-target",
+          "active": "sp1",
+          "focusVisible": false,
+          "ring": false,
+          "innerBand": false
+        },
+        {
+          "step": "space",
+          "active": "sp1",
+          "focusVisible": false,
+          "ring": false,
+          "innerBand": false
+        },
+        {
+          "step": "key-event-before-script-focus",
+          "active": "sp2",
+          "focusVisible": true,
+          "ring": true,
+          "innerBand": true
+        },
+        {
+          "step": "script-focus-after-key",
+          "active": "sp1",
+          "focusVisible": true,
+          "ring": true,
+          "innerBand": true
+        },
+        {
+          "step": "pointer-event-before-script-focus",
+          "active": "BODY",
+          "focusVisible": null,
+          "ring": null,
+          "innerBand": null
+        },
+        {
+          "step": "script-focus-after-pointer",
+          "active": "sp1",
+          "focusVisible": true,
+          "ring": true,
+          "innerBand": true
+        }
+      ]
+    },
+    {
+      "id": "r1.c5.tab-to-target.ring-iff-focus-visible",
+      "kind": "assert",
+      "claim": "R2 outline present exactly when :focus-visible matches, on every button",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "r1.c5.tab-to-target",
+      "kind": "assert",
+      "claim": "Tab reaches #c5, which matches :focus-visible",
+      "expected": {
+        "active": "c5",
+        "focusVisible": true
+      },
+      "actual": {
+        "active": "c5",
+        "focusVisible": true
+      },
+      "pass": true
+    },
+    {
+      "id": "r1.c5.click-sp2.ring-iff-focus-visible",
+      "kind": "assert",
+      "claim": "R2 outline present exactly when :focus-visible matches, on every button",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "r1.c5.tab-from-sp2.ring-iff-focus-visible",
+      "kind": "assert",
+      "claim": "R2 outline present exactly when :focus-visible matches, on every button",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "r1.c5.tab-from-sp2",
+      "kind": "observe",
+      "claim": "Tab after the pointer click on #sp2 (depends on whether the click focused #sp2)",
+      "actual": {
+        "active": "field-g",
+        "focusVisible": null,
+        "ring": null,
+        "innerBand": null,
+        "focus": null
+      }
+    },
+    {
+      "id": "r1.c5.click-target.ring-iff-focus-visible",
+      "kind": "assert",
+      "claim": "R2 outline present exactly when :focus-visible matches, on every button",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "r1.c5.space.ring-iff-focus-visible",
+      "kind": "assert",
+      "claim": "R2 outline present exactly when :focus-visible matches, on every button",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "r1.c5.key-event-before-script-focus.ring-iff-focus-visible",
+      "kind": "assert",
+      "claim": "R2 outline present exactly when :focus-visible matches, on every button",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "r1.c5.script-focus-after-key.ring-iff-focus-visible",
+      "kind": "assert",
+      "claim": "R2 outline present exactly when :focus-visible matches, on every button",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "r1.c5.script-focus-after-key.active",
+      "kind": "assert",
+      "claim": "script focus() moves focus to #c5",
+      "expected": "c5",
+      "actual": "c5",
+      "pass": true
+    },
+    {
+      "id": "r1.c5.pointer-event-before-script-focus.ring-iff-focus-visible",
+      "kind": "assert",
+      "claim": "R2 outline present exactly when :focus-visible matches, on every button",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "r1.c5.script-focus-after-pointer.ring-iff-focus-visible",
+      "kind": "assert",
+      "claim": "R2 outline present exactly when :focus-visible matches, on every button",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "r1.c5.script-focus-after-pointer.active",
+      "kind": "assert",
+      "claim": "script focus() moves focus to #c5",
+      "expected": "c5",
+      "actual": "c5",
+      "pass": true
+    },
+    {
+      "id": "r1.c5.sequence",
+      "kind": "observe",
+      "claim": "active element, :focus-visible, outline and inner band of the active button at each step",
+      "actual": [
+        {
+          "step": "tab-to-target",
+          "active": "c5",
+          "focusVisible": true,
+          "ring": true,
+          "innerBand": true
+        },
+        {
+          "step": "click-sp2",
+          "active": "sp2",
+          "focusVisible": false,
+          "ring": false,
+          "innerBand": false
+        },
+        {
+          "step": "tab-from-sp2",
+          "active": "field-g",
+          "focusVisible": null,
+          "ring": null,
+          "innerBand": null
+        },
+        {
+          "step": "click-target",
+          "active": "c5",
+          "focusVisible": false,
+          "ring": false,
+          "innerBand": false
+        },
+        {
+          "step": "space",
+          "active": "c5",
+          "focusVisible": false,
+          "ring": false,
+          "innerBand": false
+        },
+        {
+          "step": "key-event-before-script-focus",
+          "active": "field-h",
+          "focusVisible": null,
+          "ring": null,
+          "innerBand": null
+        },
+        {
+          "step": "script-focus-after-key",
+          "active": "c5",
+          "focusVisible": true,
+          "ring": true,
+          "innerBand": true
+        },
+        {
+          "step": "pointer-event-before-script-focus",
+          "active": "BODY",
+          "focusVisible": null,
+          "ring": null,
+          "innerBand": null
+        },
+        {
+          "step": "script-focus-after-pointer",
+          "active": "c5",
+          "focusVisible": true,
+          "ring": true,
+          "innerBand": true
+        }
+      ]
+    },
+    {
+      "id": "inner-band.native-appearance",
+      "kind": "observe",
+      "claim": "computed box-shadow on a button: native appearance, appearance none, author background",
+      "actual": {
+        "fixtureButtonAppearance": "auto",
+        "appearanceAuto": "rgb(255, 255, 255) 0px 0px 0px 2px",
+        "appearanceNone": "rgb(255, 255, 255) 0px 0px 0px 2px",
+        "authorBackground": "rgb(255, 255, 255) 0px 0px 0px 2px"
+      }
+    }
+  ]
+}

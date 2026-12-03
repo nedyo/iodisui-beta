@@ -27,6 +27,13 @@
       <button id="c5" type="submit" name="intent" value="save" aria-disabled="true">Focusable disabled</button>
     </form>
 
+    <!-- Probe addition: C5-shaped default submitter, so implicit submission through an aria-disabled default button
+         is observed natively (no canceller). G's default button stays the natively disabled #c3. -->
+    <form id="H" data-probe="submit">
+      <input id="field-h" type="text" name="note" value="z">
+      <button id="c5h" type="submit" name="intent" value="save" aria-disabled="true">Focusable disabled default</button>
+    </form>
+
     <!-- Native reference (§4.5): plain button, no handlers, used as the focus and pseudo-class oracle. -->
     <button id="ref" type="button">Reference</button>
 

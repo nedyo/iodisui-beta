@@ -1,0 +1,1338 @@
+{
+  "probe": "formdata-submitter",
+  "route": "chromium-headless-shell",
+  "engine": "chromium",
+  "browserVersion": "159.0.8154.6",
+  "cases": [
+    {
+      "id": "constructor",
+      "result": {
+        "support": {
+          "supported": true,
+          "entries": [
+            [
+              "note",
+              "x"
+            ],
+            [
+              "intent",
+              "save"
+            ]
+          ]
+        },
+        "submitEventType": true,
+        "F,sp1": {
+          "entries": [
+            [
+              "note",
+              "x"
+            ],
+            [
+              "intent",
+              "save"
+            ]
+          ]
+        },
+        "F,sp2": {
+          "entries": [
+            [
+              "note",
+              "x"
+            ],
+            [
+              "plain",
+              "cancel"
+            ]
+          ]
+        },
+        "F": {
+          "entries": [
+            [
+              "note",
+              "x"
+            ]
+          ]
+        },
+        "F,null": {
+          "entries": [
+            [
+              "note",
+              "x"
+            ]
+          ]
+        },
+        "F,ref": {
+          "error": "TypeError"
+        },
+        "F,c5": {
+          "error": "NotFoundError"
+        },
+        "G,c5": {
+          "entries": [
+            [
+              "note",
+              "y"
+            ],
+            [
+              "intent",
+              "save"
+            ]
+          ]
+        },
+        "G,c3": {
+          "entries": [
+            [
+              "note",
+              "y"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "id": "explicit.click.sp1",
+      "attempt": {
+        "target": "sp1",
+        "x": 259.2421875,
+        "y": 34.5,
+        "hit": "sp1",
+        "proof": true
+      },
+      "trace": {
+        "events": [
+          {
+            "type": "pointerout",
+            "target": "MAIN",
+            "t": 32,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerover",
+            "target": "sp1",
+            "t": 32,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerenter",
+            "target": "sp1",
+            "t": 32,
+            "listener": "element",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mouseover",
+            "target": "sp1",
+            "t": 32,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mouseenter",
+            "target": "sp1",
+            "t": 32,
+            "listener": "element",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerdown",
+            "target": "sp1",
+            "t": 32,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mousedown",
+            "target": "sp1",
+            "t": 32,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "focus",
+            "target": "sp1",
+            "t": 32,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "focusin",
+            "target": "sp1",
+            "t": 32,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerup",
+            "target": "sp1",
+            "t": 32,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mouseup",
+            "target": "sp1",
+            "t": 32,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "click",
+            "target": "sp1",
+            "t": 32,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": 1,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "submit",
+            "target": "F",
+            "t": 32,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": "sp1",
+            "defaultPrevented": true
+          }
+        ],
+        "submits": [
+          {
+            "form": "F",
+            "submitter": "sp1",
+            "trusted": true,
+            "submitEventIsSubmitEvent": true,
+            "withSubmitter": [
+              [
+                "note",
+                "x"
+              ],
+              [
+                "intent",
+                "save"
+              ]
+            ],
+            "withoutSubmitter": [
+              [
+                "note",
+                "x"
+              ]
+            ],
+            "submitterError": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "explicit.click.sp2",
+      "attempt": {
+        "target": "sp2",
+        "x": 346.234375,
+        "y": 34.5,
+        "hit": "sp2",
+        "proof": true
+      },
+      "trace": {
+        "events": [
+          {
+            "type": "pointerout",
+            "target": "MAIN",
+            "t": 35,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerover",
+            "target": "sp2",
+            "t": 35,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerenter",
+            "target": "sp2",
+            "t": 35,
+            "listener": "element",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mouseover",
+            "target": "sp2",
+            "t": 35,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mouseenter",
+            "target": "sp2",
+            "t": 35,
+            "listener": "element",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerdown",
+            "target": "sp2",
+            "t": 35,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mousedown",
+            "target": "sp2",
+            "t": 35,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "focus",
+            "target": "sp2",
+            "t": 35,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "focusin",
+            "target": "sp2",
+            "t": 35,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerup",
+            "target": "sp2",
+            "t": 35,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mouseup",
+            "target": "sp2",
+            "t": 35,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "click",
+            "target": "sp2",
+            "t": 35,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": 1,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "submit",
+            "target": "F",
+            "t": 35,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": "sp2",
+            "defaultPrevented": true
+          }
+        ],
+        "submits": [
+          {
+            "form": "F",
+            "submitter": "sp2",
+            "trusted": true,
+            "submitEventIsSubmitEvent": true,
+            "withSubmitter": [
+              [
+                "note",
+                "x"
+              ],
+              [
+                "plain",
+                "cancel"
+              ]
+            ],
+            "withoutSubmitter": [
+              [
+                "note",
+                "x"
+              ]
+            ],
+            "submitterError": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "explicit.requestSubmit.sp1",
+      "trace": {
+        "events": [
+          {
+            "type": "submit",
+            "target": "F",
+            "t": 16,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": "sp1",
+            "defaultPrevented": true
+          }
+        ],
+        "submits": [
+          {
+            "form": "F",
+            "submitter": "sp1",
+            "trusted": true,
+            "submitEventIsSubmitEvent": true,
+            "withSubmitter": [
+              [
+                "note",
+                "x"
+              ],
+              [
+                "intent",
+                "save"
+              ]
+            ],
+            "withoutSubmitter": [
+              [
+                "note",
+                "x"
+              ]
+            ],
+            "submitterError": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "explicit.requestSubmit.none",
+      "trace": {
+        "events": [
+          {
+            "type": "submit",
+            "target": "F",
+            "t": 17,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": true
+          }
+        ],
+        "submits": [
+          {
+            "form": "F",
+            "submitter": null,
+            "trusted": true,
+            "submitEventIsSubmitEvent": true,
+            "withSubmitter": [
+              [
+                "note",
+                "x"
+              ]
+            ],
+            "withoutSubmitter": [
+              [
+                "note",
+                "x"
+              ]
+            ],
+            "submitterError": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "implicit.field",
+      "attempt": {
+        "field": "field",
+        "active": "field",
+        "proof": true
+      },
+      "trace": {
+        "events": [
+          {
+            "type": "keydown",
+            "target": "field",
+            "t": 19,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": "Enter",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "click",
+            "target": "sp1",
+            "t": 19,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "",
+            "key": null,
+            "detail": 0,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "submit",
+            "target": "F",
+            "t": 19,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": "sp1",
+            "defaultPrevented": true
+          },
+          {
+            "type": "keyup",
+            "target": "field",
+            "t": 21,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": "Enter",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          }
+        ],
+        "submits": [
+          {
+            "form": "F",
+            "submitter": "sp1",
+            "trusted": true,
+            "submitEventIsSubmitEvent": true,
+            "withSubmitter": [
+              [
+                "note",
+                "x"
+              ],
+              [
+                "intent",
+                "save"
+              ]
+            ],
+            "withoutSubmitter": [
+              [
+                "note",
+                "x"
+              ]
+            ],
+            "submitterError": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "implicit.field-g",
+      "attempt": {
+        "field": "field-g",
+        "active": "field-g",
+        "proof": true
+      },
+      "trace": {
+        "events": [
+          {
+            "type": "keydown",
+            "target": "field-g",
+            "t": 20,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": "Enter",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "keyup",
+            "target": "field-g",
+            "t": 21,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": "Enter",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          }
+        ],
+        "submits": []
+      }
+    },
+    {
+      "id": "implicit.field-h",
+      "attempt": {
+        "field": "field-h",
+        "active": "field-h",
+        "proof": true
+      },
+      "trace": {
+        "events": [
+          {
+            "type": "keydown",
+            "target": "field-h",
+            "t": 25,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": "Enter",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "click",
+            "target": "c5h",
+            "t": 25,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "",
+            "key": null,
+            "detail": 0,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "submit",
+            "target": "H",
+            "t": 25,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": "c5h",
+            "defaultPrevented": true
+          },
+          {
+            "type": "keyup",
+            "target": "field-h",
+            "t": 26,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": "Enter",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          }
+        ],
+        "submits": [
+          {
+            "form": "H",
+            "submitter": "c5h",
+            "trusted": true,
+            "submitEventIsSubmitEvent": true,
+            "withSubmitter": [
+              [
+                "note",
+                "z"
+              ],
+              [
+                "intent",
+                "save"
+              ]
+            ],
+            "withoutSubmitter": [
+              [
+                "note",
+                "z"
+              ]
+            ],
+            "submitterError": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "implicit.field-h.click-cancelled",
+      "attempt": {
+        "field": "field-h",
+        "active": "field-h",
+        "proof": true
+      },
+      "trace": {
+        "events": [
+          {
+            "type": "keydown",
+            "target": "field-h",
+            "t": 19,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": "Enter",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "click",
+            "target": "c5h",
+            "t": 19,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "",
+            "key": null,
+            "detail": 0,
+            "submitter": null,
+            "defaultPrevented": true
+          },
+          {
+            "type": "keyup",
+            "target": "field-h",
+            "t": 19,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": "Enter",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          }
+        ],
+        "submits": []
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "ctor.support",
+      "kind": "assert",
+      "claim": "new FormData(form, submitter) is supported",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "ctor.submit-event",
+      "kind": "assert",
+      "claim": "SubmitEvent is exposed",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "ctor.F-sp1",
+      "kind": "assert",
+      "claim": "FormData(F, #sp1): the field, then the submitter's name/value",
+      "expected": {
+        "entries": [
+          [
+            "note",
+            "x"
+          ],
+          [
+            "intent",
+            "save"
+          ]
+        ]
+      },
+      "actual": {
+        "entries": [
+          [
+            "note",
+            "x"
+          ],
+          [
+            "intent",
+            "save"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "ctor.F-sp2",
+      "kind": "assert",
+      "claim": "FormData(F, #sp2): type omitted is a submit button; its name/value is added",
+      "expected": {
+        "entries": [
+          [
+            "note",
+            "x"
+          ],
+          [
+            "plain",
+            "cancel"
+          ]
+        ]
+      },
+      "actual": {
+        "entries": [
+          [
+            "note",
+            "x"
+          ],
+          [
+            "plain",
+            "cancel"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "ctor.F",
+      "kind": "assert",
+      "claim": "FormData(F) without submitter: no button entry",
+      "expected": {
+        "entries": [
+          [
+            "note",
+            "x"
+          ]
+        ]
+      },
+      "actual": {
+        "entries": [
+          [
+            "note",
+            "x"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "ctor.F-null",
+      "kind": "assert",
+      "claim": "FormData(F, null): same as without submitter",
+      "expected": {
+        "entries": [
+          [
+            "note",
+            "x"
+          ]
+        ]
+      },
+      "actual": {
+        "entries": [
+          [
+            "note",
+            "x"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "ctor.F-ref",
+      "kind": "assert",
+      "claim": "FormData(F, #ref): a type=button submitter throws TypeError",
+      "expected": {
+        "error": "TypeError"
+      },
+      "actual": {
+        "error": "TypeError"
+      },
+      "pass": true
+    },
+    {
+      "id": "ctor.F-c5",
+      "kind": "assert",
+      "claim": "FormData(F, #c5): a submitter owned by another form throws NotFoundError",
+      "expected": {
+        "error": "NotFoundError"
+      },
+      "actual": {
+        "error": "NotFoundError"
+      },
+      "pass": true
+    },
+    {
+      "id": "ctor.G-c5",
+      "kind": "assert",
+      "claim": "FormData(G, #c5): aria-disabled has no effect on the entry",
+      "expected": {
+        "entries": [
+          [
+            "note",
+            "y"
+          ],
+          [
+            "intent",
+            "save"
+          ]
+        ]
+      },
+      "actual": {
+        "entries": [
+          [
+            "note",
+            "y"
+          ],
+          [
+            "intent",
+            "save"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "ctor.G-c3",
+      "kind": "assert",
+      "claim": "FormData(G, #c3): a disabled submitter is skipped like any disabled control (entry-list construction)",
+      "expected": {
+        "entries": [
+          [
+            "note",
+            "y"
+          ]
+        ]
+      },
+      "actual": {
+        "entries": [
+          [
+            "note",
+            "y"
+          ]
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "explicit.click.sp1.submit",
+      "kind": "assert",
+      "claim": "a pointer click on #sp1 submits F once with submitter #sp1",
+      "expected": [
+        {
+          "form": "F",
+          "submitter": "sp1",
+          "isSubmitEvent": true
+        }
+      ],
+      "actual": [
+        {
+          "form": "F",
+          "submitter": "sp1",
+          "isSubmitEvent": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "explicit.click.sp1.formdata",
+      "kind": "assert",
+      "claim": "FormData(form, submitter) carries intent=save; FormData(form) lacks intent",
+      "expected": {
+        "withSubmitter": true,
+        "withoutSubmitter": false
+      },
+      "actual": {
+        "withSubmitter": true,
+        "withoutSubmitter": false
+      },
+      "pass": true
+    },
+    {
+      "id": "explicit.click.sp2.submit",
+      "kind": "assert",
+      "claim": "a pointer click on #sp2 submits F once with submitter #sp2",
+      "expected": [
+        {
+          "form": "F",
+          "submitter": "sp2",
+          "isSubmitEvent": true
+        }
+      ],
+      "actual": [
+        {
+          "form": "F",
+          "submitter": "sp2",
+          "isSubmitEvent": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "explicit.click.sp2.formdata",
+      "kind": "assert",
+      "claim": "FormData(form, submitter) carries plain=cancel; FormData(form) lacks plain",
+      "expected": {
+        "withSubmitter": true,
+        "withoutSubmitter": false
+      },
+      "actual": {
+        "withSubmitter": true,
+        "withoutSubmitter": false
+      },
+      "pass": true
+    },
+    {
+      "id": "explicit.requestSubmit.sp1.submit",
+      "kind": "assert",
+      "claim": "F.requestSubmit(#sp1) submits once with submitter #sp1",
+      "expected": [
+        {
+          "form": "F",
+          "submitter": "sp1",
+          "isSubmitEvent": true
+        }
+      ],
+      "actual": [
+        {
+          "form": "F",
+          "submitter": "sp1",
+          "isSubmitEvent": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "explicit.requestSubmit.sp1.formdata",
+      "kind": "assert",
+      "claim": "FormData(form, submitter) carries intent=save; FormData(form) lacks intent",
+      "expected": {
+        "withSubmitter": true,
+        "withoutSubmitter": false
+      },
+      "actual": {
+        "withSubmitter": true,
+        "withoutSubmitter": false
+      },
+      "pass": true
+    },
+    {
+      "id": "explicit.requestSubmit.none.submit",
+      "kind": "assert",
+      "claim": "F.requestSubmit() submits once with submitter null",
+      "expected": [
+        {
+          "form": "F",
+          "submitter": null,
+          "isSubmitEvent": true
+        }
+      ],
+      "actual": [
+        {
+          "form": "F",
+          "submitter": null,
+          "isSubmitEvent": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "implicit.field.keydown",
+      "kind": "assert",
+      "claim": "keydown Enter delivered to #field",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "id": "implicit.field.click",
+      "kind": "assert",
+      "claim": "one implicit-submission click on the default button #sp1",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "id": "implicit.field.submit",
+      "kind": "assert",
+      "claim": "Enter in #field submits F once with submitter #sp1",
+      "expected": [
+        {
+          "form": "F",
+          "submitter": "sp1",
+          "isSubmitEvent": true
+        }
+      ],
+      "actual": [
+        {
+          "form": "F",
+          "submitter": "sp1",
+          "isSubmitEvent": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "implicit.field.formdata",
+      "kind": "assert",
+      "claim": "FormData(form, submitter) carries intent=save; FormData(form) lacks intent",
+      "expected": {
+        "withSubmitter": true,
+        "withoutSubmitter": false
+      },
+      "actual": {
+        "withSubmitter": true,
+        "withoutSubmitter": false
+      },
+      "pass": true
+    },
+    {
+      "id": "implicit.field.order",
+      "kind": "assert",
+      "claim": "trace order keydown < click on the default button < submit",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "implicit.field.click-trusted",
+      "kind": "observe",
+      "claim": "isTrusted and detail of the implicit-submission click",
+      "actual": {
+        "trusted": true,
+        "detail": 0
+      }
+    },
+    {
+      "id": "implicit.field-g.keydown",
+      "kind": "assert",
+      "claim": "keydown Enter delivered to #field-g",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "id": "implicit.field-g.suppressed",
+      "kind": "assert",
+      "claim": "natively disabled default button #c3: no click on it and no submit",
+      "expected": {
+        "click": 0,
+        "submits": 0
+      },
+      "actual": {
+        "click": 0,
+        "submits": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "implicit.field-h.keydown",
+      "kind": "assert",
+      "claim": "keydown Enter delivered to #field-h",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "id": "implicit.field-h.click",
+      "kind": "assert",
+      "claim": "one implicit-submission click on the default button #c5h",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "id": "implicit.field-h.submit",
+      "kind": "assert",
+      "claim": "Enter in #field-h submits H once with submitter #c5h",
+      "expected": [
+        {
+          "form": "H",
+          "submitter": "c5h",
+          "isSubmitEvent": true
+        }
+      ],
+      "actual": [
+        {
+          "form": "H",
+          "submitter": "c5h",
+          "isSubmitEvent": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "implicit.field-h.formdata",
+      "kind": "assert",
+      "claim": "FormData(form, submitter) carries intent=save; FormData(form) lacks intent",
+      "expected": {
+        "withSubmitter": true,
+        "withoutSubmitter": false
+      },
+      "actual": {
+        "withSubmitter": true,
+        "withoutSubmitter": false
+      },
+      "pass": true
+    },
+    {
+      "id": "implicit.field-h.order",
+      "kind": "assert",
+      "claim": "trace order keydown < click on the default button < submit",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "implicit.field-h.click-trusted",
+      "kind": "observe",
+      "claim": "isTrusted and detail of the implicit-submission click",
+      "actual": {
+        "trusted": true,
+        "detail": 0
+      }
+    },
+    {
+      "id": "implicit.field-h.click-cancelled.keydown",
+      "kind": "assert",
+      "claim": "keydown Enter delivered to #field-h",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "id": "implicit.field-h.click-cancelled.click",
+      "kind": "assert",
+      "claim": "one implicit-submission click on the default button #c5h",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "id": "implicit.field-h.click-cancelled.suppressed",
+      "kind": "assert",
+      "claim": "the cancelled implicit-submission click submits nothing",
+      "expected": {
+        "defaultPrevented": true,
+        "submits": 0
+      },
+      "actual": {
+        "defaultPrevented": true,
+        "submits": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "implicit.field-h.click-cancelled.click-trusted",
+      "kind": "observe",
+      "claim": "isTrusted and detail of the implicit-submission click",
+      "actual": {
+        "trusted": true,
+        "detail": 0
+      }
+    }
+  ]
+}

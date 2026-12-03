@@ -1,0 +1,1700 @@
+{
+  "probe": "keyboard-activation",
+  "route": "chromium-cft",
+  "engine": "chromium",
+  "browserVersion": "159.0.8154.6",
+  "cases": [
+    {
+      "id": "press.Enter.sp1",
+      "attempt": {
+        "method": "Tab",
+        "active": "sp1",
+        "proof": true
+      },
+      "afterDown": {
+        "events": [
+          {
+            "type": "keydown",
+            "target": "sp1",
+            "t": 54,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": "Enter",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "click",
+            "target": "sp1",
+            "t": 54,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "",
+            "key": null,
+            "detail": 0,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "submit",
+            "target": "F",
+            "t": 54,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": "sp1",
+            "defaultPrevented": true
+          }
+        ],
+        "submits": [
+          {
+            "form": "F",
+            "submitter": "sp1",
+            "trusted": true,
+            "submitEventIsSubmitEvent": true,
+            "withSubmitter": [
+              [
+                "note",
+                "x"
+              ],
+              [
+                "intent",
+                "save"
+              ]
+            ],
+            "withoutSubmitter": [
+              [
+                "note",
+                "x"
+              ]
+            ],
+            "submitterError": null
+          }
+        ]
+      },
+      "afterUp": {
+        "events": [
+          {
+            "type": "keydown",
+            "target": "sp1",
+            "t": 54,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": "Enter",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "click",
+            "target": "sp1",
+            "t": 54,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "",
+            "key": null,
+            "detail": 0,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "submit",
+            "target": "F",
+            "t": 54,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": "sp1",
+            "defaultPrevented": true
+          },
+          {
+            "type": "keyup",
+            "target": "sp1",
+            "t": 140,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": "Enter",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          }
+        ],
+        "submits": [
+          {
+            "form": "F",
+            "submitter": "sp1",
+            "trusted": true,
+            "submitEventIsSubmitEvent": true,
+            "withSubmitter": [
+              [
+                "note",
+                "x"
+              ],
+              [
+                "intent",
+                "save"
+              ]
+            ],
+            "withoutSubmitter": [
+              [
+                "note",
+                "x"
+              ]
+            ],
+            "submitterError": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "press.Space.sp1",
+      "attempt": {
+        "method": "Tab",
+        "active": "sp1",
+        "proof": true
+      },
+      "afterDown": {
+        "events": [
+          {
+            "type": "keydown",
+            "target": "sp1",
+            "t": 29,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": " ",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          }
+        ],
+        "submits": []
+      },
+      "afterUp": {
+        "events": [
+          {
+            "type": "keydown",
+            "target": "sp1",
+            "t": 29,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": " ",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "keyup",
+            "target": "sp1",
+            "t": 46,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": " ",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "click",
+            "target": "sp1",
+            "t": 46,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "",
+            "key": null,
+            "detail": 0,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "submit",
+            "target": "F",
+            "t": 47,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": "sp1",
+            "defaultPrevented": true
+          }
+        ],
+        "submits": [
+          {
+            "form": "F",
+            "submitter": "sp1",
+            "trusted": true,
+            "submitEventIsSubmitEvent": true,
+            "withSubmitter": [
+              [
+                "note",
+                "x"
+              ],
+              [
+                "intent",
+                "save"
+              ]
+            ],
+            "withoutSubmitter": [
+              [
+                "note",
+                "x"
+              ]
+            ],
+            "submitterError": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "press.Enter.sp2",
+      "attempt": {
+        "method": "Tab",
+        "active": "sp2",
+        "proof": true
+      },
+      "afterDown": {
+        "events": [
+          {
+            "type": "keydown",
+            "target": "sp2",
+            "t": 25,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": "Enter",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "click",
+            "target": "sp2",
+            "t": 25,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "",
+            "key": null,
+            "detail": 0,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "submit",
+            "target": "F",
+            "t": 25,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": "sp2",
+            "defaultPrevented": true
+          }
+        ],
+        "submits": [
+          {
+            "form": "F",
+            "submitter": "sp2",
+            "trusted": true,
+            "submitEventIsSubmitEvent": true,
+            "withSubmitter": [
+              [
+                "note",
+                "x"
+              ],
+              [
+                "plain",
+                "cancel"
+              ]
+            ],
+            "withoutSubmitter": [
+              [
+                "note",
+                "x"
+              ]
+            ],
+            "submitterError": null
+          }
+        ]
+      },
+      "afterUp": {
+        "events": [
+          {
+            "type": "keydown",
+            "target": "sp2",
+            "t": 25,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": "Enter",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "click",
+            "target": "sp2",
+            "t": 25,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "",
+            "key": null,
+            "detail": 0,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "submit",
+            "target": "F",
+            "t": 25,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": "sp2",
+            "defaultPrevented": true
+          },
+          {
+            "type": "keyup",
+            "target": "sp2",
+            "t": 41,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": "Enter",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          }
+        ],
+        "submits": [
+          {
+            "form": "F",
+            "submitter": "sp2",
+            "trusted": true,
+            "submitEventIsSubmitEvent": true,
+            "withSubmitter": [
+              [
+                "note",
+                "x"
+              ],
+              [
+                "plain",
+                "cancel"
+              ]
+            ],
+            "withoutSubmitter": [
+              [
+                "note",
+                "x"
+              ]
+            ],
+            "submitterError": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "press.Space.sp2",
+      "attempt": {
+        "method": "Tab",
+        "active": "sp2",
+        "proof": true
+      },
+      "afterDown": {
+        "events": [
+          {
+            "type": "keydown",
+            "target": "sp2",
+            "t": 27,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": " ",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          }
+        ],
+        "submits": []
+      },
+      "afterUp": {
+        "events": [
+          {
+            "type": "keydown",
+            "target": "sp2",
+            "t": 27,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": " ",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "keyup",
+            "target": "sp2",
+            "t": 34,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": " ",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "click",
+            "target": "sp2",
+            "t": 34,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "",
+            "key": null,
+            "detail": 0,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "submit",
+            "target": "F",
+            "t": 35,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": "sp2",
+            "defaultPrevented": true
+          }
+        ],
+        "submits": [
+          {
+            "form": "F",
+            "submitter": "sp2",
+            "trusted": true,
+            "submitEventIsSubmitEvent": true,
+            "withSubmitter": [
+              [
+                "note",
+                "x"
+              ],
+              [
+                "plain",
+                "cancel"
+              ]
+            ],
+            "withoutSubmitter": [
+              [
+                "note",
+                "x"
+              ]
+            ],
+            "submitterError": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "press.Enter.c5",
+      "attempt": {
+        "method": "Tab",
+        "active": "c5",
+        "proof": true
+      },
+      "afterDown": {
+        "events": [
+          {
+            "type": "keydown",
+            "target": "c5",
+            "t": 33,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": "Enter",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "click",
+            "target": "c5",
+            "t": 33,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "",
+            "key": null,
+            "detail": 0,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "submit",
+            "target": "G",
+            "t": 33,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": "c5",
+            "defaultPrevented": true
+          }
+        ],
+        "submits": [
+          {
+            "form": "G",
+            "submitter": "c5",
+            "trusted": true,
+            "submitEventIsSubmitEvent": true,
+            "withSubmitter": [
+              [
+                "note",
+                "y"
+              ],
+              [
+                "intent",
+                "save"
+              ]
+            ],
+            "withoutSubmitter": [
+              [
+                "note",
+                "y"
+              ]
+            ],
+            "submitterError": null
+          }
+        ]
+      },
+      "afterUp": {
+        "events": [
+          {
+            "type": "keydown",
+            "target": "c5",
+            "t": 33,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": "Enter",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "click",
+            "target": "c5",
+            "t": 33,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "",
+            "key": null,
+            "detail": 0,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "submit",
+            "target": "G",
+            "t": 33,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": "c5",
+            "defaultPrevented": true
+          },
+          {
+            "type": "keyup",
+            "target": "c5",
+            "t": 43,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": "Enter",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          }
+        ],
+        "submits": [
+          {
+            "form": "G",
+            "submitter": "c5",
+            "trusted": true,
+            "submitEventIsSubmitEvent": true,
+            "withSubmitter": [
+              [
+                "note",
+                "y"
+              ],
+              [
+                "intent",
+                "save"
+              ]
+            ],
+            "withoutSubmitter": [
+              [
+                "note",
+                "y"
+              ]
+            ],
+            "submitterError": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "press.Space.c5",
+      "attempt": {
+        "method": "Tab",
+        "active": "c5",
+        "proof": true
+      },
+      "afterDown": {
+        "events": [
+          {
+            "type": "keydown",
+            "target": "c5",
+            "t": 28,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": " ",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          }
+        ],
+        "submits": []
+      },
+      "afterUp": {
+        "events": [
+          {
+            "type": "keydown",
+            "target": "c5",
+            "t": 28,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": " ",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "keyup",
+            "target": "c5",
+            "t": 41,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": " ",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "click",
+            "target": "c5",
+            "t": 41,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "",
+            "key": null,
+            "detail": 0,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "submit",
+            "target": "G",
+            "t": 41,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": "c5",
+            "defaultPrevented": true
+          }
+        ],
+        "submits": [
+          {
+            "form": "G",
+            "submitter": "c5",
+            "trusted": true,
+            "submitEventIsSubmitEvent": true,
+            "withSubmitter": [
+              [
+                "note",
+                "y"
+              ],
+              [
+                "intent",
+                "save"
+              ]
+            ],
+            "withoutSubmitter": [
+              [
+                "note",
+                "y"
+              ]
+            ],
+            "submitterError": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "press.Enter.ref",
+      "attempt": {
+        "method": "Tab",
+        "active": "ref",
+        "proof": true
+      },
+      "afterDown": {
+        "events": [
+          {
+            "type": "keydown",
+            "target": "ref",
+            "t": 32,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": "Enter",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "click",
+            "target": "ref",
+            "t": 32,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "",
+            "key": null,
+            "detail": 0,
+            "submitter": null,
+            "defaultPrevented": false
+          }
+        ],
+        "submits": []
+      },
+      "afterUp": {
+        "events": [
+          {
+            "type": "keydown",
+            "target": "ref",
+            "t": 32,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": "Enter",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "click",
+            "target": "ref",
+            "t": 32,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "",
+            "key": null,
+            "detail": 0,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "keyup",
+            "target": "ref",
+            "t": 50,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": "Enter",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          }
+        ],
+        "submits": []
+      }
+    },
+    {
+      "id": "press.Space.ref",
+      "attempt": {
+        "method": "Tab",
+        "active": "ref",
+        "proof": true
+      },
+      "afterDown": {
+        "events": [
+          {
+            "type": "keydown",
+            "target": "ref",
+            "t": 31,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": " ",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          }
+        ],
+        "submits": []
+      },
+      "afterUp": {
+        "events": [
+          {
+            "type": "keydown",
+            "target": "ref",
+            "t": 31,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": " ",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "keyup",
+            "target": "ref",
+            "t": 51,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": " ",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "click",
+            "target": "ref",
+            "t": 51,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "",
+            "key": null,
+            "detail": 0,
+            "submitter": null,
+            "defaultPrevented": false
+          }
+        ],
+        "submits": []
+      }
+    },
+    {
+      "id": "cancel-keydown-Enter.Enter.sp1",
+      "attempt": {
+        "method": "Tab",
+        "active": "sp1",
+        "proof": true
+      },
+      "afterDown": {
+        "events": [
+          {
+            "type": "keydown",
+            "target": "sp1",
+            "t": 24,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": "Enter",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": true
+          }
+        ],
+        "submits": []
+      },
+      "afterUp": {
+        "events": [
+          {
+            "type": "keydown",
+            "target": "sp1",
+            "t": 24,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": "Enter",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": true
+          },
+          {
+            "type": "keyup",
+            "target": "sp1",
+            "t": 33,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": "Enter",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          }
+        ],
+        "submits": []
+      }
+    },
+    {
+      "id": "cancel-keydown-Space.Space.sp1",
+      "attempt": {
+        "method": "Tab",
+        "active": "sp1",
+        "proof": true
+      },
+      "afterDown": {
+        "events": [
+          {
+            "type": "keydown",
+            "target": "sp1",
+            "t": 22,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": " ",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": true
+          }
+        ],
+        "submits": []
+      },
+      "afterUp": {
+        "events": [
+          {
+            "type": "keydown",
+            "target": "sp1",
+            "t": 22,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": " ",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": true
+          },
+          {
+            "type": "keyup",
+            "target": "sp1",
+            "t": 31,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": " ",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          }
+        ],
+        "submits": []
+      }
+    },
+    {
+      "id": "cancel-keyup-Space.Space.sp1",
+      "attempt": {
+        "method": "Tab",
+        "active": "sp1",
+        "proof": true
+      },
+      "afterDown": {
+        "events": [
+          {
+            "type": "keydown",
+            "target": "sp1",
+            "t": 27,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": " ",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          }
+        ],
+        "submits": []
+      },
+      "afterUp": {
+        "events": [
+          {
+            "type": "keydown",
+            "target": "sp1",
+            "t": 27,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": " ",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "keyup",
+            "target": "sp1",
+            "t": 34,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": " ",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": true
+          }
+        ],
+        "submits": []
+      }
+    },
+    {
+      "id": "cancel-click.Enter.sp1",
+      "attempt": {
+        "method": "Tab",
+        "active": "sp1",
+        "proof": true
+      },
+      "afterDown": {
+        "events": [
+          {
+            "type": "keydown",
+            "target": "sp1",
+            "t": 27,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": "Enter",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "click",
+            "target": "sp1",
+            "t": 27,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "",
+            "key": null,
+            "detail": 0,
+            "submitter": null,
+            "defaultPrevented": true
+          }
+        ],
+        "submits": []
+      },
+      "afterUp": {
+        "events": [
+          {
+            "type": "keydown",
+            "target": "sp1",
+            "t": 27,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": "Enter",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "click",
+            "target": "sp1",
+            "t": 27,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "",
+            "key": null,
+            "detail": 0,
+            "submitter": null,
+            "defaultPrevented": true
+          },
+          {
+            "type": "keyup",
+            "target": "sp1",
+            "t": 41,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": "Enter",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          }
+        ],
+        "submits": []
+      }
+    },
+    {
+      "id": "cancel-click.Space.sp1",
+      "attempt": {
+        "method": "Tab",
+        "active": "sp1",
+        "proof": true
+      },
+      "afterDown": {
+        "events": [
+          {
+            "type": "keydown",
+            "target": "sp1",
+            "t": 33,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": " ",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          }
+        ],
+        "submits": []
+      },
+      "afterUp": {
+        "events": [
+          {
+            "type": "keydown",
+            "target": "sp1",
+            "t": 33,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": " ",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "keyup",
+            "target": "sp1",
+            "t": 37,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": " ",
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "click",
+            "target": "sp1",
+            "t": 38,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "",
+            "key": null,
+            "detail": 0,
+            "submitter": null,
+            "defaultPrevented": true
+          }
+        ],
+        "submits": []
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "press.Enter.sp1.timing",
+      "kind": "assert",
+      "claim": "Enter on #sp1: one click after keydown and before keyup, none after keyup",
+      "expected": {
+        "clicksAfterDown": 1,
+        "clicksTotal": 1,
+        "submitsAfterDown": 1,
+        "submitsTotal": 1
+      },
+      "actual": {
+        "clicksAfterDown": 1,
+        "clicksTotal": 1,
+        "submitsAfterDown": 1,
+        "submitsTotal": 1
+      },
+      "pass": true
+    },
+    {
+      "id": "press.Enter.sp1.order",
+      "kind": "assert",
+      "claim": "trace order keydown < click < keyup",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "press.Enter.sp1.click-trusted",
+      "kind": "assert",
+      "claim": "the activation click is trusted",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "press.Enter.sp1.click-detail",
+      "kind": "observe",
+      "claim": "click.detail of the keyboard activation",
+      "actual": 0
+    },
+    {
+      "id": "press.Enter.sp1.submitter",
+      "kind": "assert",
+      "claim": "the submit has submitter #sp1 and FormData(form, submitter) carries its name/value",
+      "expected": {
+        "form": "F",
+        "submitter": "sp1",
+        "submitterEntry": true
+      },
+      "actual": {
+        "form": "F",
+        "submitter": "sp1",
+        "submitterEntry": true
+      },
+      "pass": true
+    },
+    {
+      "id": "press.Space.sp1.timing",
+      "kind": "assert",
+      "claim": "Space on #sp1: no click after keydown, one click after keyup",
+      "expected": {
+        "clicksAfterDown": 0,
+        "clicksTotal": 1,
+        "submitsAfterDown": 0,
+        "submitsTotal": 1
+      },
+      "actual": {
+        "clicksAfterDown": 0,
+        "clicksTotal": 1,
+        "submitsAfterDown": 0,
+        "submitsTotal": 1
+      },
+      "pass": true
+    },
+    {
+      "id": "press.Space.sp1.order",
+      "kind": "assert",
+      "claim": "trace order keyup < click",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "press.Space.sp1.click-trusted",
+      "kind": "assert",
+      "claim": "the activation click is trusted",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "press.Space.sp1.click-detail",
+      "kind": "observe",
+      "claim": "click.detail of the keyboard activation",
+      "actual": 0
+    },
+    {
+      "id": "press.Space.sp1.submitter",
+      "kind": "assert",
+      "claim": "the submit has submitter #sp1 and FormData(form, submitter) carries its name/value",
+      "expected": {
+        "form": "F",
+        "submitter": "sp1",
+        "submitterEntry": true
+      },
+      "actual": {
+        "form": "F",
+        "submitter": "sp1",
+        "submitterEntry": true
+      },
+      "pass": true
+    },
+    {
+      "id": "press.Enter.sp2.timing",
+      "kind": "assert",
+      "claim": "Enter on #sp2: one click after keydown and before keyup, none after keyup",
+      "expected": {
+        "clicksAfterDown": 1,
+        "clicksTotal": 1,
+        "submitsAfterDown": 1,
+        "submitsTotal": 1
+      },
+      "actual": {
+        "clicksAfterDown": 1,
+        "clicksTotal": 1,
+        "submitsAfterDown": 1,
+        "submitsTotal": 1
+      },
+      "pass": true
+    },
+    {
+      "id": "press.Enter.sp2.order",
+      "kind": "assert",
+      "claim": "trace order keydown < click < keyup",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "press.Enter.sp2.click-trusted",
+      "kind": "assert",
+      "claim": "the activation click is trusted",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "press.Enter.sp2.click-detail",
+      "kind": "observe",
+      "claim": "click.detail of the keyboard activation",
+      "actual": 0
+    },
+    {
+      "id": "press.Enter.sp2.submitter",
+      "kind": "assert",
+      "claim": "the submit has submitter #sp2 and FormData(form, submitter) carries its name/value",
+      "expected": {
+        "form": "F",
+        "submitter": "sp2",
+        "submitterEntry": true
+      },
+      "actual": {
+        "form": "F",
+        "submitter": "sp2",
+        "submitterEntry": true
+      },
+      "pass": true
+    },
+    {
+      "id": "press.Space.sp2.timing",
+      "kind": "assert",
+      "claim": "Space on #sp2: no click after keydown, one click after keyup",
+      "expected": {
+        "clicksAfterDown": 0,
+        "clicksTotal": 1,
+        "submitsAfterDown": 0,
+        "submitsTotal": 1
+      },
+      "actual": {
+        "clicksAfterDown": 0,
+        "clicksTotal": 1,
+        "submitsAfterDown": 0,
+        "submitsTotal": 1
+      },
+      "pass": true
+    },
+    {
+      "id": "press.Space.sp2.order",
+      "kind": "assert",
+      "claim": "trace order keyup < click",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "press.Space.sp2.click-trusted",
+      "kind": "assert",
+      "claim": "the activation click is trusted",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "press.Space.sp2.click-detail",
+      "kind": "observe",
+      "claim": "click.detail of the keyboard activation",
+      "actual": 0
+    },
+    {
+      "id": "press.Space.sp2.submitter",
+      "kind": "assert",
+      "claim": "the submit has submitter #sp2 and FormData(form, submitter) carries its name/value",
+      "expected": {
+        "form": "F",
+        "submitter": "sp2",
+        "submitterEntry": true
+      },
+      "actual": {
+        "form": "F",
+        "submitter": "sp2",
+        "submitterEntry": true
+      },
+      "pass": true
+    },
+    {
+      "id": "press.Enter.c5.timing",
+      "kind": "assert",
+      "claim": "Enter on #c5: one click after keydown and before keyup, none after keyup",
+      "expected": {
+        "clicksAfterDown": 1,
+        "clicksTotal": 1,
+        "submitsAfterDown": 1,
+        "submitsTotal": 1
+      },
+      "actual": {
+        "clicksAfterDown": 1,
+        "clicksTotal": 1,
+        "submitsAfterDown": 1,
+        "submitsTotal": 1
+      },
+      "pass": true
+    },
+    {
+      "id": "press.Enter.c5.order",
+      "kind": "assert",
+      "claim": "trace order keydown < click < keyup",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "press.Enter.c5.click-trusted",
+      "kind": "assert",
+      "claim": "the activation click is trusted",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "press.Enter.c5.click-detail",
+      "kind": "observe",
+      "claim": "click.detail of the keyboard activation",
+      "actual": 0
+    },
+    {
+      "id": "press.Enter.c5.submitter",
+      "kind": "assert",
+      "claim": "the submit has submitter #c5 and FormData(form, submitter) carries its name/value",
+      "expected": {
+        "form": "G",
+        "submitter": "c5",
+        "submitterEntry": true
+      },
+      "actual": {
+        "form": "G",
+        "submitter": "c5",
+        "submitterEntry": true
+      },
+      "pass": true
+    },
+    {
+      "id": "press.Space.c5.timing",
+      "kind": "assert",
+      "claim": "Space on #c5: no click after keydown, one click after keyup",
+      "expected": {
+        "clicksAfterDown": 0,
+        "clicksTotal": 1,
+        "submitsAfterDown": 0,
+        "submitsTotal": 1
+      },
+      "actual": {
+        "clicksAfterDown": 0,
+        "clicksTotal": 1,
+        "submitsAfterDown": 0,
+        "submitsTotal": 1
+      },
+      "pass": true
+    },
+    {
+      "id": "press.Space.c5.order",
+      "kind": "assert",
+      "claim": "trace order keyup < click",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "press.Space.c5.click-trusted",
+      "kind": "assert",
+      "claim": "the activation click is trusted",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "press.Space.c5.click-detail",
+      "kind": "observe",
+      "claim": "click.detail of the keyboard activation",
+      "actual": 0
+    },
+    {
+      "id": "press.Space.c5.submitter",
+      "kind": "assert",
+      "claim": "the submit has submitter #c5 and FormData(form, submitter) carries its name/value",
+      "expected": {
+        "form": "G",
+        "submitter": "c5",
+        "submitterEntry": true
+      },
+      "actual": {
+        "form": "G",
+        "submitter": "c5",
+        "submitterEntry": true
+      },
+      "pass": true
+    },
+    {
+      "id": "press.Enter.ref.timing",
+      "kind": "assert",
+      "claim": "Enter on #ref: one click after keydown and before keyup, none after keyup",
+      "expected": {
+        "clicksAfterDown": 1,
+        "clicksTotal": 1,
+        "submitsAfterDown": 0,
+        "submitsTotal": 0
+      },
+      "actual": {
+        "clicksAfterDown": 1,
+        "clicksTotal": 1,
+        "submitsAfterDown": 0,
+        "submitsTotal": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "press.Enter.ref.order",
+      "kind": "assert",
+      "claim": "trace order keydown < click < keyup",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "press.Enter.ref.click-trusted",
+      "kind": "assert",
+      "claim": "the activation click is trusted",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "press.Enter.ref.click-detail",
+      "kind": "observe",
+      "claim": "click.detail of the keyboard activation",
+      "actual": 0
+    },
+    {
+      "id": "press.Space.ref.timing",
+      "kind": "assert",
+      "claim": "Space on #ref: no click after keydown, one click after keyup",
+      "expected": {
+        "clicksAfterDown": 0,
+        "clicksTotal": 1,
+        "submitsAfterDown": 0,
+        "submitsTotal": 0
+      },
+      "actual": {
+        "clicksAfterDown": 0,
+        "clicksTotal": 1,
+        "submitsAfterDown": 0,
+        "submitsTotal": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "press.Space.ref.order",
+      "kind": "assert",
+      "claim": "trace order keyup < click",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "press.Space.ref.click-trusted",
+      "kind": "assert",
+      "claim": "the activation click is trusted",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "press.Space.ref.click-detail",
+      "kind": "observe",
+      "claim": "click.detail of the keyboard activation",
+      "actual": 0
+    },
+    {
+      "id": "cancel-keydown-Enter.Enter.sp1.result",
+      "kind": "observe",
+      "claim": "Enter on #sp1 with the keydown cancelled: clicks and submits",
+      "actual": {
+        "clicksAfterDown": 0,
+        "clicksTotal": 0,
+        "submitsAfterDown": 0,
+        "submitsTotal": 0,
+        "clickDefaultPrevented": null
+      }
+    },
+    {
+      "id": "cancel-keydown-Space.Space.sp1.result",
+      "kind": "observe",
+      "claim": "Space on #sp1 with the keydown cancelled: clicks and submits",
+      "actual": {
+        "clicksAfterDown": 0,
+        "clicksTotal": 0,
+        "submitsAfterDown": 0,
+        "submitsTotal": 0,
+        "clickDefaultPrevented": null
+      }
+    },
+    {
+      "id": "cancel-keyup-Space.Space.sp1.result",
+      "kind": "observe",
+      "claim": "Space on #sp1 with the keyup cancelled: clicks and submits",
+      "actual": {
+        "clicksAfterDown": 0,
+        "clicksTotal": 0,
+        "submitsAfterDown": 0,
+        "submitsTotal": 0,
+        "clickDefaultPrevented": null
+      }
+    },
+    {
+      "id": "cancel-click.Enter.sp1.suppressed",
+      "kind": "assert",
+      "claim": "a cancelled activation click on #sp1 is delivered and submits nothing",
+      "expected": {
+        "clicksTotal": 1,
+        "clickDefaultPrevented": true,
+        "submitsTotal": 0
+      },
+      "actual": {
+        "clicksTotal": 1,
+        "clickDefaultPrevented": true,
+        "submitsTotal": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "cancel-click.Space.sp1.suppressed",
+      "kind": "assert",
+      "claim": "a cancelled activation click on #sp1 is delivered and submits nothing",
+      "expected": {
+        "clicksTotal": 1,
+        "clickDefaultPrevented": true,
+        "submitsTotal": 0
+      },
+      "actual": {
+        "clicksTotal": 1,
+        "clickDefaultPrevented": true,
+        "submitsTotal": 0
+      },
+      "pass": true
+    }
+  ]
+}

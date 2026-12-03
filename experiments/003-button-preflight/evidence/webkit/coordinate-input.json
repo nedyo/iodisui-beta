@@ -1,0 +1,2665 @@
+{
+  "probe": "coordinate-input",
+  "route": "webkit",
+  "engine": "webkit",
+  "browserVersion": "27.2",
+  "cases": [
+    {
+      "id": "mouse.ref",
+      "attempt": {
+        "target": "ref",
+        "x": 58.34375,
+        "y": 183.5,
+        "hit": "ref",
+        "proof": true,
+        "activeBefore": "BODY"
+      },
+      "trace": {
+        "events": [
+          {
+            "type": "pointerout",
+            "target": "MAIN",
+            "t": 49,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerover",
+            "target": "ref",
+            "t": 49,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mouseover",
+            "target": "ref",
+            "t": 49,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerenter",
+            "target": "ref",
+            "t": 49,
+            "listener": "element",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mouseenter",
+            "target": "ref",
+            "t": 50,
+            "listener": "element",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerdown",
+            "target": "ref",
+            "t": 51,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mousedown",
+            "target": "ref",
+            "t": 51,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerup",
+            "target": "ref",
+            "t": 54,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mouseup",
+            "target": "ref",
+            "t": 54,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "click",
+            "target": "ref",
+            "t": 54,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": 1,
+            "submitter": null,
+            "defaultPrevented": false
+          }
+        ],
+        "submits": []
+      },
+      "activeAfterDown": "BODY",
+      "activeAfterUp": "BODY"
+    },
+    {
+      "id": "mouse.sp1",
+      "attempt": {
+        "target": "sp1",
+        "x": 227.1953125,
+        "y": 36.5,
+        "hit": "sp1",
+        "proof": true,
+        "activeBefore": "BODY"
+      },
+      "trace": {
+        "events": [
+          {
+            "type": "pointerout",
+            "target": "MAIN",
+            "t": 43,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerover",
+            "target": "sp1",
+            "t": 43,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mouseover",
+            "target": "sp1",
+            "t": 43,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerenter",
+            "target": "sp1",
+            "t": 43,
+            "listener": "element",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mouseenter",
+            "target": "sp1",
+            "t": 43,
+            "listener": "element",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerdown",
+            "target": "sp1",
+            "t": 45,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mousedown",
+            "target": "sp1",
+            "t": 45,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerup",
+            "target": "sp1",
+            "t": 47,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mouseup",
+            "target": "sp1",
+            "t": 47,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "click",
+            "target": "sp1",
+            "t": 47,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": 1,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "submit",
+            "target": "F",
+            "t": 47,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": "sp1",
+            "defaultPrevented": true
+          }
+        ],
+        "submits": [
+          {
+            "form": "F",
+            "submitter": "sp1",
+            "trusted": true,
+            "submitEventIsSubmitEvent": true,
+            "withSubmitter": [
+              [
+                "note",
+                "x"
+              ],
+              [
+                "intent",
+                "save"
+              ]
+            ],
+            "withoutSubmitter": [
+              [
+                "note",
+                "x"
+              ]
+            ],
+            "submitterError": null
+          }
+        ]
+      },
+      "activeAfterDown": "BODY",
+      "activeAfterUp": "BODY"
+    },
+    {
+      "id": "mouse.c3",
+      "attempt": {
+        "target": "c3",
+        "x": 215.109375,
+        "y": 85.5,
+        "hit": "c3",
+        "proof": true,
+        "activeBefore": "BODY"
+      },
+      "trace": {
+        "events": [
+          {
+            "type": "pointerout",
+            "target": "MAIN",
+            "t": 30,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerover",
+            "target": "c3",
+            "t": 30,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mouseover",
+            "target": "c3",
+            "t": 30,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerenter",
+            "target": "c3",
+            "t": 30,
+            "listener": "element",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mouseenter",
+            "target": "c3",
+            "t": 30,
+            "listener": "element",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerdown",
+            "target": "c3",
+            "t": 31,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerup",
+            "target": "c3",
+            "t": 33,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          }
+        ],
+        "submits": []
+      },
+      "activeAfterDown": "BODY",
+      "activeAfterUp": "BODY"
+    },
+    {
+      "id": "mouse.c5",
+      "attempt": {
+        "target": "c5",
+        "x": 311.8671875,
+        "y": 85.5,
+        "hit": "c5",
+        "proof": true,
+        "activeBefore": "BODY"
+      },
+      "trace": {
+        "events": [
+          {
+            "type": "pointerout",
+            "target": "MAIN",
+            "t": 24,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerover",
+            "target": "c5",
+            "t": 24,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mouseover",
+            "target": "c5",
+            "t": 24,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerenter",
+            "target": "c5",
+            "t": 24,
+            "listener": "element",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mouseenter",
+            "target": "c5",
+            "t": 24,
+            "listener": "element",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerdown",
+            "target": "c5",
+            "t": 26,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mousedown",
+            "target": "c5",
+            "t": 26,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerup",
+            "target": "c5",
+            "t": 28,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mouseup",
+            "target": "c5",
+            "t": 28,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "click",
+            "target": "c5",
+            "t": 28,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": 1,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "submit",
+            "target": "G",
+            "t": 28,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": "c5",
+            "defaultPrevented": true
+          }
+        ],
+        "submits": [
+          {
+            "form": "G",
+            "submitter": "c5",
+            "trusted": true,
+            "submitEventIsSubmitEvent": true,
+            "withSubmitter": [
+              [
+                "note",
+                "y"
+              ],
+              [
+                "intent",
+                "save"
+              ]
+            ],
+            "withoutSubmitter": [
+              [
+                "note",
+                "y"
+              ]
+            ],
+            "submitterError": null
+          }
+        ]
+      },
+      "activeAfterDown": "BODY",
+      "activeAfterUp": "BODY"
+    },
+    {
+      "id": "touch.ref",
+      "attempt": {
+        "target": "ref",
+        "x": 58.34375,
+        "y": 183.5,
+        "hit": "ref",
+        "proof": true,
+        "activeBefore": "BODY"
+      },
+      "trace": {
+        "events": [
+          {
+            "type": "pointerover",
+            "target": "ref",
+            "t": 27,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "touch",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerenter",
+            "target": "ref",
+            "t": 27,
+            "listener": "element",
+            "trusted": true,
+            "pointerType": "touch",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerdown",
+            "target": "ref",
+            "t": 27,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "touch",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "touchstart",
+            "target": "ref",
+            "t": 27,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerup",
+            "target": "ref",
+            "t": 27,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "touch",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerout",
+            "target": "ref",
+            "t": 27,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "touch",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerleave",
+            "target": "ref",
+            "t": 27,
+            "listener": "element",
+            "trusted": true,
+            "pointerType": "touch",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "touchend",
+            "target": "ref",
+            "t": 27,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mouseover",
+            "target": "ref",
+            "t": 27,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mouseenter",
+            "target": "ref",
+            "t": 27,
+            "listener": "element",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mousedown",
+            "target": "ref",
+            "t": 28,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mouseup",
+            "target": "ref",
+            "t": 28,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "click",
+            "target": "ref",
+            "t": 28,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": 1,
+            "submitter": null,
+            "defaultPrevented": false
+          }
+        ],
+        "submits": []
+      },
+      "activeAfter": "BODY"
+    },
+    {
+      "id": "touch.sp1",
+      "attempt": {
+        "target": "sp1",
+        "x": 227.1953125,
+        "y": 36.5,
+        "hit": "sp1",
+        "proof": true,
+        "activeBefore": "BODY"
+      },
+      "trace": {
+        "events": [
+          {
+            "type": "pointerover",
+            "target": "sp1",
+            "t": 27,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "touch",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerenter",
+            "target": "sp1",
+            "t": 27,
+            "listener": "element",
+            "trusted": true,
+            "pointerType": "touch",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerdown",
+            "target": "sp1",
+            "t": 27,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "touch",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "touchstart",
+            "target": "sp1",
+            "t": 27,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerup",
+            "target": "sp1",
+            "t": 28,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "touch",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerout",
+            "target": "sp1",
+            "t": 28,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "touch",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerleave",
+            "target": "sp1",
+            "t": 28,
+            "listener": "element",
+            "trusted": true,
+            "pointerType": "touch",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "touchend",
+            "target": "sp1",
+            "t": 28,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mouseover",
+            "target": "sp1",
+            "t": 28,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mouseenter",
+            "target": "sp1",
+            "t": 28,
+            "listener": "element",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mousedown",
+            "target": "sp1",
+            "t": 28,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mouseup",
+            "target": "sp1",
+            "t": 29,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "click",
+            "target": "sp1",
+            "t": 29,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": 1,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "submit",
+            "target": "F",
+            "t": 29,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": "sp1",
+            "defaultPrevented": true
+          }
+        ],
+        "submits": [
+          {
+            "form": "F",
+            "submitter": "sp1",
+            "trusted": true,
+            "submitEventIsSubmitEvent": true,
+            "withSubmitter": [
+              [
+                "note",
+                "x"
+              ],
+              [
+                "intent",
+                "save"
+              ]
+            ],
+            "withoutSubmitter": [
+              [
+                "note",
+                "x"
+              ]
+            ],
+            "submitterError": null
+          }
+        ]
+      },
+      "activeAfter": "BODY"
+    },
+    {
+      "id": "touch.c3",
+      "attempt": {
+        "target": "c3",
+        "x": 215.109375,
+        "y": 85.5,
+        "hit": "c3",
+        "proof": true,
+        "activeBefore": "BODY"
+      },
+      "trace": {
+        "events": [
+          {
+            "type": "pointerover",
+            "target": "c3",
+            "t": 27,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "touch",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerenter",
+            "target": "c3",
+            "t": 27,
+            "listener": "element",
+            "trusted": true,
+            "pointerType": "touch",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerdown",
+            "target": "c3",
+            "t": 27,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "touch",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "touchstart",
+            "target": "c3",
+            "t": 27,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerup",
+            "target": "c3",
+            "t": 28,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "touch",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerout",
+            "target": "c3",
+            "t": 28,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "touch",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerleave",
+            "target": "c3",
+            "t": 28,
+            "listener": "element",
+            "trusted": true,
+            "pointerType": "touch",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "touchend",
+            "target": "c3",
+            "t": 28,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          }
+        ],
+        "submits": []
+      },
+      "activeAfter": "BODY"
+    },
+    {
+      "id": "touch.c5",
+      "attempt": {
+        "target": "c5",
+        "x": 311.8671875,
+        "y": 85.5,
+        "hit": "c5",
+        "proof": true,
+        "activeBefore": "BODY"
+      },
+      "trace": {
+        "events": [
+          {
+            "type": "pointerover",
+            "target": "c5",
+            "t": 26,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "touch",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerenter",
+            "target": "c5",
+            "t": 26,
+            "listener": "element",
+            "trusted": true,
+            "pointerType": "touch",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerdown",
+            "target": "c5",
+            "t": 26,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "touch",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "touchstart",
+            "target": "c5",
+            "t": 26,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerup",
+            "target": "c5",
+            "t": 27,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "touch",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerout",
+            "target": "c5",
+            "t": 27,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "touch",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerleave",
+            "target": "c5",
+            "t": 27,
+            "listener": "element",
+            "trusted": true,
+            "pointerType": "touch",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "touchend",
+            "target": "c5",
+            "t": 27,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mouseover",
+            "target": "c5",
+            "t": 27,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mouseenter",
+            "target": "c5",
+            "t": 27,
+            "listener": "element",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mousedown",
+            "target": "c5",
+            "t": 27,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mouseup",
+            "target": "c5",
+            "t": 27,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "click",
+            "target": "c5",
+            "t": 28,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": 1,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "submit",
+            "target": "G",
+            "t": 28,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": "c5",
+            "defaultPrevented": true
+          }
+        ],
+        "submits": [
+          {
+            "form": "G",
+            "submitter": "c5",
+            "trusted": true,
+            "submitEventIsSubmitEvent": true,
+            "withSubmitter": [
+              [
+                "note",
+                "y"
+              ],
+              [
+                "intent",
+                "save"
+              ]
+            ],
+            "withoutSubmitter": [
+              [
+                "note",
+                "y"
+              ]
+            ],
+            "submitterError": null
+          }
+        ]
+      },
+      "activeAfter": "BODY"
+    },
+    {
+      "id": "enter.ref",
+      "attempt": {
+        "target": "ref",
+        "x": 58.34375,
+        "y": 183.5,
+        "hit": "ref",
+        "proof": true
+      },
+      "trace": {
+        "events": [
+          {
+            "type": "pointerout",
+            "target": "MAIN",
+            "t": 38,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerover",
+            "target": "field-g",
+            "t": 38,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mouseover",
+            "target": "field-g",
+            "t": 38,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerout",
+            "target": "field-g",
+            "t": 39,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerover",
+            "target": "field-h",
+            "t": 39,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mouseover",
+            "target": "field-h",
+            "t": 39,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerout",
+            "target": "field-h",
+            "t": 40,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerover",
+            "target": "ref",
+            "t": 40,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mouseover",
+            "target": "ref",
+            "t": 40,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerenter",
+            "target": "ref",
+            "t": 40,
+            "listener": "element",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mouseenter",
+            "target": "ref",
+            "t": 40,
+            "listener": "element",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          }
+        ],
+        "submits": []
+      }
+    },
+    {
+      "id": "enter.sp1",
+      "attempt": {
+        "target": "sp1",
+        "x": 227.1953125,
+        "y": 36.5,
+        "hit": "sp1",
+        "proof": true
+      },
+      "trace": {
+        "events": [
+          {
+            "type": "pointerout",
+            "target": "MAIN",
+            "t": 55,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerover",
+            "target": "field",
+            "t": 55,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mouseover",
+            "target": "field",
+            "t": 55,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerout",
+            "target": "field",
+            "t": 57,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerover",
+            "target": "sp1",
+            "t": 57,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mouseover",
+            "target": "sp1",
+            "t": 57,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerenter",
+            "target": "sp1",
+            "t": 57,
+            "listener": "element",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mouseenter",
+            "target": "sp1",
+            "t": 57,
+            "listener": "element",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          }
+        ],
+        "submits": []
+      }
+    },
+    {
+      "id": "enter.c3",
+      "attempt": {
+        "target": "c3",
+        "x": 215.109375,
+        "y": 85.5,
+        "hit": "c3",
+        "proof": true
+      },
+      "trace": {
+        "events": [
+          {
+            "type": "pointerout",
+            "target": "MAIN",
+            "t": 30,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerover",
+            "target": "field",
+            "t": 30,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mouseover",
+            "target": "field",
+            "t": 30,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerout",
+            "target": "field",
+            "t": 37,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerover",
+            "target": "MAIN",
+            "t": 37,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mouseover",
+            "target": "MAIN",
+            "t": 37,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerout",
+            "target": "MAIN",
+            "t": 38,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerover",
+            "target": "c3",
+            "t": 38,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mouseover",
+            "target": "c3",
+            "t": 38,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerenter",
+            "target": "c3",
+            "t": 39,
+            "listener": "element",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mouseenter",
+            "target": "c3",
+            "t": 39,
+            "listener": "element",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          }
+        ],
+        "submits": []
+      }
+    },
+    {
+      "id": "enter.c5",
+      "attempt": {
+        "target": "c5",
+        "x": 311.8671875,
+        "y": 85.5,
+        "hit": "c5",
+        "proof": true
+      },
+      "trace": {
+        "events": [
+          {
+            "type": "pointerout",
+            "target": "MAIN",
+            "t": 42,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerover",
+            "target": "field",
+            "t": 42,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mouseover",
+            "target": "field",
+            "t": 42,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerout",
+            "target": "field",
+            "t": 53,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerover",
+            "target": "MAIN",
+            "t": 53,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mouseover",
+            "target": "MAIN",
+            "t": 53,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerout",
+            "target": "MAIN",
+            "t": 54,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerover",
+            "target": "c5",
+            "t": 54,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mouseover",
+            "target": "c5",
+            "t": 54,
+            "listener": "window-capture",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "pointerenter",
+            "target": "c5",
+            "t": 55,
+            "listener": "element",
+            "trusted": true,
+            "pointerType": "mouse",
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          },
+          {
+            "type": "mouseenter",
+            "target": "c5",
+            "t": 55,
+            "listener": "element",
+            "trusted": true,
+            "pointerType": null,
+            "key": null,
+            "detail": null,
+            "submitter": null,
+            "defaultPrevented": false
+          }
+        ],
+        "submits": []
+      }
+    },
+    {
+      "id": "enter-listener.window-only",
+      "seen": {
+        "pointerenter": 0,
+        "mouseenter": 0
+      }
+    },
+    {
+      "id": "enter-listener.body-listener",
+      "seen": {
+        "pointerenter": 0,
+        "mouseenter": 0
+      }
+    },
+    {
+      "id": "enter-listener.button-listener",
+      "seen": {
+        "pointerenter": 1,
+        "mouseenter": 1
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "mouse.ref.one-click",
+      "kind": "assert",
+      "claim": "a mouse click on #ref delivers exactly one click to it",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "id": "mouse.ref.click-trusted",
+      "kind": "assert",
+      "claim": "the click on #ref is trusted and not cancelled",
+      "expected": {
+        "trusted": true,
+        "defaultPrevented": false
+      },
+      "actual": {
+        "trusted": true,
+        "defaultPrevented": false
+      },
+      "pass": true
+    },
+    {
+      "id": "mouse.ref.no-submit",
+      "kind": "assert",
+      "claim": "a mouse click on type=button #ref submits nothing",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "mouse.ref.focus",
+      "kind": "observe",
+      "claim": "activeElement before, after mousedown, after mouseup (focus precondition for keyboard steps)",
+      "actual": {
+        "before": "BODY",
+        "afterDown": "BODY",
+        "afterUp": "BODY"
+      }
+    },
+    {
+      "id": "mouse.ref.delivered",
+      "kind": "observe",
+      "claim": "pointer and mouse events delivered to #ref",
+      "actual": {
+        "pointerdown": 1,
+        "mousedown": 1,
+        "pointerup": 1,
+        "mouseup": 1,
+        "click": 1
+      }
+    },
+    {
+      "id": "mouse.sp1.one-click",
+      "kind": "assert",
+      "claim": "a mouse click on #sp1 delivers exactly one click to it",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "id": "mouse.sp1.click-trusted",
+      "kind": "assert",
+      "claim": "the click on #sp1 is trusted and not cancelled",
+      "expected": {
+        "trusted": true,
+        "defaultPrevented": false
+      },
+      "actual": {
+        "trusted": true,
+        "defaultPrevented": false
+      },
+      "pass": true
+    },
+    {
+      "id": "mouse.sp1.one-submit",
+      "kind": "assert",
+      "claim": "a mouse click on #sp1 submits form F once, submitter #sp1",
+      "expected": [
+        {
+          "form": "F",
+          "submitter": "sp1"
+        }
+      ],
+      "actual": [
+        {
+          "form": "F",
+          "submitter": "sp1"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "mouse.sp1.formdata",
+      "kind": "assert",
+      "claim": "new FormData(form, submitter) has intent=save; new FormData(form) lacks intent",
+      "expected": {
+        "withIntent": true,
+        "withoutIntent": false
+      },
+      "actual": {
+        "withIntent": true,
+        "withoutIntent": false
+      },
+      "pass": true
+    },
+    {
+      "id": "mouse.sp1.focus",
+      "kind": "observe",
+      "claim": "activeElement before, after mousedown, after mouseup (focus precondition for keyboard steps)",
+      "actual": {
+        "before": "BODY",
+        "afterDown": "BODY",
+        "afterUp": "BODY"
+      }
+    },
+    {
+      "id": "mouse.sp1.delivered",
+      "kind": "observe",
+      "claim": "pointer and mouse events delivered to #sp1",
+      "actual": {
+        "pointerdown": 1,
+        "mousedown": 1,
+        "pointerup": 1,
+        "mouseup": 1,
+        "click": 1
+      }
+    },
+    {
+      "id": "mouse.c3.no-click",
+      "kind": "assert",
+      "claim": "a mouse click on native disabled #c3 delivers no click to it",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "mouse.c3.no-submit",
+      "kind": "assert",
+      "claim": "a mouse click on native disabled #c3 submits nothing",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "mouse.c3.not-focused",
+      "kind": "assert",
+      "claim": "native disabled #c3 does not take focus from the click",
+      "expected": false,
+      "actual": false,
+      "pass": true
+    },
+    {
+      "id": "mouse.c3.focus",
+      "kind": "observe",
+      "claim": "activeElement before, after mousedown, after mouseup (focus precondition for keyboard steps)",
+      "actual": {
+        "before": "BODY",
+        "afterDown": "BODY",
+        "afterUp": "BODY"
+      }
+    },
+    {
+      "id": "mouse.c3.delivered",
+      "kind": "observe",
+      "claim": "pointer and mouse events delivered to #c3",
+      "actual": {
+        "pointerdown": 1,
+        "mousedown": 0,
+        "pointerup": 1,
+        "mouseup": 0,
+        "click": 0
+      }
+    },
+    {
+      "id": "mouse.c5.one-click",
+      "kind": "assert",
+      "claim": "a mouse click on #c5 delivers exactly one click to it",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "id": "mouse.c5.click-trusted",
+      "kind": "assert",
+      "claim": "the click on #c5 is trusted and not cancelled",
+      "expected": {
+        "trusted": true,
+        "defaultPrevented": false
+      },
+      "actual": {
+        "trusted": true,
+        "defaultPrevented": false
+      },
+      "pass": true
+    },
+    {
+      "id": "mouse.c5.one-submit",
+      "kind": "assert",
+      "claim": "a mouse click on #c5 submits form G once, submitter #c5",
+      "expected": [
+        {
+          "form": "G",
+          "submitter": "c5"
+        }
+      ],
+      "actual": [
+        {
+          "form": "G",
+          "submitter": "c5"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "mouse.c5.formdata",
+      "kind": "assert",
+      "claim": "new FormData(form, submitter) has intent=save; new FormData(form) lacks intent",
+      "expected": {
+        "withIntent": true,
+        "withoutIntent": false
+      },
+      "actual": {
+        "withIntent": true,
+        "withoutIntent": false
+      },
+      "pass": true
+    },
+    {
+      "id": "mouse.c5.focus",
+      "kind": "observe",
+      "claim": "activeElement before, after mousedown, after mouseup (focus precondition for keyboard steps)",
+      "actual": {
+        "before": "BODY",
+        "afterDown": "BODY",
+        "afterUp": "BODY"
+      }
+    },
+    {
+      "id": "mouse.c5.delivered",
+      "kind": "observe",
+      "claim": "pointer and mouse events delivered to #c5",
+      "actual": {
+        "pointerdown": 1,
+        "mousedown": 1,
+        "pointerup": 1,
+        "mouseup": 1,
+        "click": 1
+      }
+    },
+    {
+      "id": "touch.ref.pointer-touch",
+      "kind": "assert",
+      "claim": "one pointerdown on #ref with pointerType touch",
+      "expected": [
+        "touch"
+      ],
+      "actual": [
+        "touch"
+      ],
+      "pass": true
+    },
+    {
+      "id": "touch.ref.one-click",
+      "kind": "assert",
+      "claim": "a touch tap on #ref delivers exactly one click to it",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "id": "touch.ref.click-trusted",
+      "kind": "assert",
+      "claim": "the click on #ref is trusted and not cancelled",
+      "expected": {
+        "trusted": true,
+        "defaultPrevented": false
+      },
+      "actual": {
+        "trusted": true,
+        "defaultPrevented": false
+      },
+      "pass": true
+    },
+    {
+      "id": "touch.ref.no-submit",
+      "kind": "assert",
+      "claim": "a touch tap on type=button #ref submits nothing",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "touch.ref.delivered",
+      "kind": "observe",
+      "claim": "touch, pointer and compatibility mouse events delivered to #ref, in order",
+      "actual": [
+        "pointerover(touch)",
+        "pointerenter(touch)",
+        "pointerdown(touch)",
+        "touchstart",
+        "pointerup(touch)",
+        "pointerout(touch)",
+        "pointerleave(touch)",
+        "touchend",
+        "mouseover",
+        "mouseenter",
+        "mousedown",
+        "mouseup",
+        "click(mouse)"
+      ]
+    },
+    {
+      "id": "touch.ref.focus",
+      "kind": "observe",
+      "claim": "activeElement before and after the tap",
+      "actual": {
+        "before": "BODY",
+        "after": "BODY"
+      }
+    },
+    {
+      "id": "touch.ref.context-media",
+      "kind": "observe",
+      "claim": "hasTouch context media (metadata only; (hover: none) is not assessed here)",
+      "actual": {
+        "matchMedia": {
+          "hoverNone": true,
+          "anyHoverNone": true,
+          "pointerCoarse": true,
+          "forcedColors": false,
+          "reducedMotion": false,
+          "dark": false
+        },
+        "css": {
+          "hoverNone": "1",
+          "pointerCoarse": "1",
+          "forcedColors": "0",
+          "reducedMotion": "0"
+        },
+        "maxTouchPoints": 0,
+        "touchEventSupported": true
+      }
+    },
+    {
+      "id": "touch.sp1.pointer-touch",
+      "kind": "assert",
+      "claim": "one pointerdown on #sp1 with pointerType touch",
+      "expected": [
+        "touch"
+      ],
+      "actual": [
+        "touch"
+      ],
+      "pass": true
+    },
+    {
+      "id": "touch.sp1.one-click",
+      "kind": "assert",
+      "claim": "a touch tap on #sp1 delivers exactly one click to it",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "id": "touch.sp1.click-trusted",
+      "kind": "assert",
+      "claim": "the click on #sp1 is trusted and not cancelled",
+      "expected": {
+        "trusted": true,
+        "defaultPrevented": false
+      },
+      "actual": {
+        "trusted": true,
+        "defaultPrevented": false
+      },
+      "pass": true
+    },
+    {
+      "id": "touch.sp1.one-submit",
+      "kind": "assert",
+      "claim": "a touch tap on #sp1 submits form F once, submitter #sp1",
+      "expected": [
+        {
+          "form": "F",
+          "submitter": "sp1"
+        }
+      ],
+      "actual": [
+        {
+          "form": "F",
+          "submitter": "sp1"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "touch.sp1.formdata",
+      "kind": "assert",
+      "claim": "new FormData(form, submitter) has intent=save; new FormData(form) lacks intent",
+      "expected": {
+        "withIntent": true,
+        "withoutIntent": false
+      },
+      "actual": {
+        "withIntent": true,
+        "withoutIntent": false
+      },
+      "pass": true
+    },
+    {
+      "id": "touch.sp1.delivered",
+      "kind": "observe",
+      "claim": "touch, pointer and compatibility mouse events delivered to #sp1, in order",
+      "actual": [
+        "pointerover(touch)",
+        "pointerenter(touch)",
+        "pointerdown(touch)",
+        "touchstart",
+        "pointerup(touch)",
+        "pointerout(touch)",
+        "pointerleave(touch)",
+        "touchend",
+        "mouseover",
+        "mouseenter",
+        "mousedown",
+        "mouseup",
+        "click(mouse)"
+      ]
+    },
+    {
+      "id": "touch.sp1.focus",
+      "kind": "observe",
+      "claim": "activeElement before and after the tap",
+      "actual": {
+        "before": "BODY",
+        "after": "BODY"
+      }
+    },
+    {
+      "id": "touch.sp1.context-media",
+      "kind": "observe",
+      "claim": "hasTouch context media (metadata only; (hover: none) is not assessed here)",
+      "actual": {
+        "matchMedia": {
+          "hoverNone": true,
+          "anyHoverNone": true,
+          "pointerCoarse": true,
+          "forcedColors": false,
+          "reducedMotion": false,
+          "dark": false
+        },
+        "css": {
+          "hoverNone": "1",
+          "pointerCoarse": "1",
+          "forcedColors": "0",
+          "reducedMotion": "0"
+        },
+        "maxTouchPoints": 0,
+        "touchEventSupported": true
+      }
+    },
+    {
+      "id": "touch.c3.no-click",
+      "kind": "assert",
+      "claim": "a touch tap on native disabled #c3 delivers no click to it",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "touch.c3.no-submit",
+      "kind": "assert",
+      "claim": "a touch tap on native disabled #c3 submits nothing",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "id": "touch.c3.delivered",
+      "kind": "observe",
+      "claim": "touch, pointer and compatibility mouse events delivered to #c3, in order",
+      "actual": [
+        "pointerover(touch)",
+        "pointerenter(touch)",
+        "pointerdown(touch)",
+        "touchstart",
+        "pointerup(touch)",
+        "pointerout(touch)",
+        "pointerleave(touch)",
+        "touchend"
+      ]
+    },
+    {
+      "id": "touch.c3.focus",
+      "kind": "observe",
+      "claim": "activeElement before and after the tap",
+      "actual": {
+        "before": "BODY",
+        "after": "BODY"
+      }
+    },
+    {
+      "id": "touch.c3.context-media",
+      "kind": "observe",
+      "claim": "hasTouch context media (metadata only; (hover: none) is not assessed here)",
+      "actual": {
+        "matchMedia": {
+          "hoverNone": true,
+          "anyHoverNone": true,
+          "pointerCoarse": true,
+          "forcedColors": false,
+          "reducedMotion": false,
+          "dark": false
+        },
+        "css": {
+          "hoverNone": "1",
+          "pointerCoarse": "1",
+          "forcedColors": "0",
+          "reducedMotion": "0"
+        },
+        "maxTouchPoints": 0,
+        "touchEventSupported": true
+      }
+    },
+    {
+      "id": "touch.c5.pointer-touch",
+      "kind": "assert",
+      "claim": "one pointerdown on #c5 with pointerType touch",
+      "expected": [
+        "touch"
+      ],
+      "actual": [
+        "touch"
+      ],
+      "pass": true
+    },
+    {
+      "id": "touch.c5.one-click",
+      "kind": "assert",
+      "claim": "a touch tap on #c5 delivers exactly one click to it",
+      "expected": 1,
+      "actual": 1,
+      "pass": true
+    },
+    {
+      "id": "touch.c5.click-trusted",
+      "kind": "assert",
+      "claim": "the click on #c5 is trusted and not cancelled",
+      "expected": {
+        "trusted": true,
+        "defaultPrevented": false
+      },
+      "actual": {
+        "trusted": true,
+        "defaultPrevented": false
+      },
+      "pass": true
+    },
+    {
+      "id": "touch.c5.one-submit",
+      "kind": "assert",
+      "claim": "a touch tap on #c5 submits form G once, submitter #c5",
+      "expected": [
+        {
+          "form": "G",
+          "submitter": "c5"
+        }
+      ],
+      "actual": [
+        {
+          "form": "G",
+          "submitter": "c5"
+        }
+      ],
+      "pass": true
+    },
+    {
+      "id": "touch.c5.formdata",
+      "kind": "assert",
+      "claim": "new FormData(form, submitter) has intent=save; new FormData(form) lacks intent",
+      "expected": {
+        "withIntent": true,
+        "withoutIntent": false
+      },
+      "actual": {
+        "withIntent": true,
+        "withoutIntent": false
+      },
+      "pass": true
+    },
+    {
+      "id": "touch.c5.delivered",
+      "kind": "observe",
+      "claim": "touch, pointer and compatibility mouse events delivered to #c5, in order",
+      "actual": [
+        "pointerover(touch)",
+        "pointerenter(touch)",
+        "pointerdown(touch)",
+        "touchstart",
+        "pointerup(touch)",
+        "pointerout(touch)",
+        "pointerleave(touch)",
+        "touchend",
+        "mouseover",
+        "mouseenter",
+        "mousedown",
+        "mouseup",
+        "click(mouse)"
+      ]
+    },
+    {
+      "id": "touch.c5.focus",
+      "kind": "observe",
+      "claim": "activeElement before and after the tap",
+      "actual": {
+        "before": "BODY",
+        "after": "BODY"
+      }
+    },
+    {
+      "id": "touch.c5.context-media",
+      "kind": "observe",
+      "claim": "hasTouch context media (metadata only; (hover: none) is not assessed here)",
+      "actual": {
+        "matchMedia": {
+          "hoverNone": true,
+          "anyHoverNone": true,
+          "pointerCoarse": true,
+          "forcedColors": false,
+          "reducedMotion": false,
+          "dark": false
+        },
+        "css": {
+          "hoverNone": "1",
+          "pointerCoarse": "1",
+          "forcedColors": "0",
+          "reducedMotion": "0"
+        },
+        "maxTouchPoints": 0,
+        "touchEventSupported": true
+      }
+    },
+    {
+      "id": "enter.ref.window-capture",
+      "kind": "observe",
+      "claim": "enter events for #ref seen by a window capture listener",
+      "actual": {
+        "pointerenter": 1,
+        "mouseenter": 1
+      }
+    },
+    {
+      "id": "enter.ref.delivered",
+      "kind": "assert",
+      "claim": "pointerover, pointerenter, mouseover and mouseenter reach #ref once each",
+      "expected": {
+        "pointerover": 1,
+        "pointerenter": 1,
+        "mouseover": 1,
+        "mouseenter": 1
+      },
+      "actual": {
+        "pointerover": 1,
+        "pointerenter": 1,
+        "mouseover": 1,
+        "mouseenter": 1
+      },
+      "pass": true
+    },
+    {
+      "id": "enter.ref.hover",
+      "kind": "observe",
+      "claim": ":hover on #ref after the move",
+      "actual": true
+    },
+    {
+      "id": "enter.sp1.window-capture",
+      "kind": "observe",
+      "claim": "enter events for #sp1 seen by a window capture listener",
+      "actual": {
+        "pointerenter": 1,
+        "mouseenter": 1
+      }
+    },
+    {
+      "id": "enter.sp1.delivered",
+      "kind": "assert",
+      "claim": "pointerover, pointerenter, mouseover and mouseenter reach #sp1 once each",
+      "expected": {
+        "pointerover": 1,
+        "pointerenter": 1,
+        "mouseover": 1,
+        "mouseenter": 1
+      },
+      "actual": {
+        "pointerover": 1,
+        "pointerenter": 1,
+        "mouseover": 1,
+        "mouseenter": 1
+      },
+      "pass": true
+    },
+    {
+      "id": "enter.sp1.hover",
+      "kind": "observe",
+      "claim": ":hover on #sp1 after the move",
+      "actual": true
+    },
+    {
+      "id": "enter.c3.window-capture",
+      "kind": "observe",
+      "claim": "enter events for #c3 seen by a window capture listener",
+      "actual": {
+        "pointerenter": 1,
+        "mouseenter": 1
+      }
+    },
+    {
+      "id": "enter.c3.native-disabled",
+      "kind": "observe",
+      "claim": "boundary events delivered to native disabled #c3, and :hover",
+      "actual": {
+        "pointerover": 1,
+        "pointerenter": 1,
+        "mouseover": 1,
+        "mouseenter": 1,
+        "hover": true
+      }
+    },
+    {
+      "id": "enter.c5.window-capture",
+      "kind": "observe",
+      "claim": "enter events for #c5 seen by a window capture listener",
+      "actual": {
+        "pointerenter": 1,
+        "mouseenter": 1
+      }
+    },
+    {
+      "id": "enter.c5.delivered",
+      "kind": "assert",
+      "claim": "pointerover, pointerenter, mouseover and mouseenter reach #c5 once each",
+      "expected": {
+        "pointerover": 1,
+        "pointerenter": 1,
+        "mouseover": 1,
+        "mouseenter": 1
+      },
+      "actual": {
+        "pointerover": 1,
+        "pointerenter": 1,
+        "mouseover": 1,
+        "mouseenter": 1
+      },
+      "pass": true
+    },
+    {
+      "id": "enter.c5.hover",
+      "kind": "observe",
+      "claim": ":hover on #c5 after the move",
+      "actual": true
+    },
+    {
+      "id": "enter-listener.window-only",
+      "kind": "observe",
+      "claim": "enter events for a button seen by a window capture listener (window-only)",
+      "actual": {
+        "pointerenter": 0,
+        "mouseenter": 0
+      }
+    },
+    {
+      "id": "enter-listener.body-listener",
+      "kind": "observe",
+      "claim": "enter events for a button seen by a window capture listener (body-listener)",
+      "actual": {
+        "pointerenter": 0,
+        "mouseenter": 0
+      }
+    },
+    {
+      "id": "enter-listener.button-listener",
+      "kind": "observe",
+      "claim": "enter events for a button seen by a window capture listener (button-listener)",
+      "actual": {
+        "pointerenter": 1,
+        "mouseenter": 1
+      }
+    }
+  ]
+}

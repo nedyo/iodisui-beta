@@ -18,13 +18,13 @@ Operational checkpoint for agents. The full narrative of Phases 0A to 2 is in th
 
 | Field | Value |
 |---|---|
-| Task | Task 009B.1 — Browser and tooling preflight. [Brief](tasks/009b-technical-preflight.md) · [Experiment](../experiments/003-button-preflight/README.md) |
+| Task | Task 009B.1 — Browser and tooling preflight, with the native browser probes extension. [Brief](tasks/009b-technical-preflight.md) · [Experiment](../experiments/003-button-preflight/README.md) · [Audit 025](audits/025-task-009b1-native-browser-probes.md) |
 | Owner | Claude Code |
-| Status | Completed, awaiting Creative Director acceptance. Checkpoints 009B.2–009B.4 are proposed, not authorized |
-| Base commit | `c2a8b5abb055277be354e02b6079a3f24beda8ca` (Task 009A acceptance recorded) |
-| Done | Brief recorded. Playwright pinned, locked and installed `1.65.1`, unchanged. Playwright-managed builds installed with the pinned CLI (authorized): Chrome Headless Shell and Chrome for Testing 159.0.8154.6 (`1255`), Firefox 159.0 (`1572`), WebKit 27.2 (`2388`, already present). Every route loads the fixture. Fixtures and readiness evidence in `experiments/003-button-preflight/`. [Versions and commands](tasks/009b-technical-preflight.md#result) |
-| Next step | Creative Director acceptance of 009B.1, then a decision on authorizing 009B.2. No §9 experiment runs before that |
-| Blockers | None for 009B.1. Browser installs must run from an ordinary user shell: an install from the sandboxed agent shell is not visible outside it. React and the candidate engines need dependency authorization. [Open points](tasks/009b-technical-preflight.md#blockers-and-open-points) |
+| Status | Completed, awaiting Creative Director acceptance. Checkpoints 009B.2 (remainder: `(hover: none)`, forced colours), 009B.3 and 009B.4 are proposed, not authorized |
+| Base commit | `8348b406c75e23d957c9d58c57353ac40de5a383` (managed browser builds recorded) |
+| Done | Readiness: Playwright `1.65.1` unchanged; managed builds Chrome Headless Shell and Chrome for Testing 159.0.8154.6, Firefox 159.0, WebKit 27.2; every route loads the fixture. [Versions and commands](tasks/009b-technical-preflight.md#result). Probes (authorized extension): coordinate mouse and touch, pointer-enter, Tab/Shift+Tab and `:focus-visible`, Enter/Space activation, explicit and implicit submission, `FormData(form, submitter)`. 140/140 assertions on each of the four routes, no invalid case. Native baselines only; no Audit 024 criterion assessed |
+| Next step | Creative Director acceptance of 009B.1 and Audit 025, then a decision on the remaining checkpoints |
+| Blockers | None for 009B.1. Browser installs must run from an ordinary user shell. React and the candidate engines need dependency authorization. Probe findings for later checkpoints: element-level enter listeners in Chromium and WebKit, no pointer focus on buttons in WebKit, WebKit drops `box-shadow` on native-appearance buttons. [Open points](tasks/009b-technical-preflight.md#blockers-and-open-points) |
 
 - **Unresolved design-review question.** The opaque inner focus band on coloured surfaces ([decision register](DECISIONS.md#unresolved-design-review-questions)). The approved focus recipe is unchanged.
 - **Advisory workstream: Figma Library Architecture.** Advisory only. Figma writes, Figma-to-code mapping and any implementation need a separate authorized task with its own brief.
@@ -76,7 +76,7 @@ Approved: native CSS and CSS Custom Properties as the framework-independent core
 
 ## Pending work needing authorization
 
-Task 009B — Technical Preflight checkpoints 009B.2–009B.4, proposed ([brief](tasks/009b-technical-preflight.md#later-checkpoints-proposed-not-authorized)): the rest of the [Audit 024 §9](audits/024-task-009a-button-behavior-pilot-contract.md#9-blockers-missing-inputs-and-open-questions) preflight prerequisites ([proposal](DECISIONS.md#proposed-task-009b-technical-preflight)). CI provisioning for the browser and custom-media suites and branch protection, the workflow for changing canonical inputs, Figma integration (including any implementation arising from the Figma Library Architecture advisory workstream), and application and component readiness.
+Task 009B — Technical Preflight checkpoints 009B.2 (remainder) to 009B.4, proposed ([brief](tasks/009b-technical-preflight.md#later-checkpoints-proposed-not-authorized)): the rest of the [Audit 024 §9](audits/024-task-009a-button-behavior-pilot-contract.md#9-blockers-missing-inputs-and-open-questions) preflight prerequisites ([proposal](DECISIONS.md#proposed-task-009b-technical-preflight)). CI provisioning for the browser and custom-media suites and branch protection, the workflow for changing canonical inputs, Figma integration (including any implementation arising from the Figma Library Architecture advisory workstream), and application and component readiness.
 
 ## Environment and references
 

@@ -52,7 +52,7 @@ for (const r of routes) {
       tokensLoaded: getComputedStyle(document.documentElement).getPropertyValue("--io-stroke-focus-outer").trim() === "2px",
       userAgent: navigator.userAgent,
     })));
-    row.ready = row.harness && row.buttons === 5 && row.tokensLoaded;
+    row.ready = row.harness && row.buttons === 6 && row.tokensLoaded;
   } catch (e) {
     row.ready = false;
     row.error = String(e.message).split("\n")[0].replace(/[A-Z]:\\[^ ]*/g, "<path>");

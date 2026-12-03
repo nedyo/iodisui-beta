@@ -1,6 +1,6 @@
 # 009B — Technical preflight (Button pilot)
 
-**Status** Checkpoint **009B.1 — Browser and tooling preflight: authorized** by the Creative Director on December 3, 2026, extended the same day to the download of the Playwright-managed browser builds, and completed pending acceptance. Later checkpoints are **proposed, not authorized**. Task 009A is accepted and is not reopened.
+**Status** Checkpoint **009B.1 — Browser and tooling preflight: authorized** by the Creative Director on December 3, 2026, extended the same day to the download of the Playwright-managed browser builds and then to [native browser probes](#native-browser-probes-extension), and completed pending acceptance. Later checkpoints are **proposed, not authorized**. Task 009A is accepted and is not reopened.
 
 **Owner** Claude Code · **Base** `c2a8b5abb055277be354e02b6079a3f24beda8ca` on `master` · **Proposal** [decision register](../DECISIONS.md#proposed-task-009b-technical-preflight) · **Prerequisites** [Audit 024 §9](../audits/024-task-009a-button-behavior-pilot-contract.md#9-blockers-missing-inputs-and-open-questions) · **Experiment** [`experiments/003-button-preflight/`](../../experiments/003-button-preflight/README.md)
 
@@ -57,15 +57,26 @@ Upgrading Playwright, new npm dependencies, changes to package manifests, lockfi
 - **Readiness.** All four routes launch and load the fixture, the harness and `tokens.css`, from the user shell and from the agent shell. Evidence: [`environment.json`](../../experiments/003-button-preflight/evidence/environment.json).
 - **Sandbox finding.** The first install, run from the sandboxed agent shell, landed in a private copy of `AppData` that only the sandbox sees. The headless shell and WebKit launched there, but Chrome for Testing and Firefox failed with Windows "side-by-side configuration is incorrect" (SideBySide event 33: dependent assemblies `159.0.8154.6` and `mozglue` not found), and an ordinary user shell saw no new builds. Rerunning the same command in the user's Terminal panel installed them in the real cache. The application log shows the same SideBySide failure for `chromium-1243` in October 2026. Browser installs must run from an ordinary user shell. The sandbox copy is left as it is.
 
+### Native browser probes (extension)
+
+**Authorized** by the Creative Director on December 3, 2026, after the 009B.1 report, as a continuation of 009B.1.
+
+- **Scope.** Implement and run minimal probes of the native control and native reference on the three engines: coordinate mouse and touch on enabled, native disabled and `aria-disabled` controls bypassing locator actionability; hit tests, focus preconditions, attempted input versus delivered events, and activation; pointer-enter on a native disabled control without assuming uniform delivery; Tab, Shift+Tab and native `:focus-visible`; Enter key-down and Space key-up timing, single activation and native suppression; explicit and implicit submission, including a disabled default submitter; `SubmitEvent.submitter` and `new FormData(form, submitter)`. Positive reference cases. Executable scripts, assertions and event traces are kept.
+- **Out of scope.** As for 009B.1; also forced colours, `(hover: none)` behavior, the render clock, accessibility evidence and any candidate engine.
+- **Acceptance.** Each probe runs on every managed route through the pinned Playwright, records the attempt proof apart from the delivered events, and writes its assertions, observations and traces to `evidence/`; per-browser results and limitations are reported.
+- **Validation.** `node experiments/003-button-preflight/scripts/run-probes.mjs` exits 0. Nothing under `tooling/`, `tokens/`, `src/` or `.github/` changes.
+- **Result.** 140/140 assertions on each of Chrome Headless Shell, Chrome for Testing, Firefox and WebKit; no invalid case; 51 observations per route. [Audit 025](../audits/025-task-009b1-native-browser-probes.md) has the per-browser results, findings and limitations. This covers Audit 024 §9 items 2a, 2d, 2e and the touch-delivery half of 2b, natively.
+
 ### Blockers and open points
 
 1. **Dependencies.** §9 items 1 and 3 need React, React Aria Components and Base UI, which need separate dependency authorization.
 2. **Default Chromium.** Playwright's default headless Chromium is Chrome Headless Shell; Chrome for Testing needs `channel: "chromium"`. Which of the two 009B.2 uses should be fixed in its brief.
 3. **Environment.** The browser cache is per user and machine and is not part of the repository; another machine needs the installation command above. The existing token regression suite still drives system Chrome and Firefox; it is unchanged.
+4. **Probe findings for later checkpoints** ([Audit 025 §5](../audits/025-task-009b1-native-browser-probes.md#5-findings)). `onPointerEnter` evidence needs a listener on the element in Chromium and WebKit; Playwright WebKit does not focus buttons on click or tap; WebKit drops an author `box-shadow` on a native-appearance button, so R2's inner band must be checked on the component surface; touch details differ by browser.
 
 ## Later checkpoints (proposed, not authorized)
 
-- **009B.2 — Native control and native reference probes** (§9 item 2, a–e), on the Playwright-managed builds.
+- **009B.2 — Native control and native reference probes** (§9 item 2, a–e), on the Playwright-managed builds. Items 2a, 2d, 2e and touch delivery (2b) were run in the 009B.1 extension; `(hover: none)` (2b) and forced colours (2c) remain.
 - **009B.3 — Render clock and accessibility evidence** (§9 items 4 and 5) on native buttons.
 - **009B.4 — Candidate versions and React logging** (§9 items 1 and 3). Needs dependency authorization.
 
