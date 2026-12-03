@@ -23,9 +23,10 @@ iodisUI is an independent, design-led, AI-native design system. Preserve its app
 
 ## Tasks and handoff
 
-- **Briefs.** A brief states the objective, scope, out of scope, acceptance criteria and validation. Record a multi-checkpoint brief as `docs/tasks/NNN-name.md`. A single-session brief may stay in the authorizing message and is recorded in the project state's active task.
-- **Handoff.** At the end of every session, finished or not, update the project state's *Active task* table: owner, status, base commit, what is done, the next step and blockers. Keep the project state a short checkpoint: put evidence in an audit, and move superseded task detail to a dated entry in the project history.
-- **Completion.** Update the project state and any other affected documentation, then report the changed files, validation results, branch, commit hash, push status and unresolved issues. Stop and await acceptance.
+- **Briefs.** A brief states the objective, scope, out of scope, acceptance criteria and validation. Every authorized task has one in the repository: a multi-checkpoint brief as `docs/tasks/NNN-name.md`, or, for a small task, a concise summary of its scope, acceptance criteria and validation in the project state's *Active task* table.
+- **Ownership.** The authorized task owner maintains the checkpoint. Read-only reviewers and advisors report findings to the Creative Director and do not modify repository files.
+- **Handoff.** The owner updates the project state's *Active task* table whenever the scope, status, blockers or next action materially changes, and at the end of every session, finished or not: owner, status, base commit, what is done, the next step and blockers. Keep the project state a short checkpoint: put evidence in an audit, and move superseded task detail to a dated entry in the project history.
+- **Completion.** The owner updates the project state and any other affected documentation, then reports the changed files, validation results, branch, commit hash, push status and unresolved issues. A reviewer reports findings only. Stop and await acceptance.
 
 ## Repository synchronization
 

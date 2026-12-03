@@ -15,9 +15,10 @@ Operational checkpoint for agents. The full narrative of Phases 0A to 2 is in th
 |---|---|
 | **Task** | 005 — Lean agent context and workflow (documentation only) |
 | **Owner** | Claude Code |
-| **Status** | Complete. Awaiting Creative Director acceptance. |
-| **Base** | `b3dbbd9` on `master` |
-| **Done** | Reduced this file to a checkpoint and archived its narrative in [PROJECT_HISTORY.md](PROJECT_HISTORY.md). Refined `AGENTS.md`: startup context, task brief and handoff conventions. |
+| **Brief** | Single-session; the authorizing messages are summarized here. **Scope:** `AGENTS.md` and `docs/PROJECT_STATE.md` only: a compact startup context and task, ownership and handoff conventions. **Out of scope:** decisions, tooling, CI, technical suites, a separate audit. **Acceptance:** startup is these two files; history and decisions preserved, including Phase 0A and the Audit 010 record; Design Systems Advisor and Codex corrections applied. **Validation:** targeted diff and documentation references; startup context size. |
+| **Status** | Review corrections applied. Awaiting Creative Director acceptance. |
+| **Base** | `4ba01d8` on `master` |
+| **Done** | Reduced this file to a checkpoint and archived its narrative in [PROJECT_HISTORY.md](PROJECT_HISTORY.md). Refined `AGENTS.md`: startup context, brief, handoff and completion conventions. Corrections: owner-maintained checkpoints with read-only reviewers and advisors, a repository brief or checkpoint summary for every task, and the leftover-directory safeguard below. |
 | **Next** | Creative Director review. No follow-up task is started. |
 | **Blockers** | None. |
 
@@ -33,7 +34,7 @@ Operational checkpoint for agents. The full narrative of Phases 0A to 2 is in th
 - **Inputs.** `tokens/` holds the 17 canonical DTCG files migrated byte for byte from legacy `8ec83455`, with `provenance.json`. Changing them needs an authorized input workflow.
 - **Artifacts.** `src/tokens/` holds `tokens.css` (`29db26a7…`), `media.css` (`c43fbfb9…`) and `properties.json` (`1f2928fa…`): 205 properties. The tests assert these hashes; update them only with a reviewed artifact diff for an authorized output change.
 - **Compiler.** Style Dictionary `5.8.0`, exact pin and lockfile in `tooling/tokens/` ([ADR-0002](adr/ADR-0002-style-dictionary-canonical-token-compiler.md)). Node 22 and Python 3 are prerequisites.
-- **Publication.** Single writer per destination; interruptions are recovered by hand. [Build and check](architecture/token-repository-structure.md#build-and-check)
+- **Publication.** Single writer per destination; interruptions are recovered by hand. Leftover `.partial-` and `.previous-` directories are reported and never removed automatically. [Build and check](architecture/token-repository-structure.md#build-and-check)
 - **Commands** (`--prefix tooling/tokens`) and results at acceptance:
 
 | Command | Purpose | Result |
