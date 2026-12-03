@@ -4,11 +4,11 @@
 // checkpoint 2D.
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { after, before, test } from "node:test";
 import * as R from "../rules.mjs";
-import { CANONICAL, CompileError, OUTPUTS, compile } from "../compile.mjs";
+import { CANONICAL, CompileError, GENERATED, OUTPUTS, compile } from "../compile.mjs";
 import { flatten } from "../validate.mjs";
 import { scratch } from "./helpers.mjs";
 
@@ -127,10 +127,21 @@ test("media.css holds exactly the five ADR-0013 aliases", () => {
   assert.deepEqual(media.split("\n").filter((l) => l && !l.startsWith("/*")), R.VIEWPORTS.filter((v) => v.lower).map((v) => `@custom-media --io-breakpoint-${v.name} (width >= ${v.lower});`));
 });
 
-test("output guards: never src/tokens/ or tokens/, never a foreign directory", async () => {
-  for (const out of [join(CANONICAL, "..", "src", "tokens"), join(CANONICAL, "out")]) {
-    const e = await compile({ out, provenance: false }).then(() => null, (x) => x);
-    assert.ok(e instanceof CompileError && e.stage === "output", String(e));
+test("output guards: src/tokens/ only from the verified canonical inputs; never below it, tokens/ or tooling/tokens/; never a foreign directory", async () => {
+  const copy = join(dir, "tokens-copy");
+  cpSync(CANONICAL, copy, { recursive: true });
+  const refused = [
+    [{ out: GENERATED, provenance: false }, /provenance-verified canonical inputs/], // Phase 2C: the canonical destination needs provenance
+    [{ out: GENERATED, tokens: copy }, /provenance-verified canonical inputs/], // and the canonical inputs, not a copy
+    [{ out: join(GENERATED, "nested") }, /below src\/tokens\//],
+    [{ out: CANONICAL }, /refusing to write into tokens/],
+    [{ out: join(CANONICAL, "out") }, /refusing to write into tokens/],
+    [{ out: join(import.meta.dirname, "..", "out") }, /refusing to write into tooling[\\/]tokens/],
+    ...(["win32", "darwin"].includes(process.platform) ? [[{ out: GENERATED.toUpperCase(), provenance: false }, /provenance-verified canonical inputs/]] : []),
+  ];
+  for (const [options, pattern] of refused) {
+    const e = await compile(options).then(() => null, (x) => x);
+    assert.ok(e instanceof CompileError && e.stage === "output" && pattern.test(e.message), `${JSON.stringify(options)}: ${e}`);
   }
   const foreign = join(dir, "foreign");
   mkdirSync(foreign);

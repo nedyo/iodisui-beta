@@ -16,7 +16,7 @@ The [Audit 006 reconciliation](../audits/006-token-pipeline-assessment.md#input-
 
 - **`tokens/`** holds the canonical DTCG inputs, `provenance.json` and a `.gitattributes` file that disables end-of-line conversion so the bytes match the pinned blobs on every platform.
 - **`tooling/tokens/`** holds the token tooling: the provenance reader, migration and verification scripts (2A), and since 2B the compiler (`compile.mjs`), its pinned contracts (`rules.mjs`), input validation (`validate.mjs`), tests (`tests/`) and the exact Style Dictionary `5.8.0` pin (`package.json`, `package-lock.json`). `node_modules/` is ignored.
-- **`src/tokens/`** is reserved for generated artifacts. It is created when the compiler first emits output, not before.
+- **`src/tokens/`** holds the three generated artifacts, tracked in Git since checkpoint 2C. It holds nothing else. The root `.gitattributes` disables end-of-line conversion for it, so the tracked bytes, a fresh build and the recorded hashes agree under any `core.autocrlf` or `core.eol` setting. A repository-local attribute override such as `.git/info/attributes` takes precedence and is not covered.
 
 ## Provenance
 
@@ -36,18 +36,48 @@ python -I tooling/tokens/verify-provenance.py --legacy "E:\Dev Vibe\iodisUI"
 
 The script exits 1 on any mismatch. `--tokens <dir>` checks a scratch copy instead, without the Git index check. The workflow for changing canonical inputs after Phase 2A is unresolved.
 
-## Compile and test
+## Build and check
 
-The compiler verifies provenance offline, validates every input and build run, then runs Style Dictionary. It writes `tokens.css`, `media.css` and `properties.json` only when every step passes. It needs Node 22 or later and Python 3. Until checkpoint 2C, it refuses to write into `src/tokens/`. See [Audit 011](../audits/011-phase-2b-compiler-integration.md).
+The compiler verifies provenance offline, validates every input and build run, then runs Style Dictionary. It formats all three files in memory and publishes them only when every step passes. See [Audit 011](../audits/011-phase-2b-compiler-integration.md) for the compiler and [Audit 012](../audits/012-phase-2c-generated-artifacts.md) for the generated artifacts.
+
+**Toolchain.** Node 22 or later with npm, Python 3 for the provenance step (`PYTHON` overrides the interpreter) and Git. The exact Style Dictionary `5.8.0` pin and its lockfile live in `tooling/tokens/`. After `npm ci`, building needs no network, legacy repository or Figma.
+
+Install the pinned dependency once:
 
 ```powershell
 npm ci --prefix tooling/tokens
 ```
 
+Regenerate `src/tokens/` from `tokens/`:
+
 ```powershell
-node tooling/tokens/compile.mjs --out "$env:TEMP\iodis-tokens"
+npm run build --prefix tooling/tokens
 ```
+
+Check that the tracked artifacts equal a fresh build:
+
+```powershell
+npm run check --prefix tooling/tokens
+```
+
+Run the regression tests:
 
 ```powershell
 npm test --prefix tooling/tokens
 ```
+
+- **Build** (`compile.mjs --canonical`) writes `src/tokens/` only from the provenance-verified inputs in `tokens/`. When the output is already identical, it rewrites nothing. Otherwise it writes the three files to a sibling staging directory, renames the previous `src/tokens/` aside, renames the staging directory into place and only then removes the previous directory. A failed compilation writes nothing, and a failed publication leaves or restores the previous output.
+- **Check** (`compile.mjs --check`) builds in memory and compares bytes. It reports a missing, differing (modified or stale) or unexpected file and exits 1. It never writes or creates anything, so it is suitable for CI. `--out <dir>` checks another directory.
+- **Elsewhere** `compile.mjs --out <dir>` builds into another directory, for example a temporary one. `--tokens <dir>` reads a scratch copy of the inputs. The compiler refuses `tokens/`, `tooling/tokens/`, any directory below `src/tokens/`, `src/tokens/` itself with any inputs other than the verified canonical ones, and any directory holding other files.
+
+Never edit a generated file by hand. Regenerate and commit the artifacts together with the change that caused them. The workflow for changing canonical inputs is unresolved.
+
+## Consuming the artifacts
+
+| File | Contents | Use |
+| --- | --- | --- |
+| `tokens.css` | Every `--io-*` custom property in 19 blocks: base, the Light fallback, the colour blocks for each mode (explicit and `prefers-color-scheme`), Default and Compact density, six exclusive viewport ranges and five surfaces | Load once, before any component CSS. It needs no build step. |
+| `media.css` | The five ADR-0013 `@custom-media --io-breakpoint-*` aliases | For authoring stylesheets processed by a build step that supports `@custom-media`. Consumption has not yet been validated (checkpoint 2D). |
+| `properties.json` | Each of the 205 emitted property names mapped to its owner: `color`, `base`, `density`, `viewport` or `surface` | Tooling, linting, documentation and AI context. It is not loaded at runtime. |
+
+`tokens.css` is controlled by attributes on the root element. `data-mode="light"` or `"dark"` fixes the colour mode. Without the attribute, the mode follows `prefers-color-scheme`, falling back to Light. `data-density="compact"` selects Compact, and Default applies otherwise. The single `iodis` brand applies with or without `data-brand`. On any element, `data-surface="info"`, `"success"`, `"warning"` or `"danger"` remaps the `--io-context-*` roles. The page surface applies at `:root`. These notes describe the selectors as compiled. Browser validation of the full output is checkpoint 2D work.

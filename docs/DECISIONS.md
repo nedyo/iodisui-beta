@@ -50,6 +50,7 @@ On December 2, 2026 the Creative Director approved Phase 2, Token and Foundation
 - Authorize Style Dictionary `5.8.0` for the upcoming integration, pending independent review and final production adoption approval.
 - Use `px` shadow geometry consistent with legacy ADR-0011.
 - On December 2, 2026 the Creative Director accepted checkpoint 2A and authorized checkpoint 2B. [Audit 011](audits/011-phase-2b-compiler-integration.md) records the implementation, pending independent review.
+- On December 3, 2026 the Creative Director accepted checkpoint 2B as a completed implementation checkpoint and authorized checkpoint 2C (canonical generated artifacts in `src/tokens/`). Independent technical review of 2B and production adoption remain pending. [Audit 012](audits/012-phase-2c-generated-artifacts.md) records the 2C implementation, pending independent review.
 - Checkpoint 2A migrated the 17 canonical DTCG inputs from legacy `8ec83455c018ecb914affea4132c95381e7f85e0` byte for byte, read from hash-checked Git objects using the Audit 005 pattern, with recorded provenance and a verification script. Each later checkpoint requires its own start.
 
 ## Approved repository workflow
@@ -67,6 +68,12 @@ On December 2, 2026 the Creative Director approved Phase 2, Token and Foundation
   - Keep the alias rules for Brand, Semantic and Density, and "only Primitives hold literals". They are taken from the legacy exporter's output and are stricter than the ADR text.
   - Apply the ADR-0038 allowed-alias rule as written (sets of allowed targets), not as a mapping per role.
   - Run the offline provenance verification inside every compile, which requires Python 3.
+- Phase 2C conventions, pending review ([Audit 012](audits/012-phase-2c-generated-artifacts.md)):
+  - Keep the build and freshness commands in `tooling/tokens/package.json` (`npm run build` and `npm run check` with `--prefix tooling/tokens`). Add no root package, because package boundaries are unresolved.
+  - Publish by renaming the directory aside and back: the previous output is removed only after the new one is in place. Skip publication when the output is already identical.
+  - Disable end-of-line conversion for `src/tokens/**` in the root `.gitattributes`.
+  - Assert the reviewed artifact hashes in the regression tests, so that any change to the generated output needs explicit approval.
+  - Add a CI workflow that runs the freshness check and the tests. Not yet implemented.
 
 ## Unresolved technical decisions
 

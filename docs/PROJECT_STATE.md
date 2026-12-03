@@ -1,8 +1,8 @@
 # iodisUI Project State
 
-**Last updated** December 2, 2026
+**Last updated** December 3, 2026
 
-**Phase** 2 — Token and Foundations Infrastructure, approved by the Creative Director. Checkpoints 2A (repository structure and canonical token migration) and 2B (compiler integration and input validation) are complete. 2B awaits independent review. Checkpoint 2C has not started. Phases 0C and 1B are closed.
+**Phase** 2 — Token and Foundations Infrastructure, approved by the Creative Director. Checkpoints 2A (repository structure and canonical token migration), 2B (compiler integration and input validation) and 2C (canonical generated artifacts) are complete. The Creative Director accepted 2B as an implementation checkpoint. Independent review of 2B and 2C is pending. Checkpoint 2D has not started. Phases 0C and 1B are closed.
 
 ## Objectives and completed work
 
@@ -91,7 +91,7 @@ The Creative Director approved Phase 2 on December 2, 2026, replacing the propos
 
 ### Phase 2B compiler integration and input validation
 
-The Creative Director accepted Phase 2A and authorized checkpoint 2B. Claude Code completed it at Beta base `bcea8b1`. [Audit 011](audits/011-phase-2b-compiler-integration.md) records the implementation, which awaits independent review.
+The Creative Director accepted Phase 2A and authorized checkpoint 2B. Claude Code completed it at Beta base `bcea8b1`. [Audit 011](audits/011-phase-2b-compiler-integration.md) records the implementation. On December 3, 2026 the Creative Director accepted it as a completed implementation checkpoint. Independent technical review is pending.
 
 - **Compiler.** `tooling/tokens/compile.mjs` reuses the Experiment 002 integration on the full snapshot: the iodis brand, Light and Dark, Default and Compact, six viewport ranges and five surfaces. It produces 205 properties in 19 blocks from 15 Style Dictionary runs. The order is offline provenance verification, then input validation, then Style Dictionary with strict warnings, then owner, name and surface checks, then a staged write of all three files. It reads only `tokens/`, never the legacy repository or Figma. `--out` is required, and `src/tokens/` is refused until 2C.
 - **Surface formatter.** `io/surface-block` replaces the pilot's warning suppression. It writes one validated `var()` per role and the literal `initial` for the page inline weight. Every run keeps `log.warnings: "error"`.
@@ -105,6 +105,18 @@ The Creative Director accepted Phase 2A and authorized checkpoint 2B. Claude Cod
   - The stricter-than-ADR alias rules are proposed for review.
   - `verify-provenance.py` gained a `--tokens` option. Its default behaviour is unchanged.
   - No canonical token, experiment or earlier audit changed.
+
+### Phase 2C canonical generated artifacts
+
+The Creative Director authorized checkpoint 2C on December 3, 2026. Claude Code completed it at Beta base `57f172d`. [Audit 012](audits/012-phase-2c-generated-artifacts.md) records the implementation, which awaits independent review.
+
+- **Artifacts.** `src/tokens/` tracks `tokens.css`, `media.css` and `properties.json`, generated only from the provenance-verified inputs in `tokens/`. The bytes equal the Audit 011 output (`29db26a7…`, `c43fbfb9…`, `1f2928fa…`), with 205 properties. Repeated builds are byte-identical.
+- **Commands.** Run `npm run build --prefix tooling/tokens` to regenerate; it rewrites nothing when the output is unchanged. Run `npm run check --prefix tooling/tokens` to build in memory and compare bytes. The check never writes, exits 1 on a missing, differing (modified or stale) or unexpected file, and is suitable for CI. No CI workflow exists yet.
+- **Publication.** The Phase 2B remove-before-rename risk is fixed. The new files are staged, the previous directory is renamed aside, the staged directory is renamed into place, and only then is the previous directory removed. Failed compilation writes nothing. A failure during publication leaves or restores the previous output, and each case has an injected-fault test.
+- **Line endings.** The root `.gitattributes` disables conversion for `src/tokens/**`. Fresh clones with `core.autocrlf` set to `true` or `input`, or set to `false` with `core.eol=crlf`, reproduced the hashes and passed the check and all 57 tests. Each also rebuilt from an empty `src/tokens/` to a clean `git status`, without the legacy repository or Figma.
+- **Safeguards.** `src/tokens/` is written only from the canonical inputs with provenance on, never below it. `tokens/` and `tooling/tokens/` are never written, and paths compare case-insensitively on Windows and macOS.
+- **Tests.** 57/57 in `npm test --prefix tooling/tokens`: the 43 existing tests, with the Phase 2B guard test updated, and 14 Phase 2C tests. The tests assert the reviewed artifact hashes.
+- **Unchanged.** The canonical inputs, Style Dictionary `5.8.0` and its lockfile, the experiments and audits 000 to 011. The npm findings, source gaps, proposed alias rules and deferred validation are carried forward.
 
 ## Approved and pending decisions
 
@@ -125,4 +137,4 @@ The workspace is connected to the private GitHub repository [nedyo/iodisui-beta]
 
 ## Next task
 
-Checkpoint 2B awaits independent review of [Audit 011](audits/011-phase-2b-compiler-integration.md). Checkpoint 2C (generated artifacts in `src/tokens/`) has not started and begins only on the Creative Director's go-ahead. See the [Phase 2 brief](tasks/004-phase-2-token-foundations.md#checkpoints). Terrazzo evaluation is deferred unless a concrete limitation warrants reconsideration. Production component work requires separate approval. The Audit 010 remaining validation, the npm findings and the deferred Phase 0C evidence remain open.
+Checkpoints 2B and 2C await independent review of [Audit 011](audits/011-phase-2b-compiler-integration.md) and [Audit 012](audits/012-phase-2c-generated-artifacts.md). Checkpoint 2D (independent resolution and browser validation) has not started and begins only on the Creative Director's go-ahead. Production readiness is not declared. See the [Phase 2 brief](tasks/004-phase-2-token-foundations.md#checkpoints). Terrazzo evaluation is deferred unless a concrete limitation warrants reconsideration. Production component work requires separate approval. The Audit 010 remaining validation, the npm findings and the deferred Phase 0C evidence remain open.

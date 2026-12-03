@@ -34,3 +34,7 @@ secrets/
 # OS metadata
 .DS_Store
 Thumbs.db
+
+# Token compiler staging and swap directories, removed after every publication
+/src/tokens.partial-*/
+/src/tokens.previous-*/

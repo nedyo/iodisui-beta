@@ -1,18 +1,23 @@
-// iodisUI token compiler (Phase 2B): the canonical DTCG inputs in tokens/ -> tokens.css, media.css, properties.json.
+// iodisUI token compiler (Phases 2B, 2C): the canonical DTCG inputs in tokens/ -> tokens.css, media.css, properties.json.
 // Reuses the accepted Experiment 002 integration (Audits 009, 010) on the full snapshot. Order of work:
 //   1. offline provenance verification of the inputs (verify-provenance.py, Phase 2A);
 //   2. input validation (validate.mjs), before any Style Dictionary run;
 //   3. Style Dictionary 5.8.0 runs: brand x mode x density, six viewport ranges, five surfaces, strict warnings;
 //   4. iodisUI checks on the resolved tokens: owners, names, surface targets;
-//   5. all three files written to a staging directory, then moved into place. Nothing is written on any failure.
+//   5. all three files formatted in memory, then published together (publish()). Nothing is written on any failure,
+//      and the previous output is kept until the new one is in place.
 // $description is not emitted (no CSS comments), as in the accepted pilot output.
 // Never reads the legacy repository, Figma or a network resource.
 //
-// Usage: node tooling/tokens/compile.mjs --out <dir> [--tokens <dir>]
-// Exit 0 on success, 1 on any failure. <dir> must not exist, or hold only a previous build's three files.
+// Usage: node tooling/tokens/compile.mjs --canonical                  build src/tokens/ from tokens/
+//        node tooling/tokens/compile.mjs --check [--out <dir>]        compare <dir> (default src/tokens/) with a fresh
+//                                                                     build in memory; writes nothing
+//        node tooling/tokens/compile.mjs --out <dir> [--tokens <dir>] build elsewhere, e.g. a temporary directory
+// Exit 0 on success, 1 on any failure. An output directory must not exist, or hold only a previous build's three files.
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join, relative, resolve, sep } from "node:path";
+import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import StyleDictionary from "style-dictionary";
 import { formattedVariables } from "style-dictionary/utils";
@@ -22,6 +27,7 @@ import { REF, flatten, validateInputs } from "./validate.mjs";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, "..", "..");
 export const CANONICAL = join(ROOT, "tokens");
+export const GENERATED = join(ROOT, "src", "tokens"); // the canonical destination (Phase 2C)
 export const OUTPUTS = ["tokens.css", "media.css", "properties.json"];
 const SD_VERSION = "5.8.0"; // exact pin (package.json, package-lock.json)
 
@@ -131,11 +137,73 @@ const deepMerge = (a, b) => {
   return out;
 };
 
+// ---- output safeguards ----
+// src/tokens/ is written only from the verified canonical inputs; tokens/ and tooling/tokens/ are never written; any
+// other directory must not exist or hold only a previous build's three files. Paths compare case-insensitively where
+// the file system usually is.
+const fold = (p) => (["win32", "darwin"].includes(process.platform) ? p.toLowerCase() : p);
+function guardOutput(out, tokens, provenance) {
+  const inside = (d) => fold(out) === fold(d) || fold(out).startsWith(fold(d) + sep);
+  if (inside(GENERATED) && fold(out) !== fold(GENERATED)) stop("output", [`refusing to write below src/tokens/: the canonical destination is src/tokens/ itself`]);
+  if (inside(GENERATED) && (fold(resolve(tokens)) !== fold(CANONICAL) || !provenance))
+    stop("output", ["src/tokens/ is written only from the provenance-verified canonical inputs in tokens/"]);
+  const guard = [CANONICAL, HERE].find(inside);
+  if (guard) stop("output", [`refusing to write into ${relative(ROOT, guard)}: inputs and tooling are never output locations`]);
+  if (existsSync(out) && readdirSync(out).some((f) => !OUTPUTS.includes(f))) stop("output", [`${out} holds files other than a previous build's outputs`]);
+}
+
+// ---- publication ----
+// The previous output is never removed before the new one is in place. All three files are written to a sibling
+// staging directory; the previous directory is renamed aside, the staging directory is renamed into its place, and only
+// then is the previous directory removed. A failure before the swap leaves the previous output untouched; a failure
+// during the swap renames the previous directory back. Returns a warning if only the final clean-up failed.
+// `fs` exists so that tests can inject faults.
+export function publish(out, files, fs = { mkdirSync, renameSync, rmSync, writeFileSync }) {
+  const stage = `${out}.partial-${process.pid}`, previous = `${out}.previous-${process.pid}`, had = existsSync(out);
+  let moved = false;
+  try {
+    for (const d of [stage, previous]) fs.rmSync(d, { recursive: true, force: true });
+    fs.mkdirSync(stage, { recursive: true });
+    for (const f of OUTPUTS) fs.writeFileSync(join(stage, f), files[f]);
+    if (had) { fs.renameSync(out, previous); moved = true; }
+    fs.renameSync(stage, out);
+  } catch (e) {
+    const problems = [e.message];
+    if (moved) try { fs.renameSync(previous, out); } catch (r) { problems.push(`could not restore the previous output, kept in ${previous}: ${r.message}`); }
+    try { fs.rmSync(stage, { recursive: true, force: true }); } catch (r) { problems.push(`could not remove ${stage}: ${r.message}`); }
+    if (problems.length === 1) problems.push(had ? "the previous output is unchanged" : "nothing was written");
+    stop("publication", problems);
+  }
+  if (moved) try { fs.rmSync(previous, { recursive: true, force: true }); } catch (e) { return `published, but could not remove ${previous}: ${e.message}`; }
+}
+
+// Byte comparison of a directory with a build in memory: missing, differing and unexpected files.
+export function differences(out, files) {
+  if (!existsSync(out)) return OUTPUTS.map((f) => `${f} is missing`);
+  return [
+    ...OUTPUTS.map((f) => !existsSync(join(out, f)) ? `${f} is missing`
+      : !readFileSync(join(out, f)).equals(Buffer.from(files[f], "utf8")) ? `${f} differs from a fresh build (modified or stale)` : null),
+    ...readdirSync(out).filter((f) => !OUTPUTS.includes(f)).map((f) => `${f} is not a generated artifact`),
+  ].filter(Boolean);
+}
+
 export async function compile({ out, tokens = CANONICAL, provenance = true }) {
   out = resolve(out);
-  const guard = [join(ROOT, "src", "tokens"), CANONICAL, HERE].find((d) => out === d || out.startsWith(d + sep));
-  if (guard) stop("output", [`refusing to write into ${relative(ROOT, guard) || "."}: Phase 2B writes to a separate directory`]);
-  if (existsSync(out) && readdirSync(out).some((f) => !OUTPUTS.includes(f))) stop("output", [`${out} holds files other than a previous build's outputs`]);
+  guardOutput(out, tokens, provenance);
+  const r = await build({ tokens, provenance });
+  if (existsSync(out) && !differences(out, r.files).length) return { ...r, out, unchanged: true }; // nothing to publish
+  return { ...r, out, warning: publish(out, r.files) };
+}
+
+// Freshness check for CI: build in memory and compare with <out>. Never writes, never creates a directory.
+export async function check({ out = GENERATED, tokens = CANONICAL, provenance = true } = {}) {
+  out = resolve(out);
+  const r = await build({ tokens, provenance });
+  stop("freshness", differences(out, r.files));
+  return { ...r, out };
+}
+
+export async function build({ tokens = CANONICAL, provenance = true } = {}) {
   if (JSON.parse(readFileSync(join(HERE, "node_modules", "style-dictionary", "package.json"), "utf8")).version !== SD_VERSION)
     stop("dependency", [`style-dictionary is not the pinned ${SD_VERSION}; run npm ci --prefix tooling/tokens`]);
 
@@ -218,7 +286,7 @@ export async function compile({ out, tokens = CANONICAL, provenance = true }) {
   for (const [n, ps] of byName) if (ps.size > 1) problems.push(`CSS name collision: ${[...ps].join(" and ")} -> --${n}`);
   stop("compilation checks", problems);
 
-  // Format every block in memory, then write all three files at once.
+  // Format every block in memory; compile() publishes all three files together.
   const css = new Map();
   for (const r of [...runs, ...viewportRuns, ...surfaceRuns]) for (const f of await r.sd.formatPlatform("css")) css.set(f.destination, f.output);
   const order = ["base", "fallback", ...BRANDS.flatMap((b) => R.MODES.flatMap((m) => [`color-${b}-${m}`, `color-${b}-${m}-auto`])),
@@ -227,28 +295,32 @@ export async function compile({ out, tokens = CANONICAL, provenance = true }) {
   const header = `/* GENERATED by tooling/tokens/compile.mjs (Style Dictionary ${SD_VERSION}) from tokens/. Do not edit. */\n`;
   const media = R.VIEWPORTS.filter((v) => v.lower).map((v) => `@custom-media --io-breakpoint-${v.name} (width >= ${v.lower});`).join("\n");
   const props = Object.fromEntries([...owners].map(([n, o]) => [`--${n}`, o]).sort(([a], [b]) => (a < b ? -1 : 1)));
-  const stage = `${out}.partial-${process.pid}`;
-  rmSync(stage, { recursive: true, force: true });
-  mkdirSync(stage, { recursive: true });
-  writeFileSync(join(stage, "tokens.css"), header + order.map((k) => `\n/* ${k} */\n` + css.get(k)).join(""));
-  writeFileSync(join(stage, "media.css"), header + media + "\n");
-  writeFileSync(join(stage, "properties.json"), JSON.stringify(props, null, 2) + "\n");
-  rmSync(out, { recursive: true, force: true });
-  renameSync(stage, out);
-  return { out, properties: Object.keys(props).length, blocks: order.length, runs: runs.length + viewportRuns.length + surfaceRuns.length };
+  const files = {
+    "tokens.css": header + order.map((k) => `\n/* ${k} */\n` + css.get(k)).join(""),
+    "media.css": header + media + "\n",
+    "properties.json": JSON.stringify(props, null, 2) + "\n",
+  };
+  return { files, properties: Object.keys(props).length, blocks: order.length, runs: runs.length + viewportRuns.length + surfaceRuns.length };
 }
 
 if (resolve(process.argv[1] ?? "") === fileURLToPath(import.meta.url)) {
-  const opt = (n) => (process.argv.includes(n) ? process.argv[process.argv.indexOf(n) + 1] : undefined);
-  if (!opt("--out")) {
-    console.error("usage: node tooling/tokens/compile.mjs --out <dir> [--tokens <dir>]");
+  const args = process.argv.slice(2), has = (n) => args.includes(n), opt = (n) => (has(n) ? args[args.indexOf(n) + 1] : undefined);
+  const valid = has("--check") ? !has("--canonical") : has("--canonical") !== Boolean(opt("--out"));
+  if (!valid || args.some((a, i) => a.startsWith("--") && !["--canonical", "--check", "--out", "--tokens"].includes(a) || (["--out", "--tokens"].includes(a) && !args[i + 1]))) {
+    console.error("usage: node tooling/tokens/compile.mjs --canonical | --check [--out <dir>] | --out <dir> [--tokens <dir>]");
     process.exit(1);
   }
+  const tokens = opt("--tokens") ? resolve(opt("--tokens")) : CANONICAL, out = has("--canonical") ? GENERATED : opt("--out");
+  const sha = (s) => createHash("sha256").update(s, "utf8").digest("hex");
   try {
-    const r = await compile({ out: opt("--out"), tokens: opt("--tokens") ? resolve(opt("--tokens")) : CANONICAL });
-    console.log(`OK: ${r.properties} properties, ${r.blocks} blocks, ${r.runs} Style Dictionary runs -> ${r.out}`);
+    const r = has("--check") ? await check({ out: out ?? GENERATED, tokens }) : await compile({ out, tokens });
+    const rel = relative(ROOT, r.out), where = isAbsolute(rel) || rel.startsWith("..") ? r.out : rel.replaceAll(sep, "/") + "/";
+    console.log(`OK: ${r.properties} properties, ${r.blocks} blocks, ${r.runs} Style Dictionary runs; ${where} ${has("--check") ? "matches a fresh build" : r.unchanged ? "already up to date, not rewritten" : "published"}`);
+    for (const f of OUTPUTS) console.log(`  ${sha(r.files[f])}  ${f}`);
+    if (r.warning) console.warn(`WARNING ${r.warning}`);
   } catch (e) {
     console.error(e instanceof CompileError ? `FAIL ${e.message}` : `FAIL ${e.stack}`);
+    if (e.stage === "freshness") console.error("Regenerate with: npm run build --prefix tooling/tokens");
     process.exit(1);
   }
 }

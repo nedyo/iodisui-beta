@@ -2,11 +2,13 @@
   "name": "iodisui-token-tooling",
   "private": true,
   "type": "module",
-  "description": "iodisUI token compiler and input validation (Phase 2B). Style Dictionary 5.8.0 is authorized for the integration, pending independent review and production adoption approval.",
+  "description": "iodisUI token compiler and input validation (Phases 2B, 2C). Style Dictionary 5.8.0 is authorized for the integration, pending independent review and production adoption approval.",
   "engines": {
     "node": ">=22.0.0"
   },
   "scripts": {
+    "build": "node compile.mjs --canonical",
+    "check": "node compile.mjs --check",
     "compile": "node compile.mjs",
     "test": "node --test --test-concurrency=1 \"tests/*.test.mjs\""
   },
