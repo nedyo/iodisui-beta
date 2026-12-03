@@ -115,6 +115,23 @@ On December 2, 2026 the Creative Director approved Phase 2, Token and Foundation
   - The four ADR-0031 Spinner paths remain a known source gap. The Phase 0C obligations remain open.
 - No Figma write, migration or subsequent task is authorized.
 
+## Task 009A pilot resolutions
+
+**Approved, pilot-scoped.** On December 3, 2026 the Creative Director authorized Task 009A, a read-only behavior-engine pilot contract assessment for Button, and then its corrective assessment. The Creative Director accepted the Codex reassessment's findings, the Q1–Q8 resolutions below, and the reduction of the fixture to three parameterized specimens. The task itself is **not accepted**: it awaits independent Codex review. [Brief](tasks/009a-button-behavior-pilot-contract.md) · [Audit 024](audits/024-task-009a-button-behavior-pilot-contract.md#3-pilot-resolutions-approved-by-the-creative-director)
+
+These resolutions govern only how the pilot reads the approved legacy Button contract. They change no legacy specification or ADR, select no behavior engine and make no permanent public API commitment.
+
+- **Q1 (amend).** Audit 024's split between mandatory contracts and conventions applies. A4's root hooks, K2's key timing, R1's native `:focus-visible` mechanism and L2's status-sibling lifecycle are mandatory. Internal event names, CSS Modules and Base UI trigger vocabulary are conventions. The Base UI-specific clauses of the legacy specification are read as conventions, consistent with [ADR-0001](adr/ADR-0001-native-css-and-framework-independent-core.md).
+- **Q2 (accept).** The fixture API keeps `focusableWhenDisabled` and its Combined-states semantics for all three candidates.
+- **Q3 (amend).** The specification's sibling `role="status"` is the sole authored announcement source; an adapter adds no second source.
+- **Q4 (accept).** Enter activates on key down and Space on key up, each exactly once.
+- **Q5 (amend).** The ring is present exactly when the browser's native `:focus-visible` matches; no fixed outcome is asserted for pointer focus. Hover looks stay inside `@media (hover: hover)`.
+- **Q6 (accept).** `data-variant`, `data-size` and `data-loading` on the native button are mandatory.
+- **Q7 (accept).** A static decorative spinner placeholder, and Label/M composed from the canonical tokens per legacy ADR-0008 and ADR-0020.
+- **Q8 (accept).** Chromium, Firefox and WebKit through the existing validation-only Playwright `1.65.1` pin. No new pin.
+
+Behavior engine selection and integration boundaries remain [unresolved](#unresolved-technical-decisions). Implementation, dependency installation and runtime experiments are not authorized.
+
 ## Approved repository workflow
 
 - Synchronize the workspace with the private GitHub repository [nedyo/iodisui-beta](https://github.com/nedyo/iodisui-beta) as `origin`. All agents follow the [repository synchronization rules](../AGENTS.md#repository-synchronization): no force-pushes, no history rewrites, no automatic conflict resolution, and commits limited to authorized, validated, task-related changes.
