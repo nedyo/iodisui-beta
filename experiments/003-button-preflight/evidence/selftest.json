@@ -1,5 +1,5 @@
 {
-  "task": "009B.1 corrective maintenance, 009B.2 and 009B.3",
+  "task": "009B.1 corrective maintenance, 009B.2, 009B.3 and 009B.4 Chunk 2",
   "checks": [
     {
       "id": "order.enter-missing-keydown",
@@ -4882,8 +4882,297 @@
           null
         ]
       ]
+    },
+    {
+      "id": "react.base",
+      "finding": "009B.4",
+      "claim": "the committed L2b and L2c runs classify as valid and passing (the base of the conditions below)",
+      "pass": true,
+      "detail": [
+        [],
+        []
+      ]
+    },
+    {
+      "id": "react.invalid.unflushed",
+      "finding": "009B.4",
+      "claim": "a checkpoint whose flush was not verified: the run is invalid and never passes",
+      "pass": true,
+      "detail": [
+        "+100: pending React work not verified flushed"
+      ]
+    },
+    {
+      "id": "react.invalid.clock-moved",
+      "finding": "009B.4",
+      "claim": "a flush during which the emulated time moved: the run is invalid and never passes",
+      "pass": true,
+      "detail": [
+        "+99: the emulated clock moved during the flush"
+      ]
+    },
+    {
+      "id": "react.invalid.no-flush-record",
+      "finding": "009B.4",
+      "claim": "a checkpoint with no flush record: the run is invalid and never passes",
+      "pass": true,
+      "detail": [
+        "origin: pending React work not verified flushed",
+        "origin: the emulated clock moved during the flush"
+      ]
+    },
+    {
+      "id": "react.invalid.missing-99",
+      "finding": "009B.4",
+      "claim": "no +99 checkpoint: the run is invalid and never passes",
+      "pass": true,
+      "detail": [
+        "checkpoint +99 missing"
+      ]
+    },
+    {
+      "id": "react.invalid.late-100",
+      "finding": "009B.4",
+      "claim": "a +100 checkpoint at 101 ms: the run is invalid and never passes",
+      "pass": true,
+      "detail": [
+        "checkpoint +100 at 101, not 100"
+      ]
+    },
+    {
+      "id": "react.invalid.origin-off",
+      "finding": "009B.4",
+      "claim": "an origin checkpoint that is not at the region's mount commit: the run is invalid and never passes",
+      "pass": true,
+      "detail": [
+        "checkpoint origin at 1, not 0"
+      ]
+    },
+    {
+      "id": "react.invalid.merged",
+      "finding": "009B.4",
+      "claim": "two commits merged in one task: the run is invalid and never passes",
+      "pass": true,
+      "detail": [
+        "two commits merged in one task"
+      ]
+    },
+    {
+      "id": "react.invalid.no-region",
+      "finding": "009B.4",
+      "claim": "no commit inserts the region: the run is invalid and never passes",
+      "pass": true,
+      "detail": [
+        "no commit inserts the region"
+      ]
+    },
+    {
+      "id": "react.invalid.no-log",
+      "finding": "009B.4",
+      "claim": "no commit or outside log: the run is invalid and never passes",
+      "pass": true,
+      "detail": [
+        "no commit or outside log"
+      ]
+    },
+    {
+      "id": "react.fails.role",
+      "finding": "009B.4",
+      "claim": "the region inserted without role=status: classified failing through region-mount-empty",
+      "pass": true,
+      "detail": [
+        "region-mount-empty"
+      ]
+    },
+    {
+      "id": "react.fails.mount-text",
+      "finding": "009B.4",
+      "claim": "the region inserted with text: classified failing through region-mount-empty",
+      "pass": true,
+      "detail": [
+        "region-mount-empty"
+      ]
+    },
+    {
+      "id": "react.fails.text-at-99",
+      "finding": "009B.4",
+      "claim": "the text commit at 99 ms: classified failing through empty-99, saving-100",
+      "pass": true,
+      "detail": [
+        "empty-99",
+        "saving-100"
+      ]
+    },
+    {
+      "id": "react.fails.region-99",
+      "finding": "009B.4",
+      "claim": "text visible at +99: classified failing through empty-99",
+      "pass": true,
+      "detail": [
+        "empty-99"
+      ]
+    },
+    {
+      "id": "react.fails.empty-100",
+      "finding": "009B.4",
+      "claim": "the region empty at +100: classified failing through saving-100",
+      "pass": true,
+      "detail": [
+        "saving-100"
+      ]
+    },
+    {
+      "id": "react.fails.no-text-commit",
+      "finding": "009B.4",
+      "claim": "Saving at +100 with no text commit: classified failing through saving-100",
+      "pass": true,
+      "detail": [
+        "saving-100"
+      ]
+    },
+    {
+      "id": "react.fails.two-text-commits",
+      "finding": "009B.4",
+      "claim": "two text commits up to +100: classified failing through saving-100",
+      "pass": true,
+      "detail": [
+        "saving-100"
+      ]
+    },
+    {
+      "id": "react.fails.outside",
+      "finding": "009B.4",
+      "claim": "a mutation outside a commit: classified failing through no-outside",
+      "pass": true,
+      "detail": [
+        "no-outside"
+      ]
+    },
+    {
+      "id": "react.fails.button-replaced",
+      "finding": "009B.4",
+      "claim": "the button not the same node: classified failing through button-identity",
+      "pass": true,
+      "detail": [
+        "button-identity"
+      ]
+    },
+    {
+      "id": "react.fails.button-reinserted",
+      "finding": "009B.4",
+      "claim": "the form reinserted after the first commit: classified failing through button-identity",
+      "pass": true,
+      "detail": [
+        "button-identity"
+      ]
+    },
+    {
+      "id": "react.inserted-nested",
+      "finding": "009B.4",
+      "claim": "insertedNodes finds an element inserted inside another",
+      "pass": true
+    },
+    {
+      "id": "gate.e2e.react-commits.no-record",
+      "finding": "009B.4",
+      "claim": "with no readiness record, probe-react-commits.mjs exits 1, every route is NOT RUN with a reason, no browser starts, no cross-route agreement is claimed and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "crossRoute": {
+          "routes": [],
+          "identicalCanonicalLogs": null
+        }
+      }
+    },
+    {
+      "id": "evidence.react-commits",
+      "finding": "009B.4",
+      "claim": "the react-commits summary is PASS on each of the four routes, with identical canonical logs on all four",
+      "pass": true,
+      "detail": {
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "PASS"
+          ],
+          [
+            "chromium-cft",
+            "PASS"
+          ],
+          [
+            "firefox",
+            "PASS"
+          ],
+          [
+            "webkit",
+            "PASS"
+          ]
+        ],
+        "crossRoute": {
+          "routes": [
+            "chromium-headless-shell",
+            "chromium-cft",
+            "firefox",
+            "webkit"
+          ],
+          "identicalCanonicalLogs": true
+        }
+      }
+    },
+    {
+      "id": "evidence.react-commits.chromium-headless-shell.build",
+      "finding": "009B.4",
+      "claim": "the chromium-headless-shell evidence records a production-only bundle of the approved pins",
+      "pass": true,
+      "detail": [
+        "node_modules/react-dom/cjs/react-dom-client.production.js",
+        "node_modules/react-dom/cjs/react-dom.production.js",
+        "node_modules/react/cjs/react-jsx-runtime.production.js",
+        "node_modules/react/cjs/react.production.js",
+        "node_modules/scheduler/cjs/scheduler.production.js"
+      ]
+    },
+    {
+      "id": "evidence.react-commits.chromium-cft.build",
+      "finding": "009B.4",
+      "claim": "the chromium-cft evidence records a production-only bundle of the approved pins",
+      "pass": true,
+      "detail": [
+        "node_modules/react-dom/cjs/react-dom-client.production.js",
+        "node_modules/react-dom/cjs/react-dom.production.js",
+        "node_modules/react/cjs/react-jsx-runtime.production.js",
+        "node_modules/react/cjs/react.production.js",
+        "node_modules/scheduler/cjs/scheduler.production.js"
+      ]
+    },
+    {
+      "id": "evidence.react-commits.firefox.build",
+      "finding": "009B.4",
+      "claim": "the firefox evidence records a production-only bundle of the approved pins",
+      "pass": true,
+      "detail": [
+        "node_modules/react-dom/cjs/react-dom-client.production.js",
+        "node_modules/react-dom/cjs/react-dom.production.js",
+        "node_modules/react/cjs/react-jsx-runtime.production.js",
+        "node_modules/react/cjs/react.production.js",
+        "node_modules/scheduler/cjs/scheduler.production.js"
+      ]
+    },
+    {
+      "id": "evidence.react-commits.webkit.build",
+      "finding": "009B.4",
+      "claim": "the webkit evidence records a production-only bundle of the approved pins",
+      "pass": true,
+      "detail": [
+        "node_modules/react-dom/cjs/react-dom-client.production.js",
+        "node_modules/react-dom/cjs/react-dom.production.js",
+        "node_modules/react/cjs/react-jsx-runtime.production.js",
+        "node_modules/react/cjs/react.production.js",
+        "node_modules/scheduler/cjs/scheduler.production.js"
+      ]
     }
   ],
-  "passed": 286,
-  "total": 286
+  "passed": 313,
+  "total": 313
 }

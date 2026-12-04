@@ -1,6 +1,7 @@
 // Task 009B.1 corrective maintenance: regression checks for the false-pass conditions found by the independent Codex
 // review (PASS WITH FINDINGS). Task 009B.2 adds checks of the readiness gate, the route statuses and the classifiers;
-// Task 009B.3 adds the render-run and accessible-name classifiers, the gate on its two probes and its evidence. Each check feeds the harness logic a condition that used to pass, or reads the probe
+// Task 009B.3 adds the render-run and accessible-name classifiers, the gate on its two probes and its evidence; Task
+// 009B.4 Chunk 2 adds the React L2 run classifier, the gate on its probe and its evidence. Each check feeds the harness logic a condition that used to pass, or reads the probe
 // evidence, and requires the guarded result. Writes evidence/selftest.json; exit 0 only if every check holds.
 // Run after the probes (run-probes.mjs does), from the workspace root:
 //   node experiments/003-button-preflight/scripts/selftest.mjs
@@ -11,7 +12,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ROUTES, experiment, ordered, readinessBlock, routeVerdict, selectRoutes, versionBlock } from "./lib/engines.mjs";
 import { APPROVED, READINESS_CHECKS, checkApproved, readinessFailures, routeReady } from "./lib/approved.mjs";
-import { EXPECTED_BATCHES, EXPECTED_CLOCK, alphaOf, callbackBatches, classifyForced, classifyRenderRun, classifyTouchHover, clockMatches, isAuthor, isForced, nameVerdict, recordsMatchActions } from "./lib/classify.mjs";
+import { EXPECTED_BATCHES, EXPECTED_CLOCK, alphaOf, callbackBatches, classifyForced, classifyReactL2, classifyRenderRun, insertedNodes, classifyTouchHover, clockMatches, isAuthor, isForced, nameVerdict, recordsMatchActions } from "./lib/classify.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const evidenceDir = join(experiment, "evidence");
@@ -435,8 +436,72 @@ check("verdict.positive", 3, "a route with cases and passing assertions passes",
   }
 }
 
+// Task 009B.4 Chunk 2: the React L2 run classifier fed every condition that must not pass, starting from a committed
+// passing run; the readiness gate on the new probe, end to end; and the committed evidence.
+{
+  const F = "009B.4";
+  const read = (p) => JSON.parse(readFileSync(join(evidenceDir, p), "utf8"));
+  let b = null, c = null;
+  try { const j = read("firefox/react-commits.json"); b = j.cases.find((x) => x.id === "l2b.r1"); c = j.cases.find((x) => x.id === "l2c.r1"); } catch {}
+  const mut = (base, f) => { const r = structuredClone(base); f(r); return r; };
+  const cpOf = (r, l) => r.checkpoints.find((x) => x.label === l);
+  const text = (r) => r.log.commits.find((x) => x.records.some((y) => y.target === "region" && y.type === "childList"));
+  const inv = (id, claim, f, base = b) => checkFn(`react.invalid.${id}`, F, `${claim}: the run is invalid and never passes`, () => {
+    const v = classifyReactL2(mut(base, f)); return [v.valid === false && v.pass === false, v.reasons]; });
+  const fails = (id, claim, f, want, base = b) => checkFn(`react.fails.${id}`, F, `${claim}: classified failing through ${want.join(", ")}`, () => {
+    const v = classifyReactL2(mut(base, f)); return [v.valid === true && v.pass === false && JSON.stringify(v.failures) === JSON.stringify(want), v.failures]; });
+  checkFn("react.base", F, "the committed L2b and L2c runs classify as valid and passing (the base of the conditions below)", () => {
+    const vb = classifyReactL2(b), vc = classifyReactL2(c); return [vb.pass && vc.pass, [vb.reasons, vc.reasons]]; });
+  inv("unflushed", "a checkpoint whose flush was not verified", (r) => { cpOf(r, "+100").flush.verified = false; });
+  inv("clock-moved", "a flush during which the emulated time moved", (r) => { cpOf(r, "+99").flush.timeUnchanged = false; });
+  inv("no-flush-record", "a checkpoint with no flush record", (r) => { delete cpOf(r, "origin").flush; });
+  inv("missing-99", "no +99 checkpoint", (r) => { r.checkpoints = r.checkpoints.filter((x) => x.label !== "+99"); });
+  inv("late-100", "a +100 checkpoint at 101 ms", (r) => { cpOf(r, "+100").at = 101; });
+  inv("origin-off", "an origin checkpoint that is not at the region's mount commit", (r) => { cpOf(r, "origin").at = 1; });
+  inv("merged", "two commits merged in one task", (r) => { r.log.commits[0].merged = true; });
+  inv("no-region", "no commit inserts the region", (r) => { r.log.commits[0].records = []; });
+  inv("no-log", "no commit or outside log", (r) => { delete r.log; });
+  fails("role", "the region inserted without role=status", (r) => { insertedNodes(r.log.commits[0].records).find((a) => a.id === "region").role = null; }, ["region-mount-empty"]);
+  fails("mount-text", "the region inserted with text", (r) => { insertedNodes(r.log.commits[0].records).find((a) => a.id === "region").text = "Saving"; }, ["region-mount-empty"]);
+  fails("text-at-99", "the text commit at 99 ms", (r) => { text(r).at = 99; }, ["empty-99", "saving-100"]);
+  fails("region-99", "text visible at +99", (r) => { cpOf(r, "+99").region = "Saving"; }, ["empty-99"]);
+  fails("empty-100", "the region empty at +100", (r) => { cpOf(r, "+100").region = ""; }, ["saving-100"]);
+  fails("no-text-commit", "Saving at +100 with no text commit", (r) => { r.log.commits = r.log.commits.filter((x) => x !== text(r)); cpOf(r, "+100").commits -= 1; }, ["saving-100"]);
+  fails("two-text-commits", "two text commits up to +100", (r) => { const t = structuredClone(text(r)); t.n = 99; r.log.commits.push(t); cpOf(r, "+100").commits = 99; }, ["saving-100"]);
+  fails("outside", "a mutation outside a commit", (r) => { r.log.outside.push({ type: "childList", target: "region", added: [], removed: [], at: 100 }); }, ["no-outside"]);
+  fails("button-replaced", "the button not the same node", (r) => { r.buttonSame = false; }, ["button-identity"], c);
+  fails("button-reinserted", "the form reinserted after the first commit", (r) => { r.log.commits[1].records.push({ type: "childList", target: "root", added: [{ id: "F", contains: [] }], removed: ["F"] }); }, ["button-identity"], c);
+  check("react.inserted-nested", F, "insertedNodes finds an element inserted inside another", insertedNodes([{ type: "childList", added: [{ id: "F", contains: [{ id: "region" }] }] }]).some((a) => a.id === "region"));
+
+  // The readiness gate on the new probe, end to end, with no readiness record.
+  const dir = mkdtempSync(join(tmpdir(), "preflight-react-"));
+  try {
+    const committed = join(evidenceDir, "react-commits.summary.json");
+    const before = existsSync(committed) ? statSync(committed).mtimeMs : null;
+    const run = spawnSync(process.execPath, [join(here, "probe-react-commits.mjs")], { encoding: "utf8", env: { ...process.env, PREFLIGHT_EVIDENCE_DIR: dir } });
+    let s = null; try { s = JSON.parse(readFileSync(join(dir, "react-commits.summary.json"), "utf8")); } catch {}
+    const after = existsSync(committed) ? statSync(committed).mtimeMs : null;
+    check("gate.e2e.react-commits.no-record", F, "with no readiness record, probe-react-commits.mjs exits 1, every route is NOT RUN with a reason, no browser starts, no cross-route agreement is claimed and the committed evidence is untouched",
+      run.status === 1 && s?.routes?.length === 4 && s.routes.every((r) => r.status === "NOT RUN" && r.browserVersion === null && typeof r.notRun === "string" && r.notRun.length > 0)
+        && s.crossRoute?.identicalCanonicalLogs === null && before === after, { status: run.status, crossRoute: s?.crossRoute ?? null });
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+
+  checkFn("evidence.react-commits", F, "the react-commits summary is PASS on each of the four routes, with identical canonical logs on all four", () => {
+    const s = read("react-commits.summary.json");
+    return [s.routes.length === 4 && s.routes.every((r) => r.status === "PASS") && s.crossRoute?.identicalCanonicalLogs === true && s.crossRoute.routes.length === 4,
+      { routes: s.routes.map((r) => [r.route, r.status]), crossRoute: s.crossRoute }];
+  });
+  for (const r of ROUTES) {
+    checkFn(`evidence.react-commits.${r.id}.build`, F, `the ${r.id} evidence records a production-only bundle of the approved pins`, () => {
+      const bld = read(join(r.id, "react-commits.json")).cases.find((x) => x.id === "build");
+      const reactInputs = bld.inputs.filter((i) => /node_modules\/(react|react-dom|scheduler)\/cjs\//.test(i));
+      return [bld.installed.react === "19.3.1" && bld.installed["react-dom"] === "19.3.1" && reactInputs.length > 0 && reactInputs.every((i) => i.includes(".production.")) && bld.sha256 === bld.rebuilt, reactInputs];
+    });
+  }
+}
+
 const failed = checks.filter((c) => !c.pass);
-writeFileSync(join(evidenceDir, "selftest.json"), JSON.stringify({ task: "009B.1 corrective maintenance, 009B.2 and 009B.3", checks, passed: checks.length - failed.length, total: checks.length }, null, 2) + "\n");
+writeFileSync(join(evidenceDir, "selftest.json"), JSON.stringify({ task: "009B.1 corrective maintenance, 009B.2, 009B.3 and 009B.4 Chunk 2", checks, passed: checks.length - failed.length, total: checks.length }, null, 2) + "\n");
 for (const c of failed) console.log(`FAIL selftest ${c.id}: ${c.claim}`);
 console.log(`${failed.length ? "FAIL" : "PASS"} selftest ${checks.length - failed.length}/${checks.length}`);
 process.exitCode = failed.length ? 1 : 0;

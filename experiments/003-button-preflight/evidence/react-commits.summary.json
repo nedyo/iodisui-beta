@@ -1,0 +1,63 @@
+{
+  "probe": "react-commits",
+  "description": "React 19.3.1 production build, minimal native React fixture: commit and mutation logging under the installed, paused Playwright clock, verified flushing of pending React work, the L2b and L2c 99/100 ms checkpoints, negative controls, reproducibility, and real render clock isolation with React loaded.",
+  "playwright": "1.65.1",
+  "node": "v24.13.0",
+  "platform": "win32 10.0.26200",
+  "routes": [
+    {
+      "route": "chromium-headless-shell",
+      "browserVersion": "159.0.8154.6",
+      "status": "PASS",
+      "assertions": 36,
+      "passed": 36,
+      "failed": [],
+      "unsupported": [],
+      "observations": 4,
+      "cases": 9
+    },
+    {
+      "route": "chromium-cft",
+      "browserVersion": "159.0.8154.6",
+      "status": "PASS",
+      "assertions": 36,
+      "passed": 36,
+      "failed": [],
+      "unsupported": [],
+      "observations": 4,
+      "cases": 9
+    },
+    {
+      "route": "firefox",
+      "browserVersion": "159.0",
+      "status": "PASS",
+      "assertions": 36,
+      "passed": 36,
+      "failed": [],
+      "unsupported": [],
+      "observations": 4,
+      "cases": 9
+    },
+    {
+      "route": "webkit",
+      "browserVersion": "27.2",
+      "status": "PASS",
+      "assertions": 36,
+      "passed": 36,
+      "failed": [],
+      "unsupported": [],
+      "observations": 4,
+      "cases": 9
+    }
+  ],
+  "allPass": true,
+  "crossRoute": {
+    "routes": [
+      "chromium-headless-shell",
+      "chromium-cft",
+      "firefox",
+      "webkit"
+    ],
+    "identicalCanonicalLogs": true
+  }
+}

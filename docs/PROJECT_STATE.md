@@ -23,11 +23,11 @@ Operational checkpoint for agents. The full narrative of Phases 0A to 2 is in th
 |---|---|
 | Task | Task 009B.4 — Candidate versions and React runtime preflight, **Chunk 2 — React runtime preflight** ([brief](tasks/009b-technical-preflight.md#chunk-2--react-runtime-preflight-authorized-active)) |
 | Owner | Claude Code |
-| Status | Active. Chunk 1 (dependency authorization) accepted and Chunk 2 authorized by the Creative Director on December 4, 2026 ([decision](DECISIONS.md#task-009b4-dependency-authorization)) |
+| Status | Completed, awaiting independent review. Chunk 1 (dependency authorization) accepted and Chunk 2 authorized by the Creative Director on December 4, 2026 ([decision](DECISIONS.md#task-009b4-dependency-authorization)). `react-commits` PASS 36/36 on all four routes, canonical logs identical across routes and runs; self-test 313/313 ([Audit 029](audits/029-task-009b4-react-runtime-preflight.md)) |
 | Base commit | `794ae7848d6af7814d09a2092b8f15b6b864d20e` |
-| Done | Authorization, brief and checkpoint recorded |
-| Next step | Install the five pins in `experiments/003-button-preflight/runtime/` without lifecycle scripts; build the native React fixture; commit and mutation logging probe on the four routes |
-| Blockers | None. Chunk 3 (candidate bundles and behavior probes) is not authorized |
+| Done | Five pins installed in `experiments/003-button-preflight/runtime/` with `--ignore-scripts` (no exception needed; 0 advisories); production-only native React bundle; commit and mutation logging under the paused clock with verified `MessageChannel` flushing; L2b and L2c 99/100 ms checkpoints; negative controls; real-clock isolation with React loaded |
+| Next step | Independent review of Chunk 2, then Creative Director acceptance. Chunk 3 (candidate bundles and behavior probes) is not authorized |
+| Blockers | None. Limitations: [Audit 029 §6](audits/029-task-009b4-react-runtime-preflight.md#6-limitations) |
 
 - **Unresolved design-review question.** The opaque inner focus band on coloured surfaces ([decision register](DECISIONS.md#unresolved-design-review-questions)). The approved focus recipe is unchanged.
 - **Advisory workstream: Figma Library Architecture.** Advisory only. Figma writes, Figma-to-code mapping and any implementation need a separate authorized task with its own brief.

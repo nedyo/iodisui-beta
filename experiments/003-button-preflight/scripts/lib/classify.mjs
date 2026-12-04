@@ -161,3 +161,50 @@ export function nameVerdict(sample, expected) {
   if (!sample || typeof sample.name !== "string" || sample.error) return "invalid";
   return sample.name === expected ? "match" : "mismatch";
 }
+
+// Task 009B.4 Chunk 2 (Audit 024 §9 item 3): classification of a React L2-shaped run under the emulated clock. run:
+// { checkpoints: [{ label, at, region, commits, flush: { verified, timeUnchanged } }], log: { commits: [{ n, at, records,
+// marks, merged? }], outside: [...] }, buttonSame? }. Checkpoints "origin", "+99" and "+100" are taken after a verified
+// flush at the commit that inserts the region and at 99 and 100 emulated ms after it.
+// valid: every flush verified with the emulated time unchanged, a commit inserts the region, the three checkpoints exist
+// at exactly the mount commit's time + 0, 99 and 100 ms, and no two commits merged in one task. A run that is not valid
+// never passes. failures (only for a valid run): region-mount-empty (the inserting mutation carries role="status" and no
+// text, and the region is empty at origin), empty-99 (empty at +99, no text commit up to then), saving-100 (exactly one
+// text commit up to +100, at exactly +100, and the region holds the label), no-outside (no mutation outside a commit's
+// mutation phase), button-identity (when measured: the same connected button, never removed or reinserted).
+// Inserted nodes with their described descendants (the fixture describes every inserted element's descendants with an id).
+export const insertedNodes = (records) => (records ?? []).flatMap((r) => r.type === "childList" ? (r.added ?? []).flatMap((a) => [a, ...(a.contains ?? [])]) : []);
+const REGION_TEXT = (r) => (r.target === "region" && r.type === "childList") || (r.target === "region/#text" && r.type === "characterData");
+export function classifyReactL2(run, label = "Saving") {
+  const reasons = [], failures = [];
+  const cps = Array.isArray(run?.checkpoints) ? run.checkpoints : [];
+  const commits = run?.log?.commits, outside = run?.log?.outside;
+  for (const c of cps) {
+    if (c?.flush?.verified !== true) reasons.push(`${c?.label}: pending React work not verified flushed`);
+    if (c?.flush?.timeUnchanged !== true) reasons.push(`${c?.label}: the emulated clock moved during the flush`);
+  }
+  if (!Array.isArray(commits) || !Array.isArray(outside)) return { valid: false, pass: false, reasons: [...reasons, "no commit or outside log"], failures, originAt: null };
+  const mount = commits.find((c) => insertedNodes(c.records).some((a) => a.id === "region"));
+  if (!mount) reasons.push("no commit inserts the region");
+  const cp = (l) => cps.find((c) => c?.label === l);
+  const at = { origin: 0, "+99": 99, "+100": 100 };
+  for (const [l, d] of Object.entries(at)) {
+    if (!cp(l)) reasons.push(`checkpoint ${l} missing`);
+    else if (mount && cp(l).at !== mount.at + d) reasons.push(`checkpoint ${l} at ${cp(l).at}, not ${mount.at + d}`);
+  }
+  if (commits.some((c) => c.merged)) reasons.push("two commits merged in one task");
+  const valid = reasons.length === 0;
+  if (valid) {
+    const inserted = insertedNodes(mount.records).find((a) => a.id === "region");
+    if (!(inserted.role === "status" && inserted.text === "" && cp("origin").region === "")) failures.push("region-mount-empty");
+    const text = commits.filter((c) => c.n !== mount.n && c.n <= cp("+100").commits && c.records.some(REGION_TEXT));
+    if (!(cp("+99").region === "" && text.every((c) => c.at > mount.at + 99))) failures.push("empty-99");
+    if (!(cp("+100").region === label && text.length === 1 && text[0].at === mount.at + 100)) failures.push("saving-100");
+    if (outside.length !== 0) failures.push("no-outside");
+    if (run.buttonSame !== undefined) {
+      const touched = commits.some((c) => c.n > 1 && c.records.some((r) => r.removed?.some((x) => x === "sp1" || x === "F") || insertedNodes([r]).some((a) => a.id === "sp1" || a.id === "F")));
+      if (!(run.buttonSame === true && !touched)) failures.push("button-identity");
+    }
+  }
+  return { valid, pass: valid && failures.length === 0, reasons, failures, originAt: mount?.at ?? null };
+}

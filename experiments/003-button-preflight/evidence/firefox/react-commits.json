@@ -1,0 +1,2916 @@
+{
+  "probe": "react-commits",
+  "route": "firefox",
+  "engine": "firefox",
+  "browserVersion": "159.0",
+  "cases": [
+    {
+      "id": "build",
+      "esbuild": "0.28.2",
+      "nodeEnv": "production",
+      "installed": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "scheduler": "0.28.0",
+        "react-aria-components": "1.23.0",
+        "@base-ui/react": "1.9.0",
+        "esbuild": "0.28.2"
+      },
+      "inputs": [
+        "node_modules/react-dom/cjs/react-dom-client.production.js",
+        "node_modules/react-dom/cjs/react-dom.production.js",
+        "node_modules/react-dom/client.js",
+        "node_modules/react-dom/index.js",
+        "node_modules/react/cjs/react-jsx-runtime.production.js",
+        "node_modules/react/cjs/react.production.js",
+        "node_modules/react/index.js",
+        "node_modules/react/jsx-runtime.js",
+        "node_modules/scheduler/cjs/scheduler.production.js",
+        "node_modules/scheduler/index.js",
+        "src/native-fixture.jsx"
+      ],
+      "bytes": 709292,
+      "sha256": "465cc84881e09b24d954d285a204ee29e6ed8643c5fa8800fc77702953831e8a",
+      "rebuilt": "465cc84881e09b24d954d285a204ee29e6ed8643c5fa8800fc77702953831e8a"
+    },
+    {
+      "id": "l2b.r1",
+      "kind": "l2b",
+      "query": "",
+      "natives": {
+        "setTimeout": false,
+        "requestAnimationFrame": false,
+        "performanceNow": false,
+        "dateNow": false,
+        "MessageChannel": true,
+        "queueMicrotask": true
+      },
+      "versions": {
+        "react": "19.3.1",
+        "reactDom": "19.3.1"
+      },
+      "scheduledMount": {
+        "before": {
+          "updates": [],
+          "passive": 0,
+          "open": false,
+          "commits": 0
+        },
+        "after": {
+          "updates": [
+            1
+          ],
+          "passive": 0,
+          "open": false,
+          "commits": 0
+        }
+      },
+      "pendingAfterRunFor": {
+        "updates": [],
+        "passive": 0,
+        "open": false,
+        "commits": 2
+      },
+      "checkpoints": [
+        {
+          "label": "origin",
+          "at": 0,
+          "perfAt": 0,
+          "region": "",
+          "commits": 1,
+          "outside": 0,
+          "flush": {
+            "verified": true,
+            "timeUnchanged": true,
+            "roundTrips": 3,
+            "commitsDuring": 0,
+            "pendingBefore": {
+              "updates": [],
+              "passive": 0,
+              "open": false,
+              "commits": 1
+            }
+          }
+        },
+        {
+          "label": "paused-real-wait",
+          "at": 0,
+          "perfAt": 0,
+          "region": "",
+          "commits": 1,
+          "outside": 0,
+          "flush": {
+            "verified": true,
+            "timeUnchanged": true,
+            "roundTrips": 3,
+            "commitsDuring": 0,
+            "pendingBefore": {
+              "updates": [],
+              "passive": 0,
+              "open": false,
+              "commits": 1
+            }
+          }
+        },
+        {
+          "label": "+99",
+          "at": 99,
+          "perfAt": 99,
+          "region": "",
+          "commits": 1,
+          "outside": 0,
+          "flush": {
+            "verified": true,
+            "timeUnchanged": true,
+            "roundTrips": 3,
+            "commitsDuring": 0,
+            "pendingBefore": {
+              "updates": [],
+              "passive": 0,
+              "open": false,
+              "commits": 1
+            }
+          }
+        },
+        {
+          "label": "+100",
+          "at": 100,
+          "perfAt": 100,
+          "region": "Saving",
+          "commits": 2,
+          "outside": 0,
+          "flush": {
+            "verified": true,
+            "timeUnchanged": true,
+            "roundTrips": 3,
+            "commitsDuring": 0,
+            "pendingBefore": {
+              "updates": [],
+              "passive": 0,
+              "open": false,
+              "commits": 2
+            }
+          }
+        },
+        {
+          "label": "+150",
+          "at": 150,
+          "perfAt": 150,
+          "region": "Saving",
+          "commits": 2,
+          "outside": 0,
+          "flush": {
+            "verified": true,
+            "timeUnchanged": true,
+            "roundTrips": 3,
+            "commitsDuring": 0,
+            "pendingBefore": {
+              "updates": [],
+              "passive": 0,
+              "open": false,
+              "commits": 2
+            }
+          }
+        }
+      ],
+      "log": {
+        "commits": [
+          {
+            "n": 1,
+            "at": 0,
+            "records": [
+              {
+                "type": "childList",
+                "target": "root",
+                "attributeName": null,
+                "oldValue": null,
+                "added": [
+                  {
+                    "id": "F",
+                    "role": null,
+                    "ariaLive": null,
+                    "text": "Save changes",
+                    "contains": [
+                      {
+                        "id": "sp1",
+                        "role": null,
+                        "ariaLive": null,
+                        "text": "Save changes"
+                      },
+                      {
+                        "id": "region",
+                        "role": "status",
+                        "ariaLive": null,
+                        "text": ""
+                      }
+                    ]
+                  }
+                ],
+                "removed": []
+              }
+            ],
+            "marks": [
+              {
+                "component": "StatusRegion",
+                "seq": 0,
+                "text": ""
+              },
+              {
+                "component": "App",
+                "seq": 1
+              }
+            ]
+          },
+          {
+            "n": 2,
+            "at": 100,
+            "records": [
+              {
+                "type": "childList",
+                "target": "region",
+                "attributeName": null,
+                "oldValue": null,
+                "added": [
+                  {
+                    "id": "region/#text",
+                    "text": "Saving"
+                  }
+                ],
+                "removed": []
+              }
+            ],
+            "marks": [
+              {
+                "component": "StatusRegion",
+                "seq": 2,
+                "text": "Saving"
+              }
+            ]
+          }
+        ],
+        "outside": [],
+        "scheduled": [
+          {
+            "component": "App",
+            "seq": 1,
+            "at": 0,
+            "commitsBefore": 0,
+            "committedInTask": false,
+            "committedByMicrotasks": false
+          },
+          {
+            "component": "StatusRegion",
+            "seq": 2,
+            "at": 100,
+            "commitsBefore": 1,
+            "committedInTask": false,
+            "committedByMicrotasks": false
+          }
+        ]
+      },
+      "verdict": {
+        "valid": true,
+        "pass": true,
+        "reasons": [],
+        "failures": [],
+        "originAt": 0
+      }
+    },
+    {
+      "id": "l2b.r2",
+      "kind": "l2b",
+      "query": "",
+      "natives": {
+        "setTimeout": false,
+        "requestAnimationFrame": false,
+        "performanceNow": false,
+        "dateNow": false,
+        "MessageChannel": true,
+        "queueMicrotask": true
+      },
+      "versions": {
+        "react": "19.3.1",
+        "reactDom": "19.3.1"
+      },
+      "scheduledMount": {
+        "before": {
+          "updates": [],
+          "passive": 0,
+          "open": false,
+          "commits": 0
+        },
+        "after": {
+          "updates": [
+            1
+          ],
+          "passive": 0,
+          "open": false,
+          "commits": 0
+        }
+      },
+      "pendingAfterRunFor": {
+        "updates": [],
+        "passive": 1,
+        "open": false,
+        "commits": 2
+      },
+      "checkpoints": [
+        {
+          "label": "origin",
+          "at": 0,
+          "perfAt": 0,
+          "region": "",
+          "commits": 1,
+          "outside": 0,
+          "flush": {
+            "verified": true,
+            "timeUnchanged": true,
+            "roundTrips": 3,
+            "commitsDuring": 0,
+            "pendingBefore": {
+              "updates": [],
+              "passive": 0,
+              "open": false,
+              "commits": 1
+            }
+          }
+        },
+        {
+          "label": "paused-real-wait",
+          "at": 0,
+          "perfAt": 0,
+          "region": "",
+          "commits": 1,
+          "outside": 0,
+          "flush": {
+            "verified": true,
+            "timeUnchanged": true,
+            "roundTrips": 3,
+            "commitsDuring": 0,
+            "pendingBefore": {
+              "updates": [],
+              "passive": 0,
+              "open": false,
+              "commits": 1
+            }
+          }
+        },
+        {
+          "label": "+99",
+          "at": 99,
+          "perfAt": 99,
+          "region": "",
+          "commits": 1,
+          "outside": 0,
+          "flush": {
+            "verified": true,
+            "timeUnchanged": true,
+            "roundTrips": 3,
+            "commitsDuring": 0,
+            "pendingBefore": {
+              "updates": [],
+              "passive": 0,
+              "open": false,
+              "commits": 1
+            }
+          }
+        },
+        {
+          "label": "+100",
+          "at": 100,
+          "perfAt": 100,
+          "region": "Saving",
+          "commits": 2,
+          "outside": 0,
+          "flush": {
+            "verified": true,
+            "timeUnchanged": true,
+            "roundTrips": 3,
+            "commitsDuring": 0,
+            "pendingBefore": {
+              "updates": [],
+              "passive": 0,
+              "open": false,
+              "commits": 2
+            }
+          }
+        },
+        {
+          "label": "+150",
+          "at": 150,
+          "perfAt": 150,
+          "region": "Saving",
+          "commits": 2,
+          "outside": 0,
+          "flush": {
+            "verified": true,
+            "timeUnchanged": true,
+            "roundTrips": 3,
+            "commitsDuring": 0,
+            "pendingBefore": {
+              "updates": [],
+              "passive": 0,
+              "open": false,
+              "commits": 2
+            }
+          }
+        }
+      ],
+      "log": {
+        "commits": [
+          {
+            "n": 1,
+            "at": 0,
+            "records": [
+              {
+                "type": "childList",
+                "target": "root",
+                "attributeName": null,
+                "oldValue": null,
+                "added": [
+                  {
+                    "id": "F",
+                    "role": null,
+                    "ariaLive": null,
+                    "text": "Save changes",
+                    "contains": [
+                      {
+                        "id": "sp1",
+                        "role": null,
+                        "ariaLive": null,
+                        "text": "Save changes"
+                      },
+                      {
+                        "id": "region",
+                        "role": "status",
+                        "ariaLive": null,
+                        "text": ""
+                      }
+                    ]
+                  }
+                ],
+                "removed": []
+              }
+            ],
+            "marks": [
+              {
+                "component": "StatusRegion",
+                "seq": 0,
+                "text": ""
+              },
+              {
+                "component": "App",
+                "seq": 1
+              }
+            ]
+          },
+          {
+            "n": 2,
+            "at": 100,
+            "records": [
+              {
+                "type": "childList",
+                "target": "region",
+                "attributeName": null,
+                "oldValue": null,
+                "added": [
+                  {
+                    "id": "region/#text",
+                    "text": "Saving"
+                  }
+                ],
+                "removed": []
+              }
+            ],
+            "marks": [
+              {
+                "component": "StatusRegion",
+                "seq": 2,
+                "text": "Saving"
+              }
+            ]
+          }
+        ],
+        "outside": [],
+        "scheduled": [
+          {
+            "component": "App",
+            "seq": 1,
+            "at": 0,
+            "commitsBefore": 0,
+            "committedInTask": false,
+            "committedByMicrotasks": false
+          },
+          {
+            "component": "StatusRegion",
+            "seq": 2,
+            "at": 100,
+            "commitsBefore": 1,
+            "committedInTask": false,
+            "committedByMicrotasks": false
+          }
+        ]
+      },
+      "verdict": {
+        "valid": true,
+        "pass": true,
+        "reasons": [],
+        "failures": [],
+        "originAt": 0
+      }
+    },
+    {
+      "id": "l2c.r1",
+      "kind": "l2c",
+      "query": "",
+      "natives": {
+        "setTimeout": false,
+        "requestAnimationFrame": false,
+        "performanceNow": false,
+        "dateNow": false,
+        "MessageChannel": true,
+        "queueMicrotask": true
+      },
+      "versions": {
+        "react": "19.3.1",
+        "reactDom": "19.3.1"
+      },
+      "scheduledMount": {
+        "before": {
+          "updates": [],
+          "passive": 0,
+          "open": false,
+          "commits": 0
+        },
+        "after": {
+          "updates": [
+            1
+          ],
+          "passive": 0,
+          "open": false,
+          "commits": 0
+        }
+      },
+      "scheduledRegion": {
+        "before": {
+          "updates": [],
+          "passive": 0,
+          "open": false,
+          "commits": 1
+        },
+        "after": {
+          "updates": [
+            2
+          ],
+          "passive": 0,
+          "open": false,
+          "commits": 1
+        }
+      },
+      "pendingAfterRunFor": {
+        "updates": [],
+        "passive": 0,
+        "open": false,
+        "commits": 3
+      },
+      "buttonSame": true,
+      "checkpoints": [
+        {
+          "label": "mount",
+          "at": 0,
+          "perfAt": 0,
+          "region": null,
+          "commits": 1,
+          "outside": 0,
+          "flush": {
+            "verified": true,
+            "timeUnchanged": true,
+            "roundTrips": 3,
+            "commitsDuring": 0,
+            "pendingBefore": {
+              "updates": [],
+              "passive": 0,
+              "open": false,
+              "commits": 1
+            }
+          }
+        },
+        {
+          "label": "40",
+          "at": 40,
+          "perfAt": 40,
+          "region": null,
+          "commits": 1,
+          "outside": 0,
+          "flush": {
+            "verified": true,
+            "timeUnchanged": true,
+            "roundTrips": 3,
+            "commitsDuring": 0,
+            "pendingBefore": {
+              "updates": [],
+              "passive": 0,
+              "open": false,
+              "commits": 1
+            }
+          }
+        },
+        {
+          "label": "origin",
+          "at": 40,
+          "perfAt": 40,
+          "region": "",
+          "commits": 2,
+          "outside": 0,
+          "flush": {
+            "verified": true,
+            "timeUnchanged": true,
+            "roundTrips": 3,
+            "commitsDuring": 0,
+            "pendingBefore": {
+              "updates": [],
+              "passive": 0,
+              "open": false,
+              "commits": 2
+            }
+          }
+        },
+        {
+          "label": "+99",
+          "at": 139,
+          "perfAt": 139,
+          "region": "",
+          "commits": 2,
+          "outside": 0,
+          "flush": {
+            "verified": true,
+            "timeUnchanged": true,
+            "roundTrips": 3,
+            "commitsDuring": 0,
+            "pendingBefore": {
+              "updates": [],
+              "passive": 0,
+              "open": false,
+              "commits": 2
+            }
+          }
+        },
+        {
+          "label": "+100",
+          "at": 140,
+          "perfAt": 140,
+          "region": "Saving",
+          "commits": 3,
+          "outside": 0,
+          "flush": {
+            "verified": true,
+            "timeUnchanged": true,
+            "roundTrips": 3,
+            "commitsDuring": 0,
+            "pendingBefore": {
+              "updates": [],
+              "passive": 0,
+              "open": false,
+              "commits": 3
+            }
+          }
+        },
+        {
+          "label": "+150",
+          "at": 190,
+          "perfAt": 190,
+          "region": "Saving",
+          "commits": 3,
+          "outside": 0,
+          "flush": {
+            "verified": true,
+            "timeUnchanged": true,
+            "roundTrips": 3,
+            "commitsDuring": 0,
+            "pendingBefore": {
+              "updates": [],
+              "passive": 0,
+              "open": false,
+              "commits": 3
+            }
+          }
+        }
+      ],
+      "log": {
+        "commits": [
+          {
+            "n": 1,
+            "at": 0,
+            "records": [
+              {
+                "type": "childList",
+                "target": "root",
+                "attributeName": null,
+                "oldValue": null,
+                "added": [
+                  {
+                    "id": "F",
+                    "role": null,
+                    "ariaLive": null,
+                    "text": "Save changes",
+                    "contains": [
+                      {
+                        "id": "sp1",
+                        "role": null,
+                        "ariaLive": null,
+                        "text": "Save changes"
+                      }
+                    ]
+                  }
+                ],
+                "removed": []
+              }
+            ],
+            "marks": [
+              {
+                "component": "App",
+                "seq": 1
+              }
+            ]
+          },
+          {
+            "n": 2,
+            "at": 40,
+            "records": [
+              {
+                "type": "attributes",
+                "target": "sp1",
+                "attributeName": "data-loading",
+                "oldValue": null,
+                "added": [],
+                "removed": []
+              },
+              {
+                "type": "childList",
+                "target": "F",
+                "attributeName": null,
+                "oldValue": null,
+                "added": [
+                  {
+                    "id": "region",
+                    "role": "status",
+                    "ariaLive": null,
+                    "text": "",
+                    "contains": []
+                  }
+                ],
+                "removed": []
+              }
+            ],
+            "marks": [
+              {
+                "component": "StatusRegion",
+                "seq": 0,
+                "text": ""
+              },
+              {
+                "component": "App",
+                "seq": 2
+              }
+            ]
+          },
+          {
+            "n": 3,
+            "at": 140,
+            "records": [
+              {
+                "type": "childList",
+                "target": "region",
+                "attributeName": null,
+                "oldValue": null,
+                "added": [
+                  {
+                    "id": "region/#text",
+                    "text": "Saving"
+                  }
+                ],
+                "removed": []
+              }
+            ],
+            "marks": [
+              {
+                "component": "StatusRegion",
+                "seq": 3,
+                "text": "Saving"
+              }
+            ]
+          }
+        ],
+        "outside": [],
+        "scheduled": [
+          {
+            "component": "App",
+            "seq": 1,
+            "at": 0,
+            "commitsBefore": 0,
+            "committedInTask": false,
+            "committedByMicrotasks": false
+          },
+          {
+            "component": "App",
+            "seq": 2,
+            "at": 40,
+            "commitsBefore": 1,
+            "committedInTask": false,
+            "committedByMicrotasks": false
+          },
+          {
+            "component": "StatusRegion",
+            "seq": 3,
+            "at": 140,
+            "commitsBefore": 2,
+            "committedInTask": false,
+            "committedByMicrotasks": false
+          }
+        ]
+      },
+      "verdict": {
+        "valid": true,
+        "pass": true,
+        "reasons": [],
+        "failures": [],
+        "originAt": 40
+      }
+    },
+    {
+      "id": "l2c.r2",
+      "kind": "l2c",
+      "query": "",
+      "natives": {
+        "setTimeout": false,
+        "requestAnimationFrame": false,
+        "performanceNow": false,
+        "dateNow": false,
+        "MessageChannel": true,
+        "queueMicrotask": true
+      },
+      "versions": {
+        "react": "19.3.1",
+        "reactDom": "19.3.1"
+      },
+      "scheduledMount": {
+        "before": {
+          "updates": [],
+          "passive": 0,
+          "open": false,
+          "commits": 0
+        },
+        "after": {
+          "updates": [
+            1
+          ],
+          "passive": 0,
+          "open": false,
+          "commits": 0
+        }
+      },
+      "scheduledRegion": {
+        "before": {
+          "updates": [],
+          "passive": 0,
+          "open": false,
+          "commits": 1
+        },
+        "after": {
+          "updates": [
+            2
+          ],
+          "passive": 0,
+          "open": false,
+          "commits": 1
+        }
+      },
+      "pendingAfterRunFor": {
+        "updates": [],
+        "passive": 1,
+        "open": false,
+        "commits": 3
+      },
+      "buttonSame": true,
+      "checkpoints": [
+        {
+          "label": "mount",
+          "at": 0,
+          "perfAt": 0,
+          "region": null,
+          "commits": 1,
+          "outside": 0,
+          "flush": {
+            "verified": true,
+            "timeUnchanged": true,
+            "roundTrips": 3,
+            "commitsDuring": 0,
+            "pendingBefore": {
+              "updates": [],
+              "passive": 0,
+              "open": false,
+              "commits": 1
+            }
+          }
+        },
+        {
+          "label": "40",
+          "at": 40,
+          "perfAt": 40,
+          "region": null,
+          "commits": 1,
+          "outside": 0,
+          "flush": {
+            "verified": true,
+            "timeUnchanged": true,
+            "roundTrips": 3,
+            "commitsDuring": 0,
+            "pendingBefore": {
+              "updates": [],
+              "passive": 0,
+              "open": false,
+              "commits": 1
+            }
+          }
+        },
+        {
+          "label": "origin",
+          "at": 40,
+          "perfAt": 40,
+          "region": "",
+          "commits": 2,
+          "outside": 0,
+          "flush": {
+            "verified": true,
+            "timeUnchanged": true,
+            "roundTrips": 3,
+            "commitsDuring": 0,
+            "pendingBefore": {
+              "updates": [],
+              "passive": 0,
+              "open": false,
+              "commits": 2
+            }
+          }
+        },
+        {
+          "label": "+99",
+          "at": 139,
+          "perfAt": 139,
+          "region": "",
+          "commits": 2,
+          "outside": 0,
+          "flush": {
+            "verified": true,
+            "timeUnchanged": true,
+            "roundTrips": 3,
+            "commitsDuring": 0,
+            "pendingBefore": {
+              "updates": [],
+              "passive": 0,
+              "open": false,
+              "commits": 2
+            }
+          }
+        },
+        {
+          "label": "+100",
+          "at": 140,
+          "perfAt": 140,
+          "region": "Saving",
+          "commits": 3,
+          "outside": 0,
+          "flush": {
+            "verified": true,
+            "timeUnchanged": true,
+            "roundTrips": 3,
+            "commitsDuring": 0,
+            "pendingBefore": {
+              "updates": [],
+              "passive": 0,
+              "open": false,
+              "commits": 3
+            }
+          }
+        },
+        {
+          "label": "+150",
+          "at": 190,
+          "perfAt": 190,
+          "region": "Saving",
+          "commits": 3,
+          "outside": 0,
+          "flush": {
+            "verified": true,
+            "timeUnchanged": true,
+            "roundTrips": 3,
+            "commitsDuring": 0,
+            "pendingBefore": {
+              "updates": [],
+              "passive": 0,
+              "open": false,
+              "commits": 3
+            }
+          }
+        }
+      ],
+      "log": {
+        "commits": [
+          {
+            "n": 1,
+            "at": 0,
+            "records": [
+              {
+                "type": "childList",
+                "target": "root",
+                "attributeName": null,
+                "oldValue": null,
+                "added": [
+                  {
+                    "id": "F",
+                    "role": null,
+                    "ariaLive": null,
+                    "text": "Save changes",
+                    "contains": [
+                      {
+                        "id": "sp1",
+                        "role": null,
+                        "ariaLive": null,
+                        "text": "Save changes"
+                      }
+                    ]
+                  }
+                ],
+                "removed": []
+              }
+            ],
+            "marks": [
+              {
+                "component": "App",
+                "seq": 1
+              }
+            ]
+          },
+          {
+            "n": 2,
+            "at": 40,
+            "records": [
+              {
+                "type": "attributes",
+                "target": "sp1",
+                "attributeName": "data-loading",
+                "oldValue": null,
+                "added": [],
+                "removed": []
+              },
+              {
+                "type": "childList",
+                "target": "F",
+                "attributeName": null,
+                "oldValue": null,
+                "added": [
+                  {
+                    "id": "region",
+                    "role": "status",
+                    "ariaLive": null,
+                    "text": "",
+                    "contains": []
+                  }
+                ],
+                "removed": []
+              }
+            ],
+            "marks": [
+              {
+                "component": "StatusRegion",
+                "seq": 0,
+                "text": ""
+              },
+              {
+                "component": "App",
+                "seq": 2
+              }
+            ]
+          },
+          {
+            "n": 3,
+            "at": 140,
+            "records": [
+              {
+                "type": "childList",
+                "target": "region",
+                "attributeName": null,
+                "oldValue": null,
+                "added": [
+                  {
+                    "id": "region/#text",
+                    "text": "Saving"
+                  }
+                ],
+                "removed": []
+              }
+            ],
+            "marks": [
+              {
+                "component": "StatusRegion",
+                "seq": 3,
+                "text": "Saving"
+              }
+            ]
+          }
+        ],
+        "outside": [],
+        "scheduled": [
+          {
+            "component": "App",
+            "seq": 1,
+            "at": 0,
+            "commitsBefore": 0,
+            "committedInTask": false,
+            "committedByMicrotasks": false
+          },
+          {
+            "component": "App",
+            "seq": 2,
+            "at": 40,
+            "commitsBefore": 1,
+            "committedInTask": false,
+            "committedByMicrotasks": false
+          },
+          {
+            "component": "StatusRegion",
+            "seq": 3,
+            "at": 140,
+            "commitsBefore": 2,
+            "committedInTask": false,
+            "committedByMicrotasks": false
+          }
+        ]
+      },
+      "verdict": {
+        "valid": true,
+        "pass": true,
+        "reasons": [],
+        "failures": [],
+        "originAt": 40
+      }
+    },
+    {
+      "id": "negative.timer-99",
+      "expectedFailures": [
+        "empty-99",
+        "saving-100"
+      ],
+      "kind": "l2b",
+      "query": "?delay=99",
+      "natives": {
+        "setTimeout": false,
+        "requestAnimationFrame": false,
+        "performanceNow": false,
+        "dateNow": false,
+        "MessageChannel": true,
+        "queueMicrotask": true
+      },
+      "versions": {
+        "react": "19.3.1",
+        "reactDom": "19.3.1"
+      },
+      "scheduledMount": {
+        "before": {
+          "updates": [],
+          "passive": 0,
+          "open": false,
+          "commits": 0
+        },
+        "after": {
+          "updates": [
+            1
+          ],
+          "passive": 0,
+          "open": false,
+          "commits": 0
+        }
+      },
+      "pendingAfterRunFor": {
+        "updates": [],
+        "passive": 0,
+        "open": false,
+        "commits": 2
+      },
+      "checkpoints": [
+        {
+          "label": "origin",
+          "at": 0,
+          "perfAt": 0,
+          "region": "",
+          "commits": 1,
+          "outside": 0,
+          "flush": {
+            "verified": true,
+            "timeUnchanged": true,
+            "roundTrips": 3,
+            "commitsDuring": 0,
+            "pendingBefore": {
+              "updates": [],
+              "passive": 0,
+              "open": false,
+              "commits": 1
+            }
+          }
+        },
+        {
+          "label": "paused-real-wait",
+          "at": 0,
+          "perfAt": 0,
+          "region": "",
+          "commits": 1,
+          "outside": 0,
+          "flush": {
+            "verified": true,
+            "timeUnchanged": true,
+            "roundTrips": 3,
+            "commitsDuring": 0,
+            "pendingBefore": {
+              "updates": [],
+              "passive": 0,
+              "open": false,
+              "commits": 1
+            }
+          }
+        },
+        {
+          "label": "+99",
+          "at": 99,
+          "perfAt": 99,
+          "region": "Saving",
+          "commits": 2,
+          "outside": 0,
+          "flush": {
+            "verified": true,
+            "timeUnchanged": true,
+            "roundTrips": 3,
+            "commitsDuring": 0,
+            "pendingBefore": {
+              "updates": [],
+              "passive": 0,
+              "open": false,
+              "commits": 2
+            }
+          }
+        },
+        {
+          "label": "+100",
+          "at": 100,
+          "perfAt": 100,
+          "region": "Saving",
+          "commits": 2,
+          "outside": 0,
+          "flush": {
+            "verified": true,
+            "timeUnchanged": true,
+            "roundTrips": 3,
+            "commitsDuring": 0,
+            "pendingBefore": {
+              "updates": [],
+              "passive": 0,
+              "open": false,
+              "commits": 2
+            }
+          }
+        },
+        {
+          "label": "+150",
+          "at": 150,
+          "perfAt": 150,
+          "region": "Saving",
+          "commits": 2,
+          "outside": 0,
+          "flush": {
+            "verified": true,
+            "timeUnchanged": true,
+            "roundTrips": 3,
+            "commitsDuring": 0,
+            "pendingBefore": {
+              "updates": [],
+              "passive": 0,
+              "open": false,
+              "commits": 2
+            }
+          }
+        }
+      ],
+      "log": {
+        "commits": [
+          {
+            "n": 1,
+            "at": 0,
+            "records": [
+              {
+                "type": "childList",
+                "target": "root",
+                "attributeName": null,
+                "oldValue": null,
+                "added": [
+                  {
+                    "id": "F",
+                    "role": null,
+                    "ariaLive": null,
+                    "text": "Save changes",
+                    "contains": [
+                      {
+                        "id": "sp1",
+                        "role": null,
+                        "ariaLive": null,
+                        "text": "Save changes"
+                      },
+                      {
+                        "id": "region",
+                        "role": "status",
+                        "ariaLive": null,
+                        "text": ""
+                      }
+                    ]
+                  }
+                ],
+                "removed": []
+              }
+            ],
+            "marks": [
+              {
+                "component": "StatusRegion",
+                "seq": 0,
+                "text": ""
+              },
+              {
+                "component": "App",
+                "seq": 1
+              }
+            ]
+          },
+          {
+            "n": 2,
+            "at": 99,
+            "records": [
+              {
+                "type": "childList",
+                "target": "region",
+                "attributeName": null,
+                "oldValue": null,
+                "added": [
+                  {
+                    "id": "region/#text",
+                    "text": "Saving"
+                  }
+                ],
+                "removed": []
+              }
+            ],
+            "marks": [
+              {
+                "component": "StatusRegion",
+                "seq": 2,
+                "text": "Saving"
+              }
+            ]
+          }
+        ],
+        "outside": [],
+        "scheduled": [
+          {
+            "component": "App",
+            "seq": 1,
+            "at": 0,
+            "commitsBefore": 0,
+            "committedInTask": false,
+            "committedByMicrotasks": false
+          },
+          {
+            "component": "StatusRegion",
+            "seq": 2,
+            "at": 99,
+            "commitsBefore": 1,
+            "committedInTask": false,
+            "committedByMicrotasks": false
+          }
+        ]
+      },
+      "verdict": {
+        "valid": true,
+        "pass": false,
+        "reasons": [],
+        "failures": [
+          "empty-99",
+          "saving-100"
+        ],
+        "originAt": 0
+      }
+    },
+    {
+      "id": "negative.timer-101",
+      "expectedFailures": [
+        "saving-100"
+      ],
+      "kind": "l2b",
+      "query": "?delay=101",
+      "natives": {
+        "setTimeout": false,
+        "requestAnimationFrame": false,
+        "performanceNow": false,
+        "dateNow": false,
+        "MessageChannel": true,
+        "queueMicrotask": true
+      },
+      "versions": {
+        "react": "19.3.1",
+        "reactDom": "19.3.1"
+      },
+      "scheduledMount": {
+        "before": {
+          "updates": [],
+          "passive": 0,
+          "open": false,
+          "commits": 0
+        },
+        "after": {
+          "updates": [
+            1
+          ],
+          "passive": 0,
+          "open": false,
+          "commits": 0
+        }
+      },
+      "pendingAfterRunFor": {
+        "updates": [],
+        "passive": 0,
+        "open": false,
+        "commits": 1
+      },
+      "checkpoints": [
+        {
+          "label": "origin",
+          "at": 0,
+          "perfAt": 0,
+          "region": "",
+          "commits": 1,
+          "outside": 0,
+          "flush": {
+            "verified": true,
+            "timeUnchanged": true,
+            "roundTrips": 3,
+            "commitsDuring": 0,
+            "pendingBefore": {
+              "updates": [],
+              "passive": 0,
+              "open": false,
+              "commits": 1
+            }
+          }
+        },
+        {
+          "label": "paused-real-wait",
+          "at": 0,
+          "perfAt": 0,
+          "region": "",
+          "commits": 1,
+          "outside": 0,
+          "flush": {
+            "verified": true,
+            "timeUnchanged": true,
+            "roundTrips": 3,
+            "commitsDuring": 0,
+            "pendingBefore": {
+              "updates": [],
+              "passive": 0,
+              "open": false,
+              "commits": 1
+            }
+          }
+        },
+        {
+          "label": "+99",
+          "at": 99,
+          "perfAt": 99,
+          "region": "",
+          "commits": 1,
+          "outside": 0,
+          "flush": {
+            "verified": true,
+            "timeUnchanged": true,
+            "roundTrips": 3,
+            "commitsDuring": 0,
+            "pendingBefore": {
+              "updates": [],
+              "passive": 0,
+              "open": false,
+              "commits": 1
+            }
+          }
+        },
+        {
+          "label": "+100",
+          "at": 100,
+          "perfAt": 100,
+          "region": "",
+          "commits": 1,
+          "outside": 0,
+          "flush": {
+            "verified": true,
+            "timeUnchanged": true,
+            "roundTrips": 3,
+            "commitsDuring": 0,
+            "pendingBefore": {
+              "updates": [],
+              "passive": 0,
+              "open": false,
+              "commits": 1
+            }
+          }
+        },
+        {
+          "label": "+150",
+          "at": 150,
+          "perfAt": 150,
+          "region": "Saving",
+          "commits": 2,
+          "outside": 0,
+          "flush": {
+            "verified": true,
+            "timeUnchanged": true,
+            "roundTrips": 3,
+            "commitsDuring": 0,
+            "pendingBefore": {
+              "updates": [],
+              "passive": 0,
+              "open": false,
+              "commits": 2
+            }
+          }
+        }
+      ],
+      "log": {
+        "commits": [
+          {
+            "n": 1,
+            "at": 0,
+            "records": [
+              {
+                "type": "childList",
+                "target": "root",
+                "attributeName": null,
+                "oldValue": null,
+                "added": [
+                  {
+                    "id": "F",
+                    "role": null,
+                    "ariaLive": null,
+                    "text": "Save changes",
+                    "contains": [
+                      {
+                        "id": "sp1",
+                        "role": null,
+                        "ariaLive": null,
+                        "text": "Save changes"
+                      },
+                      {
+                        "id": "region",
+                        "role": "status",
+                        "ariaLive": null,
+                        "text": ""
+                      }
+                    ]
+                  }
+                ],
+                "removed": []
+              }
+            ],
+            "marks": [
+              {
+                "component": "StatusRegion",
+                "seq": 0,
+                "text": ""
+              },
+              {
+                "component": "App",
+                "seq": 1
+              }
+            ]
+          },
+          {
+            "n": 2,
+            "at": 150,
+            "records": [
+              {
+                "type": "childList",
+                "target": "region",
+                "attributeName": null,
+                "oldValue": null,
+                "added": [
+                  {
+                    "id": "region/#text",
+                    "text": "Saving"
+                  }
+                ],
+                "removed": []
+              }
+            ],
+            "marks": [
+              {
+                "component": "StatusRegion",
+                "seq": 2,
+                "text": "Saving"
+              }
+            ]
+          }
+        ],
+        "outside": [],
+        "scheduled": [
+          {
+            "component": "App",
+            "seq": 1,
+            "at": 0,
+            "commitsBefore": 0,
+            "committedInTask": false,
+            "committedByMicrotasks": false
+          },
+          {
+            "component": "StatusRegion",
+            "seq": 2,
+            "at": 101,
+            "commitsBefore": 1,
+            "committedInTask": false,
+            "committedByMicrotasks": false
+          }
+        ]
+      },
+      "verdict": {
+        "valid": true,
+        "pass": false,
+        "reasons": [],
+        "failures": [
+          "saving-100"
+        ],
+        "originAt": 0
+      }
+    },
+    {
+      "id": "negative.outside-react",
+      "expectedFailures": [
+        "saving-100",
+        "no-outside"
+      ],
+      "kind": "l2b",
+      "query": "?outside=1",
+      "natives": {
+        "setTimeout": false,
+        "requestAnimationFrame": false,
+        "performanceNow": false,
+        "dateNow": false,
+        "MessageChannel": true,
+        "queueMicrotask": true
+      },
+      "versions": {
+        "react": "19.3.1",
+        "reactDom": "19.3.1"
+      },
+      "scheduledMount": {
+        "before": {
+          "updates": [],
+          "passive": 0,
+          "open": false,
+          "commits": 0
+        },
+        "after": {
+          "updates": [
+            1
+          ],
+          "passive": 0,
+          "open": false,
+          "commits": 0
+        }
+      },
+      "pendingAfterRunFor": {
+        "updates": [],
+        "passive": 0,
+        "open": false,
+        "commits": 1
+      },
+      "checkpoints": [
+        {
+          "label": "origin",
+          "at": 0,
+          "perfAt": 0,
+          "region": "",
+          "commits": 1,
+          "outside": 0,
+          "flush": {
+            "verified": true,
+            "timeUnchanged": true,
+            "roundTrips": 3,
+            "commitsDuring": 0,
+            "pendingBefore": {
+              "updates": [],
+              "passive": 0,
+              "open": false,
+              "commits": 1
+            }
+          }
+        },
+        {
+          "label": "paused-real-wait",
+          "at": 0,
+          "perfAt": 0,
+          "region": "",
+          "commits": 1,
+          "outside": 0,
+          "flush": {
+            "verified": true,
+            "timeUnchanged": true,
+            "roundTrips": 3,
+            "commitsDuring": 0,
+            "pendingBefore": {
+              "updates": [],
+              "passive": 0,
+              "open": false,
+              "commits": 1
+            }
+          }
+        },
+        {
+          "label": "+99",
+          "at": 99,
+          "perfAt": 99,
+          "region": "",
+          "commits": 1,
+          "outside": 0,
+          "flush": {
+            "verified": true,
+            "timeUnchanged": true,
+            "roundTrips": 3,
+            "commitsDuring": 0,
+            "pendingBefore": {
+              "updates": [],
+              "passive": 0,
+              "open": false,
+              "commits": 1
+            }
+          }
+        },
+        {
+          "label": "+100",
+          "at": 100,
+          "perfAt": 100,
+          "region": "Saving",
+          "commits": 1,
+          "outside": 1,
+          "flush": {
+            "verified": true,
+            "timeUnchanged": true,
+            "roundTrips": 3,
+            "commitsDuring": 0,
+            "pendingBefore": {
+              "updates": [],
+              "passive": 0,
+              "open": false,
+              "commits": 1
+            }
+          }
+        },
+        {
+          "label": "+150",
+          "at": 150,
+          "perfAt": 150,
+          "region": "Saving",
+          "commits": 1,
+          "outside": 1,
+          "flush": {
+            "verified": true,
+            "timeUnchanged": true,
+            "roundTrips": 3,
+            "commitsDuring": 0,
+            "pendingBefore": {
+              "updates": [],
+              "passive": 0,
+              "open": false,
+              "commits": 1
+            }
+          }
+        }
+      ],
+      "log": {
+        "commits": [
+          {
+            "n": 1,
+            "at": 0,
+            "records": [
+              {
+                "type": "childList",
+                "target": "root",
+                "attributeName": null,
+                "oldValue": null,
+                "added": [
+                  {
+                    "id": "F",
+                    "role": null,
+                    "ariaLive": null,
+                    "text": "Save changes",
+                    "contains": [
+                      {
+                        "id": "sp1",
+                        "role": null,
+                        "ariaLive": null,
+                        "text": "Save changes"
+                      },
+                      {
+                        "id": "region",
+                        "role": "status",
+                        "ariaLive": null,
+                        "text": ""
+                      }
+                    ]
+                  }
+                ],
+                "removed": []
+              }
+            ],
+            "marks": [
+              {
+                "component": "StatusRegion",
+                "seq": 0,
+                "text": ""
+              },
+              {
+                "component": "App",
+                "seq": 1
+              }
+            ]
+          }
+        ],
+        "outside": [
+          {
+            "type": "childList",
+            "target": "region",
+            "attributeName": null,
+            "oldValue": null,
+            "added": [
+              {
+                "id": "region/#text",
+                "text": "Saving"
+              }
+            ],
+            "removed": [],
+            "at": 100
+          }
+        ],
+        "scheduled": [
+          {
+            "component": "App",
+            "seq": 1,
+            "at": 0,
+            "commitsBefore": 0,
+            "committedInTask": false,
+            "committedByMicrotasks": false
+          }
+        ]
+      },
+      "verdict": {
+        "valid": true,
+        "pass": false,
+        "reasons": [],
+        "failures": [
+          "saving-100",
+          "no-outside"
+        ],
+        "originAt": 0
+      }
+    },
+    {
+      "id": "real-clock",
+      "natives": {
+        "setTimeout": true,
+        "requestAnimationFrame": true,
+        "performanceNow": true,
+        "dateNow": true,
+        "MessageChannel": true,
+        "queueMicrotask": true
+      },
+      "nodeWallMs": 105,
+      "raf": [
+        310.8,
+        328.82,
+        345.52,
+        359.28,
+        377.46,
+        396.32,
+        412.82,
+        425.96,
+        444.12,
+        462.36,
+        478.96,
+        492.62,
+        510.8,
+        528.92,
+        545.66,
+        559.3,
+        577.48,
+        595.66,
+        612.52
+      ],
+      "log": {
+        "commits": [
+          {
+            "n": 1,
+            "at": 2,
+            "records": [
+              {
+                "type": "childList",
+                "target": "root",
+                "attributeName": null,
+                "oldValue": null,
+                "added": [
+                  {
+                    "id": "F",
+                    "role": null,
+                    "ariaLive": null,
+                    "text": "Save changes",
+                    "contains": [
+                      {
+                        "id": "sp1",
+                        "role": null,
+                        "ariaLive": null,
+                        "text": "Save changes"
+                      },
+                      {
+                        "id": "region",
+                        "role": "status",
+                        "ariaLive": null,
+                        "text": ""
+                      }
+                    ]
+                  }
+                ],
+                "removed": []
+              }
+            ],
+            "marks": [
+              {
+                "component": "StatusRegion",
+                "seq": 0,
+                "text": ""
+              },
+              {
+                "component": "App",
+                "seq": 1
+              }
+            ]
+          },
+          {
+            "n": 2,
+            "at": 104,
+            "records": [
+              {
+                "type": "childList",
+                "target": "region",
+                "attributeName": null,
+                "oldValue": null,
+                "added": [
+                  {
+                    "id": "region/#text",
+                    "text": "Saving"
+                  }
+                ],
+                "removed": []
+              }
+            ],
+            "marks": [
+              {
+                "component": "StatusRegion",
+                "seq": 2,
+                "text": "Saving"
+              }
+            ]
+          }
+        ],
+        "outside": [],
+        "scheduled": [
+          {
+            "component": "App",
+            "seq": 1,
+            "at": 1,
+            "commitsBefore": 0,
+            "committedInTask": false,
+            "committedByMicrotasks": false
+          },
+          {
+            "component": "StatusRegion",
+            "seq": 2,
+            "at": 104,
+            "commitsBefore": 1,
+            "committedInTask": false,
+            "committedByMicrotasks": false
+          }
+        ]
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "runtime.pins",
+      "kind": "assert",
+      "claim": "the installed runtime packages are exactly the approved pins",
+      "expected": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "react-aria-components": "1.23.0",
+        "@base-ui/react": "1.9.0",
+        "esbuild": "0.28.2"
+      },
+      "actual": {
+        "react": "19.3.1",
+        "react-dom": "19.3.1",
+        "react-aria-components": "1.23.0",
+        "@base-ui/react": "1.9.0",
+        "esbuild": "0.28.2"
+      },
+      "pass": true
+    },
+    {
+      "id": "build.production",
+      "kind": "assert",
+      "claim": "every React, ReactDOM and scheduler module in the bundle is a production build; none is a development build",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "build.no-candidate",
+      "kind": "assert",
+      "claim": "the bundle contains no candidate engine module (React Aria, Base UI: Chunk 3)",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "build.reproducible",
+      "kind": "assert",
+      "claim": "a second build gives a byte-identical bundle",
+      "expected": "465cc84881e09b24d954d285a204ee29e6ed8643c5fa8800fc77702953831e8a",
+      "actual": "465cc84881e09b24d954d285a204ee29e6ed8643c5fa8800fc77702953831e8a",
+      "pass": true
+    },
+    {
+      "id": "page.versions",
+      "kind": "assert",
+      "claim": "the page runs React and ReactDOM 19.3.1",
+      "expected": {
+        "react": "19.3.1",
+        "reactDom": "19.3.1"
+      },
+      "actual": {
+        "react": "19.3.1",
+        "reactDom": "19.3.1"
+      },
+      "pass": true
+    },
+    {
+      "id": "clock.natives",
+      "kind": "assert",
+      "claim": "with the clock installed, setTimeout, requestAnimationFrame, performance.now and Date.now are replaced; MessageChannel (React's scheduler channel) and queueMicrotask stay native",
+      "expected": {
+        "setTimeout": false,
+        "requestAnimationFrame": false,
+        "performanceNow": false,
+        "dateNow": false,
+        "MessageChannel": true,
+        "queueMicrotask": true
+      },
+      "actual": {
+        "setTimeout": false,
+        "requestAnimationFrame": false,
+        "performanceNow": false,
+        "dateNow": false,
+        "MessageChannel": true,
+        "queueMicrotask": true
+      },
+      "pass": true
+    },
+    {
+      "id": "pending.l2b.mount",
+      "kind": "assert",
+      "claim": "in the task that schedules an update, the update is pending and no commit has happened for it",
+      "expected": {
+        "updates": 1,
+        "commits": 0
+      },
+      "actual": {
+        "updates": 1,
+        "commits": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "pending.l2c.mount",
+      "kind": "assert",
+      "claim": "in the task that schedules an update, the update is pending and no commit has happened for it",
+      "expected": {
+        "updates": 1,
+        "commits": 0
+      },
+      "actual": {
+        "updates": 1,
+        "commits": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "pending.l2c.region",
+      "kind": "assert",
+      "claim": "in the task that schedules an update, the update is pending and no commit has happened for it",
+      "expected": {
+        "updates": 1,
+        "commits": 1
+      },
+      "actual": {
+        "updates": 1,
+        "commits": 1
+      },
+      "pass": true
+    },
+    {
+      "id": "pending.l2b.timer-update",
+      "kind": "assert",
+      "claim": "the timer's state update is not committed within its task or its microtasks; the next commit, at the same emulated time, commits it",
+      "expected": {
+        "at": 100,
+        "committedInTask": false,
+        "committedByMicrotasks": false,
+        "commitN": 2,
+        "commitAt": 100
+      },
+      "actual": {
+        "at": 100,
+        "committedInTask": false,
+        "committedByMicrotasks": false,
+        "commitN": 2,
+        "commitAt": 100
+      },
+      "pass": true
+    },
+    {
+      "id": "pending.l2c.timer-update",
+      "kind": "assert",
+      "claim": "the timer's state update is not committed within its task or its microtasks; the next commit, at the same emulated time, commits it",
+      "expected": {
+        "at": 140,
+        "committedInTask": false,
+        "committedByMicrotasks": false,
+        "commitN": 3,
+        "commitAt": 140
+      },
+      "actual": {
+        "at": 140,
+        "committedInTask": false,
+        "committedByMicrotasks": false,
+        "commitN": 3,
+        "commitAt": 140
+      },
+      "pass": true
+    },
+    {
+      "id": "flush.verified",
+      "kind": "assert",
+      "claim": "every flush is verified (no uncommitted update, no outstanding passive effect, no open commit, commit count stable over two round trips) with the emulated time unchanged",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "flush.commits-during",
+      "kind": "observe",
+      "claim": "commits made during each flush (a commit may also land before the flush starts: real-time race between React's MessageChannel task and the next evaluation; not asserted)",
+      "actual": {
+        "l2b:origin": 0,
+        "l2b:paused-real-wait": 0,
+        "l2b:+99": 0,
+        "l2b:+100": 0,
+        "l2b:+150": 0,
+        "l2c:mount": 0,
+        "l2c:40": 0,
+        "l2c:origin": 0,
+        "l2c:+99": 0,
+        "l2c:+100": 0,
+        "l2c:+150": 0,
+        "l2b?delay=99:origin": 0,
+        "l2b?delay=99:paused-real-wait": 0,
+        "l2b?delay=99:+99": 0,
+        "l2b?delay=99:+100": 0,
+        "l2b?delay=99:+150": 0,
+        "l2b?delay=101:origin": 0,
+        "l2b?delay=101:paused-real-wait": 0,
+        "l2b?delay=101:+99": 0,
+        "l2b?delay=101:+100": 0,
+        "l2b?delay=101:+150": 0,
+        "l2b?outside=1:origin": 0,
+        "l2b?outside=1:paused-real-wait": 0,
+        "l2b?outside=1:+99": 0,
+        "l2b?outside=1:+100": 0,
+        "l2b?outside=1:+150": 0
+      }
+    },
+    {
+      "id": "flush.after-runfor",
+      "kind": "observe",
+      "claim": "pending state read right after runFor(1) reaches 100 ms, before the flush (real-time race; not asserted)",
+      "actual": {
+        "l2b": [
+          {
+            "updates": [],
+            "passive": 0,
+            "open": false,
+            "commits": 2
+          },
+          {
+            "updates": [],
+            "passive": 1,
+            "open": false,
+            "commits": 2
+          }
+        ],
+        "l2c": [
+          {
+            "updates": [],
+            "passive": 0,
+            "open": false,
+            "commits": 3
+          },
+          {
+            "updates": [],
+            "passive": 1,
+            "open": false,
+            "commits": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "flush.round-trips",
+      "kind": "observe",
+      "claim": "MessageChannel round trips per flush (real-time cost, excluded from the canonical log)",
+      "actual": {
+        "l2b:origin": 3,
+        "l2b:paused-real-wait": 3,
+        "l2b:+99": 3,
+        "l2b:+100": 3,
+        "l2b:+150": 3,
+        "l2c:mount": 3,
+        "l2c:40": 3,
+        "l2c:origin": 3,
+        "l2c:+99": 3,
+        "l2c:+100": 3,
+        "l2c:+150": 3,
+        "l2b?delay=99:origin": 3,
+        "l2b?delay=99:paused-real-wait": 3,
+        "l2b?delay=99:+99": 3,
+        "l2b?delay=99:+100": 3,
+        "l2b?delay=99:+150": 3,
+        "l2b?delay=101:origin": 3,
+        "l2b?delay=101:paused-real-wait": 3,
+        "l2b?delay=101:+99": 3,
+        "l2b?delay=101:+100": 3,
+        "l2b?delay=101:+150": 3,
+        "l2b?outside=1:origin": 3,
+        "l2b?outside=1:paused-real-wait": 3,
+        "l2b?outside=1:+99": 3,
+        "l2b?outside=1:+100": 3,
+        "l2b?outside=1:+150": 3
+      }
+    },
+    {
+      "id": "l2b.r1.l2",
+      "kind": "assert",
+      "claim": "valid run; region inserted with role=status and empty; empty at 99 ms after its mount commit; Saving at the first observation at exactly 100 ms after the flush; no mutation outside a commit",
+      "expected": {
+        "valid": true,
+        "pass": true,
+        "reasons": [],
+        "failures": []
+      },
+      "actual": {
+        "valid": true,
+        "pass": true,
+        "reasons": [],
+        "failures": []
+      },
+      "pass": true
+    },
+    {
+      "id": "l2b.r1.clock",
+      "kind": "assert",
+      "claim": "checkpoint times: Date.now() and performance.now() read the sum of runFor() advances",
+      "expected": [
+        [
+          "origin",
+          0,
+          0
+        ],
+        [
+          "paused-real-wait",
+          0,
+          0
+        ],
+        [
+          "+99",
+          99,
+          99
+        ],
+        [
+          "+100",
+          100,
+          100
+        ],
+        [
+          "+150",
+          150,
+          150
+        ]
+      ],
+      "actual": [
+        [
+          "origin",
+          0,
+          0
+        ],
+        [
+          "paused-real-wait",
+          0,
+          0
+        ],
+        [
+          "+99",
+          99,
+          99
+        ],
+        [
+          "+100",
+          100,
+          100
+        ],
+        [
+          "+150",
+          150,
+          150
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "l2b.r1.settled",
+      "kind": "assert",
+      "claim": "no further commit or text change from 100 to 150 ms after the region's mount",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "l2b.r2.l2",
+      "kind": "assert",
+      "claim": "valid run; region inserted with role=status and empty; empty at 99 ms after its mount commit; Saving at the first observation at exactly 100 ms after the flush; no mutation outside a commit",
+      "expected": {
+        "valid": true,
+        "pass": true,
+        "reasons": [],
+        "failures": []
+      },
+      "actual": {
+        "valid": true,
+        "pass": true,
+        "reasons": [],
+        "failures": []
+      },
+      "pass": true
+    },
+    {
+      "id": "l2b.r2.clock",
+      "kind": "assert",
+      "claim": "checkpoint times: Date.now() and performance.now() read the sum of runFor() advances",
+      "expected": [
+        [
+          "origin",
+          0,
+          0
+        ],
+        [
+          "paused-real-wait",
+          0,
+          0
+        ],
+        [
+          "+99",
+          99,
+          99
+        ],
+        [
+          "+100",
+          100,
+          100
+        ],
+        [
+          "+150",
+          150,
+          150
+        ]
+      ],
+      "actual": [
+        [
+          "origin",
+          0,
+          0
+        ],
+        [
+          "paused-real-wait",
+          0,
+          0
+        ],
+        [
+          "+99",
+          99,
+          99
+        ],
+        [
+          "+100",
+          100,
+          100
+        ],
+        [
+          "+150",
+          150,
+          150
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "l2b.r2.settled",
+      "kind": "assert",
+      "claim": "no further commit or text change from 100 to 150 ms after the region's mount",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "l2c.r1.l2",
+      "kind": "assert",
+      "claim": "valid run; region inserted with role=status and empty; empty at 99 ms after its mount commit; Saving at the first observation at exactly 100 ms after the flush; no mutation outside a commit; the button keeps its node",
+      "expected": {
+        "valid": true,
+        "pass": true,
+        "reasons": [],
+        "failures": []
+      },
+      "actual": {
+        "valid": true,
+        "pass": true,
+        "reasons": [],
+        "failures": []
+      },
+      "pass": true
+    },
+    {
+      "id": "l2c.r1.clock",
+      "kind": "assert",
+      "claim": "checkpoint times: Date.now() and performance.now() read the sum of runFor() advances",
+      "expected": [
+        [
+          "mount",
+          0,
+          0
+        ],
+        [
+          "40",
+          40,
+          40
+        ],
+        [
+          "origin",
+          40,
+          40
+        ],
+        [
+          "+99",
+          139,
+          139
+        ],
+        [
+          "+100",
+          140,
+          140
+        ],
+        [
+          "+150",
+          190,
+          190
+        ]
+      ],
+      "actual": [
+        [
+          "mount",
+          0,
+          0
+        ],
+        [
+          "40",
+          40,
+          40
+        ],
+        [
+          "origin",
+          40,
+          40
+        ],
+        [
+          "+99",
+          139,
+          139
+        ],
+        [
+          "+100",
+          140,
+          140
+        ],
+        [
+          "+150",
+          190,
+          190
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "l2c.r1.settled",
+      "kind": "assert",
+      "claim": "no further commit or text change from 100 to 150 ms after the region's mount",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "l2c.r2.l2",
+      "kind": "assert",
+      "claim": "valid run; region inserted with role=status and empty; empty at 99 ms after its mount commit; Saving at the first observation at exactly 100 ms after the flush; no mutation outside a commit; the button keeps its node",
+      "expected": {
+        "valid": true,
+        "pass": true,
+        "reasons": [],
+        "failures": []
+      },
+      "actual": {
+        "valid": true,
+        "pass": true,
+        "reasons": [],
+        "failures": []
+      },
+      "pass": true
+    },
+    {
+      "id": "l2c.r2.clock",
+      "kind": "assert",
+      "claim": "checkpoint times: Date.now() and performance.now() read the sum of runFor() advances",
+      "expected": [
+        [
+          "mount",
+          0,
+          0
+        ],
+        [
+          "40",
+          40,
+          40
+        ],
+        [
+          "origin",
+          40,
+          40
+        ],
+        [
+          "+99",
+          139,
+          139
+        ],
+        [
+          "+100",
+          140,
+          140
+        ],
+        [
+          "+150",
+          190,
+          190
+        ]
+      ],
+      "actual": [
+        [
+          "mount",
+          0,
+          0
+        ],
+        [
+          "40",
+          40,
+          40
+        ],
+        [
+          "origin",
+          40,
+          40
+        ],
+        [
+          "+99",
+          139,
+          139
+        ],
+        [
+          "+100",
+          140,
+          140
+        ],
+        [
+          "+150",
+          190,
+          190
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "l2c.r2.settled",
+      "kind": "assert",
+      "claim": "no further commit or text change from 100 to 150 ms after the region's mount",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "l2b.paused",
+      "kind": "assert",
+      "claim": "negative control: 300 ms of real time with the clock paused, then a verified flush, commits nothing and the region stays empty",
+      "expected": {
+        "at": 0,
+        "region": "",
+        "commits": 1
+      },
+      "actual": {
+        "at": 0,
+        "region": "",
+        "commits": 1
+      },
+      "pass": true
+    },
+    {
+      "id": "l2b.commit-log",
+      "kind": "assert",
+      "claim": "L2b commit log: mount commit at 0 (App, StatusRegion), text commit at 100 (StatusRegion only)",
+      "expected": [
+        [
+          0,
+          [
+            "StatusRegion",
+            "App"
+          ]
+        ],
+        [
+          100,
+          [
+            "StatusRegion"
+          ]
+        ]
+      ],
+      "actual": [
+        [
+          0,
+          [
+            "StatusRegion",
+            "App"
+          ]
+        ],
+        [
+          100,
+          [
+            "StatusRegion"
+          ]
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "l2c.commit-log",
+      "kind": "assert",
+      "claim": "L2c commit log: mount at 0 (App), region mount at 40 (StatusRegion, App), text at 140 (StatusRegion)",
+      "expected": [
+        [
+          0,
+          [
+            "App"
+          ]
+        ],
+        [
+          40,
+          [
+            "StatusRegion",
+            "App"
+          ]
+        ],
+        [
+          140,
+          [
+            "StatusRegion"
+          ]
+        ]
+      ],
+      "actual": [
+        [
+          0,
+          [
+            "App"
+          ]
+        ],
+        [
+          40,
+          [
+            "StatusRegion",
+            "App"
+          ]
+        ],
+        [
+          140,
+          [
+            "StatusRegion"
+          ]
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "l2c.button-attribute-only",
+      "kind": "assert",
+      "claim": "L2c: the region's mount commit changes the button by attribute only (data-loading) and inserts the region",
+      "expected": [
+        [
+          "attributes",
+          "sp1",
+          "data-loading"
+        ],
+        [
+          "childList",
+          "F",
+          [
+            "region"
+          ]
+        ]
+      ],
+      "actual": [
+        [
+          "attributes",
+          "sp1",
+          "data-loading"
+        ],
+        [
+          "childList",
+          "F",
+          [
+            "region"
+          ]
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "negative.timer-99",
+      "kind": "assert",
+      "claim": "negative control (?delay=99): a valid run classified failing through empty-99, saving-100",
+      "expected": {
+        "valid": true,
+        "pass": false,
+        "failures": [
+          "empty-99",
+          "saving-100"
+        ]
+      },
+      "actual": {
+        "valid": true,
+        "pass": false,
+        "failures": [
+          "empty-99",
+          "saving-100"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "negative.timer-101",
+      "kind": "assert",
+      "claim": "negative control (?delay=101): a valid run classified failing through saving-100",
+      "expected": {
+        "valid": true,
+        "pass": false,
+        "failures": [
+          "saving-100"
+        ]
+      },
+      "actual": {
+        "valid": true,
+        "pass": false,
+        "failures": [
+          "saving-100"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "negative.outside-react",
+      "kind": "assert",
+      "claim": "negative control (?outside=1): a valid run classified failing through saving-100, no-outside",
+      "expected": {
+        "valid": true,
+        "pass": false,
+        "failures": [
+          "saving-100",
+          "no-outside"
+        ]
+      },
+      "actual": {
+        "valid": true,
+        "pass": false,
+        "failures": [
+          "saving-100",
+          "no-outside"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "reproducible.l2b",
+      "kind": "assert",
+      "claim": "a second L2b run in a fresh context gives an identical canonical log",
+      "expected": "{\"checkpoints\":[{\"label\":\"origin\",\"at\":0,\"perfAt\":0,\"region\":\"\",\"commits\":1,\"outside\":0,\"flush\":{\"verified\":true,\"timeUnchanged\":true}},{\"label\":\"paused-real-wait\",\"at\":0,\"perfAt\":0,\"region\":\"\",\"commits\":1,\"outside\":0,\"flush\":{\"verified\":true,\"timeUnchanged\":true}},{\"label\":\"+99\",\"at\":99,\"perfAt\":99,\"region\":\"\",\"commits\":1,\"outside\":0,\"flush\":{\"verified\":true,\"timeUnchanged\":true}},{\"label\":\"+100\",\"at\":100,\"perfAt\":100,\"region\":\"Saving\",\"commits\":2,\"outside\":0,\"flush\":{\"verified\":true,\"timeUnchanged\":true}},{\"label\":\"+150\",\"at\":150,\"perfAt\":150,\"region\":\"Saving\",\"commits\":2,\"outside\":0,\"flush\":{\"verified\":true,\"timeUnchanged\":true}}],\"log\":{\"commits\":[{\"n\":1,\"at\":0,\"records\":[{\"type\":\"childList\",\"target\":\"root\",\"attributeName\":null,\"oldValue\":null,\"added\":[{\"id\":\"F\",\"role\":null,\"ariaLive\":null,\"text\":\"Save changes\",\"contains\":[{\"id\":\"sp1\",\"role\":null,\"ariaLive\":null,\"text\":\"Save changes\"},{\"id\":\"region\",\"role\":\"status\",\"ariaLive\":null,\"text\":\"\"}]}],\"removed\":[]}],\"marks\":[{\"component\":\"StatusRegion\",\"seq\":0,\"text\":\"\"},{\"component\":\"App\",\"seq\":1}]},{\"n\":2,\"at\":100,\"records\":[{\"type\":\"childList\",\"target\":\"region\",\"attributeName\":null,\"oldValue\":null,\"added\":[{\"id\":\"region/#text\",\"text\":\"Saving\"}],\"removed\":[]}],\"marks\":[{\"component\":\"StatusRegion\",\"seq\":2,\"text\":\"Saving\"}]}],\"outside\":[],\"scheduled\":[{\"component\":\"App\",\"seq\":1,\"at\":0,\"commitsBefore\":0,\"committedInTask\":false,\"committedByMicrotasks\":false},{\"component\":\"StatusRegion\",\"seq\":2,\"at\":100,\"commitsBefore\":1,\"committedInTask\":false,\"committedByMicrotasks\":false}]},\"buttonSame\":null}",
+      "actual": "{\"checkpoints\":[{\"label\":\"origin\",\"at\":0,\"perfAt\":0,\"region\":\"\",\"commits\":1,\"outside\":0,\"flush\":{\"verified\":true,\"timeUnchanged\":true}},{\"label\":\"paused-real-wait\",\"at\":0,\"perfAt\":0,\"region\":\"\",\"commits\":1,\"outside\":0,\"flush\":{\"verified\":true,\"timeUnchanged\":true}},{\"label\":\"+99\",\"at\":99,\"perfAt\":99,\"region\":\"\",\"commits\":1,\"outside\":0,\"flush\":{\"verified\":true,\"timeUnchanged\":true}},{\"label\":\"+100\",\"at\":100,\"perfAt\":100,\"region\":\"Saving\",\"commits\":2,\"outside\":0,\"flush\":{\"verified\":true,\"timeUnchanged\":true}},{\"label\":\"+150\",\"at\":150,\"perfAt\":150,\"region\":\"Saving\",\"commits\":2,\"outside\":0,\"flush\":{\"verified\":true,\"timeUnchanged\":true}}],\"log\":{\"commits\":[{\"n\":1,\"at\":0,\"records\":[{\"type\":\"childList\",\"target\":\"root\",\"attributeName\":null,\"oldValue\":null,\"added\":[{\"id\":\"F\",\"role\":null,\"ariaLive\":null,\"text\":\"Save changes\",\"contains\":[{\"id\":\"sp1\",\"role\":null,\"ariaLive\":null,\"text\":\"Save changes\"},{\"id\":\"region\",\"role\":\"status\",\"ariaLive\":null,\"text\":\"\"}]}],\"removed\":[]}],\"marks\":[{\"component\":\"StatusRegion\",\"seq\":0,\"text\":\"\"},{\"component\":\"App\",\"seq\":1}]},{\"n\":2,\"at\":100,\"records\":[{\"type\":\"childList\",\"target\":\"region\",\"attributeName\":null,\"oldValue\":null,\"added\":[{\"id\":\"region/#text\",\"text\":\"Saving\"}],\"removed\":[]}],\"marks\":[{\"component\":\"StatusRegion\",\"seq\":2,\"text\":\"Saving\"}]}],\"outside\":[],\"scheduled\":[{\"component\":\"App\",\"seq\":1,\"at\":0,\"commitsBefore\":0,\"committedInTask\":false,\"committedByMicrotasks\":false},{\"component\":\"StatusRegion\",\"seq\":2,\"at\":100,\"commitsBefore\":1,\"committedInTask\":false,\"committedByMicrotasks\":false}]},\"buttonSame\":null}",
+      "pass": true
+    },
+    {
+      "id": "reproducible.l2c",
+      "kind": "assert",
+      "claim": "a second L2c run in a fresh context gives an identical canonical log",
+      "expected": "{\"checkpoints\":[{\"label\":\"mount\",\"at\":0,\"perfAt\":0,\"region\":null,\"commits\":1,\"outside\":0,\"flush\":{\"verified\":true,\"timeUnchanged\":true}},{\"label\":\"40\",\"at\":40,\"perfAt\":40,\"region\":null,\"commits\":1,\"outside\":0,\"flush\":{\"verified\":true,\"timeUnchanged\":true}},{\"label\":\"origin\",\"at\":40,\"perfAt\":40,\"region\":\"\",\"commits\":2,\"outside\":0,\"flush\":{\"verified\":true,\"timeUnchanged\":true}},{\"label\":\"+99\",\"at\":139,\"perfAt\":139,\"region\":\"\",\"commits\":2,\"outside\":0,\"flush\":{\"verified\":true,\"timeUnchanged\":true}},{\"label\":\"+100\",\"at\":140,\"perfAt\":140,\"region\":\"Saving\",\"commits\":3,\"outside\":0,\"flush\":{\"verified\":true,\"timeUnchanged\":true}},{\"label\":\"+150\",\"at\":190,\"perfAt\":190,\"region\":\"Saving\",\"commits\":3,\"outside\":0,\"flush\":{\"verified\":true,\"timeUnchanged\":true}}],\"log\":{\"commits\":[{\"n\":1,\"at\":0,\"records\":[{\"type\":\"childList\",\"target\":\"root\",\"attributeName\":null,\"oldValue\":null,\"added\":[{\"id\":\"F\",\"role\":null,\"ariaLive\":null,\"text\":\"Save changes\",\"contains\":[{\"id\":\"sp1\",\"role\":null,\"ariaLive\":null,\"text\":\"Save changes\"}]}],\"removed\":[]}],\"marks\":[{\"component\":\"App\",\"seq\":1}]},{\"n\":2,\"at\":40,\"records\":[{\"type\":\"attributes\",\"target\":\"sp1\",\"attributeName\":\"data-loading\",\"oldValue\":null,\"added\":[],\"removed\":[]},{\"type\":\"childList\",\"target\":\"F\",\"attributeName\":null,\"oldValue\":null,\"added\":[{\"id\":\"region\",\"role\":\"status\",\"ariaLive\":null,\"text\":\"\",\"contains\":[]}],\"removed\":[]}],\"marks\":[{\"component\":\"StatusRegion\",\"seq\":0,\"text\":\"\"},{\"component\":\"App\",\"seq\":2}]},{\"n\":3,\"at\":140,\"records\":[{\"type\":\"childList\",\"target\":\"region\",\"attributeName\":null,\"oldValue\":null,\"added\":[{\"id\":\"region/#text\",\"text\":\"Saving\"}],\"removed\":[]}],\"marks\":[{\"component\":\"StatusRegion\",\"seq\":3,\"text\":\"Saving\"}]}],\"outside\":[],\"scheduled\":[{\"component\":\"App\",\"seq\":1,\"at\":0,\"commitsBefore\":0,\"committedInTask\":false,\"committedByMicrotasks\":false},{\"component\":\"App\",\"seq\":2,\"at\":40,\"commitsBefore\":1,\"committedInTask\":false,\"committedByMicrotasks\":false},{\"component\":\"StatusRegion\",\"seq\":3,\"at\":140,\"commitsBefore\":2,\"committedInTask\":false,\"committedByMicrotasks\":false}]},\"buttonSame\":true}",
+      "actual": "{\"checkpoints\":[{\"label\":\"mount\",\"at\":0,\"perfAt\":0,\"region\":null,\"commits\":1,\"outside\":0,\"flush\":{\"verified\":true,\"timeUnchanged\":true}},{\"label\":\"40\",\"at\":40,\"perfAt\":40,\"region\":null,\"commits\":1,\"outside\":0,\"flush\":{\"verified\":true,\"timeUnchanged\":true}},{\"label\":\"origin\",\"at\":40,\"perfAt\":40,\"region\":\"\",\"commits\":2,\"outside\":0,\"flush\":{\"verified\":true,\"timeUnchanged\":true}},{\"label\":\"+99\",\"at\":139,\"perfAt\":139,\"region\":\"\",\"commits\":2,\"outside\":0,\"flush\":{\"verified\":true,\"timeUnchanged\":true}},{\"label\":\"+100\",\"at\":140,\"perfAt\":140,\"region\":\"Saving\",\"commits\":3,\"outside\":0,\"flush\":{\"verified\":true,\"timeUnchanged\":true}},{\"label\":\"+150\",\"at\":190,\"perfAt\":190,\"region\":\"Saving\",\"commits\":3,\"outside\":0,\"flush\":{\"verified\":true,\"timeUnchanged\":true}}],\"log\":{\"commits\":[{\"n\":1,\"at\":0,\"records\":[{\"type\":\"childList\",\"target\":\"root\",\"attributeName\":null,\"oldValue\":null,\"added\":[{\"id\":\"F\",\"role\":null,\"ariaLive\":null,\"text\":\"Save changes\",\"contains\":[{\"id\":\"sp1\",\"role\":null,\"ariaLive\":null,\"text\":\"Save changes\"}]}],\"removed\":[]}],\"marks\":[{\"component\":\"App\",\"seq\":1}]},{\"n\":2,\"at\":40,\"records\":[{\"type\":\"attributes\",\"target\":\"sp1\",\"attributeName\":\"data-loading\",\"oldValue\":null,\"added\":[],\"removed\":[]},{\"type\":\"childList\",\"target\":\"F\",\"attributeName\":null,\"oldValue\":null,\"added\":[{\"id\":\"region\",\"role\":\"status\",\"ariaLive\":null,\"text\":\"\",\"contains\":[]}],\"removed\":[]}],\"marks\":[{\"component\":\"StatusRegion\",\"seq\":0,\"text\":\"\"},{\"component\":\"App\",\"seq\":2}]},{\"n\":3,\"at\":140,\"records\":[{\"type\":\"childList\",\"target\":\"region\",\"attributeName\":null,\"oldValue\":null,\"added\":[{\"id\":\"region/#text\",\"text\":\"Saving\"}],\"removed\":[]}],\"marks\":[{\"component\":\"StatusRegion\",\"seq\":3,\"text\":\"Saving\"}]}],\"outside\":[],\"scheduled\":[{\"component\":\"App\",\"seq\":1,\"at\":0,\"commitsBefore\":0,\"committedInTask\":false,\"committedByMicrotasks\":false},{\"component\":\"App\",\"seq\":2,\"at\":40,\"commitsBefore\":1,\"committedInTask\":false,\"committedByMicrotasks\":false},{\"component\":\"StatusRegion\",\"seq\":3,\"at\":140,\"commitsBefore\":2,\"committedInTask\":false,\"committedByMicrotasks\":false}]},\"buttonSame\":true}",
+      "pass": true
+    },
+    {
+      "id": "real.natives",
+      "kind": "assert",
+      "claim": "without the clock, every timing function is the browser's own with React loaded",
+      "expected": {
+        "setTimeout": true,
+        "requestAnimationFrame": true,
+        "performanceNow": true,
+        "dateNow": true,
+        "MessageChannel": true,
+        "queueMicrotask": true
+      },
+      "actual": {
+        "setTimeout": true,
+        "requestAnimationFrame": true,
+        "performanceNow": true,
+        "dateNow": true,
+        "MessageChannel": true,
+        "queueMicrotask": true
+      },
+      "pass": true
+    },
+    {
+      "id": "real.react-on-real-time",
+      "kind": "assert",
+      "claim": "without the clock, React mounts the region and shows Saving at least 100 ms of real time after the region's commit, within the time Node measured",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "real.raf",
+      "kind": "assert",
+      "claim": "without the clock, requestAnimationFrame runs on real time: at least two callbacks with strictly increasing timestamps over 300 ms",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "real.timing",
+      "kind": "observe",
+      "claim": "real-clock run: text commit minus region commit (ms), Node wall time to Saving (ms), rAF callbacks in 300 ms",
+      "actual": {
+        "textAfterMount": 102,
+        "nodeWallMs": 105,
+        "rafCallbacks": 19
+      }
+    }
+  ],
+  "status": "PASS"
+}

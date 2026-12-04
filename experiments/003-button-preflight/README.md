@@ -2,8 +2,11 @@
 
 Task 009B ([brief](../../docs/tasks/009b-technical-preflight.md)). Native controls and a native reference only, for the
 [Audit 024 §9](../../docs/audits/024-task-009a-button-behavior-pilot-contract.md#9-blockers-missing-inputs-and-open-questions)
-tooling prerequisites. No behavior engine, no React, no component CSS, no new dependency and no install step. This
-folder is disposable and is not a production structure.
+tooling prerequisites. Tasks 009B.1–009B.3: native controls and a native reference only, with no dependency of their
+own. Task 009B.4 Chunk 2 adds `runtime/`, an isolated private package with the approved exact pins (React 19.3.1,
+ReactDOM 19.3.1, React Aria Components 1.23.0, Base UI 1.9.0, esbuild 0.28.2), and a minimal native React fixture; the
+candidate engines are installed but not used yet. No component CSS. This folder is disposable and is not a production
+structure.
 
 ## Layout
 
@@ -15,7 +18,7 @@ folder is disposable and is not a production structure.
 | `scripts/environment-check.mjs` | Task 009B.1 readiness only. Launches every engine route through the locked Playwright, loads the fixture, confirms the harness and tokens, and enforces the approved Playwright and browser versions. Writes `evidence/environment.json` |
 | `scripts/lib/approved.mjs` | The approved Playwright, build and route versions, and `checkApproved()` (Audit 026); the shared readiness predicate `routeReady()` used by the environment check and the readiness gate (Audit 027 §9) |
 | `scripts/lib/engines.mjs` | Shared: the managed routes and route filter (unknown names rejected), a fresh context per case, attempt proofs, a one-shot canceller, `ordered()` (every event required), the assert/observe/unsupported recorder, the route verdict and status (PASS, FAIL, UNSUPPORTED, NOT RUN; no case or no assertion fails), the readiness gate (Task 009B.2: a route runs only after a successful readiness record and at its approved launched version) and evidence writing |
-| `scripts/lib/classify.mjs` | Task 009B.2: pure PASS/UNSUPPORTED/FAIL classifiers for hover and forced colours, and the mutation-order comparator, so the self-test can feed them failing records. Task 009B.3: `classifyRenderRun()` (a T4 sample run's validity, including non-blank colour readings, and compliance) and `nameVerdict()` (match, mismatch or invalid) |
+| `scripts/lib/classify.mjs` | Task 009B.4: `classifyReactL2()` (validity and checks of a React L2-shaped run) and `insertedNodes()`. Task 009B.2: pure PASS/UNSUPPORTED/FAIL classifiers for hover and forced colours, and the mutation-order comparator, so the self-test can feed them failing records. Task 009B.3: `classifyRenderRun()` (a T4 sample run's validity, including non-blank colour readings, and compliance) and `nameVerdict()` (match, mismatch or invalid) |
 | `scripts/probe-coordinate-input.mjs` | 2a and touch delivery (2b): `page.mouse` and `page.touchscreen.tap` at hit-tested coordinates on `#ref`, `#sp1`, `#c3`, `#c5`; pointer-enter on each; the enter-listener diagnostic |
 | `scripts/probe-focus-sequence.mjs` | 2d: Tab and Shift+Tab order, `:focus-visible` and the outline at every stop, R1's sequence on `#sp1` and `#c5`; the native-appearance inner-band diagnostic |
 | `scripts/probe-keyboard-activation.mjs` | K2/AD4 natively: Enter on key down, Space on key up, single activation and submitter on `#sp1`, `#sp2`, `#c5`, `#ref`; cancellation controls |
@@ -25,6 +28,10 @@ folder is disposable and is not a production structure.
 | `scripts/probe-clock-mutations.mjs` | 009B.2, plain JavaScript groundwork for item 3: `page.clock` installed and paused, `runFor()`, MutationObserver delivery and order, the 99 ms and 100 ms checkpoints, an early end, reproducibility. No `requestAnimationFrame` |
 | `scripts/probe-render-clock.mjs` | 009B.3, item 4: computed colour and background sampled in every real `requestAnimationFrame` in a context without the Playwright clock, from the first frame after a synchronous attribute write for 300 ms; a compliant control and NC1–NC5, three runs each; a control context with the clock installed |
 | `scripts/probe-accessible-name.mjs` | 009B.3, item 5: the accessible name of `#sp1` before and after a label change and an aria-hidden spinner, with incorrect-name controls; Playwright's computed name on every route, Chromium's internal accessibility tree through CDP (not platform API exposure); each sample labels its evidence layer; no assistive-technology delivery |
+| `runtime/package.json`, `runtime/package-lock.json` | 009B.4: the five approved exact pins and the lockfile. Install with `npm ci --ignore-scripts` (no lifecycle script is needed) |
+| `runtime/build.mjs` | 009B.4: esbuild build of `src/native-fixture.jsx` on the production React build into `dist/native-fixture.js` (generated, ignored); returns the bundle's inputs, installed versions and hash |
+| `runtime/src/native-fixture.jsx`, `runtime/fixture.html` | 009B.4: native `<button>` and a status sibling that shows its label 100 ms after the commit that mounts it; `window.__react` commit log (layout-effect marks taking each commit's mutations), outside log, pending-work state and checkpoints. Variants `?delay=N`, `?outside=1` for negative controls |
+| `scripts/probe-react-commits.mjs` | 009B.4, item 3: builds the bundle, then React commit and mutation logging under the installed, paused clock with verified flushing of pending React work; L2b and L2c shapes at exactly 99 and 100 ms; negative controls; reproducibility per route and across routes; real-clock isolation with React loaded. Not in `run-probes.mjs` |
 | `scripts/run-probes.mjs` | Removes the previous readiness record, runs the environment check, the nine probes and the self-test; exit 0 only if all pass (a probe passes when every route is PASS or UNSUPPORTED) |
 | `scripts/selftest.mjs` | Regression checks for the false-pass conditions of the independent review (Audit 026), and the 009B.2 checks of the readiness gate (end to end in a temporary directory), statuses and classifiers (Audit 027). Writes `evidence/selftest.json`; `evidence/selftest-pre-correction.json` is its result on the evidence accepted before the correction |
 | `evidence/environment.json` | Readiness evidence (no local paths) |
@@ -49,13 +56,7 @@ The script exits 0 only when all four builds are in the Playwright cache and eve
 
 ## Planned experiment files (not created; each needs authorization of its checkpoint)
 
-The 009B.1 probe extension created `lib/engines.mjs` and the coordinate-input, focus-sequence, keyboard-activation and
-FormData probes; touch delivery is in `probe-coordinate-input.mjs`. Task 009B.2 created `probe-touch-hover.mjs`,
-`probe-forced-colors.mjs`, `probe-clock-mutations.mjs` and `lib/classify.mjs`. Task 009B.3 created
-`probe-render-clock.mjs` and `probe-accessible-name.mjs` (above).
-
-Item 1 (candidate versions) and item 3 (React commits under the emulated clock), checkpoint 009B.4, need React and the
-candidate engines, which need separate dependency authorization.
+Task 009B.4 Chunk 3: candidate bundles for React Aria Components and Base UI and their behavior probes. Not authorized.
 
 ## Reproduce
 
@@ -82,3 +83,20 @@ node experiments/003-button-preflight/scripts/run-probes.mjs
 Run the install in an ordinary user shell. An install from a sandboxed agent shell can land in a private copy of
 `AppData` that only the sandbox sees; Windows then fails to start Chrome for Testing and Firefox with "side-by-side
 configuration is incorrect" (Task 009B.1).
+
+### React runtime (Task 009B.4 Chunk 2)
+
+After the readiness check, install the runtime without lifecycle scripts and run the React probe and the self-test. The
+probe builds the bundle first. It is not part of `run-probes.mjs`, which stays the native suite.
+
+```powershell
+npm ci --ignore-scripts --prefix experiments/003-button-preflight/runtime
+```
+
+```powershell
+node experiments/003-button-preflight/scripts/probe-react-commits.mjs
+```
+
+```powershell
+node experiments/003-button-preflight/scripts/selftest.mjs
+```
