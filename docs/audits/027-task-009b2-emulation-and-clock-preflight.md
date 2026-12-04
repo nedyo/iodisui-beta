@@ -1,6 +1,6 @@
 # Audit 027 — Task 009B.2 browser emulation and plain JavaScript clock preflight
 
-**Status** Completed; corrective pass after the independent Codex FAIL ([§8](#8-corrective-pass-after-the-independent-codex-fail)), awaiting targeted independent verification · **Date** December 3, 2026 · **Owner** Claude Code · **Task** [009B.2](../tasks/009b-technical-preflight.md#checkpoint-009b2--browser-emulation-and-plain-javascript-clock-preflight) · **Base** `4c94f5a5ee9abdb1964df441a45298bf39234cc7` · **Experiment** [`experiments/003-button-preflight/`](../../experiments/003-button-preflight/README.md)
+**Status** Completed; corrective passes after the independent Codex FAILs ([§8](#8-corrective-pass-after-the-independent-codex-fail), [§9](#9-second-corrective-pass-readiness-derived-from-its-checks)), awaiting targeted independent verification · **Date** December 3, 2026; §9 December 4, 2026 · **Owner** Claude Code · **Task** [009B.2](../tasks/009b-technical-preflight.md#checkpoint-009b2--browser-emulation-and-plain-javascript-clock-preflight) · **Base** `4c94f5a5ee9abdb1964df441a45298bf39234cc7` · **Experiment** [`experiments/003-button-preflight/`](../../experiments/003-button-preflight/README.md)
 
 ## 1. Scope
 
@@ -18,7 +18,7 @@ As in [Audit 025 §2](025-task-009b1-native-browser-probes.md#2-environment): Wi
 
 ## 3. Method
 
-- **Readiness gate.** `run-probes.mjs` deletes the previous readiness record and runs `environment-check.mjs` first. Each probe admits a route only if that record passes the fail-closed gate of [§8](#8-corrective-pass-after-the-independent-codex-fail): the complete record is revalidated against the canonical approved values, without trusting its own departures list, and the route is ready. The browser it launches must also report the approved version. Otherwise the route is **NOT RUN**, with the reason in its evidence, and the probe exits 1. This also applies to the 009B.1 probes; it closes the Audit 026 §5 limitation that probes did not refuse another browser version.
+- **Readiness gate.** `run-probes.mjs` deletes the previous readiness record and runs `environment-check.mjs` first. Each probe admits a route only if that record passes the fail-closed gate of [§8](#8-corrective-pass-after-the-independent-codex-fail): the complete record is revalidated against the canonical approved values, without trusting its own departures list, and every approved route passes the shared readiness predicate, its stored result agreeing with it ([§9](#9-second-corrective-pass-readiness-derived-from-its-checks)). The browser it launches must also report the approved version. Otherwise the route is **NOT RUN**, with the reason in its evidence, and the probe exits 1. This also applies to the 009B.1 probes; it closes the Audit 026 §5 limitation that probes did not refuse another browser version.
 - **Statuses.** Per route and probe: **PASS** (every assertion passes, at least one case and one assertion); **UNSUPPORTED** (a capability is absent, established with every control passing); **FAIL** (any failed assertion or invalid case; an unsupported capability with no assertion also fails); **NOT RUN** (the gate refused the route). A probe exits 0 when every route is PASS or UNSUPPORTED.
 - **Classifiers.** The decisions between PASS, UNSUPPORTED and FAIL are pure functions in [`lib/classify.mjs`](../../experiments/003-button-preflight/scripts/lib/classify.mjs), so the self-test feeds them the failing conditions (§6).
 - **Fixture.** The 009B.1 fixture is unchanged. Each probe injects its own stylesheet and probe elements per case. Every case uses a fresh context.
@@ -105,7 +105,7 @@ Identical on all four routes:
 
 ## 6. Regression and control checks
 
-[`selftest.mjs`](../../experiments/003-button-preflight/scripts/selftest.mjs) keeps the 41 checks of Audit 026 and adds 41 for 009B.2, written to `evidence/selftest.json`. The 67 corrective checks are listed in [§8](#8-corrective-pass-after-the-independent-codex-fail).
+[`selftest.mjs`](../../experiments/003-button-preflight/scripts/selftest.mjs) keeps the 41 checks of Audit 026 and adds 41 for 009B.2, written to `evidence/selftest.json`. The 67 corrective checks are listed in [§8](#8-corrective-pass-after-the-independent-codex-fail), and the 82 of the second corrective pass in [§9](#9-second-corrective-pass-readiness-derived-from-its-checks).
 
 | Area | Checks |
 |---|---|
@@ -122,7 +122,7 @@ Identical on all four routes:
 - Playwright-managed builds on Windows, headless, one viewport. Playwright WebKit is not Safari. Touch and hover capability are emulated by `hasTouch`; `isMobile` is not used (Firefox does not support it). No touch hardware, no real forced-colours mode.
 - Forced colours are measured on computed styles, not on rendered pixels. Chromium's and Firefox's emulated palettes are not a user's Contrast Theme.
 - The clock probe covers `setTimeout`, `clearTimeout`, `Date.now()` and `performance.now()` under `runFor()` only. Not tested: `requestAnimationFrame` (item 4, 009B.3), `fastForward()`, `setInterval`, promise-heavy or React scheduling, and MutationObserver delivery across iframes or shadow roots.
-- The readiness gate revalidates the record's structure and versions (§8) but cannot prove that `environment-check.mjs` wrote it: a hand-made record that is complete and approved in every field is admitted, and the live check then covers the launched browser version only. `run-probes.mjs` removes the old record first; a probe run on its own uses whatever record is present.
+- The readiness gate revalidates the record's structure, versions and readiness checks (§8, §9) but cannot prove that `environment-check.mjs` wrote it: a hand-made record that is complete and approved in every field is admitted, and the live check then covers the launched browser version only. `run-probes.mjs` removes the old record first; a probe run on its own uses whatever record is present.
 - The 009B.2 probes inject their probe styles and elements per case; they do not test component CSS. The 009B.1 limitations of Audit 025 §6 apply unchanged.
 
 ## 8. Corrective pass after the independent Codex FAIL
@@ -164,3 +164,43 @@ Identical on all four routes:
 Three full runs of `run-probes.mjs`, each exit 0: readiness passed; the counts are those of §4, with no route FAIL or NOT RUN; self-test **149/149**. All 1,018 recorded results (764 from 009B.1 and 254 from 009B.2) were identical in the three runs. Against the committed base evidence, all 764 009B.1 results are unchanged. Of the 246 base 009B.2 results, 234 are unchanged; the other 12 are the observations promoted to assertions (C2 and C4), with the same measured values. The new results are 4 `touch-context.ungated-hover`, 4 `touch-context.gate-isolated` and 4 `clock.performance-now.values` observations. WebKit stays **UNSUPPORTED** for computed colour forcing, with media emulation PASS. Findings 1 to 6 of §5 are unchanged.
 
 The committed evidence is the third run for the 009B.2 probes, the readiness record and the self-test. The 009B.1 evidence files are left as committed, because their results were identical and only real-time trace timestamps differed; the self-test was rerun against that committed set (149/149).
+
+## 9. Second corrective pass: readiness derived from its checks
+
+**Base** `c61c8ea6ddfb3709b1d4184a7984d379de7b61f8`. The independent Codex review of §8 left one blocker: the gate still trusted each route's stored `ready` boolean, so a complete, approved record could admit a route whose readiness checks were absent or failed. The Creative Director authorized resolving that blocker only. No dependency, fixture, probe or validation framework was added or changed; 009B.3 and 009B.4 were not started.
+
+### Correction
+
+| Item | Correction |
+|---|---|
+| Shared predicate | [`approved.mjs`](../../experiments/003-button-preflight/scripts/lib/approved.mjs) defines the one readiness predicate: `READINESS_CHECKS` (`harness === true`, `buttons === 6`, `tokensLoaded === true`, strict equality), `readinessFailures(row)` and `routeReady(row)`. A missing, mistyped or other value fails. |
+| `environment-check.mjs` | Stores `row.ready = routeReady(row)` for every route, whether the launch succeeded or not, and gates its exit on `results.every(routeReady)`. It has no readiness expression of its own. |
+| `readinessBlock()` | After the §8 checks, for every approved route: `ready` must be a boolean, must equal the predicate's result on that row's `harness`, `buttons` and `tokensLoaded` (otherwise the record contradicts itself), and the predicate must pass. Any failure refuses every route, with a reason naming the route and the failing fields. |
+| Behaviour change | A route that was not ready now blocks every route, not only itself: a record from an environment check that did not succeed on every route admits nothing. `gate.other-not-ready` was reversed accordingly. |
+
+### Reproduction, before and after
+
+The two new Codex bypass records were not supplied in the repository; R1 and R2 are reconstructed from the reported defect and confirmed as bypasses at the base. Each starts from the committed `environment.json` (complete and approved) and was run through `probe-touch-hover.mjs` in a temporary evidence directory.
+
+| Record | Base `c61c8ea` | Corrected |
+|---|---|---|
+| R1: every route `ready: true`, `harness`, `buttons` and `tokensLoaded` removed; filter `chromium-headless-shell` | **PASS 20/20, exit 0** | NOT RUN, exit 1: records `ready: true`, contradicting its readiness checks (harness, buttons, tokensLoaded missing) |
+| R2: every route `ready: true` with `harness: false`, `buttons: 0`, `tokensLoaded: false`; filter `chromium-headless-shell` | **PASS 20/20, exit 0** | NOT RUN, exit 1: contradicting its readiness checks (each field named with its value) |
+| R1 and R2, all routes | — | all four NOT RUN, exit 1 |
+| R3: only WebKit not ready, consistently recorded; filter `firefox webkit` (base), `firefox` (corrected) | Firefox **PASS 20/20**, WebKit NOT RUN, exit 1 | Firefox NOT RUN, exit 1: route webkit was not ready |
+
+### Regression checks (82 new, 1 changed)
+
+| Area | Checks |
+|---|---|
+| Predicate (3) | The predicate is exactly the three checks and rejects `null`, an array, an empty object and a partial row; `environment-check.mjs` imports it, assigns `ready` only from it and gates its exit on it; every route of the recorded readiness evidence has `ready` equal to the predicate, and true |
+| Each field, unit (37) | `harness` removed, `false`, `"true"`, `1`, `null`; `buttons` removed, `0`, `5`, `7`, `"6"`, `null`; `tokensLoaded` removed, `false`, `"true"`, `1`, `null`; each once contradicted (`ready: true` kept) and once invalid (`ready: false`). Also `ready` as `"true"`, `1`, `null`, `"false"`, and `ready: false` with every check passing. Each case is applied to each approved route in turn and must be refused for every route, without throwing, with a reason naming the mutated route and the field |
+| Codex records, unit (2) | R1 and R2 refused for every route |
+| End to end (40) | R1, R2, R3 and all 37 field cases (each on one route, in rotation) as complete approved records through `probe-touch-hover.mjs`: exit 1, all four routes NOT RUN with a reason, no browser started, no PASS printed, committed evidence untouched |
+| Changed (1) | `gate.other-not-ready`: a route that was not ready blocks every route |
+
+Against the base `engines.mjs` with the new self-test: **155/231**. The 76 failures are 75 new checks and the reversed `gate.other-not-ready`. The seven new checks that also pass on the base gate are the three predicate checks, which do not exercise the gate, and the four end-to-end non-boolean `ready` cases, which §8 already refused.
+
+### Runs and results
+
+One full run of `run-probes.mjs`, exit 0: readiness passed with no departure; the counts are those of §4 and §8, with no route FAIL or NOT RUN; WebKit stays **UNSUPPORTED** for computed colour forcing; self-test **231/231**. All 1,018 recorded results (764 from 009B.1, 254 from 009B.2) are identical to the committed base evidence, as are every summary's route rows and the readiness record. The probe evidence and the readiness record are left as committed, because only real-time trace timestamps differed in the 009B.1 files; the self-test was rerun against that set (231/231) and its result is the committed `selftest.json`. Findings 1 to 6 of §5 are unchanged.

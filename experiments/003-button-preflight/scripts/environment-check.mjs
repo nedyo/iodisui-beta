@@ -10,7 +10,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import os from "node:os";
-import { APPROVED, checkApproved } from "./lib/approved.mjs";
+import { APPROVED, checkApproved, routeReady } from "./lib/approved.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const experiment = resolve(here, "..");
@@ -55,13 +55,13 @@ for (const r of routes) {
       tokensLoaded: getComputedStyle(document.documentElement).getPropertyValue("--io-stroke-focus-outer").trim() === "2px",
       userAgent: navigator.userAgent,
     })));
-    row.ready = row.harness && row.buttons === 6 && row.tokensLoaded;
   } catch (e) {
-    row.ready = false;
     row.error = String(e.message).split("\n")[0].replace(/[A-Z]:\\[^ ]*/g, "<path>");
   } finally {
     await browser?.close().catch(() => {});
   }
+  // The stored result is derived from the underlying checks by the shared predicate the readiness gate rederives.
+  row.ready = routeReady(row);
   results.push(row);
   console.log(`${row.ready ? "READY " : "ABSENT"} ${row.engine.padEnd(8)} ${row.route}${row.version ? `  ${row.version}` : ""}${row.error ? `  (${row.error})` : ""}`);
 }
@@ -81,7 +81,7 @@ evidence.approved = APPROVED;
 evidence.departures = checkApproved(evidence);
 mkdirSync(join(experiment, "evidence"), { recursive: true });
 writeFileSync(join(experiment, "evidence/environment.json"), JSON.stringify(evidence, null, 2) + "\n");
-const allReady = results.every((r) => r.ready) && evidence.expectedBuilds.every((b) => b.present);
+const allReady = results.every(routeReady) && evidence.expectedBuilds.every((b) => b.present);
 for (const d of evidence.departures) console.log(`NOT APPROVED  ${d}`);
 console.log(`managed builds present and every route ready: ${allReady}; approved versions: ${evidence.departures.length === 0}`);
 process.exitCode = allReady && evidence.departures.length === 0 ? 0 : 1;

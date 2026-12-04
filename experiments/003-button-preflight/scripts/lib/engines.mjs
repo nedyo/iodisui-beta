@@ -5,7 +5,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import os from "node:os";
-import { APPROVED, checkApproved, sameJson } from "./approved.mjs";
+import { APPROVED, checkApproved, readinessFailures, sameJson } from "./approved.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 export const experiment = resolve(here, "../..");
@@ -127,6 +127,8 @@ export function routeVerdict(items, cases, notRun = null) {
 // The complete record is revalidated against the canonical APPROVED values: the approved block itself, every Playwright
 // version, exactly the approved build set (each present) and exactly the approved route set (each at its approved
 // version, each with a readiness result). A missing, empty, incomplete, malformed or inconsistent record blocks.
+// Second correction: every approved route must pass the shared readiness predicate (approved.mjs routeReady) on its
+// recorded harness, buttons and tokensLoaded checks, and its stored ready value must agree with it.
 const isRecord = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 export function readinessBlock(env, routeId, installedPlaywright = playwrightVersion, approved = APPROVED) {
   if (!isRecord(env)) return "no readable readiness record: run environment-check.mjs first";
@@ -140,8 +142,16 @@ export function readinessBlock(env, routeId, installedPlaywright = playwrightVer
   if (!Array.isArray(env.routes) || env.routes.length === 0) return "the readiness record lists no route";
   const d = checkApproved(env, approved);
   if (d.length) return `the readiness record departs from the approved versions although it records none: ${d.join("; ")}`;
-  if (!env.routes.every((r) => typeof r.ready === "boolean")) return "a route in the readiness record has no readiness result";
-  if (env.routes.find((r) => r.id === routeId).ready !== true) return `route ${routeId} was not ready`;
+  // 009B.2 second correction: readiness is derived from the underlying checks with the shared predicate, never trusted
+  // from the stored ready value. Every approved route must hold a boolean result equal to the derived one and pass the
+  // predicate, so a record from an environment check that did not succeed on every route admits no route.
+  const rows = Object.keys(approved.routes).map((id) => env.routes.find((r) => r.id === id));
+  for (const r of rows) {
+    if (typeof r.ready !== "boolean") return `route ${r.id} in the readiness record has no readiness result`;
+    const failures = readinessFailures(r);
+    if (r.ready !== (failures.length === 0)) return `route ${r.id} records ready: ${r.ready}, contradicting its readiness checks${failures.length ? ` (${failures.join("; ")})` : " (all pass)"}`;
+    if (failures.length) return `route ${r.id} was not ready: ${failures.join("; ")}`;
+  }
   return null;
 }
 // Live check after launch: the browser this run actually launched reports the approved version.

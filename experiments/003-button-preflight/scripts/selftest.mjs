@@ -9,7 +9,7 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ROUTES, experiment, ordered, readinessBlock, routeVerdict, selectRoutes, versionBlock } from "./lib/engines.mjs";
-import { APPROVED, checkApproved } from "./lib/approved.mjs";
+import { APPROVED, READINESS_CHECKS, checkApproved, readinessFailures, routeReady } from "./lib/approved.mjs";
 import { EXPECTED_BATCHES, EXPECTED_CLOCK, alphaOf, callbackBatches, classifyForced, classifyTouchHover, clockMatches, isAuthor, isForced, recordsMatchActions } from "./lib/classify.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -109,7 +109,8 @@ check("verdict.positive", 3, "a route with cases and passing assertions passes",
   const compliantEnv = {
     playwright: { pinned: p, locked: p, lockedCore: p, installed: p, coreInstalled: p },
     expectedBuilds: Object.entries(APPROVED.builds).map(([name, b]) => ({ name, ...b, present: true })),
-    routes: Object.entries(APPROVED.routes).map(([id, version]) => ({ id, version, ready: true })),
+    // Second correction: each route row carries the underlying checks the gate rederives readiness from.
+    routes: Object.entries(APPROVED.routes).map(([id, version]) => ({ id, version, harness: true, buttons: 6, tokensLoaded: true, ready: true })),
     approved: structuredClone(APPROVED), departures: [],
   };
   const block = (fn, routeId = "firefox", pw = APPROVED.playwright) => { const c = structuredClone(compliantEnv); fn(c); return readinessBlock(c, routeId, pw); };
@@ -159,8 +160,58 @@ check("verdict.positive", 3, "a route with cases and passing assertions passes",
     ["ready-missing", "a route row without a readiness result", variant((c) => { delete c.routes[2].ready; })],
   ]) checkFn(`gate.refuse.${id}`, F, `refused for every route, with a reason and without throwing: ${claim}`, () => refusedEverywhere(env));
   check("gate.unknown-route", F, "a route id outside the approved set is refused", typeof readinessBlock(compliantEnv, "chrome-stable", APPROVED.playwright) === "string");
-  check("gate.other-not-ready", F, "another route that was not ready blocks only that route",
-    (() => { const c = variant((x) => { x.routes.find((r) => r.id === "webkit").ready = false; }); return readinessBlock(c, "webkit", APPROVED.playwright) !== null && readinessBlock(c, "firefox", APPROVED.playwright) === null; })());
+  // Second correction: every approved route must be ready, so one route that was not ready blocks every route (it
+  // used to block only itself, which let a probe run on a record from a failed environment check).
+  checkFn("gate.other-not-ready", F, "another route that was not ready (consistently recorded) blocks every route",
+    () => refusedEverywhere(variant((x) => { Object.assign(x.routes.find((r) => r.id === "webkit"), { harness: false, buttons: 0, tokensLoaded: false, ready: false }); })));
+  // 009B.2 second correction (independent Codex FAIL of the corrective pass): readiness is derived from the underlying
+  // checks by the shared predicate, never trusted from the stored ready value. Each required field is removed,
+  // invalidated or contradicted individually, on each approved route in turn; every record is refused for every route,
+  // with a reason that names the field, without throwing.
+  check("ready.predicate", F, "the shared predicate requires exactly harness === true, buttons === 6 and tokensLoaded === true",
+    JSON.stringify(READINESS_CHECKS) === JSON.stringify({ harness: true, buttons: 6, tokensLoaded: true }) && routeReady({ harness: true, buttons: 6, tokensLoaded: true })
+      && !routeReady(null) && !routeReady([]) && !routeReady({}) && readinessFailures({ harness: true, buttons: 6 }).length === 1);
+  checkFn("ready.environment-check", F, "environment-check.mjs stores the shared predicate's result as ready and gates its exit on it", () => {
+    const src = readFileSync(join(here, "environment-check.mjs"), "utf8");
+    const got = [/import \{[^}]*\brouteReady\b[^}]*\} from "\.\/lib\/approved\.mjs"/.test(src), /row\.ready = routeReady\(row\);/.test(src),
+      /results\.every\(routeReady\)/.test(src), (src.match(/row\.ready =/g) || []).length === 1, !/row\.buttons === 6/.test(src)];
+    return [got.every(Boolean), got];
+  });
+  checkFn("ready.recorded-consistent", F, "in the recorded readiness evidence every route's ready equals the shared predicate and is true", () => {
+    const env = JSON.parse(readFileSync(join(evidenceDir, "environment.json"), "utf8"));
+    const got = env.routes.map((r) => [r.id, r.ready, routeReady(r)]); return [got.length === 4 && got.every(([, a, b]) => a === true && b === true), got];
+  });
+  const REMOVE = "<removed>";
+  const setField = (row, field, value) => { if (value === REMOVE) delete row[field]; else row[field] = value; };
+  const routeIds = Object.keys(APPROVED.routes);
+  const readinessCases = [];
+  for (const [field, values] of [["harness", [REMOVE, false, "true", 1, null]], ["buttons", [REMOVE, 0, 5, 7, "6", null]], ["tokensLoaded", [REMOVE, false, "true", 1, null]]]) {
+    for (const value of values) {
+      const label = value === REMOVE ? "removed" : JSON.stringify(value);
+      // contradicted: the field fails but ready stays true; invalid: the field fails and ready is consistently false.
+      readinessCases.push([`${field}.contradicted.${label}`, `${field} ${value === REMOVE ? "removed" : `= ${label}`} with ready: true`, field, (row) => { setField(row, field, value); }]);
+      readinessCases.push([`${field}.invalid.${label}`, `${field} ${value === REMOVE ? "removed" : `= ${label}`} with ready: false`, field, (row) => { setField(row, field, value); row.ready = false; }]);
+    }
+  }
+  for (const value of ["true", 1, null, "false"]) readinessCases.push([`ready.invalid.${JSON.stringify(value)}`, `ready = ${JSON.stringify(value)} with every check passing`, "readiness result", (row) => { row.ready = value; }]);
+  readinessCases.push(["ready.contradicted.false", "ready: false with every check passing", "contradicting", (row) => { row.ready = false; }]);
+  for (const [id, claim, names, fn] of readinessCases) {
+    checkFn(`ready.refuse.${id}`, F, `refused for every route on whichever approved route it occurs, with a reason naming it, without throwing: ${claim}`, () => {
+      const out = routeIds.map((mutated) => {
+        const c = variant((x) => fn(x.routes.find((r) => r.id === mutated)));
+        return [mutated, routeIds.map((x) => { try { return readinessBlock(c, x, APPROVED.playwright); } catch (e) { return { threw: e.message }; } })];
+      });
+      return [out.every(([mutated, bs]) => bs.every((b) => typeof b === "string" && b.includes(`route ${mutated}`) && b.includes(names))), out];
+    });
+  }
+  // The two new Codex bypass records, reconstructed from the reported defect (the gate trusted the stored ready value):
+  // complete, approved records whose routes are ready: true while the underlying checks are absent or contradict it.
+  // At c61c8ea each gave PASS 20/20 and exit 0 for probe-touch-hover.mjs on Chrome Headless Shell.
+  const codexReadyOnly = variant((c) => { for (const r of c.routes) { delete r.harness; delete r.buttons; delete r.tokensLoaded; } });
+  const codexReadyContradicted = variant((c) => { for (const r of c.routes) Object.assign(r, { harness: false, buttons: 0, tokensLoaded: false }); });
+  checkFn("ready.refuse.codex-ready-only", F, "Codex case: every route ready: true with no harness, buttons or tokensLoaded check is refused for every route", () => refusedEverywhere(codexReadyOnly));
+  checkFn("ready.refuse.codex-ready-contradicted", F, "Codex case: every route ready: true contradicting failed harness, buttons and tokensLoaded checks is refused for every route", () => refusedEverywhere(codexReadyContradicted));
+
   check("gate.live-version", F, "a launched browser at another version is blocked; the approved one is admitted",
     versionBlock("webkit", "27.3") !== null && versionBlock("webkit", APPROVED.routes.webkit) === null);
 
@@ -181,6 +232,12 @@ check("verdict.positive", 3, "a route with cases and passing assertions passes",
     ["codex-empty-builds", "the Codex record (empty departures and builds, one ready route, no Playwright details)", JSON.stringify(codexEmptyBuilds)],
     ["codex-routes-object", "the Codex record whose routes is an object", JSON.stringify(variant((c) => { c.routes = {}; }))],
     ["malformed-json", "an unparseable record", "{ \"departures\": [] "],
+    // Second correction: both new Codex records, the other-route case, and every readiness-field case (each on one
+    // approved route, in rotation), as complete approved records that would otherwise launch the browsers.
+    ["codex-ready-only", "the Codex record whose routes are ready: true with no underlying checks", JSON.stringify(codexReadyOnly)],
+    ["codex-ready-contradicted", "the Codex record whose routes are ready: true contradicting failed checks", JSON.stringify(codexReadyContradicted)],
+    ["other-not-ready", "a record in which only webkit was not ready", JSON.stringify(variant((x) => { Object.assign(x.routes.find((r) => r.id === "webkit"), { harness: false, buttons: 0, tokensLoaded: false, ready: false }); }))],
+    ...readinessCases.map(([id, claim, , fn], k) => [`ready.${id}`, `${claim} on ${routeIds[k % 4]}`, JSON.stringify(variant((x) => fn(x.routes.find((r) => r.id === routeIds[k % 4]))))]),
   ];
   for (const [label, what, raw] of e2e) {
     const dir = mkdtempSync(join(tmpdir(), "preflight-selftest-"));

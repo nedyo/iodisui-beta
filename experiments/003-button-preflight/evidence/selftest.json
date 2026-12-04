@@ -703,10 +703,10 @@
       "claim": "refused for every route, with a reason and without throwing: a route row without a readiness result",
       "pass": true,
       "detail": [
-        "a route in the readiness record has no readiness result",
-        "a route in the readiness record has no readiness result",
-        "a route in the readiness record has no readiness result",
-        "a route in the readiness record has no readiness result"
+        "route firefox in the readiness record has no readiness result",
+        "route firefox in the readiness record has no readiness result",
+        "route firefox in the readiness record has no readiness result",
+        "route firefox in the readiness record has no readiness result"
       ]
     },
     {
@@ -718,8 +718,1713 @@
     {
       "id": "gate.other-not-ready",
       "finding": "009B.2",
-      "claim": "another route that was not ready blocks only that route",
+      "claim": "another route that was not ready (consistently recorded) blocks every route",
+      "pass": true,
+      "detail": [
+        "route webkit was not ready: harness: false (required true); buttons: 0 (required 6); tokensLoaded: false (required true)",
+        "route webkit was not ready: harness: false (required true); buttons: 0 (required 6); tokensLoaded: false (required true)",
+        "route webkit was not ready: harness: false (required true); buttons: 0 (required 6); tokensLoaded: false (required true)",
+        "route webkit was not ready: harness: false (required true); buttons: 0 (required 6); tokensLoaded: false (required true)"
+      ]
+    },
+    {
+      "id": "ready.predicate",
+      "finding": "009B.2",
+      "claim": "the shared predicate requires exactly harness === true, buttons === 6 and tokensLoaded === true",
       "pass": true
+    },
+    {
+      "id": "ready.environment-check",
+      "finding": "009B.2",
+      "claim": "environment-check.mjs stores the shared predicate's result as ready and gates its exit on it",
+      "pass": true,
+      "detail": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "id": "ready.recorded-consistent",
+      "finding": "009B.2",
+      "claim": "in the recorded readiness evidence every route's ready equals the shared predicate and is true",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          true,
+          true
+        ],
+        [
+          "chromium-cft",
+          true,
+          true
+        ],
+        [
+          "firefox",
+          true,
+          true
+        ],
+        [
+          "webkit",
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "id": "ready.refuse.harness.contradicted.removed",
+      "finding": "009B.2",
+      "claim": "refused for every route on whichever approved route it occurs, with a reason naming it, without throwing: harness removed with ready: true",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          [
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: missing (required true))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: missing (required true))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: missing (required true))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: missing (required true))"
+          ]
+        ],
+        [
+          "chromium-cft",
+          [
+            "route chromium-cft records ready: true, contradicting its readiness checks (harness: missing (required true))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (harness: missing (required true))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (harness: missing (required true))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (harness: missing (required true))"
+          ]
+        ],
+        [
+          "firefox",
+          [
+            "route firefox records ready: true, contradicting its readiness checks (harness: missing (required true))",
+            "route firefox records ready: true, contradicting its readiness checks (harness: missing (required true))",
+            "route firefox records ready: true, contradicting its readiness checks (harness: missing (required true))",
+            "route firefox records ready: true, contradicting its readiness checks (harness: missing (required true))"
+          ]
+        ],
+        [
+          "webkit",
+          [
+            "route webkit records ready: true, contradicting its readiness checks (harness: missing (required true))",
+            "route webkit records ready: true, contradicting its readiness checks (harness: missing (required true))",
+            "route webkit records ready: true, contradicting its readiness checks (harness: missing (required true))",
+            "route webkit records ready: true, contradicting its readiness checks (harness: missing (required true))"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ready.refuse.harness.invalid.removed",
+      "finding": "009B.2",
+      "claim": "refused for every route on whichever approved route it occurs, with a reason naming it, without throwing: harness removed with ready: false",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          [
+            "route chromium-headless-shell was not ready: harness: missing (required true)",
+            "route chromium-headless-shell was not ready: harness: missing (required true)",
+            "route chromium-headless-shell was not ready: harness: missing (required true)",
+            "route chromium-headless-shell was not ready: harness: missing (required true)"
+          ]
+        ],
+        [
+          "chromium-cft",
+          [
+            "route chromium-cft was not ready: harness: missing (required true)",
+            "route chromium-cft was not ready: harness: missing (required true)",
+            "route chromium-cft was not ready: harness: missing (required true)",
+            "route chromium-cft was not ready: harness: missing (required true)"
+          ]
+        ],
+        [
+          "firefox",
+          [
+            "route firefox was not ready: harness: missing (required true)",
+            "route firefox was not ready: harness: missing (required true)",
+            "route firefox was not ready: harness: missing (required true)",
+            "route firefox was not ready: harness: missing (required true)"
+          ]
+        ],
+        [
+          "webkit",
+          [
+            "route webkit was not ready: harness: missing (required true)",
+            "route webkit was not ready: harness: missing (required true)",
+            "route webkit was not ready: harness: missing (required true)",
+            "route webkit was not ready: harness: missing (required true)"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ready.refuse.harness.contradicted.false",
+      "finding": "009B.2",
+      "claim": "refused for every route on whichever approved route it occurs, with a reason naming it, without throwing: harness = false with ready: true",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          [
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: false (required true))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: false (required true))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: false (required true))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: false (required true))"
+          ]
+        ],
+        [
+          "chromium-cft",
+          [
+            "route chromium-cft records ready: true, contradicting its readiness checks (harness: false (required true))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (harness: false (required true))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (harness: false (required true))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (harness: false (required true))"
+          ]
+        ],
+        [
+          "firefox",
+          [
+            "route firefox records ready: true, contradicting its readiness checks (harness: false (required true))",
+            "route firefox records ready: true, contradicting its readiness checks (harness: false (required true))",
+            "route firefox records ready: true, contradicting its readiness checks (harness: false (required true))",
+            "route firefox records ready: true, contradicting its readiness checks (harness: false (required true))"
+          ]
+        ],
+        [
+          "webkit",
+          [
+            "route webkit records ready: true, contradicting its readiness checks (harness: false (required true))",
+            "route webkit records ready: true, contradicting its readiness checks (harness: false (required true))",
+            "route webkit records ready: true, contradicting its readiness checks (harness: false (required true))",
+            "route webkit records ready: true, contradicting its readiness checks (harness: false (required true))"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ready.refuse.harness.invalid.false",
+      "finding": "009B.2",
+      "claim": "refused for every route on whichever approved route it occurs, with a reason naming it, without throwing: harness = false with ready: false",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          [
+            "route chromium-headless-shell was not ready: harness: false (required true)",
+            "route chromium-headless-shell was not ready: harness: false (required true)",
+            "route chromium-headless-shell was not ready: harness: false (required true)",
+            "route chromium-headless-shell was not ready: harness: false (required true)"
+          ]
+        ],
+        [
+          "chromium-cft",
+          [
+            "route chromium-cft was not ready: harness: false (required true)",
+            "route chromium-cft was not ready: harness: false (required true)",
+            "route chromium-cft was not ready: harness: false (required true)",
+            "route chromium-cft was not ready: harness: false (required true)"
+          ]
+        ],
+        [
+          "firefox",
+          [
+            "route firefox was not ready: harness: false (required true)",
+            "route firefox was not ready: harness: false (required true)",
+            "route firefox was not ready: harness: false (required true)",
+            "route firefox was not ready: harness: false (required true)"
+          ]
+        ],
+        [
+          "webkit",
+          [
+            "route webkit was not ready: harness: false (required true)",
+            "route webkit was not ready: harness: false (required true)",
+            "route webkit was not ready: harness: false (required true)",
+            "route webkit was not ready: harness: false (required true)"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ready.refuse.harness.contradicted.\"true\"",
+      "finding": "009B.2",
+      "claim": "refused for every route on whichever approved route it occurs, with a reason naming it, without throwing: harness = \"true\" with ready: true",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          [
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: \"true\" (required true))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: \"true\" (required true))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: \"true\" (required true))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: \"true\" (required true))"
+          ]
+        ],
+        [
+          "chromium-cft",
+          [
+            "route chromium-cft records ready: true, contradicting its readiness checks (harness: \"true\" (required true))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (harness: \"true\" (required true))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (harness: \"true\" (required true))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (harness: \"true\" (required true))"
+          ]
+        ],
+        [
+          "firefox",
+          [
+            "route firefox records ready: true, contradicting its readiness checks (harness: \"true\" (required true))",
+            "route firefox records ready: true, contradicting its readiness checks (harness: \"true\" (required true))",
+            "route firefox records ready: true, contradicting its readiness checks (harness: \"true\" (required true))",
+            "route firefox records ready: true, contradicting its readiness checks (harness: \"true\" (required true))"
+          ]
+        ],
+        [
+          "webkit",
+          [
+            "route webkit records ready: true, contradicting its readiness checks (harness: \"true\" (required true))",
+            "route webkit records ready: true, contradicting its readiness checks (harness: \"true\" (required true))",
+            "route webkit records ready: true, contradicting its readiness checks (harness: \"true\" (required true))",
+            "route webkit records ready: true, contradicting its readiness checks (harness: \"true\" (required true))"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ready.refuse.harness.invalid.\"true\"",
+      "finding": "009B.2",
+      "claim": "refused for every route on whichever approved route it occurs, with a reason naming it, without throwing: harness = \"true\" with ready: false",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          [
+            "route chromium-headless-shell was not ready: harness: \"true\" (required true)",
+            "route chromium-headless-shell was not ready: harness: \"true\" (required true)",
+            "route chromium-headless-shell was not ready: harness: \"true\" (required true)",
+            "route chromium-headless-shell was not ready: harness: \"true\" (required true)"
+          ]
+        ],
+        [
+          "chromium-cft",
+          [
+            "route chromium-cft was not ready: harness: \"true\" (required true)",
+            "route chromium-cft was not ready: harness: \"true\" (required true)",
+            "route chromium-cft was not ready: harness: \"true\" (required true)",
+            "route chromium-cft was not ready: harness: \"true\" (required true)"
+          ]
+        ],
+        [
+          "firefox",
+          [
+            "route firefox was not ready: harness: \"true\" (required true)",
+            "route firefox was not ready: harness: \"true\" (required true)",
+            "route firefox was not ready: harness: \"true\" (required true)",
+            "route firefox was not ready: harness: \"true\" (required true)"
+          ]
+        ],
+        [
+          "webkit",
+          [
+            "route webkit was not ready: harness: \"true\" (required true)",
+            "route webkit was not ready: harness: \"true\" (required true)",
+            "route webkit was not ready: harness: \"true\" (required true)",
+            "route webkit was not ready: harness: \"true\" (required true)"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ready.refuse.harness.contradicted.1",
+      "finding": "009B.2",
+      "claim": "refused for every route on whichever approved route it occurs, with a reason naming it, without throwing: harness = 1 with ready: true",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          [
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: 1 (required true))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: 1 (required true))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: 1 (required true))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: 1 (required true))"
+          ]
+        ],
+        [
+          "chromium-cft",
+          [
+            "route chromium-cft records ready: true, contradicting its readiness checks (harness: 1 (required true))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (harness: 1 (required true))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (harness: 1 (required true))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (harness: 1 (required true))"
+          ]
+        ],
+        [
+          "firefox",
+          [
+            "route firefox records ready: true, contradicting its readiness checks (harness: 1 (required true))",
+            "route firefox records ready: true, contradicting its readiness checks (harness: 1 (required true))",
+            "route firefox records ready: true, contradicting its readiness checks (harness: 1 (required true))",
+            "route firefox records ready: true, contradicting its readiness checks (harness: 1 (required true))"
+          ]
+        ],
+        [
+          "webkit",
+          [
+            "route webkit records ready: true, contradicting its readiness checks (harness: 1 (required true))",
+            "route webkit records ready: true, contradicting its readiness checks (harness: 1 (required true))",
+            "route webkit records ready: true, contradicting its readiness checks (harness: 1 (required true))",
+            "route webkit records ready: true, contradicting its readiness checks (harness: 1 (required true))"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ready.refuse.harness.invalid.1",
+      "finding": "009B.2",
+      "claim": "refused for every route on whichever approved route it occurs, with a reason naming it, without throwing: harness = 1 with ready: false",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          [
+            "route chromium-headless-shell was not ready: harness: 1 (required true)",
+            "route chromium-headless-shell was not ready: harness: 1 (required true)",
+            "route chromium-headless-shell was not ready: harness: 1 (required true)",
+            "route chromium-headless-shell was not ready: harness: 1 (required true)"
+          ]
+        ],
+        [
+          "chromium-cft",
+          [
+            "route chromium-cft was not ready: harness: 1 (required true)",
+            "route chromium-cft was not ready: harness: 1 (required true)",
+            "route chromium-cft was not ready: harness: 1 (required true)",
+            "route chromium-cft was not ready: harness: 1 (required true)"
+          ]
+        ],
+        [
+          "firefox",
+          [
+            "route firefox was not ready: harness: 1 (required true)",
+            "route firefox was not ready: harness: 1 (required true)",
+            "route firefox was not ready: harness: 1 (required true)",
+            "route firefox was not ready: harness: 1 (required true)"
+          ]
+        ],
+        [
+          "webkit",
+          [
+            "route webkit was not ready: harness: 1 (required true)",
+            "route webkit was not ready: harness: 1 (required true)",
+            "route webkit was not ready: harness: 1 (required true)",
+            "route webkit was not ready: harness: 1 (required true)"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ready.refuse.harness.contradicted.null",
+      "finding": "009B.2",
+      "claim": "refused for every route on whichever approved route it occurs, with a reason naming it, without throwing: harness = null with ready: true",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          [
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: null (required true))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: null (required true))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: null (required true))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: null (required true))"
+          ]
+        ],
+        [
+          "chromium-cft",
+          [
+            "route chromium-cft records ready: true, contradicting its readiness checks (harness: null (required true))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (harness: null (required true))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (harness: null (required true))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (harness: null (required true))"
+          ]
+        ],
+        [
+          "firefox",
+          [
+            "route firefox records ready: true, contradicting its readiness checks (harness: null (required true))",
+            "route firefox records ready: true, contradicting its readiness checks (harness: null (required true))",
+            "route firefox records ready: true, contradicting its readiness checks (harness: null (required true))",
+            "route firefox records ready: true, contradicting its readiness checks (harness: null (required true))"
+          ]
+        ],
+        [
+          "webkit",
+          [
+            "route webkit records ready: true, contradicting its readiness checks (harness: null (required true))",
+            "route webkit records ready: true, contradicting its readiness checks (harness: null (required true))",
+            "route webkit records ready: true, contradicting its readiness checks (harness: null (required true))",
+            "route webkit records ready: true, contradicting its readiness checks (harness: null (required true))"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ready.refuse.harness.invalid.null",
+      "finding": "009B.2",
+      "claim": "refused for every route on whichever approved route it occurs, with a reason naming it, without throwing: harness = null with ready: false",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          [
+            "route chromium-headless-shell was not ready: harness: null (required true)",
+            "route chromium-headless-shell was not ready: harness: null (required true)",
+            "route chromium-headless-shell was not ready: harness: null (required true)",
+            "route chromium-headless-shell was not ready: harness: null (required true)"
+          ]
+        ],
+        [
+          "chromium-cft",
+          [
+            "route chromium-cft was not ready: harness: null (required true)",
+            "route chromium-cft was not ready: harness: null (required true)",
+            "route chromium-cft was not ready: harness: null (required true)",
+            "route chromium-cft was not ready: harness: null (required true)"
+          ]
+        ],
+        [
+          "firefox",
+          [
+            "route firefox was not ready: harness: null (required true)",
+            "route firefox was not ready: harness: null (required true)",
+            "route firefox was not ready: harness: null (required true)",
+            "route firefox was not ready: harness: null (required true)"
+          ]
+        ],
+        [
+          "webkit",
+          [
+            "route webkit was not ready: harness: null (required true)",
+            "route webkit was not ready: harness: null (required true)",
+            "route webkit was not ready: harness: null (required true)",
+            "route webkit was not ready: harness: null (required true)"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ready.refuse.buttons.contradicted.removed",
+      "finding": "009B.2",
+      "claim": "refused for every route on whichever approved route it occurs, with a reason naming it, without throwing: buttons removed with ready: true",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          [
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (buttons: missing (required 6))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (buttons: missing (required 6))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (buttons: missing (required 6))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (buttons: missing (required 6))"
+          ]
+        ],
+        [
+          "chromium-cft",
+          [
+            "route chromium-cft records ready: true, contradicting its readiness checks (buttons: missing (required 6))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (buttons: missing (required 6))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (buttons: missing (required 6))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (buttons: missing (required 6))"
+          ]
+        ],
+        [
+          "firefox",
+          [
+            "route firefox records ready: true, contradicting its readiness checks (buttons: missing (required 6))",
+            "route firefox records ready: true, contradicting its readiness checks (buttons: missing (required 6))",
+            "route firefox records ready: true, contradicting its readiness checks (buttons: missing (required 6))",
+            "route firefox records ready: true, contradicting its readiness checks (buttons: missing (required 6))"
+          ]
+        ],
+        [
+          "webkit",
+          [
+            "route webkit records ready: true, contradicting its readiness checks (buttons: missing (required 6))",
+            "route webkit records ready: true, contradicting its readiness checks (buttons: missing (required 6))",
+            "route webkit records ready: true, contradicting its readiness checks (buttons: missing (required 6))",
+            "route webkit records ready: true, contradicting its readiness checks (buttons: missing (required 6))"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ready.refuse.buttons.invalid.removed",
+      "finding": "009B.2",
+      "claim": "refused for every route on whichever approved route it occurs, with a reason naming it, without throwing: buttons removed with ready: false",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          [
+            "route chromium-headless-shell was not ready: buttons: missing (required 6)",
+            "route chromium-headless-shell was not ready: buttons: missing (required 6)",
+            "route chromium-headless-shell was not ready: buttons: missing (required 6)",
+            "route chromium-headless-shell was not ready: buttons: missing (required 6)"
+          ]
+        ],
+        [
+          "chromium-cft",
+          [
+            "route chromium-cft was not ready: buttons: missing (required 6)",
+            "route chromium-cft was not ready: buttons: missing (required 6)",
+            "route chromium-cft was not ready: buttons: missing (required 6)",
+            "route chromium-cft was not ready: buttons: missing (required 6)"
+          ]
+        ],
+        [
+          "firefox",
+          [
+            "route firefox was not ready: buttons: missing (required 6)",
+            "route firefox was not ready: buttons: missing (required 6)",
+            "route firefox was not ready: buttons: missing (required 6)",
+            "route firefox was not ready: buttons: missing (required 6)"
+          ]
+        ],
+        [
+          "webkit",
+          [
+            "route webkit was not ready: buttons: missing (required 6)",
+            "route webkit was not ready: buttons: missing (required 6)",
+            "route webkit was not ready: buttons: missing (required 6)",
+            "route webkit was not ready: buttons: missing (required 6)"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ready.refuse.buttons.contradicted.0",
+      "finding": "009B.2",
+      "claim": "refused for every route on whichever approved route it occurs, with a reason naming it, without throwing: buttons = 0 with ready: true",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          [
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (buttons: 0 (required 6))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (buttons: 0 (required 6))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (buttons: 0 (required 6))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (buttons: 0 (required 6))"
+          ]
+        ],
+        [
+          "chromium-cft",
+          [
+            "route chromium-cft records ready: true, contradicting its readiness checks (buttons: 0 (required 6))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (buttons: 0 (required 6))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (buttons: 0 (required 6))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (buttons: 0 (required 6))"
+          ]
+        ],
+        [
+          "firefox",
+          [
+            "route firefox records ready: true, contradicting its readiness checks (buttons: 0 (required 6))",
+            "route firefox records ready: true, contradicting its readiness checks (buttons: 0 (required 6))",
+            "route firefox records ready: true, contradicting its readiness checks (buttons: 0 (required 6))",
+            "route firefox records ready: true, contradicting its readiness checks (buttons: 0 (required 6))"
+          ]
+        ],
+        [
+          "webkit",
+          [
+            "route webkit records ready: true, contradicting its readiness checks (buttons: 0 (required 6))",
+            "route webkit records ready: true, contradicting its readiness checks (buttons: 0 (required 6))",
+            "route webkit records ready: true, contradicting its readiness checks (buttons: 0 (required 6))",
+            "route webkit records ready: true, contradicting its readiness checks (buttons: 0 (required 6))"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ready.refuse.buttons.invalid.0",
+      "finding": "009B.2",
+      "claim": "refused for every route on whichever approved route it occurs, with a reason naming it, without throwing: buttons = 0 with ready: false",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          [
+            "route chromium-headless-shell was not ready: buttons: 0 (required 6)",
+            "route chromium-headless-shell was not ready: buttons: 0 (required 6)",
+            "route chromium-headless-shell was not ready: buttons: 0 (required 6)",
+            "route chromium-headless-shell was not ready: buttons: 0 (required 6)"
+          ]
+        ],
+        [
+          "chromium-cft",
+          [
+            "route chromium-cft was not ready: buttons: 0 (required 6)",
+            "route chromium-cft was not ready: buttons: 0 (required 6)",
+            "route chromium-cft was not ready: buttons: 0 (required 6)",
+            "route chromium-cft was not ready: buttons: 0 (required 6)"
+          ]
+        ],
+        [
+          "firefox",
+          [
+            "route firefox was not ready: buttons: 0 (required 6)",
+            "route firefox was not ready: buttons: 0 (required 6)",
+            "route firefox was not ready: buttons: 0 (required 6)",
+            "route firefox was not ready: buttons: 0 (required 6)"
+          ]
+        ],
+        [
+          "webkit",
+          [
+            "route webkit was not ready: buttons: 0 (required 6)",
+            "route webkit was not ready: buttons: 0 (required 6)",
+            "route webkit was not ready: buttons: 0 (required 6)",
+            "route webkit was not ready: buttons: 0 (required 6)"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ready.refuse.buttons.contradicted.5",
+      "finding": "009B.2",
+      "claim": "refused for every route on whichever approved route it occurs, with a reason naming it, without throwing: buttons = 5 with ready: true",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          [
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (buttons: 5 (required 6))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (buttons: 5 (required 6))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (buttons: 5 (required 6))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (buttons: 5 (required 6))"
+          ]
+        ],
+        [
+          "chromium-cft",
+          [
+            "route chromium-cft records ready: true, contradicting its readiness checks (buttons: 5 (required 6))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (buttons: 5 (required 6))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (buttons: 5 (required 6))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (buttons: 5 (required 6))"
+          ]
+        ],
+        [
+          "firefox",
+          [
+            "route firefox records ready: true, contradicting its readiness checks (buttons: 5 (required 6))",
+            "route firefox records ready: true, contradicting its readiness checks (buttons: 5 (required 6))",
+            "route firefox records ready: true, contradicting its readiness checks (buttons: 5 (required 6))",
+            "route firefox records ready: true, contradicting its readiness checks (buttons: 5 (required 6))"
+          ]
+        ],
+        [
+          "webkit",
+          [
+            "route webkit records ready: true, contradicting its readiness checks (buttons: 5 (required 6))",
+            "route webkit records ready: true, contradicting its readiness checks (buttons: 5 (required 6))",
+            "route webkit records ready: true, contradicting its readiness checks (buttons: 5 (required 6))",
+            "route webkit records ready: true, contradicting its readiness checks (buttons: 5 (required 6))"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ready.refuse.buttons.invalid.5",
+      "finding": "009B.2",
+      "claim": "refused for every route on whichever approved route it occurs, with a reason naming it, without throwing: buttons = 5 with ready: false",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          [
+            "route chromium-headless-shell was not ready: buttons: 5 (required 6)",
+            "route chromium-headless-shell was not ready: buttons: 5 (required 6)",
+            "route chromium-headless-shell was not ready: buttons: 5 (required 6)",
+            "route chromium-headless-shell was not ready: buttons: 5 (required 6)"
+          ]
+        ],
+        [
+          "chromium-cft",
+          [
+            "route chromium-cft was not ready: buttons: 5 (required 6)",
+            "route chromium-cft was not ready: buttons: 5 (required 6)",
+            "route chromium-cft was not ready: buttons: 5 (required 6)",
+            "route chromium-cft was not ready: buttons: 5 (required 6)"
+          ]
+        ],
+        [
+          "firefox",
+          [
+            "route firefox was not ready: buttons: 5 (required 6)",
+            "route firefox was not ready: buttons: 5 (required 6)",
+            "route firefox was not ready: buttons: 5 (required 6)",
+            "route firefox was not ready: buttons: 5 (required 6)"
+          ]
+        ],
+        [
+          "webkit",
+          [
+            "route webkit was not ready: buttons: 5 (required 6)",
+            "route webkit was not ready: buttons: 5 (required 6)",
+            "route webkit was not ready: buttons: 5 (required 6)",
+            "route webkit was not ready: buttons: 5 (required 6)"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ready.refuse.buttons.contradicted.7",
+      "finding": "009B.2",
+      "claim": "refused for every route on whichever approved route it occurs, with a reason naming it, without throwing: buttons = 7 with ready: true",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          [
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (buttons: 7 (required 6))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (buttons: 7 (required 6))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (buttons: 7 (required 6))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (buttons: 7 (required 6))"
+          ]
+        ],
+        [
+          "chromium-cft",
+          [
+            "route chromium-cft records ready: true, contradicting its readiness checks (buttons: 7 (required 6))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (buttons: 7 (required 6))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (buttons: 7 (required 6))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (buttons: 7 (required 6))"
+          ]
+        ],
+        [
+          "firefox",
+          [
+            "route firefox records ready: true, contradicting its readiness checks (buttons: 7 (required 6))",
+            "route firefox records ready: true, contradicting its readiness checks (buttons: 7 (required 6))",
+            "route firefox records ready: true, contradicting its readiness checks (buttons: 7 (required 6))",
+            "route firefox records ready: true, contradicting its readiness checks (buttons: 7 (required 6))"
+          ]
+        ],
+        [
+          "webkit",
+          [
+            "route webkit records ready: true, contradicting its readiness checks (buttons: 7 (required 6))",
+            "route webkit records ready: true, contradicting its readiness checks (buttons: 7 (required 6))",
+            "route webkit records ready: true, contradicting its readiness checks (buttons: 7 (required 6))",
+            "route webkit records ready: true, contradicting its readiness checks (buttons: 7 (required 6))"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ready.refuse.buttons.invalid.7",
+      "finding": "009B.2",
+      "claim": "refused for every route on whichever approved route it occurs, with a reason naming it, without throwing: buttons = 7 with ready: false",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          [
+            "route chromium-headless-shell was not ready: buttons: 7 (required 6)",
+            "route chromium-headless-shell was not ready: buttons: 7 (required 6)",
+            "route chromium-headless-shell was not ready: buttons: 7 (required 6)",
+            "route chromium-headless-shell was not ready: buttons: 7 (required 6)"
+          ]
+        ],
+        [
+          "chromium-cft",
+          [
+            "route chromium-cft was not ready: buttons: 7 (required 6)",
+            "route chromium-cft was not ready: buttons: 7 (required 6)",
+            "route chromium-cft was not ready: buttons: 7 (required 6)",
+            "route chromium-cft was not ready: buttons: 7 (required 6)"
+          ]
+        ],
+        [
+          "firefox",
+          [
+            "route firefox was not ready: buttons: 7 (required 6)",
+            "route firefox was not ready: buttons: 7 (required 6)",
+            "route firefox was not ready: buttons: 7 (required 6)",
+            "route firefox was not ready: buttons: 7 (required 6)"
+          ]
+        ],
+        [
+          "webkit",
+          [
+            "route webkit was not ready: buttons: 7 (required 6)",
+            "route webkit was not ready: buttons: 7 (required 6)",
+            "route webkit was not ready: buttons: 7 (required 6)",
+            "route webkit was not ready: buttons: 7 (required 6)"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ready.refuse.buttons.contradicted.\"6\"",
+      "finding": "009B.2",
+      "claim": "refused for every route on whichever approved route it occurs, with a reason naming it, without throwing: buttons = \"6\" with ready: true",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          [
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (buttons: \"6\" (required 6))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (buttons: \"6\" (required 6))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (buttons: \"6\" (required 6))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (buttons: \"6\" (required 6))"
+          ]
+        ],
+        [
+          "chromium-cft",
+          [
+            "route chromium-cft records ready: true, contradicting its readiness checks (buttons: \"6\" (required 6))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (buttons: \"6\" (required 6))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (buttons: \"6\" (required 6))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (buttons: \"6\" (required 6))"
+          ]
+        ],
+        [
+          "firefox",
+          [
+            "route firefox records ready: true, contradicting its readiness checks (buttons: \"6\" (required 6))",
+            "route firefox records ready: true, contradicting its readiness checks (buttons: \"6\" (required 6))",
+            "route firefox records ready: true, contradicting its readiness checks (buttons: \"6\" (required 6))",
+            "route firefox records ready: true, contradicting its readiness checks (buttons: \"6\" (required 6))"
+          ]
+        ],
+        [
+          "webkit",
+          [
+            "route webkit records ready: true, contradicting its readiness checks (buttons: \"6\" (required 6))",
+            "route webkit records ready: true, contradicting its readiness checks (buttons: \"6\" (required 6))",
+            "route webkit records ready: true, contradicting its readiness checks (buttons: \"6\" (required 6))",
+            "route webkit records ready: true, contradicting its readiness checks (buttons: \"6\" (required 6))"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ready.refuse.buttons.invalid.\"6\"",
+      "finding": "009B.2",
+      "claim": "refused for every route on whichever approved route it occurs, with a reason naming it, without throwing: buttons = \"6\" with ready: false",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          [
+            "route chromium-headless-shell was not ready: buttons: \"6\" (required 6)",
+            "route chromium-headless-shell was not ready: buttons: \"6\" (required 6)",
+            "route chromium-headless-shell was not ready: buttons: \"6\" (required 6)",
+            "route chromium-headless-shell was not ready: buttons: \"6\" (required 6)"
+          ]
+        ],
+        [
+          "chromium-cft",
+          [
+            "route chromium-cft was not ready: buttons: \"6\" (required 6)",
+            "route chromium-cft was not ready: buttons: \"6\" (required 6)",
+            "route chromium-cft was not ready: buttons: \"6\" (required 6)",
+            "route chromium-cft was not ready: buttons: \"6\" (required 6)"
+          ]
+        ],
+        [
+          "firefox",
+          [
+            "route firefox was not ready: buttons: \"6\" (required 6)",
+            "route firefox was not ready: buttons: \"6\" (required 6)",
+            "route firefox was not ready: buttons: \"6\" (required 6)",
+            "route firefox was not ready: buttons: \"6\" (required 6)"
+          ]
+        ],
+        [
+          "webkit",
+          [
+            "route webkit was not ready: buttons: \"6\" (required 6)",
+            "route webkit was not ready: buttons: \"6\" (required 6)",
+            "route webkit was not ready: buttons: \"6\" (required 6)",
+            "route webkit was not ready: buttons: \"6\" (required 6)"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ready.refuse.buttons.contradicted.null",
+      "finding": "009B.2",
+      "claim": "refused for every route on whichever approved route it occurs, with a reason naming it, without throwing: buttons = null with ready: true",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          [
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (buttons: null (required 6))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (buttons: null (required 6))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (buttons: null (required 6))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (buttons: null (required 6))"
+          ]
+        ],
+        [
+          "chromium-cft",
+          [
+            "route chromium-cft records ready: true, contradicting its readiness checks (buttons: null (required 6))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (buttons: null (required 6))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (buttons: null (required 6))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (buttons: null (required 6))"
+          ]
+        ],
+        [
+          "firefox",
+          [
+            "route firefox records ready: true, contradicting its readiness checks (buttons: null (required 6))",
+            "route firefox records ready: true, contradicting its readiness checks (buttons: null (required 6))",
+            "route firefox records ready: true, contradicting its readiness checks (buttons: null (required 6))",
+            "route firefox records ready: true, contradicting its readiness checks (buttons: null (required 6))"
+          ]
+        ],
+        [
+          "webkit",
+          [
+            "route webkit records ready: true, contradicting its readiness checks (buttons: null (required 6))",
+            "route webkit records ready: true, contradicting its readiness checks (buttons: null (required 6))",
+            "route webkit records ready: true, contradicting its readiness checks (buttons: null (required 6))",
+            "route webkit records ready: true, contradicting its readiness checks (buttons: null (required 6))"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ready.refuse.buttons.invalid.null",
+      "finding": "009B.2",
+      "claim": "refused for every route on whichever approved route it occurs, with a reason naming it, without throwing: buttons = null with ready: false",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          [
+            "route chromium-headless-shell was not ready: buttons: null (required 6)",
+            "route chromium-headless-shell was not ready: buttons: null (required 6)",
+            "route chromium-headless-shell was not ready: buttons: null (required 6)",
+            "route chromium-headless-shell was not ready: buttons: null (required 6)"
+          ]
+        ],
+        [
+          "chromium-cft",
+          [
+            "route chromium-cft was not ready: buttons: null (required 6)",
+            "route chromium-cft was not ready: buttons: null (required 6)",
+            "route chromium-cft was not ready: buttons: null (required 6)",
+            "route chromium-cft was not ready: buttons: null (required 6)"
+          ]
+        ],
+        [
+          "firefox",
+          [
+            "route firefox was not ready: buttons: null (required 6)",
+            "route firefox was not ready: buttons: null (required 6)",
+            "route firefox was not ready: buttons: null (required 6)",
+            "route firefox was not ready: buttons: null (required 6)"
+          ]
+        ],
+        [
+          "webkit",
+          [
+            "route webkit was not ready: buttons: null (required 6)",
+            "route webkit was not ready: buttons: null (required 6)",
+            "route webkit was not ready: buttons: null (required 6)",
+            "route webkit was not ready: buttons: null (required 6)"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ready.refuse.tokensLoaded.contradicted.removed",
+      "finding": "009B.2",
+      "claim": "refused for every route on whichever approved route it occurs, with a reason naming it, without throwing: tokensLoaded removed with ready: true",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          [
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (tokensLoaded: missing (required true))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (tokensLoaded: missing (required true))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (tokensLoaded: missing (required true))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (tokensLoaded: missing (required true))"
+          ]
+        ],
+        [
+          "chromium-cft",
+          [
+            "route chromium-cft records ready: true, contradicting its readiness checks (tokensLoaded: missing (required true))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (tokensLoaded: missing (required true))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (tokensLoaded: missing (required true))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (tokensLoaded: missing (required true))"
+          ]
+        ],
+        [
+          "firefox",
+          [
+            "route firefox records ready: true, contradicting its readiness checks (tokensLoaded: missing (required true))",
+            "route firefox records ready: true, contradicting its readiness checks (tokensLoaded: missing (required true))",
+            "route firefox records ready: true, contradicting its readiness checks (tokensLoaded: missing (required true))",
+            "route firefox records ready: true, contradicting its readiness checks (tokensLoaded: missing (required true))"
+          ]
+        ],
+        [
+          "webkit",
+          [
+            "route webkit records ready: true, contradicting its readiness checks (tokensLoaded: missing (required true))",
+            "route webkit records ready: true, contradicting its readiness checks (tokensLoaded: missing (required true))",
+            "route webkit records ready: true, contradicting its readiness checks (tokensLoaded: missing (required true))",
+            "route webkit records ready: true, contradicting its readiness checks (tokensLoaded: missing (required true))"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ready.refuse.tokensLoaded.invalid.removed",
+      "finding": "009B.2",
+      "claim": "refused for every route on whichever approved route it occurs, with a reason naming it, without throwing: tokensLoaded removed with ready: false",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          [
+            "route chromium-headless-shell was not ready: tokensLoaded: missing (required true)",
+            "route chromium-headless-shell was not ready: tokensLoaded: missing (required true)",
+            "route chromium-headless-shell was not ready: tokensLoaded: missing (required true)",
+            "route chromium-headless-shell was not ready: tokensLoaded: missing (required true)"
+          ]
+        ],
+        [
+          "chromium-cft",
+          [
+            "route chromium-cft was not ready: tokensLoaded: missing (required true)",
+            "route chromium-cft was not ready: tokensLoaded: missing (required true)",
+            "route chromium-cft was not ready: tokensLoaded: missing (required true)",
+            "route chromium-cft was not ready: tokensLoaded: missing (required true)"
+          ]
+        ],
+        [
+          "firefox",
+          [
+            "route firefox was not ready: tokensLoaded: missing (required true)",
+            "route firefox was not ready: tokensLoaded: missing (required true)",
+            "route firefox was not ready: tokensLoaded: missing (required true)",
+            "route firefox was not ready: tokensLoaded: missing (required true)"
+          ]
+        ],
+        [
+          "webkit",
+          [
+            "route webkit was not ready: tokensLoaded: missing (required true)",
+            "route webkit was not ready: tokensLoaded: missing (required true)",
+            "route webkit was not ready: tokensLoaded: missing (required true)",
+            "route webkit was not ready: tokensLoaded: missing (required true)"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ready.refuse.tokensLoaded.contradicted.false",
+      "finding": "009B.2",
+      "claim": "refused for every route on whichever approved route it occurs, with a reason naming it, without throwing: tokensLoaded = false with ready: true",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          [
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (tokensLoaded: false (required true))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (tokensLoaded: false (required true))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (tokensLoaded: false (required true))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (tokensLoaded: false (required true))"
+          ]
+        ],
+        [
+          "chromium-cft",
+          [
+            "route chromium-cft records ready: true, contradicting its readiness checks (tokensLoaded: false (required true))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (tokensLoaded: false (required true))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (tokensLoaded: false (required true))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (tokensLoaded: false (required true))"
+          ]
+        ],
+        [
+          "firefox",
+          [
+            "route firefox records ready: true, contradicting its readiness checks (tokensLoaded: false (required true))",
+            "route firefox records ready: true, contradicting its readiness checks (tokensLoaded: false (required true))",
+            "route firefox records ready: true, contradicting its readiness checks (tokensLoaded: false (required true))",
+            "route firefox records ready: true, contradicting its readiness checks (tokensLoaded: false (required true))"
+          ]
+        ],
+        [
+          "webkit",
+          [
+            "route webkit records ready: true, contradicting its readiness checks (tokensLoaded: false (required true))",
+            "route webkit records ready: true, contradicting its readiness checks (tokensLoaded: false (required true))",
+            "route webkit records ready: true, contradicting its readiness checks (tokensLoaded: false (required true))",
+            "route webkit records ready: true, contradicting its readiness checks (tokensLoaded: false (required true))"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ready.refuse.tokensLoaded.invalid.false",
+      "finding": "009B.2",
+      "claim": "refused for every route on whichever approved route it occurs, with a reason naming it, without throwing: tokensLoaded = false with ready: false",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          [
+            "route chromium-headless-shell was not ready: tokensLoaded: false (required true)",
+            "route chromium-headless-shell was not ready: tokensLoaded: false (required true)",
+            "route chromium-headless-shell was not ready: tokensLoaded: false (required true)",
+            "route chromium-headless-shell was not ready: tokensLoaded: false (required true)"
+          ]
+        ],
+        [
+          "chromium-cft",
+          [
+            "route chromium-cft was not ready: tokensLoaded: false (required true)",
+            "route chromium-cft was not ready: tokensLoaded: false (required true)",
+            "route chromium-cft was not ready: tokensLoaded: false (required true)",
+            "route chromium-cft was not ready: tokensLoaded: false (required true)"
+          ]
+        ],
+        [
+          "firefox",
+          [
+            "route firefox was not ready: tokensLoaded: false (required true)",
+            "route firefox was not ready: tokensLoaded: false (required true)",
+            "route firefox was not ready: tokensLoaded: false (required true)",
+            "route firefox was not ready: tokensLoaded: false (required true)"
+          ]
+        ],
+        [
+          "webkit",
+          [
+            "route webkit was not ready: tokensLoaded: false (required true)",
+            "route webkit was not ready: tokensLoaded: false (required true)",
+            "route webkit was not ready: tokensLoaded: false (required true)",
+            "route webkit was not ready: tokensLoaded: false (required true)"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ready.refuse.tokensLoaded.contradicted.\"true\"",
+      "finding": "009B.2",
+      "claim": "refused for every route on whichever approved route it occurs, with a reason naming it, without throwing: tokensLoaded = \"true\" with ready: true",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          [
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (tokensLoaded: \"true\" (required true))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (tokensLoaded: \"true\" (required true))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (tokensLoaded: \"true\" (required true))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (tokensLoaded: \"true\" (required true))"
+          ]
+        ],
+        [
+          "chromium-cft",
+          [
+            "route chromium-cft records ready: true, contradicting its readiness checks (tokensLoaded: \"true\" (required true))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (tokensLoaded: \"true\" (required true))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (tokensLoaded: \"true\" (required true))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (tokensLoaded: \"true\" (required true))"
+          ]
+        ],
+        [
+          "firefox",
+          [
+            "route firefox records ready: true, contradicting its readiness checks (tokensLoaded: \"true\" (required true))",
+            "route firefox records ready: true, contradicting its readiness checks (tokensLoaded: \"true\" (required true))",
+            "route firefox records ready: true, contradicting its readiness checks (tokensLoaded: \"true\" (required true))",
+            "route firefox records ready: true, contradicting its readiness checks (tokensLoaded: \"true\" (required true))"
+          ]
+        ],
+        [
+          "webkit",
+          [
+            "route webkit records ready: true, contradicting its readiness checks (tokensLoaded: \"true\" (required true))",
+            "route webkit records ready: true, contradicting its readiness checks (tokensLoaded: \"true\" (required true))",
+            "route webkit records ready: true, contradicting its readiness checks (tokensLoaded: \"true\" (required true))",
+            "route webkit records ready: true, contradicting its readiness checks (tokensLoaded: \"true\" (required true))"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ready.refuse.tokensLoaded.invalid.\"true\"",
+      "finding": "009B.2",
+      "claim": "refused for every route on whichever approved route it occurs, with a reason naming it, without throwing: tokensLoaded = \"true\" with ready: false",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          [
+            "route chromium-headless-shell was not ready: tokensLoaded: \"true\" (required true)",
+            "route chromium-headless-shell was not ready: tokensLoaded: \"true\" (required true)",
+            "route chromium-headless-shell was not ready: tokensLoaded: \"true\" (required true)",
+            "route chromium-headless-shell was not ready: tokensLoaded: \"true\" (required true)"
+          ]
+        ],
+        [
+          "chromium-cft",
+          [
+            "route chromium-cft was not ready: tokensLoaded: \"true\" (required true)",
+            "route chromium-cft was not ready: tokensLoaded: \"true\" (required true)",
+            "route chromium-cft was not ready: tokensLoaded: \"true\" (required true)",
+            "route chromium-cft was not ready: tokensLoaded: \"true\" (required true)"
+          ]
+        ],
+        [
+          "firefox",
+          [
+            "route firefox was not ready: tokensLoaded: \"true\" (required true)",
+            "route firefox was not ready: tokensLoaded: \"true\" (required true)",
+            "route firefox was not ready: tokensLoaded: \"true\" (required true)",
+            "route firefox was not ready: tokensLoaded: \"true\" (required true)"
+          ]
+        ],
+        [
+          "webkit",
+          [
+            "route webkit was not ready: tokensLoaded: \"true\" (required true)",
+            "route webkit was not ready: tokensLoaded: \"true\" (required true)",
+            "route webkit was not ready: tokensLoaded: \"true\" (required true)",
+            "route webkit was not ready: tokensLoaded: \"true\" (required true)"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ready.refuse.tokensLoaded.contradicted.1",
+      "finding": "009B.2",
+      "claim": "refused for every route on whichever approved route it occurs, with a reason naming it, without throwing: tokensLoaded = 1 with ready: true",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          [
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (tokensLoaded: 1 (required true))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (tokensLoaded: 1 (required true))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (tokensLoaded: 1 (required true))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (tokensLoaded: 1 (required true))"
+          ]
+        ],
+        [
+          "chromium-cft",
+          [
+            "route chromium-cft records ready: true, contradicting its readiness checks (tokensLoaded: 1 (required true))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (tokensLoaded: 1 (required true))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (tokensLoaded: 1 (required true))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (tokensLoaded: 1 (required true))"
+          ]
+        ],
+        [
+          "firefox",
+          [
+            "route firefox records ready: true, contradicting its readiness checks (tokensLoaded: 1 (required true))",
+            "route firefox records ready: true, contradicting its readiness checks (tokensLoaded: 1 (required true))",
+            "route firefox records ready: true, contradicting its readiness checks (tokensLoaded: 1 (required true))",
+            "route firefox records ready: true, contradicting its readiness checks (tokensLoaded: 1 (required true))"
+          ]
+        ],
+        [
+          "webkit",
+          [
+            "route webkit records ready: true, contradicting its readiness checks (tokensLoaded: 1 (required true))",
+            "route webkit records ready: true, contradicting its readiness checks (tokensLoaded: 1 (required true))",
+            "route webkit records ready: true, contradicting its readiness checks (tokensLoaded: 1 (required true))",
+            "route webkit records ready: true, contradicting its readiness checks (tokensLoaded: 1 (required true))"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ready.refuse.tokensLoaded.invalid.1",
+      "finding": "009B.2",
+      "claim": "refused for every route on whichever approved route it occurs, with a reason naming it, without throwing: tokensLoaded = 1 with ready: false",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          [
+            "route chromium-headless-shell was not ready: tokensLoaded: 1 (required true)",
+            "route chromium-headless-shell was not ready: tokensLoaded: 1 (required true)",
+            "route chromium-headless-shell was not ready: tokensLoaded: 1 (required true)",
+            "route chromium-headless-shell was not ready: tokensLoaded: 1 (required true)"
+          ]
+        ],
+        [
+          "chromium-cft",
+          [
+            "route chromium-cft was not ready: tokensLoaded: 1 (required true)",
+            "route chromium-cft was not ready: tokensLoaded: 1 (required true)",
+            "route chromium-cft was not ready: tokensLoaded: 1 (required true)",
+            "route chromium-cft was not ready: tokensLoaded: 1 (required true)"
+          ]
+        ],
+        [
+          "firefox",
+          [
+            "route firefox was not ready: tokensLoaded: 1 (required true)",
+            "route firefox was not ready: tokensLoaded: 1 (required true)",
+            "route firefox was not ready: tokensLoaded: 1 (required true)",
+            "route firefox was not ready: tokensLoaded: 1 (required true)"
+          ]
+        ],
+        [
+          "webkit",
+          [
+            "route webkit was not ready: tokensLoaded: 1 (required true)",
+            "route webkit was not ready: tokensLoaded: 1 (required true)",
+            "route webkit was not ready: tokensLoaded: 1 (required true)",
+            "route webkit was not ready: tokensLoaded: 1 (required true)"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ready.refuse.tokensLoaded.contradicted.null",
+      "finding": "009B.2",
+      "claim": "refused for every route on whichever approved route it occurs, with a reason naming it, without throwing: tokensLoaded = null with ready: true",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          [
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (tokensLoaded: null (required true))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (tokensLoaded: null (required true))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (tokensLoaded: null (required true))",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (tokensLoaded: null (required true))"
+          ]
+        ],
+        [
+          "chromium-cft",
+          [
+            "route chromium-cft records ready: true, contradicting its readiness checks (tokensLoaded: null (required true))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (tokensLoaded: null (required true))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (tokensLoaded: null (required true))",
+            "route chromium-cft records ready: true, contradicting its readiness checks (tokensLoaded: null (required true))"
+          ]
+        ],
+        [
+          "firefox",
+          [
+            "route firefox records ready: true, contradicting its readiness checks (tokensLoaded: null (required true))",
+            "route firefox records ready: true, contradicting its readiness checks (tokensLoaded: null (required true))",
+            "route firefox records ready: true, contradicting its readiness checks (tokensLoaded: null (required true))",
+            "route firefox records ready: true, contradicting its readiness checks (tokensLoaded: null (required true))"
+          ]
+        ],
+        [
+          "webkit",
+          [
+            "route webkit records ready: true, contradicting its readiness checks (tokensLoaded: null (required true))",
+            "route webkit records ready: true, contradicting its readiness checks (tokensLoaded: null (required true))",
+            "route webkit records ready: true, contradicting its readiness checks (tokensLoaded: null (required true))",
+            "route webkit records ready: true, contradicting its readiness checks (tokensLoaded: null (required true))"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ready.refuse.tokensLoaded.invalid.null",
+      "finding": "009B.2",
+      "claim": "refused for every route on whichever approved route it occurs, with a reason naming it, without throwing: tokensLoaded = null with ready: false",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          [
+            "route chromium-headless-shell was not ready: tokensLoaded: null (required true)",
+            "route chromium-headless-shell was not ready: tokensLoaded: null (required true)",
+            "route chromium-headless-shell was not ready: tokensLoaded: null (required true)",
+            "route chromium-headless-shell was not ready: tokensLoaded: null (required true)"
+          ]
+        ],
+        [
+          "chromium-cft",
+          [
+            "route chromium-cft was not ready: tokensLoaded: null (required true)",
+            "route chromium-cft was not ready: tokensLoaded: null (required true)",
+            "route chromium-cft was not ready: tokensLoaded: null (required true)",
+            "route chromium-cft was not ready: tokensLoaded: null (required true)"
+          ]
+        ],
+        [
+          "firefox",
+          [
+            "route firefox was not ready: tokensLoaded: null (required true)",
+            "route firefox was not ready: tokensLoaded: null (required true)",
+            "route firefox was not ready: tokensLoaded: null (required true)",
+            "route firefox was not ready: tokensLoaded: null (required true)"
+          ]
+        ],
+        [
+          "webkit",
+          [
+            "route webkit was not ready: tokensLoaded: null (required true)",
+            "route webkit was not ready: tokensLoaded: null (required true)",
+            "route webkit was not ready: tokensLoaded: null (required true)",
+            "route webkit was not ready: tokensLoaded: null (required true)"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ready.refuse.ready.invalid.\"true\"",
+      "finding": "009B.2",
+      "claim": "refused for every route on whichever approved route it occurs, with a reason naming it, without throwing: ready = \"true\" with every check passing",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          [
+            "route chromium-headless-shell in the readiness record has no readiness result",
+            "route chromium-headless-shell in the readiness record has no readiness result",
+            "route chromium-headless-shell in the readiness record has no readiness result",
+            "route chromium-headless-shell in the readiness record has no readiness result"
+          ]
+        ],
+        [
+          "chromium-cft",
+          [
+            "route chromium-cft in the readiness record has no readiness result",
+            "route chromium-cft in the readiness record has no readiness result",
+            "route chromium-cft in the readiness record has no readiness result",
+            "route chromium-cft in the readiness record has no readiness result"
+          ]
+        ],
+        [
+          "firefox",
+          [
+            "route firefox in the readiness record has no readiness result",
+            "route firefox in the readiness record has no readiness result",
+            "route firefox in the readiness record has no readiness result",
+            "route firefox in the readiness record has no readiness result"
+          ]
+        ],
+        [
+          "webkit",
+          [
+            "route webkit in the readiness record has no readiness result",
+            "route webkit in the readiness record has no readiness result",
+            "route webkit in the readiness record has no readiness result",
+            "route webkit in the readiness record has no readiness result"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ready.refuse.ready.invalid.1",
+      "finding": "009B.2",
+      "claim": "refused for every route on whichever approved route it occurs, with a reason naming it, without throwing: ready = 1 with every check passing",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          [
+            "route chromium-headless-shell in the readiness record has no readiness result",
+            "route chromium-headless-shell in the readiness record has no readiness result",
+            "route chromium-headless-shell in the readiness record has no readiness result",
+            "route chromium-headless-shell in the readiness record has no readiness result"
+          ]
+        ],
+        [
+          "chromium-cft",
+          [
+            "route chromium-cft in the readiness record has no readiness result",
+            "route chromium-cft in the readiness record has no readiness result",
+            "route chromium-cft in the readiness record has no readiness result",
+            "route chromium-cft in the readiness record has no readiness result"
+          ]
+        ],
+        [
+          "firefox",
+          [
+            "route firefox in the readiness record has no readiness result",
+            "route firefox in the readiness record has no readiness result",
+            "route firefox in the readiness record has no readiness result",
+            "route firefox in the readiness record has no readiness result"
+          ]
+        ],
+        [
+          "webkit",
+          [
+            "route webkit in the readiness record has no readiness result",
+            "route webkit in the readiness record has no readiness result",
+            "route webkit in the readiness record has no readiness result",
+            "route webkit in the readiness record has no readiness result"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ready.refuse.ready.invalid.null",
+      "finding": "009B.2",
+      "claim": "refused for every route on whichever approved route it occurs, with a reason naming it, without throwing: ready = null with every check passing",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          [
+            "route chromium-headless-shell in the readiness record has no readiness result",
+            "route chromium-headless-shell in the readiness record has no readiness result",
+            "route chromium-headless-shell in the readiness record has no readiness result",
+            "route chromium-headless-shell in the readiness record has no readiness result"
+          ]
+        ],
+        [
+          "chromium-cft",
+          [
+            "route chromium-cft in the readiness record has no readiness result",
+            "route chromium-cft in the readiness record has no readiness result",
+            "route chromium-cft in the readiness record has no readiness result",
+            "route chromium-cft in the readiness record has no readiness result"
+          ]
+        ],
+        [
+          "firefox",
+          [
+            "route firefox in the readiness record has no readiness result",
+            "route firefox in the readiness record has no readiness result",
+            "route firefox in the readiness record has no readiness result",
+            "route firefox in the readiness record has no readiness result"
+          ]
+        ],
+        [
+          "webkit",
+          [
+            "route webkit in the readiness record has no readiness result",
+            "route webkit in the readiness record has no readiness result",
+            "route webkit in the readiness record has no readiness result",
+            "route webkit in the readiness record has no readiness result"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ready.refuse.ready.invalid.\"false\"",
+      "finding": "009B.2",
+      "claim": "refused for every route on whichever approved route it occurs, with a reason naming it, without throwing: ready = \"false\" with every check passing",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          [
+            "route chromium-headless-shell in the readiness record has no readiness result",
+            "route chromium-headless-shell in the readiness record has no readiness result",
+            "route chromium-headless-shell in the readiness record has no readiness result",
+            "route chromium-headless-shell in the readiness record has no readiness result"
+          ]
+        ],
+        [
+          "chromium-cft",
+          [
+            "route chromium-cft in the readiness record has no readiness result",
+            "route chromium-cft in the readiness record has no readiness result",
+            "route chromium-cft in the readiness record has no readiness result",
+            "route chromium-cft in the readiness record has no readiness result"
+          ]
+        ],
+        [
+          "firefox",
+          [
+            "route firefox in the readiness record has no readiness result",
+            "route firefox in the readiness record has no readiness result",
+            "route firefox in the readiness record has no readiness result",
+            "route firefox in the readiness record has no readiness result"
+          ]
+        ],
+        [
+          "webkit",
+          [
+            "route webkit in the readiness record has no readiness result",
+            "route webkit in the readiness record has no readiness result",
+            "route webkit in the readiness record has no readiness result",
+            "route webkit in the readiness record has no readiness result"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ready.refuse.ready.contradicted.false",
+      "finding": "009B.2",
+      "claim": "refused for every route on whichever approved route it occurs, with a reason naming it, without throwing: ready: false with every check passing",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          [
+            "route chromium-headless-shell records ready: false, contradicting its readiness checks (all pass)",
+            "route chromium-headless-shell records ready: false, contradicting its readiness checks (all pass)",
+            "route chromium-headless-shell records ready: false, contradicting its readiness checks (all pass)",
+            "route chromium-headless-shell records ready: false, contradicting its readiness checks (all pass)"
+          ]
+        ],
+        [
+          "chromium-cft",
+          [
+            "route chromium-cft records ready: false, contradicting its readiness checks (all pass)",
+            "route chromium-cft records ready: false, contradicting its readiness checks (all pass)",
+            "route chromium-cft records ready: false, contradicting its readiness checks (all pass)",
+            "route chromium-cft records ready: false, contradicting its readiness checks (all pass)"
+          ]
+        ],
+        [
+          "firefox",
+          [
+            "route firefox records ready: false, contradicting its readiness checks (all pass)",
+            "route firefox records ready: false, contradicting its readiness checks (all pass)",
+            "route firefox records ready: false, contradicting its readiness checks (all pass)",
+            "route firefox records ready: false, contradicting its readiness checks (all pass)"
+          ]
+        ],
+        [
+          "webkit",
+          [
+            "route webkit records ready: false, contradicting its readiness checks (all pass)",
+            "route webkit records ready: false, contradicting its readiness checks (all pass)",
+            "route webkit records ready: false, contradicting its readiness checks (all pass)",
+            "route webkit records ready: false, contradicting its readiness checks (all pass)"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "ready.refuse.codex-ready-only",
+      "finding": "009B.2",
+      "claim": "Codex case: every route ready: true with no harness, buttons or tokensLoaded check is refused for every route",
+      "pass": true,
+      "detail": [
+        "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: missing (required true); buttons: missing (required 6); tokensLoaded: missing (required true))",
+        "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: missing (required true); buttons: missing (required 6); tokensLoaded: missing (required true))",
+        "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: missing (required true); buttons: missing (required 6); tokensLoaded: missing (required true))",
+        "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: missing (required true); buttons: missing (required 6); tokensLoaded: missing (required true))"
+      ]
+    },
+    {
+      "id": "ready.refuse.codex-ready-contradicted",
+      "finding": "009B.2",
+      "claim": "Codex case: every route ready: true contradicting failed harness, buttons and tokensLoaded checks is refused for every route",
+      "pass": true,
+      "detail": [
+        "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: false (required true); buttons: 0 (required 6); tokensLoaded: false (required true))",
+        "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: false (required true); buttons: 0 (required 6); tokensLoaded: false (required true))",
+        "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: false (required true); buttons: 0 (required 6); tokensLoaded: false (required true))",
+        "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: false (required true); buttons: 0 (required 6); tokensLoaded: false (required true))"
+      ]
     },
     {
       "id": "gate.live-version",
@@ -908,6 +2613,1246 @@
             "webkit",
             "NOT RUN",
             "no readable readiness record: run environment-check.mjs first"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.codex-ready-only",
+      "finding": "009B.2",
+      "claim": "with the Codex record whose routes are ready: true with no underlying checks, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: missing (required true); buttons: missing (required 6); tokensLoaded: missing (required true))"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: missing (required true); buttons: missing (required 6); tokensLoaded: missing (required true))"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: missing (required true); buttons: missing (required 6); tokensLoaded: missing (required true))"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: missing (required true); buttons: missing (required 6); tokensLoaded: missing (required true))"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.codex-ready-contradicted",
+      "finding": "009B.2",
+      "claim": "with the Codex record whose routes are ready: true contradicting failed checks, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: false (required true); buttons: 0 (required 6); tokensLoaded: false (required true))"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: false (required true); buttons: 0 (required 6); tokensLoaded: false (required true))"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: false (required true); buttons: 0 (required 6); tokensLoaded: false (required true))"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: false (required true); buttons: 0 (required 6); tokensLoaded: false (required true))"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.other-not-ready",
+      "finding": "009B.2",
+      "claim": "with a record in which only webkit was not ready, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "route webkit was not ready: harness: false (required true); buttons: 0 (required 6); tokensLoaded: false (required true)"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "route webkit was not ready: harness: false (required true); buttons: 0 (required 6); tokensLoaded: false (required true)"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "route webkit was not ready: harness: false (required true); buttons: 0 (required 6); tokensLoaded: false (required true)"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "route webkit was not ready: harness: false (required true); buttons: 0 (required 6); tokensLoaded: false (required true)"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.ready.harness.contradicted.removed",
+      "finding": "009B.2",
+      "claim": "with harness removed with ready: true on chromium-headless-shell, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: missing (required true))"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: missing (required true))"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: missing (required true))"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: missing (required true))"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.ready.harness.invalid.removed",
+      "finding": "009B.2",
+      "claim": "with harness removed with ready: false on chromium-cft, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "route chromium-cft was not ready: harness: missing (required true)"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "route chromium-cft was not ready: harness: missing (required true)"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "route chromium-cft was not ready: harness: missing (required true)"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "route chromium-cft was not ready: harness: missing (required true)"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.ready.harness.contradicted.false",
+      "finding": "009B.2",
+      "claim": "with harness = false with ready: true on firefox, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "route firefox records ready: true, contradicting its readiness checks (harness: false (required true))"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "route firefox records ready: true, contradicting its readiness checks (harness: false (required true))"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "route firefox records ready: true, contradicting its readiness checks (harness: false (required true))"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "route firefox records ready: true, contradicting its readiness checks (harness: false (required true))"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.ready.harness.invalid.false",
+      "finding": "009B.2",
+      "claim": "with harness = false with ready: false on webkit, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "route webkit was not ready: harness: false (required true)"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "route webkit was not ready: harness: false (required true)"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "route webkit was not ready: harness: false (required true)"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "route webkit was not ready: harness: false (required true)"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.ready.harness.contradicted.\"true\"",
+      "finding": "009B.2",
+      "claim": "with harness = \"true\" with ready: true on chromium-headless-shell, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: \"true\" (required true))"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: \"true\" (required true))"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: \"true\" (required true))"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: \"true\" (required true))"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.ready.harness.invalid.\"true\"",
+      "finding": "009B.2",
+      "claim": "with harness = \"true\" with ready: false on chromium-cft, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "route chromium-cft was not ready: harness: \"true\" (required true)"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "route chromium-cft was not ready: harness: \"true\" (required true)"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "route chromium-cft was not ready: harness: \"true\" (required true)"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "route chromium-cft was not ready: harness: \"true\" (required true)"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.ready.harness.contradicted.1",
+      "finding": "009B.2",
+      "claim": "with harness = 1 with ready: true on firefox, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "route firefox records ready: true, contradicting its readiness checks (harness: 1 (required true))"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "route firefox records ready: true, contradicting its readiness checks (harness: 1 (required true))"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "route firefox records ready: true, contradicting its readiness checks (harness: 1 (required true))"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "route firefox records ready: true, contradicting its readiness checks (harness: 1 (required true))"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.ready.harness.invalid.1",
+      "finding": "009B.2",
+      "claim": "with harness = 1 with ready: false on webkit, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "route webkit was not ready: harness: 1 (required true)"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "route webkit was not ready: harness: 1 (required true)"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "route webkit was not ready: harness: 1 (required true)"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "route webkit was not ready: harness: 1 (required true)"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.ready.harness.contradicted.null",
+      "finding": "009B.2",
+      "claim": "with harness = null with ready: true on chromium-headless-shell, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: null (required true))"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: null (required true))"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: null (required true))"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (harness: null (required true))"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.ready.harness.invalid.null",
+      "finding": "009B.2",
+      "claim": "with harness = null with ready: false on chromium-cft, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "route chromium-cft was not ready: harness: null (required true)"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "route chromium-cft was not ready: harness: null (required true)"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "route chromium-cft was not ready: harness: null (required true)"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "route chromium-cft was not ready: harness: null (required true)"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.ready.buttons.contradicted.removed",
+      "finding": "009B.2",
+      "claim": "with buttons removed with ready: true on firefox, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "route firefox records ready: true, contradicting its readiness checks (buttons: missing (required 6))"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "route firefox records ready: true, contradicting its readiness checks (buttons: missing (required 6))"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "route firefox records ready: true, contradicting its readiness checks (buttons: missing (required 6))"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "route firefox records ready: true, contradicting its readiness checks (buttons: missing (required 6))"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.ready.buttons.invalid.removed",
+      "finding": "009B.2",
+      "claim": "with buttons removed with ready: false on webkit, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "route webkit was not ready: buttons: missing (required 6)"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "route webkit was not ready: buttons: missing (required 6)"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "route webkit was not ready: buttons: missing (required 6)"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "route webkit was not ready: buttons: missing (required 6)"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.ready.buttons.contradicted.0",
+      "finding": "009B.2",
+      "claim": "with buttons = 0 with ready: true on chromium-headless-shell, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (buttons: 0 (required 6))"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (buttons: 0 (required 6))"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (buttons: 0 (required 6))"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (buttons: 0 (required 6))"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.ready.buttons.invalid.0",
+      "finding": "009B.2",
+      "claim": "with buttons = 0 with ready: false on chromium-cft, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "route chromium-cft was not ready: buttons: 0 (required 6)"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "route chromium-cft was not ready: buttons: 0 (required 6)"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "route chromium-cft was not ready: buttons: 0 (required 6)"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "route chromium-cft was not ready: buttons: 0 (required 6)"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.ready.buttons.contradicted.5",
+      "finding": "009B.2",
+      "claim": "with buttons = 5 with ready: true on firefox, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "route firefox records ready: true, contradicting its readiness checks (buttons: 5 (required 6))"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "route firefox records ready: true, contradicting its readiness checks (buttons: 5 (required 6))"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "route firefox records ready: true, contradicting its readiness checks (buttons: 5 (required 6))"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "route firefox records ready: true, contradicting its readiness checks (buttons: 5 (required 6))"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.ready.buttons.invalid.5",
+      "finding": "009B.2",
+      "claim": "with buttons = 5 with ready: false on webkit, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "route webkit was not ready: buttons: 5 (required 6)"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "route webkit was not ready: buttons: 5 (required 6)"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "route webkit was not ready: buttons: 5 (required 6)"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "route webkit was not ready: buttons: 5 (required 6)"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.ready.buttons.contradicted.7",
+      "finding": "009B.2",
+      "claim": "with buttons = 7 with ready: true on chromium-headless-shell, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (buttons: 7 (required 6))"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (buttons: 7 (required 6))"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (buttons: 7 (required 6))"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (buttons: 7 (required 6))"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.ready.buttons.invalid.7",
+      "finding": "009B.2",
+      "claim": "with buttons = 7 with ready: false on chromium-cft, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "route chromium-cft was not ready: buttons: 7 (required 6)"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "route chromium-cft was not ready: buttons: 7 (required 6)"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "route chromium-cft was not ready: buttons: 7 (required 6)"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "route chromium-cft was not ready: buttons: 7 (required 6)"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.ready.buttons.contradicted.\"6\"",
+      "finding": "009B.2",
+      "claim": "with buttons = \"6\" with ready: true on firefox, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "route firefox records ready: true, contradicting its readiness checks (buttons: \"6\" (required 6))"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "route firefox records ready: true, contradicting its readiness checks (buttons: \"6\" (required 6))"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "route firefox records ready: true, contradicting its readiness checks (buttons: \"6\" (required 6))"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "route firefox records ready: true, contradicting its readiness checks (buttons: \"6\" (required 6))"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.ready.buttons.invalid.\"6\"",
+      "finding": "009B.2",
+      "claim": "with buttons = \"6\" with ready: false on webkit, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "route webkit was not ready: buttons: \"6\" (required 6)"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "route webkit was not ready: buttons: \"6\" (required 6)"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "route webkit was not ready: buttons: \"6\" (required 6)"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "route webkit was not ready: buttons: \"6\" (required 6)"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.ready.buttons.contradicted.null",
+      "finding": "009B.2",
+      "claim": "with buttons = null with ready: true on chromium-headless-shell, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (buttons: null (required 6))"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (buttons: null (required 6))"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (buttons: null (required 6))"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (buttons: null (required 6))"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.ready.buttons.invalid.null",
+      "finding": "009B.2",
+      "claim": "with buttons = null with ready: false on chromium-cft, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "route chromium-cft was not ready: buttons: null (required 6)"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "route chromium-cft was not ready: buttons: null (required 6)"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "route chromium-cft was not ready: buttons: null (required 6)"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "route chromium-cft was not ready: buttons: null (required 6)"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.ready.tokensLoaded.contradicted.removed",
+      "finding": "009B.2",
+      "claim": "with tokensLoaded removed with ready: true on firefox, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "route firefox records ready: true, contradicting its readiness checks (tokensLoaded: missing (required true))"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "route firefox records ready: true, contradicting its readiness checks (tokensLoaded: missing (required true))"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "route firefox records ready: true, contradicting its readiness checks (tokensLoaded: missing (required true))"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "route firefox records ready: true, contradicting its readiness checks (tokensLoaded: missing (required true))"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.ready.tokensLoaded.invalid.removed",
+      "finding": "009B.2",
+      "claim": "with tokensLoaded removed with ready: false on webkit, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "route webkit was not ready: tokensLoaded: missing (required true)"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "route webkit was not ready: tokensLoaded: missing (required true)"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "route webkit was not ready: tokensLoaded: missing (required true)"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "route webkit was not ready: tokensLoaded: missing (required true)"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.ready.tokensLoaded.contradicted.false",
+      "finding": "009B.2",
+      "claim": "with tokensLoaded = false with ready: true on chromium-headless-shell, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (tokensLoaded: false (required true))"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (tokensLoaded: false (required true))"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (tokensLoaded: false (required true))"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (tokensLoaded: false (required true))"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.ready.tokensLoaded.invalid.false",
+      "finding": "009B.2",
+      "claim": "with tokensLoaded = false with ready: false on chromium-cft, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "route chromium-cft was not ready: tokensLoaded: false (required true)"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "route chromium-cft was not ready: tokensLoaded: false (required true)"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "route chromium-cft was not ready: tokensLoaded: false (required true)"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "route chromium-cft was not ready: tokensLoaded: false (required true)"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.ready.tokensLoaded.contradicted.\"true\"",
+      "finding": "009B.2",
+      "claim": "with tokensLoaded = \"true\" with ready: true on firefox, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "route firefox records ready: true, contradicting its readiness checks (tokensLoaded: \"true\" (required true))"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "route firefox records ready: true, contradicting its readiness checks (tokensLoaded: \"true\" (required true))"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "route firefox records ready: true, contradicting its readiness checks (tokensLoaded: \"true\" (required true))"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "route firefox records ready: true, contradicting its readiness checks (tokensLoaded: \"true\" (required true))"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.ready.tokensLoaded.invalid.\"true\"",
+      "finding": "009B.2",
+      "claim": "with tokensLoaded = \"true\" with ready: false on webkit, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "route webkit was not ready: tokensLoaded: \"true\" (required true)"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "route webkit was not ready: tokensLoaded: \"true\" (required true)"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "route webkit was not ready: tokensLoaded: \"true\" (required true)"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "route webkit was not ready: tokensLoaded: \"true\" (required true)"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.ready.tokensLoaded.contradicted.1",
+      "finding": "009B.2",
+      "claim": "with tokensLoaded = 1 with ready: true on chromium-headless-shell, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (tokensLoaded: 1 (required true))"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (tokensLoaded: 1 (required true))"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (tokensLoaded: 1 (required true))"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: true, contradicting its readiness checks (tokensLoaded: 1 (required true))"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.ready.tokensLoaded.invalid.1",
+      "finding": "009B.2",
+      "claim": "with tokensLoaded = 1 with ready: false on chromium-cft, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "route chromium-cft was not ready: tokensLoaded: 1 (required true)"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "route chromium-cft was not ready: tokensLoaded: 1 (required true)"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "route chromium-cft was not ready: tokensLoaded: 1 (required true)"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "route chromium-cft was not ready: tokensLoaded: 1 (required true)"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.ready.tokensLoaded.contradicted.null",
+      "finding": "009B.2",
+      "claim": "with tokensLoaded = null with ready: true on firefox, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "route firefox records ready: true, contradicting its readiness checks (tokensLoaded: null (required true))"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "route firefox records ready: true, contradicting its readiness checks (tokensLoaded: null (required true))"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "route firefox records ready: true, contradicting its readiness checks (tokensLoaded: null (required true))"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "route firefox records ready: true, contradicting its readiness checks (tokensLoaded: null (required true))"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.ready.tokensLoaded.invalid.null",
+      "finding": "009B.2",
+      "claim": "with tokensLoaded = null with ready: false on webkit, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "route webkit was not ready: tokensLoaded: null (required true)"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "route webkit was not ready: tokensLoaded: null (required true)"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "route webkit was not ready: tokensLoaded: null (required true)"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "route webkit was not ready: tokensLoaded: null (required true)"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.ready.ready.invalid.\"true\"",
+      "finding": "009B.2",
+      "claim": "with ready = \"true\" with every check passing on chromium-headless-shell, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "route chromium-headless-shell in the readiness record has no readiness result"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "route chromium-headless-shell in the readiness record has no readiness result"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "route chromium-headless-shell in the readiness record has no readiness result"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "route chromium-headless-shell in the readiness record has no readiness result"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.ready.ready.invalid.1",
+      "finding": "009B.2",
+      "claim": "with ready = 1 with every check passing on chromium-cft, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "route chromium-cft in the readiness record has no readiness result"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "route chromium-cft in the readiness record has no readiness result"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "route chromium-cft in the readiness record has no readiness result"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "route chromium-cft in the readiness record has no readiness result"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.ready.ready.invalid.null",
+      "finding": "009B.2",
+      "claim": "with ready = null with every check passing on firefox, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "route firefox in the readiness record has no readiness result"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "route firefox in the readiness record has no readiness result"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "route firefox in the readiness record has no readiness result"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "route firefox in the readiness record has no readiness result"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.ready.ready.invalid.\"false\"",
+      "finding": "009B.2",
+      "claim": "with ready = \"false\" with every check passing on webkit, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "route webkit in the readiness record has no readiness result"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "route webkit in the readiness record has no readiness result"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "route webkit in the readiness record has no readiness result"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "route webkit in the readiness record has no readiness result"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.ready.ready.contradicted.false",
+      "finding": "009B.2",
+      "claim": "with ready: false with every check passing on chromium-headless-shell, the probe exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: false, contradicting its readiness checks (all pass)"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: false, contradicting its readiness checks (all pass)"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: false, contradicting its readiness checks (all pass)"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "route chromium-headless-shell records ready: false, contradicting its readiness checks (all pass)"
           ]
         ]
       }
@@ -1371,6 +4316,6 @@
       ]
     }
   ],
-  "passed": 149,
-  "total": 149
+  "passed": 231,
+  "total": 231
 }

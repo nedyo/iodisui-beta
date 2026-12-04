@@ -53,6 +53,18 @@ export function checkApproved(evidence, approved = APPROVED) {
   return out;
 }
 
+// The single readiness predicate (009B.2 second correction), shared by environment-check.mjs, which derives each route's
+// stored ready value from it, and the readiness gate, which rederives it instead of trusting the stored value. A route
+// is ready only when the fixture harness loaded (harness === true), all six buttons exist (buttons === 6) and the
+// canonical tokens applied (tokensLoaded === true). Strict equality: a missing, mistyped or other value fails.
+export const READINESS_CHECKS = { harness: true, buttons: 6, tokensLoaded: true };
+export function readinessFailures(row) {
+  if (row === null || typeof row !== "object" || Array.isArray(row)) return ["route row: not an object"];
+  return Object.entries(READINESS_CHECKS).filter(([k, want]) => row[k] !== want)
+    .map(([k, want]) => `${k}: ${Object.hasOwn(row, k) ? JSON.stringify(row[k]) : "missing"} (required ${want})`);
+}
+export const routeReady = (row) => readinessFailures(row).length === 0;
+
 // Key-order-independent JSON equality, for comparing a recorded approved block with APPROVED.
 const canon = (v) => Array.isArray(v) ? v.map(canon)
   : v !== null && typeof v === "object" ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, canon(v[k])])) : v;
