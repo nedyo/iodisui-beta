@@ -172,6 +172,10 @@ Behavior engine selection and integration boundaries remain [unresolved](#unreso
 - Accept the consolidated capabilities and limitations of 009B.1–009B.3 ([brief](tasks/009b-technical-preflight.md#consolidated-outcome-of-009b1009b3)). Carry forward: callback cadence, not rendered frames; per-round-trip, not per-frame, names; the Audit 025, 027 and 028 findings. No Audit 024 criterion has been run. **Unresolved:** runtime feasibility with a candidate engine, production accessibility validation and behavior engine selection.
 - Checkpoint 009B.4 remains proposed, not authorized; it needs dependency authorization and a brief.
 
+## Task 009B.4 dependency authorization
+
+**Approved.** On December 4, 2026 the Creative Director accepted Chunk 1 of Checkpoint 009B.4, the dependency authorization proposal, and authorized these exact experimental dependencies: `react@19.3.1`, `react-dom@19.3.1`, `react-aria-components@1.23.0`, `@base-ui/react@1.9.0` and `esbuild@0.28.2` (build only). Location: `experiments/003-button-preflight/runtime/`, an isolated private package with a committed lockfile. They are experiment dependencies only, not production dependencies, and select no behavior engine. Chunk 2, React runtime preflight, is authorized: the production React build, a minimal native React fixture, and deterministic commit and mutation logging under the emulated clock with verified flushing and the L2b and L2c checkpoints. Chunk 3 (candidate bundles and behavior probes) is not authorized. [Brief](tasks/009b-technical-preflight.md#checkpoint-009b4--candidate-versions-and-react-runtime-preflight)
+
 ## Approved repository workflow
 
 - Synchronize the workspace with the private GitHub repository [nedyo/iodisui-beta](https://github.com/nedyo/iodisui-beta) as `origin`. All agents follow the [repository synchronization rules](../AGENTS.md#repository-synchronization): no force-pushes, no history rewrites, no automatic conflict resolution, and commits limited to authorized, validated, task-related changes.

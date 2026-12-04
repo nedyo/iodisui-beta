@@ -1,6 +1,6 @@
 # 009B — Technical preflight (Button pilot)
 
-**Status** Checkpoint **009B.1 — Browser and tooling preflight: authorized** by the Creative Director on December 3, 2026, extended the same day to the download of the Playwright-managed browser builds and then to [native browser probes](#native-browser-probes-extension). **Completed and accepted** by the Creative Director on December 3, 2026 at `a07e94a` ([decision](../DECISIONS.md#task-009b1-acceptance)). Its corrective maintenance passed an independent Codex review at `4c94f5a`. Checkpoint **009B.2 — Browser emulation and plain JavaScript clock preflight: authorized** by the Creative Director on December 3, 2026; **completed and accepted** on December 4, 2026 at `c0579f2`, on the final independent Codex PASS ([decision](../DECISIONS.md#task-009b2-acceptance)). Checkpoint **009B.3 — Render clock and accessibility evidence: authorized** by the Creative Director on December 4, 2026; **completed and accepted** the same day at `6367b11` ([decision](../DECISIONS.md#task-009b3-acceptance)). No checkpoint is active. The [established capabilities and remaining limitations](#consolidated-outcome-of-009b1009b3) of 009B.1–009B.3 are consolidated below. Checkpoint 009B.4 is **proposed, not authorized**. Task 009A is accepted and is not reopened.
+**Status** Checkpoint **009B.1 — Browser and tooling preflight: authorized** by the Creative Director on December 3, 2026, extended the same day to the download of the Playwright-managed browser builds and then to [native browser probes](#native-browser-probes-extension). **Completed and accepted** by the Creative Director on December 3, 2026 at `a07e94a` ([decision](../DECISIONS.md#task-009b1-acceptance)). Its corrective maintenance passed an independent Codex review at `4c94f5a`. Checkpoint **009B.2 — Browser emulation and plain JavaScript clock preflight: authorized** by the Creative Director on December 3, 2026; **completed and accepted** on December 4, 2026 at `c0579f2`, on the final independent Codex PASS ([decision](../DECISIONS.md#task-009b2-acceptance)). Checkpoint **009B.3 — Render clock and accessibility evidence: authorized** by the Creative Director on December 4, 2026; **completed and accepted** the same day at `6367b11` ([decision](../DECISIONS.md#task-009b3-acceptance)). No checkpoint is active. The [established capabilities and remaining limitations](#consolidated-outcome-of-009b1009b3) of 009B.1–009B.3 are consolidated below. Checkpoint **009B.4 — Candidate versions and React runtime preflight:** Chunk 1 (dependency authorization proposal) **accepted** by the Creative Director on December 4, 2026, with five exact experimental pins approved; **Chunk 2 — React runtime preflight: authorized** the same day and active. Chunk 3 is not authorized. Task 009A is accepted and is not reopened.
 
 **Owner** Claude Code · **Base** `c2a8b5abb055277be354e02b6079a3f24beda8ca` on `master` · **Proposal** [decision register](../DECISIONS.md#proposed-task-009b-technical-preflight) · **Prerequisites** [Audit 024 §9](../audits/024-task-009a-button-behavior-pilot-contract.md#9-blockers-missing-inputs-and-open-questions) · **Experiment** [`experiments/003-button-preflight/`](../../experiments/003-button-preflight/README.md)
 
@@ -201,8 +201,39 @@ Checkpoints 009B.1–009B.3 are completed and accepted. Together they establish 
 - **Accessible names (N1).** Firefox and WebKit expose no browser accessibility tree through Playwright (UNSUPPORTED). CDP reads Chromium's internal tree, not platform accessibility API exposure. Names are sampled per round trip, not per frame. No result shows assistive-technology delivery.
 - **Native behavior for the component surface.** Enter events need element-level listeners in Chromium and WebKit. Playwright WebKit does not focus buttons on click or tap. WebKit drops an author `box-shadow` on a native-appearance button, so R2's inner band is checked on the component surface. Touch details differ by browser. An omitted `type` submits natively.
 
-## Later checkpoints (proposed, not authorized)
+## Checkpoint 009B.4 — Candidate versions and React runtime preflight
 
-- **009B.4 — Candidate versions and React logging** (§9 items 1 and 3). Needs dependency authorization.
+**Chunk 1 accepted and Chunk 2 authorized** by the Creative Director on December 4, 2026 ([decision](../DECISIONS.md#task-009b4-dependency-authorization)). **Owner** Claude Code · **Base** `794ae7848d6af7814d09a2092b8f15b6b864d20e`
 
-The planned files are listed in the [experiment README](../../experiments/003-button-preflight/README.md#planned-experiment-files-not-created-each-needs-authorization-of-its-checkpoint).
+### Chunk 1 — Dependency authorization (accepted)
+
+A read-only proposal from official npm metadata, the GitHub Advisory Database and the candidates' Button sources at their release tags. Approved exact experimental pins: `react@19.3.1`, `react-dom@19.3.1`, `react-aria-components@1.23.0`, `@base-ui/react@1.9.0` and `esbuild@0.28.2` (build only), in an isolated private package at `experiments/003-button-preflight/runtime/` with a committed lockfile. Candidate API differences found in source, untested: React Aria's `isPending` announces assertively through its own live announcer (AD6) and does not set `data-disabled` (AD2); both candidates default an omitted `type` to `button`; Base UI supplies `focusableWhenDisabled` and blocks activation by `preventDefault`. These are inputs for Chunk 3, not findings.
+
+### Chunk 2 — React runtime preflight (authorized, active)
+
+**Objective.** §9 item 3 of Audit 024: deterministic React commit and mutation logging under the emulated clock, with verified flushing of pending React work and the exact 99 ms and 100 ms checkpoints of L2b and L2c, on the production React build and a minimal native React fixture.
+
+**Scope.**
+
+- Install the five approved pins in `runtime/` without lifecycle scripts where feasible; report any required exception before enabling it. Record the resolved tree, licences and advisories.
+- A minimal build with esbuild of one bundle: the native React fixture on the production React build, verified from the bundle's inputs.
+- The fixture: a native `<button>` and a status sibling that mounts empty and shows its text 100 ms after the commit that mounts it. A measuring fixture, not a component or a candidate adapter.
+- Commit and mutation logging under the installed, paused clock: every fixture mutation attributed to a logged commit with its emulated time; pending React work detected and flushed with verification, without advancing the clock; L2b and L2c shapes at exactly 99 ms and 100 ms; L2c button node identity.
+- Positive and negative controls; reproducibility per route and across the four approved routes; real render-clock isolation with React loaded; the remaining N1 measurement limitations.
+- Reuse the readiness gate, routes, recorder and evidence writer, the pinned Playwright `1.65.1` and the accepted native evidence.
+
+**Out of scope.** Candidate bundles, React Aria and Base UI imports, candidate adapters and behavior probes (Chunk 3); the full L2a–L2g criteria, including L2g's inventory; T4 and N1 suites; repeating the native probes; a general testing framework; changes to `tooling/`, `tokens/`, `src/`, `.github/`, the 009B.1 fixture files and the Playwright pin; CI; production architecture; behavior engine selection.
+
+**Acceptance criteria.**
+
+1. `master` equals `origin/master` at the base commit and the tree is clean before work starts.
+2. `runtime/package.json` holds exactly the five pins, with no ranges; the lockfile is committed and `npm ci --ignore-scripts` reproduces the tree. The resolved packages, their licences, install scripts and advisories are recorded. No other manifest or lockfile changes.
+3. The page runs React and ReactDOM 19.3.1 from a bundle whose React inputs are production modules only.
+4. Every fixture mutation is attributed to a logged commit with its emulated time; a mutation made outside React is detected. Pending work is detected deterministically and flushed with the emulated time unchanged; a flush that cannot be verified makes the run invalid.
+5. L2b and L2c: the region mounts empty; it is empty at 99 ms after the commit that mounts it and holds "Saving" at the first observation at exactly 100 ms after the flush; in L2c the button keeps its node. Negative controls (paused clock, early and late timers, a write outside React) are classified as failing.
+6. With React loaded and no clock installed, `requestAnimationFrame` stays native and runs on real time.
+7. Two runs per route give identical logs, and the canonical logs agree across the four routes. Each route reports PASS, FAIL, UNSUPPORTED or NOT RUN; the self-test feeds the new classifier its failing conditions.
+
+**Validation.** `npm ci --ignore-scripts` in `runtime/`; `node experiments/003-button-preflight/scripts/environment-check.mjs`; `node experiments/003-button-preflight/scripts/probe-react-commits.mjs`; `node experiments/003-button-preflight/scripts/selftest.mjs`. Nothing under `tooling/`, `tokens/`, `src/` or `.github/` changes.
+
+**Stopping condition.** Report results and limitations, then stop for independent review. Chunk 3 is not started.

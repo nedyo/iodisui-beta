@@ -21,13 +21,13 @@ Operational checkpoint for agents. The full narrative of Phases 0A to 2 is in th
 
 | Field | Value |
 |---|---|
-| Task | None. Task 009B.3 — Render clock and accessibility evidence was closed on December 4, 2026 ([task record](PROJECT_HISTORY.md#task-009b3-render-clock-and-accessibility-evidence)) |
-| Owner | — (last owner Claude Code) |
-| Status | Closed. 009B.3 accepted at `6367b11` by the Creative Director, subject to the Audit 028 §8 NC4 correction, applied with the closing documentation commit. The established capabilities and remaining limitations of 009B.1–009B.3 are [consolidated in the brief](tasks/009b-technical-preflight.md#consolidated-outcome-of-009b1009b3) |
-| Base commit | `6367b11f3869172db19b780d44806e87fb1af7d7` |
-| Done | 009B.1–009B.3 completed and accepted. Closing documentation: Audit 028 §8 corrected and §9 added; acceptance recorded in the decision register, history and brief |
-| Next step | Creative Director decision on further work. 009B.4 remains [proposed](tasks/009b-technical-preflight.md#later-checkpoints-proposed-not-authorized), not authorized: it needs dependency authorization and a brief before any start |
-| Blockers | None for closure. React and the candidate engines need dependency authorization. Open for later work: [remaining limitations](tasks/009b-technical-preflight.md#remaining-limitations) |
+| Task | Task 009B.4 — Candidate versions and React runtime preflight, **Chunk 2 — React runtime preflight** ([brief](tasks/009b-technical-preflight.md#chunk-2--react-runtime-preflight-authorized-active)) |
+| Owner | Claude Code |
+| Status | Active. Chunk 1 (dependency authorization) accepted and Chunk 2 authorized by the Creative Director on December 4, 2026 ([decision](DECISIONS.md#task-009b4-dependency-authorization)) |
+| Base commit | `794ae7848d6af7814d09a2092b8f15b6b864d20e` |
+| Done | Authorization, brief and checkpoint recorded |
+| Next step | Install the five pins in `experiments/003-button-preflight/runtime/` without lifecycle scripts; build the native React fixture; commit and mutation logging probe on the four routes |
+| Blockers | None. Chunk 3 (candidate bundles and behavior probes) is not authorized |
 
 - **Unresolved design-review question.** The opaque inner focus band on coloured surfaces ([decision register](DECISIONS.md#unresolved-design-review-questions)). The approved focus recipe is unchanged.
 - **Advisory workstream: Figma Library Architecture.** Advisory only. Figma writes, Figma-to-code mapping and any implementation need a separate authorized task with its own brief.
@@ -35,7 +35,7 @@ Operational checkpoint for agents. The full narrative of Phases 0A to 2 is in th
 ## Authorization boundaries
 
 - Work only inside an authorized task. The Creative Director approves significant design and architecture changes.
-- **Not authorized:** any implementation task, including Figma Library Architecture beyond advisory work, CI beyond Task 006 (browser and custom-media suites, branch protection), the workflow for changing canonical inputs, Figma integration or writes, application or component work, and any change to `tokens/`, `src/tokens/` or the dependency pins.
+- **Not authorized:** any implementation task, including Figma Library Architecture beyond advisory work, CI beyond Task 006 (browser and custom-media suites, branch protection), the workflow for changing canonical inputs, Figma integration or writes, application or component work, and any change to `tokens/`, `src/tokens/` or the dependency pins. The Task 009B.4 experimental pins are approved only inside `experiments/003-button-preflight/runtime/`.
 - Figma writes need an approved task that explicitly targets iodisUI Beta and verifies the IDs, aliases, dependencies and mappings in the [reference index](REFERENCES.md#figma-references-and-migration-target).
 - `.references/` and the legacy checkout `E:\Dev Vibe\iodisUI` (pinned `8ec83455c018ecb914affea4132c95381e7f85e0`) are read-only.
 
@@ -79,7 +79,7 @@ Approved: native CSS and CSS Custom Properties as the framework-independent core
 
 ## Pending work needing authorization
 
-Task 009B — Technical Preflight checkpoint 009B.4, proposed ([brief](tasks/009b-technical-preflight.md#later-checkpoints-proposed-not-authorized)): §9 items 1 and 3 of [Audit 024](audits/024-task-009a-button-behavior-pilot-contract.md#9-blockers-missing-inputs-and-open-questions), which need dependency authorization ([proposal](DECISIONS.md#proposed-task-009b-technical-preflight)). CI provisioning for the browser and custom-media suites and branch protection, the workflow for changing canonical inputs, Figma integration (including any implementation arising from the Figma Library Architecture advisory workstream), and application and component readiness.
+Task 009B.4 Chunk 3, candidate bundles and behavior probes ([brief](tasks/009b-technical-preflight.md#checkpoint-009b4--candidate-versions-and-react-runtime-preflight)). CI provisioning for the browser and custom-media suites and branch protection, the workflow for changing canonical inputs, Figma integration (including any implementation arising from the Figma Library Architecture advisory workstream), and application and component readiness.
 
 ## Environment and references
 
