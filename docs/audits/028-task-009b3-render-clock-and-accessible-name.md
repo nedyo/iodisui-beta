@@ -1,6 +1,6 @@
 # Audit 028 — Task 009B.3 render clock and accessible-name evidence
 
-**Status** Completed; independent review PASS WITH FINDINGS at `76ae9f5`, findings addressed ([§8](#8-independent-review-and-corrections)); awaiting review · **Date** December 4, 2026 · **Owner** Claude Code · **Task** [009B.3](../tasks/009b-technical-preflight.md#checkpoint-009b3--render-clock-and-accessibility-evidence) · **Base** `c0579f2a71e17d175f596b49c3ad4bcee609163e` · **Experiment** [`experiments/003-button-preflight/`](../../experiments/003-button-preflight/README.md)
+**Status** Completed and accepted at `6367b11` ([§9](#9-final-independent-review-and-acceptance)); independent review PASS WITH FINDINGS at `76ae9f5`, findings addressed ([§8](#8-independent-review-and-corrections)) · **Date** December 4, 2026 · **Owner** Claude Code · **Task** [009B.3](../tasks/009b-technical-preflight.md#checkpoint-009b3--render-clock-and-accessibility-evidence) · **Base** `c0579f2a71e17d175f596b49c3ad4bcee609163e` · **Experiment** [`experiments/003-button-preflight/`](../../experiments/003-button-preflight/README.md)
 
 ## 1. Scope
 
@@ -169,7 +169,7 @@ An independent Codex review of 009B.3 at `76ae9f5` returned **PASS WITH FINDINGS
 | **Accessible name, sampling window.** The start and end of the name read were not distinguished. The reported duration covers only the snapshot and the optional CDP read | §3, §4.2 and §5 finding 7 now give the start count, the timed snapshot and CDP read, the end count, and the matcher and `Element.computedName` checks after the window. WebKit's repeat had one callback before the read and one during it |
 | **Accessible name, CDP layer.** CDP is Chromium's internal accessibility tree, not platform accessibility API exposure | §4.2, §5 findings 6 and 8 and the probe's header comment now say so. Platform API exposure, per-frame name sampling and real assistive-technology delivery remain open |
 
-**Also corrected.** The §4.1 first-sample progress for Chrome for Testing in run 6 was misreported as 0.16–0.17. Recomputed from run 6's evidence at `76ae9f5`, it is 0.00–0.17: the first samples of NC4 `r1` and `r3`, longhand and shorthand, still held the origin fill. The other run 6 figures in §4.1 reproduce exactly.
+**Also corrected.** The §4.1 first-sample progress for Chrome for Testing in run 6 was misreported as 0.16–0.17. Recomputed from run 6's evidence at `76ae9f5`, it is 0.00–0.17. The first samples of NC4 longhand `r1` and `r3` and shorthand `r1` still held the origin fill, `rgb(10, 80, 160)`. Shorthand `r3` started at `rgb(48, 100, 140)` (§9). The other run 6 figures in §4.1 reproduce exactly.
 
 **Corrective validation.** Only the render-clock probe and the self-test were rerun:
 
@@ -183,3 +183,11 @@ node experiments/003-button-preflight/scripts/selftest.mjs
 - Changed evidence: the four `evidence/<route>/render-clock.json` files and `evidence/selftest.json`. Every other evidence file is byte for byte as committed at `76ae9f5`, by SHA-256: readiness, 009B.1, 009B.2, all accessible-name evidence and `render-clock.summary.json`. Run 6's render-clock evidence remains at `76ae9f5`.
 - The accessible-name probe was not rerun. Its correction is documentation and one header comment. Its committed `timing` observation still uses the older label "real frames", which §4.2 and §5 finding 7 interpret.
 - No dependency, lockfile, pin, fixture, readiness gate or file under `tooling/`, `tokens/`, `src/` or `.github/` changed.
+
+## 9. Final independent review and acceptance
+
+The final independent review of the corrective pass at `6367b11` was reported to the Creative Director. On December 4, 2026 the Creative Director accepted Checkpoint 009B.3 at `6367b11f3869172db19b780d44806e87fb1af7d7`, subject to one documentation correction ([decision](../DECISIONS.md#task-009b3-acceptance)).
+
+**NC4 run references in §8.** At `76ae9f5`, §8 said that the first samples of NC4 `r1` and `r3` held the origin fill for both the longhand and the shorthand run. In run 6's Chrome for Testing evidence at `76ae9f5`, longhand `r1` and `r3` and shorthand `r1` started at the origin fill, `rgb(10, 80, 160)`. Shorthand `r3` started at `rgb(48, 100, 140)`, progress 0.17, as did longhand and shorthand `r2`. §8 is corrected. The corrected range, 0.00–0.17, remains valid.
+
+Documentation only. Code, evidence and results are unchanged by this record, and nothing was rerun.
