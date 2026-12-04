@@ -203,7 +203,7 @@ Checkpoints 009B.1–009B.3 are completed and accepted. Together they establish 
 
 ## Checkpoint 009B.4 — Candidate versions and React runtime preflight
 
-**Chunk 1 accepted and Chunk 2 authorized** by the Creative Director on December 4, 2026 ([decision](../DECISIONS.md#task-009b4-dependency-authorization)). **Chunk 2 accepted** the same day at `53f7d72381186735d07a00062e772ff5f4b42a61` ([decision](../DECISIONS.md#task-009b4-chunk-2-acceptance)). Chunk 3 is pending authorization. **Owner** Claude Code · **Base** `794ae7848d6af7814d09a2092b8f15b6b864d20e`
+**Chunk 1 accepted and Chunk 2 authorized** by the Creative Director on December 4, 2026 ([decision](../DECISIONS.md#task-009b4-dependency-authorization)). **Chunk 2 accepted** the same day at `53f7d72381186735d07a00062e772ff5f4b42a61` ([decision](../DECISIONS.md#task-009b4-chunk-2-acceptance)). **Chunk 3 authorized** on December 4, 2026 at `edb6d26ac3824de5c52d9ae6890ed6241fbf6ca8` ([decision](../DECISIONS.md#task-009b4-chunk-3-authorization)). **Owner** Claude Code · **Base** `794ae7848d6af7814d09a2092b8f15b6b864d20e` (Chunk 3: `edb6d26ac3824de5c52d9ae6890ed6241fbf6ca8`)
 
 ### Chunk 1 — Dependency authorization (accepted)
 
@@ -247,3 +247,29 @@ A read-only proposal from official npm metadata, the GitHub Advisory Database an
 Canonical logs are identical on all four routes and over three complete runs; self-test 313/313 (27 new). In the exercised fixture every mutation is attributed to a commit at its emulated time, and an outside write in a task of its own is detected. Attribution is by delivery to the observer, not by origin: an outside mutation earlier in the same task as a commit would be attributed to that commit. React 19's scheduler runs in `MessageChannel` tasks, which the installed clock leaves native, so a timer's update is still uncommitted when its task and microtasks end: each checkpoint follows a verified flush on real time with the emulated time unchanged. L2b and L2c: empty at 99 ms after the region's mount commit and "Saving" at the first observation at exactly 100 ms; the L2c button keeps its node; 99 and 101 ms timers and an outside write fail through exactly their checks. Real-clock isolation holds with React loaded. Limitations ([Audit 029 §6](../audits/029-task-009b4-react-runtime-preflight.md#6-limitations)): no candidate exercised and no Audit 024 criterion run; commits are seen through fixture components' marks; mutation attribution is not proof of origin; N1 names remain per round trip, not per frame.
 
 **Independent review.** Codex: PASS WITH FINDINGS at `53f7d72`, with no material false-pass risk found in the exercised fixture. Finding for correction: an outside mutation earlier in the same task could be attributed to the subsequent React commit, because a commit's first mark takes every queued record; the isolated outside-write negative control remains valid. The Creative Director accepted Chunk 2 at `53f7d72` subject to qualifying the attribution claims, applied in Audit 029 §3, §5 and §6 ([§8](../audits/029-task-009b4-react-runtime-preflight.md#8-independent-review-and-acceptance)). Nothing was rerun. Chunk 3 is pending authorization.
+
+### Chunk 3 — Candidate capabilities (authorized)
+
+**Objective.** Verify the actual Button behavior capabilities of React Aria Components 1.23.0 and Base UI 1.9.0, with native HTML within React 19.3.1 as the control, and distinguish what each candidate supplies from what an iodisUI adapter would have to supply (Audit 024 §5, AD1–AD7). Evidence for the future comparative pilot; no engine is selected.
+
+**Scope.**
+
+- Minimal, isolated candidate fixtures in `runtime/`: one bundle per candidate on the production React build, each rendering the candidate's own Button with its documented built-in props only, mapped from configurations named after the Audit 024 rows they approximate. No adapter glue: the shared fixture code adds no blocking, `preventDefault`, `stopPropagation` or state attributes.
+- On the four approved routes, per candidate and configuration: native `<button>` root, `ref` and forwarding of `type`, `name`, `value`, `id`, `className`, `aria-label` and `data-*` (AD1); the default `type` and explicit and implicit form submission with `event.submitter` and `FormData` (N2, F1–F4); disabled and focusable-disabled attributes, tab reachability and activation by mouse, touch, Enter, Space and implicit submission, with attempt proofs and handler counts (AD2, AD3, K1, D1, D2); Enter on key down and Space on key up, exactly once (AD4, K2); `document.activeElement`, `:focus-visible`, `:hover` and `:active` against a native reference (AD5); loading or pending props, the attributes and handlers they change, and every announcement source observed in the document (AD6); node identity across state changes (AD7).
+- Reuse the readiness gate, routes, recorder, evidence writer, input helpers, the runtime pins and the pinned Playwright `1.65.1`.
+
+**Out of scope.** New dependencies or version changes; production Button, wrapper or permanent adapters; the shared stylesheet, tokens, surfaces and the T, L2, R2–R4 and W criteria; the full 41-criterion comparative pilot; repeating the accepted native (009B.1–009B.3) or React runtime (Chunk 2) probes; changes to approved contracts, tokens, CSS architecture, `tooling/`, `src/`, `.github/` or CI; behavior engine selection.
+
+**Acceptance criteria.**
+
+1. `master` equals `origin/master` at `edb6d26ac3824de5c52d9ae6890ed6241fbf6ca8` and the tree is clean before work starts.
+2. No manifest or lockfile changes; `npm ci --ignore-scripts` reproduces the tree. Each bundle holds production React modules only and exactly its own candidate (none for the native control); rebuilds are byte-identical.
+3. A static check shows that the shared fixture code adds no blocking, `preventDefault`, `stopPropagation`, `aria-disabled`, `data-disabled` or live region, so every observed behavior comes from the candidate or the browser.
+4. Every input result counts only with its attempt proof; a missing proof makes the case invalid. The native control behaves natively, and each candidate's measured capability matches the behavior its source at the release tag predicts; a departure is investigated and reported, not absorbed.
+5. Each capability is classified per candidate against Audit 024 as *supplied*, *adapter glue* or *not achievable*, with browser differences reported against the native reference.
+6. Two runs per route agree, the capability matrix agrees across the four routes or its differences are reported, and each route reports PASS, FAIL, UNSUPPORTED or NOT RUN. The self-test feeds the new classifier its failing conditions.
+7. Audit 029's limits are respected: no fixture commit marks are used to observe candidate commits, and an observed mutation or announcement source is reported as present in the document, not attributed to its origin.
+
+**Validation.** `npm ci --ignore-scripts --prefix experiments/003-button-preflight/runtime`; `node experiments/003-button-preflight/scripts/environment-check.mjs`; `node experiments/003-button-preflight/scripts/probe-candidate-capabilities.mjs`; `node experiments/003-button-preflight/scripts/selftest.mjs`. Nothing under `tooling/`, `tokens/`, `src/` or `.github/` changes.
+
+**Stopping condition.** Report the evidence, capability comparison, adapter responsibilities and material blockers for the comparative pilot, then stop for independent review. The Button Comparative Pilot is not started.
