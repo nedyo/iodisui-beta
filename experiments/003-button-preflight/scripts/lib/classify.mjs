@@ -208,3 +208,92 @@ export function classifyReactL2(run, label = "Saving") {
   }
   return { valid, pass: valid && failures.length === 0, reasons, failures, originAt: mount?.at ?? null };
 }
+
+// Task 009B.4 Chunk 3: a candidate configuration's measured behavior classified against the Audit 024 row it
+// approximates (§4.3, AD2–AD4, K1, D1, D2, F2–F4). Pure, so the self-test can feed it failing records. The result is a
+// capability classification, not a probe verdict: "meets" or "departs" per criterion, or "n/a". A run is invalid, and
+// classifies nothing, when an attempted input lacks its attempt proof, or a focusable configuration skipped a key input.
+// m: { row, attrs, tab: { forward, reverse }, inputs: { click, tap, enter, space, implicit } }; each input:
+// { attempted, proof, onClick, onPress, guarded: { onMouseDown, onPointerDown, onKeyDown, onKeyUp }, clicks: [{ defaultPrevented }],
+//   submits: [{ submitter, intent }], clicksAfterDown }
+export const ROW_EXPECTATIONS = {
+  C0: { available: true, attr: null }, C7: { available: true, attr: null },
+  C1: { available: false, attr: "aria-disabled" }, C2: { available: false, attr: "aria-disabled" },
+  C5: { available: false, attr: "aria-disabled" }, C6: { available: false, attr: "aria-disabled" },
+  C3: { available: false, attr: "disabled" }, C4: { available: false, attr: "disabled" },
+};
+const has = (o, k) => !!o && Object.hasOwn(o, k);
+const submitOk = (i) => i.submits?.length === 1 && i.submits[0].submitter === "cand" && i.submits[0].intent === true;
+export function classifyCandidateRow(m) {
+  const exp = ROW_EXPECTATIONS[m?.row];
+  if (!exp) return { valid: false, reasons: [`unknown row ${m?.row}`], criteria: {} };
+  const reasons = [];
+  const inputs = m.inputs ?? {};
+  const focusable = exp.attr !== "disabled";
+  for (const k of ["click", "tap", "implicit"]) {
+    if (!inputs[k]?.attempted) reasons.push(`${k}: not attempted`);
+    else if (inputs[k].proof !== true) reasons.push(`${k}: attempt proof missing`);
+  }
+  for (const k of ["enter", "space"]) {
+    const i = inputs[k];
+    if (i?.attempted && i.proof !== true) reasons.push(`${k}: attempt proof missing`);
+    if (m.tab?.forward === true && !i?.attempted) reasons.push(`${k}: the button is reachable by Tab but the key was not attempted`);
+  }
+  if (typeof m.tab?.forward !== "boolean" || typeof m.tab?.reverse !== "boolean") reasons.push("tab: no result");
+  if (reasons.length) return { valid: false, reasons, criteria: {} };
+  const status = (f) => ({ status: f.length ? "departs" : "meets", failures: f });
+  const attempted = Object.entries(inputs).filter(([, i]) => i.attempted);
+  // AD2 / N4: the row's state attribute, and data-disabled exactly in the unavailable rows.
+  const a = m.attrs ?? {}, ad2 = [];
+  if (exp.attr === null && (has(a, "disabled") || has(a, "aria-disabled"))) ad2.push("state-attribute");
+  if (exp.attr === "aria-disabled" && !(a["aria-disabled"] === "true" && !has(a, "disabled"))) ad2.push("state-attribute");
+  if (exp.attr === "disabled" && !(has(a, "disabled") && !has(a, "aria-disabled"))) ad2.push("state-attribute");
+  if (has(a, "data-disabled") === exp.available) ad2.push("data-disabled");
+  // K1: Tab and Shift+Tab reach the button exactly in the focusable rows.
+  const k1 = [];
+  if (m.tab.forward !== focusable) k1.push("tab");
+  if (m.tab.reverse !== focusable) k1.push("shift-tab");
+  const criteria = { AD2: status(ad2), K1: status(k1) };
+  if (exp.available) {
+    // AD4 / K2 / F2 / F3: one activation per input, Enter on key down, Space on key up, one submit with SP1 as submitter.
+    const f = [];
+    for (const [k, i] of attempted) {
+      if (k === "implicit") { if (!submitOk(i)) f.push(k); continue; }
+      let ok = i.onClick === 1 && i.clicks.length === 1 && submitOk(i);
+      if (k === "enter") ok &&= i.clicksAfterDown === 1;
+      if (k === "space") ok &&= i.clicksAfterDown === 0;
+      if (!ok) f.push(k);
+    }
+    criteria.activation = status(f);
+    criteria.D2 = { status: "n/a", failures: [] };
+    criteria.AD3trace = { status: "n/a", failures: [] };
+  } else {
+    // D1 / F4: no product activation and no submit for any input. D2: no guarded handler. AD3: a click delivered in an
+    // aria-disabled row is cancelled; none is delivered in a natively disabled row.
+    const d1 = [], d2 = [], tr = [];
+    for (const [k, i] of attempted) {
+      if (i.onClick !== 0 || i.onPress !== 0 || i.submits.length !== 0) d1.push(k);
+      if (i.onClick !== 0 || Object.values(i.guarded ?? {}).some((n) => n !== 0)) d2.push(k);
+      if (k === "implicit") continue;
+      if (exp.attr === "aria-disabled" ? i.clicks.some((c) => c.defaultPrevented !== true) : i.clicks.length !== 0) tr.push(k);
+    }
+    criteria.activation = status(d1);
+    criteria.D2 = status(d2);
+    criteria.AD3trace = status(tr);
+  }
+  return { valid: true, reasons, criteria };
+}
+
+// AD5: a candidate's focus and pseudo-class states against the native reference at the same steps of the same sequence.
+// Each step: [label, { active, focus, focusVisible, hover, pressed }], with active already mapped to "target" when it is
+// the measured element. Returns the labels and fields that differ; a step missing on either side is a difference.
+export function compareToReference(cand, ref) {
+  const diffs = [];
+  const labels = [...new Set([...(cand ?? []).map(([l]) => l), ...(ref ?? []).map(([l]) => l)])];
+  for (const l of labels) {
+    const c = cand?.find(([x]) => x === l)?.[1], r = ref?.find(([x]) => x === l)?.[1];
+    if (!c || !r) { diffs.push({ step: l, field: "missing" }); continue; }
+    for (const f of ["active", "focus", "focusVisible", "hover", "pressed"]) if (c[f] !== r[f]) diffs.push({ step: l, field: f, candidate: c[f], reference: r[f] });
+  }
+  return diffs;
+}

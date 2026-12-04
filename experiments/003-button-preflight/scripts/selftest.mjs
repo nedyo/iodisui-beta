@@ -1,7 +1,8 @@
 // Task 009B.1 corrective maintenance: regression checks for the false-pass conditions found by the independent Codex
 // review (PASS WITH FINDINGS). Task 009B.2 adds checks of the readiness gate, the route statuses and the classifiers;
 // Task 009B.3 adds the render-run and accessible-name classifiers, the gate on its two probes and its evidence; Task
-// 009B.4 Chunk 2 adds the React L2 run classifier, the gate on its probe and its evidence. Each check feeds the harness logic a condition that used to pass, or reads the probe
+// 009B.4 Chunk 2 adds the React L2 run classifier, the gate on its probe and its evidence; Chunk 3 adds the candidate row
+// classifier, the reference comparator, the gate on its probe and its evidence. Each check feeds the harness logic a condition that used to pass, or reads the probe
 // evidence, and requires the guarded result. Writes evidence/selftest.json; exit 0 only if every check holds.
 // Run after the probes (run-probes.mjs does), from the workspace root:
 //   node experiments/003-button-preflight/scripts/selftest.mjs
@@ -12,7 +13,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ROUTES, experiment, ordered, readinessBlock, routeVerdict, selectRoutes, versionBlock } from "./lib/engines.mjs";
 import { APPROVED, READINESS_CHECKS, checkApproved, readinessFailures, routeReady } from "./lib/approved.mjs";
-import { EXPECTED_BATCHES, EXPECTED_CLOCK, alphaOf, callbackBatches, classifyForced, classifyReactL2, classifyRenderRun, insertedNodes, classifyTouchHover, clockMatches, isAuthor, isForced, nameVerdict, recordsMatchActions } from "./lib/classify.mjs";
+import { EXPECTED_BATCHES, EXPECTED_CLOCK, alphaOf, callbackBatches, classifyCandidateRow, classifyForced, classifyReactL2, compareToReference, classifyRenderRun, insertedNodes, classifyTouchHover, clockMatches, isAuthor, isForced, nameVerdict, recordsMatchActions } from "./lib/classify.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const evidenceDir = join(experiment, "evidence");
@@ -500,8 +501,79 @@ check("verdict.positive", 3, "a route with cases and passing assertions passes",
   }
 }
 
+// Task 009B.4 Chunk 3: the candidate row classifier and the reference comparator fed every condition that must not
+// classify as meeting, starting from committed measurements (native C0, Base UI C5); the readiness gate on the new
+// probe, end to end; and the committed evidence.
+{
+  const F = "009B.4 Chunk 3";
+  const read = (p) => JSON.parse(readFileSync(join(evidenceDir, p), "utf8"));
+  let run = null;
+  try { run = read("chromium-cft/candidate-capabilities.json").cases.find((x) => x.id === "run-a").candidates; } catch {}
+  const measured = (row, r) => ({ row, attrs: r.attrs, tab: { forward: r.tab.reached.forward, reverse: r.tab.reached.reverse },
+    inputs: Object.fromEntries(Object.entries(r.inputs).map(([k, i]) => [k, { attempted: i.attempted, proof: i.proof, onClick: i.onClick, onPress: i.onPress,
+      guarded: i.guarded, clicks: i.clicks, submits: i.submits, clicksAfterDown: i.clicksAfterDown }])) });
+  const c0 = run && measured("C0", run.native.configs.C0), c5 = run && measured("C5", run.base.configs.C5);
+  const mut = (base, f) => { const r = structuredClone(base); f(r); return r; };
+  const crit = (m, k) => classifyCandidateRow(m).criteria[k];
+  checkFn("capability.base", F, "the committed native C0 and Base UI C5 measurements classify as valid and meeting every criterion (the base of the conditions below)", () => {
+    const a = classifyCandidateRow(c0), b = classifyCandidateRow(c5);
+    const all = (v) => v.valid && Object.values(v.criteria).every((x) => x.status !== "departs");
+    return [all(a) && all(b), [a, b]];
+  });
+  const inv = (id, claim, base, f) => checkFn(`capability.invalid.${id}`, F, `${claim}: the measurement is invalid and classifies nothing`, () => {
+    const v = classifyCandidateRow(mut(base, f)); return [v.valid === false && Object.keys(v.criteria).length === 0, v.reasons]; });
+  const dep = (id, claim, base, f, key, want) => checkFn(`capability.departs.${id}`, F, `${claim}: ${key} departs through ${want.join(", ")}`, () => {
+    const x = crit(mut(base, f), key); return [x?.status === "departs" && JSON.stringify(x.failures) === JSON.stringify(want), x]; });
+  inv("proof", "a click without its attempt proof", c0, (m) => { m.inputs.click.proof = false; });
+  inv("not-attempted", "an implicit submission not attempted", c0, (m) => { m.inputs.implicit.attempted = false; });
+  inv("key-skipped", "a button reached by Tab whose Space was not attempted", c5, (m) => { m.inputs.space = { attempted: false }; });
+  inv("no-tab", "no Tab result", c0, (m) => { delete m.tab.reverse; });
+  inv("row", "an unknown row", c0, (m) => { m.row = "C9"; });
+  dep("double", "two onClick for one mouse click", c0, (m) => { m.inputs.click.onClick = 2; }, "activation", ["click"]);
+  dep("enter-on-up", "Enter activating on key up", c0, (m) => { m.inputs.enter.clicksAfterDown = 0; }, "activation", ["enter"]);
+  dep("space-on-down", "Space activating on key down", c0, (m) => { m.inputs.space.clicksAfterDown = 1; }, "activation", ["space"]);
+  dep("submitter", "an implicit submission without SP1 as submitter", c0, (m) => { m.inputs.implicit.submits[0].submitter = null; m.inputs.implicit.submits[0].intent = false; }, "activation", ["implicit"]);
+  dep("no-submit", "a tap that submits nothing", c0, (m) => { m.inputs.tap.submits = []; }, "activation", ["tap"]);
+  dep("state-c0", "aria-disabled=\"false\" in C0", c0, (m) => { m.attrs["aria-disabled"] = "false"; }, "AD2", ["state-attribute"]);
+  dep("data-c0", "data-disabled in C0", c0, (m) => { m.attrs["data-disabled"] = ""; }, "AD2", ["data-disabled"]);
+  dep("tab-c0", "C0 not reached by Tab", c0, (m) => { m.tab.forward = false; }, "K1", ["tab"]);
+  dep("blocked-submit", "a submit in C5", c5, (m) => { m.inputs.implicit.submits = [{ submitter: null, intent: false }]; }, "activation", ["implicit"]);
+  dep("blocked-press", "onPress in C5", c5, (m) => { m.inputs.enter.onPress = 1; }, "activation", ["enter"]);
+  dep("guarded", "onPointerDown invoked in C5", c5, (m) => { m.inputs.tap.guarded.onPointerDown = 1; }, "D2", ["tap"]);
+  dep("uncancelled", "a click delivered and not cancelled in C5", c5, (m) => { m.inputs.click.clicks = [{ defaultPrevented: false }]; }, "AD3trace", ["click"]);
+  dep("disabled-click", "a click delivered in a natively disabled row", c5, (m) => { m.row = "C3"; m.attrs = { disabled: "", "data-disabled": "" }; m.tab = { forward: false, reverse: false };
+    m.inputs.enter = { attempted: false }; m.inputs.space = { attempted: false }; m.inputs.tap.clicks = []; m.inputs.click.clicks = [{ defaultPrevented: true }]; }, "AD3trace", ["click"]);
+  dep("state-c5", "native disabled in C5", c5, (m) => { m.attrs.disabled = ""; }, "AD2", ["state-attribute"]);
+  dep("data-c5", "no data-disabled in C5", c5, (m) => { delete m.attrs["data-disabled"]; }, "AD2", ["data-disabled"]);
+  dep("tab-c5", "C5 not reached by Shift+Tab", c5, (m) => { m.tab.reverse = false; }, "K1", ["shift-tab"]);
+  const st = { active: "target", focus: true, focusVisible: true, hover: false, pressed: false };
+  check("capability.reference.identical", F, "identical step states give no difference", compareToReference([["a", st]], [["a", { ...st }]]).length === 0);
+  check("capability.reference.field", F, "a different :active match is a difference", JSON.stringify(compareToReference([["a", st]], [["a", { ...st, pressed: true }]])) === JSON.stringify([{ step: "a", field: "pressed", candidate: false, reference: true }]));
+  check("capability.reference.active", F, "focus elsewhere is a difference", compareToReference([["a", st]], [["a", { ...st, active: "BODY" }]]).some((d) => d.field === "active"));
+  check("capability.reference.missing", F, "a step missing on one side is a difference", compareToReference([["a", st], ["b", st]], [["a", st]]).some((d) => d.step === "b" && d.field === "missing"));
+
+  // The readiness gate on the new probe, end to end, with no readiness record.
+  const dir = mkdtempSync(join(tmpdir(), "preflight-capabilities-"));
+  try {
+    const committed = join(evidenceDir, "candidate-capabilities.summary.json");
+    const before = existsSync(committed) ? statSync(committed).mtimeMs : null;
+    const r = spawnSync(process.execPath, [join(here, "probe-candidate-capabilities.mjs")], { encoding: "utf8", env: { ...process.env, PREFLIGHT_EVIDENCE_DIR: dir } });
+    let s = null; try { s = JSON.parse(readFileSync(join(dir, "candidate-capabilities.summary.json"), "utf8")); } catch {}
+    const after = existsSync(committed) ? statSync(committed).mtimeMs : null;
+    check("gate.e2e.candidate-capabilities.no-record", F, "with no readiness record, probe-candidate-capabilities.mjs exits 1, every route is NOT RUN with a reason, no browser starts, no cross-route matrix agreement is claimed and the committed evidence is untouched",
+      r.status === 1 && s?.routes?.length === 4 && s.routes.every((x) => x.status === "NOT RUN" && x.browserVersion === null && typeof x.notRun === "string" && x.notRun.length > 0)
+        && s.crossRoute?.identicalMatrix === null && before === after, { status: r.status, crossRoute: s?.crossRoute ?? null });
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+
+  checkFn("evidence.candidate-capabilities", F, "the candidate-capabilities summary is PASS on each of the four routes, with the capability matrix compared across all four", () => {
+    const s = read("candidate-capabilities.summary.json");
+    return [s.routes.length === 4 && s.routes.every((x) => x.status === "PASS") && s.crossRoute?.routes?.length === 4 && Array.isArray(s.crossRoute.differences),
+      { routes: s.routes.map((x) => [x.route, x.status]), crossRoute: s.crossRoute }];
+  });
+}
+
 const failed = checks.filter((c) => !c.pass);
-writeFileSync(join(evidenceDir, "selftest.json"), JSON.stringify({ task: "009B.1 corrective maintenance, 009B.2, 009B.3 and 009B.4 Chunk 2", checks, passed: checks.length - failed.length, total: checks.length }, null, 2) + "\n");
+writeFileSync(join(evidenceDir, "selftest.json"), JSON.stringify({ task: "009B.1 corrective maintenance, 009B.2, 009B.3 and 009B.4 Chunks 2–3", checks, passed: checks.length - failed.length, total: checks.length }, null, 2) + "\n");
 for (const c of failed) console.log(`FAIL selftest ${c.id}: ${c.claim}`);
 console.log(`${failed.length ? "FAIL" : "PASS"} selftest ${checks.length - failed.length}/${checks.length}`);
 process.exitCode = failed.length ? 1 : 0;

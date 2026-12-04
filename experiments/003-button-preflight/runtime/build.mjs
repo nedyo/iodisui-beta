@@ -1,7 +1,10 @@
 // Task 009B.4 Chunk 2: builds the native React fixture bundle with the pinned esbuild 0.28.2 on the production React
-// build. One entry, no candidate engine (React Aria and Base UI bundles are Chunk 3). Output: dist/native-fixture.js
-// (generated, not committed). Returns build information the probe asserts: the bundle's inputs, so that only
-// production React modules and no candidate package are bundled, and the output hash, so that a rebuild is identical.
+// build. One entry, no candidate engine. Output: dist/native-fixture.js (generated, not committed). Returns build
+// information the probe asserts: the bundle's inputs, so that only production React modules and no candidate package
+// are bundled, and the output hash, so that a rebuild is identical.
+// Task 009B.4 Chunk 3: buildCandidates() builds one bundle per candidate (native control, React Aria Components, Base
+// UI) from src/candidate-*.jsx with the same options, each built on its own so that its inputs show exactly its own
+// candidate. Output: dist/candidate-<id>.js. The Chunk 2 build is unchanged.
 //   node experiments/003-button-preflight/runtime/build.mjs
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -13,6 +16,8 @@ const here = dirname(fileURLToPath(import.meta.url));
 export const runtimeDir = here;
 export const bundlePath = join(here, "dist/native-fixture.js");
 export const fixturePageUrl = pathToFileURL(join(here, "fixture.html")).href;
+export const candidatePageUrl = pathToFileURL(join(here, "candidates.html")).href;
+export const CANDIDATES = ["native", "rac", "base"];
 
 const OPTIONS = {
   absWorkingDir: here,
@@ -58,7 +63,25 @@ export async function rebuildHash() {
   return sha256(result.outputFiles[0].contents);
 }
 
+// Chunk 3: one bundle per candidate, each built separately, then rebuilt in memory for the reproducibility hash.
+const candidateOptions = (id) => ({ ...OPTIONS, entryPoints: [`src/candidate-${id}.jsx`] });
+export async function buildCandidates() {
+  const out = { esbuild: esbuild.version, nodeEnv: "production",
+    installed: Object.fromEntries(["react", "react-dom", "scheduler", "react-aria-components", "@base-ui/react", "esbuild"].map((n) => [n, pkgVersion(n)])), bundles: {} };
+  for (const id of CANDIDATES) {
+    const result = await esbuild.build(candidateOptions(id));
+    const file = result.outputFiles[0];
+    const path = join(here, `dist/candidate-${id}.js`);
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, file.contents);
+    const again = await esbuild.build(candidateOptions(id));
+    out.bundles[id] = { inputs: Object.keys(result.metafile.inputs).sort(), bytes: file.contents.length, sha256: sha256(file.contents),
+      rebuilt: sha256(again.outputFiles[0].contents) };
+  }
+  return out;
+}
+
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
-  const info = await build();
-  console.log(JSON.stringify(info, null, 2));
+  const info = process.argv.includes("--candidates") ? await buildCandidates() : await build();
+  console.log(JSON.stringify(info, (k, v) => (k === "inputs" ? v.length : v), 2));
 }

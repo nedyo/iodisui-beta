@@ -1,0 +1,110 @@
+{
+  "probe": "candidate-capabilities",
+  "description": "Button capabilities of React Aria Components 1.23.0 and Base UI 1.9.0, with native HTML within React 19.3.1 as the control, from built-in props only: root, ref and attribute forwarding; default type and form submission; disabled and focusable-disabled behavior; keyboard, pointer and touch activation; focus and pseudo-class states against the native reference; pending behavior and announcement sources; node identity. Two complete runs per route.",
+  "playwright": "1.65.1",
+  "node": "v24.13.0",
+  "platform": "win32 10.0.26200",
+  "routes": [
+    {
+      "route": "chromium-headless-shell",
+      "browserVersion": "159.0.8154.6",
+      "status": "PASS",
+      "assertions": 41,
+      "passed": 41,
+      "failed": [],
+      "unsupported": [],
+      "observations": 6,
+      "cases": 4
+    },
+    {
+      "route": "chromium-cft",
+      "browserVersion": "159.0.8154.6",
+      "status": "PASS",
+      "assertions": 41,
+      "passed": 41,
+      "failed": [],
+      "unsupported": [],
+      "observations": 6,
+      "cases": 4
+    },
+    {
+      "route": "firefox",
+      "browserVersion": "159.0",
+      "status": "PASS",
+      "assertions": 41,
+      "passed": 41,
+      "failed": [],
+      "unsupported": [],
+      "observations": 6,
+      "cases": 4
+    },
+    {
+      "route": "webkit",
+      "browserVersion": "27.2",
+      "status": "PASS",
+      "assertions": 41,
+      "passed": 41,
+      "failed": [],
+      "unsupported": [],
+      "observations": 6,
+      "cases": 4
+    }
+  ],
+  "allPass": true,
+  "crossRoute": {
+    "routes": [
+      "chromium-headless-shell",
+      "chromium-cft",
+      "firefox",
+      "webkit"
+    ],
+    "identicalMatrix": false,
+    "differences": [
+      {
+        "key": "base.AD5.C0",
+        "byRoute": {
+          "chromium-headless-shell": "\"identical\"",
+          "chromium-cft": "\"identical\"",
+          "firefox": "\"identical\"",
+          "webkit": "[\"mouse-down.active: target (reference BODY)\",\"mouse-down.focus: true (reference false)\",\"mouse-down.focusVisible: true (reference false)\",\"mouse-up.active: target (reference BODY)\",\"mouse-up.focus: true (reference false)\",\"mouse-up.focusVisible: true (reference false)\",\"mouse-away.active: target (reference BODY)\",\"mouse-away.focus: true (reference false)\",\"mouse-away.focusVisible: true (reference false)\",\"press-from-field.active: target (reference BODY)\",\"press-from-field.focus: true (reference false)\",\"release-from-field.active: target (reference BODY)\",\"release-from-field.focus: true (reference false)\"]"
+        }
+      },
+      {
+        "key": "base.AD5.C5",
+        "byRoute": {
+          "chromium-headless-shell": "[\"press-from-field.active: field (reference target)\",\"press-from-field.focus: false (reference true)\",\"release-from-field.active: field (reference target)\",\"release-from-field.focus: false (reference true)\",\"space-down.pressed: false (reference true)\"]",
+          "chromium-cft": "[\"press-from-field.active: field (reference target)\",\"press-from-field.focus: false (reference true)\",\"release-from-field.active: field (reference target)\",\"release-from-field.focus: false (reference true)\",\"space-down.pressed: false (reference true)\"]",
+          "firefox": "[\"press-from-field.active: field (reference target)\",\"press-from-field.focus: false (reference true)\",\"release-from-field.active: field (reference target)\",\"release-from-field.focus: false (reference true)\"]",
+          "webkit": "[\"mouse-down.active: target (reference BODY)\",\"mouse-down.focus: true (reference false)\",\"mouse-down.focusVisible: true (reference false)\",\"mouse-up.active: target (reference BODY)\",\"mouse-up.focus: true (reference false)\",\"mouse-up.focusVisible: true (reference false)\",\"mouse-away.active: target (reference BODY)\",\"mouse-away.focus: true (reference false)\",\"mouse-away.focusVisible: true (reference false)\",\"press-from-field.active: field (reference BODY)\",\"release-from-field.active: field (reference BODY)\",\"space-down.pressed: false (reference true)\"]"
+        }
+      },
+      {
+        "key": "base.AD5.C7",
+        "byRoute": {
+          "chromium-headless-shell": "\"identical\"",
+          "chromium-cft": "\"identical\"",
+          "firefox": "\"identical\"",
+          "webkit": "[\"mouse-down.active: target (reference BODY)\",\"mouse-down.focus: true (reference false)\",\"mouse-down.focusVisible: true (reference false)\",\"mouse-up.active: target (reference BODY)\",\"mouse-up.focus: true (reference false)\",\"mouse-up.focusVisible: true (reference false)\",\"mouse-away.active: target (reference BODY)\",\"mouse-away.focus: true (reference false)\",\"mouse-away.focusVisible: true (reference false)\",\"press-from-field.active: target (reference BODY)\",\"press-from-field.focus: true (reference false)\",\"release-from-field.active: target (reference BODY)\",\"release-from-field.focus: true (reference false)\"]"
+        }
+      },
+      {
+        "key": "rac.AD5.C0",
+        "byRoute": {
+          "chromium-headless-shell": "\"identical\"",
+          "chromium-cft": "\"identical\"",
+          "firefox": "\"identical\"",
+          "webkit": "[\"mouse-down.active: target (reference BODY)\",\"mouse-down.focus: true (reference false)\",\"mouse-down.focusVisible: true (reference false)\",\"mouse-up.active: target (reference BODY)\",\"mouse-up.focus: true (reference false)\",\"mouse-up.focusVisible: true (reference false)\",\"mouse-away.active: target (reference BODY)\",\"mouse-away.focus: true (reference false)\",\"mouse-away.focusVisible: true (reference false)\",\"press-from-field.active: target (reference BODY)\",\"press-from-field.focus: true (reference false)\",\"release-from-field.active: target (reference BODY)\",\"release-from-field.focus: true (reference false)\"]"
+        }
+      },
+      {
+        "key": "rac.AD5.C1",
+        "byRoute": {
+          "chromium-headless-shell": "\"identical\"",
+          "chromium-cft": "\"identical\"",
+          "firefox": "\"identical\"",
+          "webkit": "[\"mouse-down.active: target (reference BODY)\",\"mouse-down.focus: true (reference false)\",\"mouse-down.focusVisible: true (reference false)\",\"mouse-up.active: target (reference BODY)\",\"mouse-up.focus: true (reference false)\",\"mouse-up.focusVisible: true (reference false)\",\"mouse-away.active: target (reference BODY)\",\"mouse-away.focus: true (reference false)\",\"mouse-away.focusVisible: true (reference false)\",\"press-from-field.active: target (reference BODY)\",\"press-from-field.focus: true (reference false)\",\"release-from-field.active: target (reference BODY)\",\"release-from-field.focus: true (reference false)\"]"
+        }
+      }
+    ]
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "task": "009B.1 corrective maintenance, 009B.2, 009B.3 and 009B.4 Chunk 2",
+  "task": "009B.1 corrective maintenance, 009B.2, 009B.3 and 009B.4 Chunks 2–3",
   "checks": [
     {
       "id": "order.enter-missing-keydown",
@@ -5171,8 +5171,425 @@
         "node_modules/react/cjs/react.production.js",
         "node_modules/scheduler/cjs/scheduler.production.js"
       ]
+    },
+    {
+      "id": "capability.base",
+      "finding": "009B.4 Chunk 3",
+      "claim": "the committed native C0 and Base UI C5 measurements classify as valid and meeting every criterion (the base of the conditions below)",
+      "pass": true,
+      "detail": [
+        {
+          "valid": true,
+          "reasons": [],
+          "criteria": {
+            "AD2": {
+              "status": "meets",
+              "failures": []
+            },
+            "K1": {
+              "status": "meets",
+              "failures": []
+            },
+            "activation": {
+              "status": "meets",
+              "failures": []
+            },
+            "D2": {
+              "status": "n/a",
+              "failures": []
+            },
+            "AD3trace": {
+              "status": "n/a",
+              "failures": []
+            }
+          }
+        },
+        {
+          "valid": true,
+          "reasons": [],
+          "criteria": {
+            "AD2": {
+              "status": "meets",
+              "failures": []
+            },
+            "K1": {
+              "status": "meets",
+              "failures": []
+            },
+            "activation": {
+              "status": "meets",
+              "failures": []
+            },
+            "D2": {
+              "status": "meets",
+              "failures": []
+            },
+            "AD3trace": {
+              "status": "meets",
+              "failures": []
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "capability.invalid.proof",
+      "finding": "009B.4 Chunk 3",
+      "claim": "a click without its attempt proof: the measurement is invalid and classifies nothing",
+      "pass": true,
+      "detail": [
+        "click: attempt proof missing"
+      ]
+    },
+    {
+      "id": "capability.invalid.not-attempted",
+      "finding": "009B.4 Chunk 3",
+      "claim": "an implicit submission not attempted: the measurement is invalid and classifies nothing",
+      "pass": true,
+      "detail": [
+        "implicit: not attempted"
+      ]
+    },
+    {
+      "id": "capability.invalid.key-skipped",
+      "finding": "009B.4 Chunk 3",
+      "claim": "a button reached by Tab whose Space was not attempted: the measurement is invalid and classifies nothing",
+      "pass": true,
+      "detail": [
+        "space: the button is reachable by Tab but the key was not attempted"
+      ]
+    },
+    {
+      "id": "capability.invalid.no-tab",
+      "finding": "009B.4 Chunk 3",
+      "claim": "no Tab result: the measurement is invalid and classifies nothing",
+      "pass": true,
+      "detail": [
+        "tab: no result"
+      ]
+    },
+    {
+      "id": "capability.invalid.row",
+      "finding": "009B.4 Chunk 3",
+      "claim": "an unknown row: the measurement is invalid and classifies nothing",
+      "pass": true,
+      "detail": [
+        "unknown row C9"
+      ]
+    },
+    {
+      "id": "capability.departs.double",
+      "finding": "009B.4 Chunk 3",
+      "claim": "two onClick for one mouse click: activation departs through click",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "click"
+        ]
+      }
+    },
+    {
+      "id": "capability.departs.enter-on-up",
+      "finding": "009B.4 Chunk 3",
+      "claim": "Enter activating on key up: activation departs through enter",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "enter"
+        ]
+      }
+    },
+    {
+      "id": "capability.departs.space-on-down",
+      "finding": "009B.4 Chunk 3",
+      "claim": "Space activating on key down: activation departs through space",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "space"
+        ]
+      }
+    },
+    {
+      "id": "capability.departs.submitter",
+      "finding": "009B.4 Chunk 3",
+      "claim": "an implicit submission without SP1 as submitter: activation departs through implicit",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "implicit"
+        ]
+      }
+    },
+    {
+      "id": "capability.departs.no-submit",
+      "finding": "009B.4 Chunk 3",
+      "claim": "a tap that submits nothing: activation departs through tap",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "tap"
+        ]
+      }
+    },
+    {
+      "id": "capability.departs.state-c0",
+      "finding": "009B.4 Chunk 3",
+      "claim": "aria-disabled=\"false\" in C0: AD2 departs through state-attribute",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "state-attribute"
+        ]
+      }
+    },
+    {
+      "id": "capability.departs.data-c0",
+      "finding": "009B.4 Chunk 3",
+      "claim": "data-disabled in C0: AD2 departs through data-disabled",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "data-disabled"
+        ]
+      }
+    },
+    {
+      "id": "capability.departs.tab-c0",
+      "finding": "009B.4 Chunk 3",
+      "claim": "C0 not reached by Tab: K1 departs through tab",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "tab"
+        ]
+      }
+    },
+    {
+      "id": "capability.departs.blocked-submit",
+      "finding": "009B.4 Chunk 3",
+      "claim": "a submit in C5: activation departs through implicit",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "implicit"
+        ]
+      }
+    },
+    {
+      "id": "capability.departs.blocked-press",
+      "finding": "009B.4 Chunk 3",
+      "claim": "onPress in C5: activation departs through enter",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "enter"
+        ]
+      }
+    },
+    {
+      "id": "capability.departs.guarded",
+      "finding": "009B.4 Chunk 3",
+      "claim": "onPointerDown invoked in C5: D2 departs through tap",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "tap"
+        ]
+      }
+    },
+    {
+      "id": "capability.departs.uncancelled",
+      "finding": "009B.4 Chunk 3",
+      "claim": "a click delivered and not cancelled in C5: AD3trace departs through click",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "click"
+        ]
+      }
+    },
+    {
+      "id": "capability.departs.disabled-click",
+      "finding": "009B.4 Chunk 3",
+      "claim": "a click delivered in a natively disabled row: AD3trace departs through click",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "click"
+        ]
+      }
+    },
+    {
+      "id": "capability.departs.state-c5",
+      "finding": "009B.4 Chunk 3",
+      "claim": "native disabled in C5: AD2 departs through state-attribute",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "state-attribute"
+        ]
+      }
+    },
+    {
+      "id": "capability.departs.data-c5",
+      "finding": "009B.4 Chunk 3",
+      "claim": "no data-disabled in C5: AD2 departs through data-disabled",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "data-disabled"
+        ]
+      }
+    },
+    {
+      "id": "capability.departs.tab-c5",
+      "finding": "009B.4 Chunk 3",
+      "claim": "C5 not reached by Shift+Tab: K1 departs through shift-tab",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "shift-tab"
+        ]
+      }
+    },
+    {
+      "id": "capability.reference.identical",
+      "finding": "009B.4 Chunk 3",
+      "claim": "identical step states give no difference",
+      "pass": true
+    },
+    {
+      "id": "capability.reference.field",
+      "finding": "009B.4 Chunk 3",
+      "claim": "a different :active match is a difference",
+      "pass": true
+    },
+    {
+      "id": "capability.reference.active",
+      "finding": "009B.4 Chunk 3",
+      "claim": "focus elsewhere is a difference",
+      "pass": true
+    },
+    {
+      "id": "capability.reference.missing",
+      "finding": "009B.4 Chunk 3",
+      "claim": "a step missing on one side is a difference",
+      "pass": true
+    },
+    {
+      "id": "gate.e2e.candidate-capabilities.no-record",
+      "finding": "009B.4 Chunk 3",
+      "claim": "with no readiness record, probe-candidate-capabilities.mjs exits 1, every route is NOT RUN with a reason, no browser starts, no cross-route matrix agreement is claimed and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "crossRoute": {
+          "routes": [],
+          "identicalMatrix": null,
+          "differences": null
+        }
+      }
+    },
+    {
+      "id": "evidence.candidate-capabilities",
+      "finding": "009B.4 Chunk 3",
+      "claim": "the candidate-capabilities summary is PASS on each of the four routes, with the capability matrix compared across all four",
+      "pass": true,
+      "detail": {
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "PASS"
+          ],
+          [
+            "chromium-cft",
+            "PASS"
+          ],
+          [
+            "firefox",
+            "PASS"
+          ],
+          [
+            "webkit",
+            "PASS"
+          ]
+        ],
+        "crossRoute": {
+          "routes": [
+            "chromium-headless-shell",
+            "chromium-cft",
+            "firefox",
+            "webkit"
+          ],
+          "identicalMatrix": false,
+          "differences": [
+            {
+              "key": "base.AD5.C0",
+              "byRoute": {
+                "chromium-headless-shell": "\"identical\"",
+                "chromium-cft": "\"identical\"",
+                "firefox": "\"identical\"",
+                "webkit": "[\"mouse-down.active: target (reference BODY)\",\"mouse-down.focus: true (reference false)\",\"mouse-down.focusVisible: true (reference false)\",\"mouse-up.active: target (reference BODY)\",\"mouse-up.focus: true (reference false)\",\"mouse-up.focusVisible: true (reference false)\",\"mouse-away.active: target (reference BODY)\",\"mouse-away.focus: true (reference false)\",\"mouse-away.focusVisible: true (reference false)\",\"press-from-field.active: target (reference BODY)\",\"press-from-field.focus: true (reference false)\",\"release-from-field.active: target (reference BODY)\",\"release-from-field.focus: true (reference false)\"]"
+              }
+            },
+            {
+              "key": "base.AD5.C5",
+              "byRoute": {
+                "chromium-headless-shell": "[\"press-from-field.active: field (reference target)\",\"press-from-field.focus: false (reference true)\",\"release-from-field.active: field (reference target)\",\"release-from-field.focus: false (reference true)\",\"space-down.pressed: false (reference true)\"]",
+                "chromium-cft": "[\"press-from-field.active: field (reference target)\",\"press-from-field.focus: false (reference true)\",\"release-from-field.active: field (reference target)\",\"release-from-field.focus: false (reference true)\",\"space-down.pressed: false (reference true)\"]",
+                "firefox": "[\"press-from-field.active: field (reference target)\",\"press-from-field.focus: false (reference true)\",\"release-from-field.active: field (reference target)\",\"release-from-field.focus: false (reference true)\"]",
+                "webkit": "[\"mouse-down.active: target (reference BODY)\",\"mouse-down.focus: true (reference false)\",\"mouse-down.focusVisible: true (reference false)\",\"mouse-up.active: target (reference BODY)\",\"mouse-up.focus: true (reference false)\",\"mouse-up.focusVisible: true (reference false)\",\"mouse-away.active: target (reference BODY)\",\"mouse-away.focus: true (reference false)\",\"mouse-away.focusVisible: true (reference false)\",\"press-from-field.active: field (reference BODY)\",\"release-from-field.active: field (reference BODY)\",\"space-down.pressed: false (reference true)\"]"
+              }
+            },
+            {
+              "key": "base.AD5.C7",
+              "byRoute": {
+                "chromium-headless-shell": "\"identical\"",
+                "chromium-cft": "\"identical\"",
+                "firefox": "\"identical\"",
+                "webkit": "[\"mouse-down.active: target (reference BODY)\",\"mouse-down.focus: true (reference false)\",\"mouse-down.focusVisible: true (reference false)\",\"mouse-up.active: target (reference BODY)\",\"mouse-up.focus: true (reference false)\",\"mouse-up.focusVisible: true (reference false)\",\"mouse-away.active: target (reference BODY)\",\"mouse-away.focus: true (reference false)\",\"mouse-away.focusVisible: true (reference false)\",\"press-from-field.active: target (reference BODY)\",\"press-from-field.focus: true (reference false)\",\"release-from-field.active: target (reference BODY)\",\"release-from-field.focus: true (reference false)\"]"
+              }
+            },
+            {
+              "key": "rac.AD5.C0",
+              "byRoute": {
+                "chromium-headless-shell": "\"identical\"",
+                "chromium-cft": "\"identical\"",
+                "firefox": "\"identical\"",
+                "webkit": "[\"mouse-down.active: target (reference BODY)\",\"mouse-down.focus: true (reference false)\",\"mouse-down.focusVisible: true (reference false)\",\"mouse-up.active: target (reference BODY)\",\"mouse-up.focus: true (reference false)\",\"mouse-up.focusVisible: true (reference false)\",\"mouse-away.active: target (reference BODY)\",\"mouse-away.focus: true (reference false)\",\"mouse-away.focusVisible: true (reference false)\",\"press-from-field.active: target (reference BODY)\",\"press-from-field.focus: true (reference false)\",\"release-from-field.active: target (reference BODY)\",\"release-from-field.focus: true (reference false)\"]"
+              }
+            },
+            {
+              "key": "rac.AD5.C1",
+              "byRoute": {
+                "chromium-headless-shell": "\"identical\"",
+                "chromium-cft": "\"identical\"",
+                "firefox": "\"identical\"",
+                "webkit": "[\"mouse-down.active: target (reference BODY)\",\"mouse-down.focus: true (reference false)\",\"mouse-down.focusVisible: true (reference false)\",\"mouse-up.active: target (reference BODY)\",\"mouse-up.focus: true (reference false)\",\"mouse-up.focusVisible: true (reference false)\",\"mouse-away.active: target (reference BODY)\",\"mouse-away.focus: true (reference false)\",\"mouse-away.focusVisible: true (reference false)\",\"press-from-field.active: target (reference BODY)\",\"press-from-field.focus: true (reference false)\",\"release-from-field.active: target (reference BODY)\",\"release-from-field.focus: true (reference false)\"]"
+              }
+            }
+          ]
+        }
+      }
     }
   ],
-  "passed": 313,
-  "total": 313
+  "passed": 341,
+  "total": 341
 }
