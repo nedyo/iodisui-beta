@@ -103,3 +103,53 @@ export function callbackBatches(records, actions) {
 // at the same 130 ms, arrive in separate callbacks.
 export const EXPECTED_BATCHES = [[0, ["mount"]], [100, ["saving"]], [110, ["c.text", "c.attr"]],
   [130, ["a.attr", "a.append"]], [130, ["b.remove", "b.attr"]]];
+
+// Task 009B.3, T4 feasibility (Audit 024 T4): classification of a real-render-clock sample run. run: { before, commitAt,
+// samples: [{ frame, ts, now, color, background }] } where before is the pair read just before the commit point, commitAt
+// is performance.now() at the synchronous attribute write, ts is the requestAnimationFrame timestamp and now is
+// performance.now() inside the callback. origin and destination: { color, background }.
+// valid: the run is usable evidence: origin and destination differ in both components, the origin pair was rendered
+// before the commit, there are at least two samples, every sample was taken after the commit, frame timestamps strictly
+// increase (one sample per frame), sample times never decrease, and the samples span at least minSpanMs after the
+// commit. Sample times may repeat: Firefox reports performance.now() in whole milliseconds, and two catch-up frames
+// after a long one can fall in the same millisecond (009B.3 run evidence). The first sample must also come within
+// maxFirstLatencyMs of the commit, below the 120 ms of the shortest negative control, so that a delayed switch (NC5)
+// cannot pass behind a late first frame. A run that is not valid is never classified compliant.
+// compliant: the first sample and every later one equal the destination pair exactly (T4).
+export const pairEquals = (a, b) => !!a && !!b && a.color === b.color && a.background === b.background;
+export function classifyRenderRun(run, origin, destination, minSpanMs = 300, maxFirstLatencyMs = 100) {
+  const reasons = [];
+  const s = Array.isArray(run?.samples) ? run.samples : [];
+  if (!origin || !destination || origin.color === destination.color || origin.background === destination.background)
+    reasons.push("origin and destination do not differ in both components");
+  if (!pairEquals(run?.before, origin)) reasons.push("the origin pair was not rendered before the commit");
+  if (s.length < 2) reasons.push("fewer than two samples");
+  if (!Number.isFinite(run?.commitAt)) reasons.push("no commit time");
+  if (s.some((x) => !(Number.isFinite(x.now) && x.now > run?.commitAt))) reasons.push("a sample was not taken after the commit");
+  if (s.some((x, i) => !Number.isFinite(x.ts) || (i > 0 && !(x.ts > s[i - 1].ts)))) reasons.push("frame timestamps do not strictly increase");
+  if (s.some((x, i) => i > 0 && !(x.now >= s[i - 1].now))) reasons.push("sample times decrease");
+  if (!(s.length && s.at(-1).now - run.commitAt >= minSpanMs)) reasons.push(`the samples span less than ${minSpanMs} ms after the commit`);
+  if (!(s.length && s[0].now - run.commitAt < maxFirstLatencyMs)) reasons.push(`the first sample came ${maxFirstLatencyMs} ms or more after the commit`);
+  const valid = reasons.length === 0;
+  const stale = s.map((x) => ({ color: x.color !== destination?.color, background: x.background !== destination?.background }));
+  const firstOff = stale.findIndex((x) => x.color || x.background);
+  return {
+    valid, reasons,
+    compliant: valid && firstOff === -1,
+    firstIsDestination: s.length > 0 && pairEquals(s[0], destination),
+    // Which components were ever off the destination, and whether the first sample still held the whole old pair.
+    offComponents: { color: stale.some((x) => x.color), background: stale.some((x) => x.background) },
+    oldPairIntactFirst: s.length > 0 && pairEquals(s[0], origin),
+    firstOffIndex: firstOff,
+    settled: s.length > 0 && pairEquals(s.at(-1), destination),
+    lastOffIndex: stale.findLastIndex((x) => x.color || x.background),
+  };
+}
+
+// Task 009B.3, N1 feasibility: one accessible-name sample is evidence of a name only when its source produced a string.
+// nameVerdict(sample, expected) is "match", "mismatch" or "invalid" (no name read), so a sampler that returns nothing
+// or throws can never confirm, and a wrong expected name is a mismatch.
+export function nameVerdict(sample, expected) {
+  if (!sample || typeof sample.name !== "string" || sample.error) return "invalid";
+  return sample.name === expected ? "match" : "mismatch";
+}

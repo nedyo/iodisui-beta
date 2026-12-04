@@ -10,10 +10,11 @@ import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 rmSync(join(here, "../evidence/environment.json"), { force: true });
-// 009B.1 probes, then the 009B.2 probes; selftest.mjs runs last: it reads the evidence the probes have just written.
+// 009B.1 probes, then the 009B.2 and 009B.3 probes; selftest.mjs runs last: it reads the evidence the probes have just written.
 const steps = ["environment-check.mjs", "probe-coordinate-input.mjs", "probe-focus-sequence.mjs",
   "probe-keyboard-activation.mjs", "probe-formdata-submitter.mjs",
-  "probe-touch-hover.mjs", "probe-forced-colors.mjs", "probe-clock-mutations.mjs", "selftest.mjs"];
+  "probe-touch-hover.mjs", "probe-forced-colors.mjs", "probe-clock-mutations.mjs",
+  "probe-render-clock.mjs", "probe-accessible-name.mjs", "selftest.mjs"];
 let ok = true;
 for (const s of steps) {
   const args = ["environment-check.mjs", "selftest.mjs"].includes(s) ? [] : process.argv.slice(2);

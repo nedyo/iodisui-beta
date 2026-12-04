@@ -1,0 +1,4804 @@
+{
+  "probe": "render-clock",
+  "route": "firefox",
+  "engine": "firefox",
+  "browserVersion": "159.0",
+  "cases": [
+    {
+      "id": "compliant.r1",
+      "control": "compliant",
+      "rule": null,
+      "repeat": 1,
+      "nodeWallMs": 398,
+      "rafNative": true,
+      "before": {
+        "color": "rgb(250, 250, 250)",
+        "background": "rgb(10, 80, 160)"
+      },
+      "commitAt": 284,
+      "samples": [
+        {
+          "frame": 1,
+          "ts": 299.76,
+          "now": 300,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 2,
+          "ts": 316.7,
+          "now": 317,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 3,
+          "ts": 333.58,
+          "now": 334,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 4,
+          "ts": 350.22,
+          "now": 350,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 5,
+          "ts": 366.24,
+          "now": 367,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 6,
+          "ts": 382.94,
+          "now": 383,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 7,
+          "ts": 399.62,
+          "now": 400,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 8,
+          "ts": 414,
+          "now": 416,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 9,
+          "ts": 432.96,
+          "now": 433,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 10,
+          "ts": 449.7,
+          "now": 450,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 11,
+          "ts": 466.74,
+          "now": 470,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 12,
+          "ts": 488.32,
+          "now": 496,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 13,
+          "ts": 507.42,
+          "now": 507,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 14,
+          "ts": 525.12,
+          "now": 527,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 15,
+          "ts": 537.56,
+          "now": 538,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 16,
+          "ts": 551.54,
+          "now": 552,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 17,
+          "ts": 568.86,
+          "now": 569,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 18,
+          "ts": 583.16,
+          "now": 583,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 19,
+          "ts": 601.62,
+          "now": 602,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        }
+      ],
+      "verdict": {
+        "valid": true,
+        "reasons": [],
+        "compliant": true,
+        "firstIsDestination": true,
+        "offComponents": {
+          "color": false,
+          "background": false
+        },
+        "oldPairIntactFirst": false,
+        "firstOffIndex": -1,
+        "settled": true,
+        "lastOffIndex": -1
+      }
+    },
+    {
+      "id": "compliant.r2",
+      "control": "compliant",
+      "rule": null,
+      "repeat": 2,
+      "nodeWallMs": 336,
+      "rafNative": true,
+      "before": {
+        "color": "rgb(250, 250, 250)",
+        "background": "rgb(10, 80, 160)"
+      },
+      "commitAt": 283,
+      "samples": [
+        {
+          "frame": 1,
+          "ts": 298.9,
+          "now": 299,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 2,
+          "ts": 315.58,
+          "now": 316,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 3,
+          "ts": 332.34,
+          "now": 333,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 4,
+          "ts": 348.96,
+          "now": 349,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 5,
+          "ts": 365.6,
+          "now": 366,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 6,
+          "ts": 382.28,
+          "now": 382,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 7,
+          "ts": 399.06,
+          "now": 399,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 8,
+          "ts": 415.66,
+          "now": 416,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 9,
+          "ts": 432.32,
+          "now": 432,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 10,
+          "ts": 449,
+          "now": 449,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 11,
+          "ts": 465.68,
+          "now": 466,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 12,
+          "ts": 482.34,
+          "now": 482,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 13,
+          "ts": 499.5,
+          "now": 500,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 14,
+          "ts": 516.34,
+          "now": 517,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 15,
+          "ts": 532.52,
+          "now": 533,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 16,
+          "ts": 549.08,
+          "now": 549,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 17,
+          "ts": 562.6,
+          "now": 567,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 18,
+          "ts": 583.02,
+          "now": 584,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        }
+      ],
+      "verdict": {
+        "valid": true,
+        "reasons": [],
+        "compliant": true,
+        "firstIsDestination": true,
+        "offComponents": {
+          "color": false,
+          "background": false
+        },
+        "oldPairIntactFirst": false,
+        "firstOffIndex": -1,
+        "settled": true,
+        "lastOffIndex": -1
+      }
+    },
+    {
+      "id": "compliant.r3",
+      "control": "compliant",
+      "rule": null,
+      "repeat": 3,
+      "nodeWallMs": 339,
+      "rafNative": true,
+      "before": {
+        "color": "rgb(250, 250, 250)",
+        "background": "rgb(10, 80, 160)"
+      },
+      "commitAt": 175,
+      "samples": [
+        {
+          "frame": 1,
+          "ts": 190.16,
+          "now": 191,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 2,
+          "ts": 206.84,
+          "now": 208,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 3,
+          "ts": 223.58,
+          "now": 224,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 4,
+          "ts": 240.3,
+          "now": 241,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 5,
+          "ts": 256.82,
+          "now": 258,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 6,
+          "ts": 273.66,
+          "now": 274,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 7,
+          "ts": 290.4,
+          "now": 291,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 8,
+          "ts": 307.1,
+          "now": 308,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 9,
+          "ts": 323.8,
+          "now": 324,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 10,
+          "ts": 340.36,
+          "now": 342,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 11,
+          "ts": 353.3,
+          "now": 358,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 12,
+          "ts": 373.62,
+          "now": 374,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 13,
+          "ts": 390.3,
+          "now": 391,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 14,
+          "ts": 406.98,
+          "now": 408,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 15,
+          "ts": 423.74,
+          "now": 424,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 16,
+          "ts": 440.42,
+          "now": 441,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 17,
+          "ts": 457.06,
+          "now": 458,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 18,
+          "ts": 473.68,
+          "now": 474,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 19,
+          "ts": 490.58,
+          "now": 492,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        }
+      ],
+      "verdict": {
+        "valid": true,
+        "reasons": [],
+        "compliant": true,
+        "firstIsDestination": true,
+        "offComponents": {
+          "color": false,
+          "background": false
+        },
+        "oldPairIntactFirst": false,
+        "firstOffIndex": -1,
+        "settled": true,
+        "lastOffIndex": -1
+      }
+    },
+    {
+      "id": "nc1-combined.r1",
+      "control": "nc1-combined",
+      "rule": "transition: color 120ms, background-color 120ms, border-color 120ms",
+      "repeat": 1,
+      "nodeWallMs": 330,
+      "rafNative": true,
+      "before": {
+        "color": "rgb(250, 250, 250)",
+        "background": "rgb(10, 80, 160)"
+      },
+      "commitAt": 181,
+      "samples": [
+        {
+          "frame": 1,
+          "ts": 196.54,
+          "now": 197,
+          "color": "rgb(212, 212, 212)",
+          "background": "rgb(48, 100, 140)"
+        },
+        {
+          "frame": 2,
+          "ts": 213.16,
+          "now": 213,
+          "color": "rgb(142, 142, 142)",
+          "background": "rgb(118, 136, 104)"
+        },
+        {
+          "frame": 3,
+          "ts": 229.84,
+          "now": 230,
+          "color": "rgb(88, 88, 88)",
+          "background": "rgb(172, 165, 75)"
+        },
+        {
+          "frame": 4,
+          "ts": 246.5,
+          "now": 247,
+          "color": "rgb(54, 54, 54)",
+          "background": "rgb(206, 182, 58)"
+        },
+        {
+          "frame": 5,
+          "ts": 263.16,
+          "now": 264,
+          "color": "rgb(34, 34, 34)",
+          "background": "rgb(226, 193, 47)"
+        },
+        {
+          "frame": 6,
+          "ts": 279.88,
+          "now": 280,
+          "color": "rgb(24, 24, 24)",
+          "background": "rgb(236, 198, 42)"
+        },
+        {
+          "frame": 7,
+          "ts": 296.56,
+          "now": 297,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 8,
+          "ts": 313.26,
+          "now": 313,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 9,
+          "ts": 329.98,
+          "now": 331,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 10,
+          "ts": 346.58,
+          "now": 347,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 11,
+          "ts": 363.3,
+          "now": 364,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 12,
+          "ts": 379.98,
+          "now": 380,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 13,
+          "ts": 396.62,
+          "now": 397,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 14,
+          "ts": 413.38,
+          "now": 414,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 15,
+          "ts": 430.08,
+          "now": 430,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 16,
+          "ts": 446.74,
+          "now": 447,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 17,
+          "ts": 463.42,
+          "now": 464,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 18,
+          "ts": 480.14,
+          "now": 481,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        }
+      ],
+      "verdict": {
+        "valid": true,
+        "reasons": [],
+        "compliant": false,
+        "firstIsDestination": false,
+        "offComponents": {
+          "color": true,
+          "background": true
+        },
+        "oldPairIntactFirst": false,
+        "firstOffIndex": 0,
+        "settled": true,
+        "lastOffIndex": 5
+      }
+    },
+    {
+      "id": "nc1-combined.r2",
+      "control": "nc1-combined",
+      "rule": "transition: color 120ms, background-color 120ms, border-color 120ms",
+      "repeat": 2,
+      "nodeWallMs": 343,
+      "rafNative": true,
+      "before": {
+        "color": "rgb(250, 250, 250)",
+        "background": "rgb(10, 80, 160)"
+      },
+      "commitAt": 177,
+      "samples": [
+        {
+          "frame": 1,
+          "ts": 192.56,
+          "now": 193,
+          "color": "rgb(213, 213, 213)",
+          "background": "rgb(47, 100, 140)"
+        },
+        {
+          "frame": 2,
+          "ts": 209.3,
+          "now": 209,
+          "color": "rgb(142, 142, 142)",
+          "background": "rgb(118, 136, 104)"
+        },
+        {
+          "frame": 3,
+          "ts": 225.96,
+          "now": 226,
+          "color": "rgb(88, 88, 88)",
+          "background": "rgb(172, 165, 75)"
+        },
+        {
+          "frame": 4,
+          "ts": 242.66,
+          "now": 242,
+          "color": "rgb(54, 54, 54)",
+          "background": "rgb(206, 182, 58)"
+        },
+        {
+          "frame": 5,
+          "ts": 259.38,
+          "now": 260,
+          "color": "rgb(34, 34, 34)",
+          "background": "rgb(226, 193, 47)"
+        },
+        {
+          "frame": 6,
+          "ts": 276.06,
+          "now": 276,
+          "color": "rgb(24, 24, 24)",
+          "background": "rgb(236, 198, 42)"
+        },
+        {
+          "frame": 7,
+          "ts": 292.66,
+          "now": 293,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 8,
+          "ts": 309.46,
+          "now": 309,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 9,
+          "ts": 326.16,
+          "now": 326,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 10,
+          "ts": 342.88,
+          "now": 343,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 11,
+          "ts": 359.58,
+          "now": 359,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 12,
+          "ts": 375.8,
+          "now": 376,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 13,
+          "ts": 393.06,
+          "now": 393,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 14,
+          "ts": 409.6,
+          "now": 410,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 15,
+          "ts": 426.32,
+          "now": 426,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 16,
+          "ts": 442.9,
+          "now": 443,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 17,
+          "ts": 459.6,
+          "now": 460,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 18,
+          "ts": 476.28,
+          "now": 476,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 19,
+          "ts": 493.04,
+          "now": 493,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        }
+      ],
+      "verdict": {
+        "valid": true,
+        "reasons": [],
+        "compliant": false,
+        "firstIsDestination": false,
+        "offComponents": {
+          "color": true,
+          "background": true
+        },
+        "oldPairIntactFirst": false,
+        "firstOffIndex": 0,
+        "settled": true,
+        "lastOffIndex": 5
+      }
+    },
+    {
+      "id": "nc1-combined.r3",
+      "control": "nc1-combined",
+      "rule": "transition: color 120ms, background-color 120ms, border-color 120ms",
+      "repeat": 3,
+      "nodeWallMs": 322,
+      "rafNative": true,
+      "before": {
+        "color": "rgb(250, 250, 250)",
+        "background": "rgb(10, 80, 160)"
+      },
+      "commitAt": 173,
+      "samples": [
+        {
+          "frame": 1,
+          "ts": 188.82,
+          "now": 189,
+          "color": "rgb(213, 213, 213)",
+          "background": "rgb(47, 100, 140)"
+        },
+        {
+          "frame": 2,
+          "ts": 205.52,
+          "now": 206,
+          "color": "rgb(142, 142, 142)",
+          "background": "rgb(118, 136, 104)"
+        },
+        {
+          "frame": 3,
+          "ts": 222.1,
+          "now": 222,
+          "color": "rgb(88, 88, 88)",
+          "background": "rgb(172, 165, 75)"
+        },
+        {
+          "frame": 4,
+          "ts": 239.06,
+          "now": 239,
+          "color": "rgb(54, 54, 54)",
+          "background": "rgb(206, 182, 58)"
+        },
+        {
+          "frame": 5,
+          "ts": 255.66,
+          "now": 256,
+          "color": "rgb(34, 34, 34)",
+          "background": "rgb(226, 193, 47)"
+        },
+        {
+          "frame": 6,
+          "ts": 272.24,
+          "now": 273,
+          "color": "rgb(24, 24, 24)",
+          "background": "rgb(236, 198, 42)"
+        },
+        {
+          "frame": 7,
+          "ts": 288.92,
+          "now": 290,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 8,
+          "ts": 305.6,
+          "now": 306,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 9,
+          "ts": 322.22,
+          "now": 323,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 10,
+          "ts": 338.98,
+          "now": 340,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 11,
+          "ts": 355.64,
+          "now": 356,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 12,
+          "ts": 372.32,
+          "now": 373,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 13,
+          "ts": 389.08,
+          "now": 390,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 14,
+          "ts": 405.68,
+          "now": 406,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 15,
+          "ts": 422.3,
+          "now": 423,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 16,
+          "ts": 439.02,
+          "now": 439,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 17,
+          "ts": 455.8,
+          "now": 456,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 18,
+          "ts": 472.54,
+          "now": 473,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        }
+      ],
+      "verdict": {
+        "valid": true,
+        "reasons": [],
+        "compliant": false,
+        "firstIsDestination": false,
+        "offComponents": {
+          "color": true,
+          "background": true
+        },
+        "oldPairIntactFirst": false,
+        "firstOffIndex": 0,
+        "settled": true,
+        "lastOffIndex": 5
+      }
+    },
+    {
+      "id": "nc2-all.r1",
+      "control": "nc2-all",
+      "rule": "transition: all 120ms",
+      "repeat": 1,
+      "nodeWallMs": 341,
+      "rafNative": true,
+      "before": {
+        "color": "rgb(250, 250, 250)",
+        "background": "rgb(10, 80, 160)"
+      },
+      "commitAt": 188,
+      "samples": [
+        {
+          "frame": 1,
+          "ts": 203.16,
+          "now": 204,
+          "color": "rgb(212, 212, 212)",
+          "background": "rgb(48, 100, 140)"
+        },
+        {
+          "frame": 2,
+          "ts": 219.84,
+          "now": 220,
+          "color": "rgb(142, 142, 142)",
+          "background": "rgb(118, 136, 104)"
+        },
+        {
+          "frame": 3,
+          "ts": 236.48,
+          "now": 237,
+          "color": "rgb(88, 88, 88)",
+          "background": "rgb(172, 165, 75)"
+        },
+        {
+          "frame": 4,
+          "ts": 253.26,
+          "now": 255,
+          "color": "rgb(54, 54, 54)",
+          "background": "rgb(206, 182, 58)"
+        },
+        {
+          "frame": 5,
+          "ts": 271.12,
+          "now": 271,
+          "color": "rgb(33, 33, 33)",
+          "background": "rgb(227, 193, 47)"
+        },
+        {
+          "frame": 6,
+          "ts": 286.66,
+          "now": 287,
+          "color": "rgb(24, 24, 24)",
+          "background": "rgb(236, 198, 42)"
+        },
+        {
+          "frame": 7,
+          "ts": 303.9,
+          "now": 304,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 8,
+          "ts": 320.46,
+          "now": 320,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 9,
+          "ts": 336.8,
+          "now": 337,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 10,
+          "ts": 354.44,
+          "now": 355,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 11,
+          "ts": 370.36,
+          "now": 370,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 12,
+          "ts": 386.56,
+          "now": 387,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 13,
+          "ts": 403.3,
+          "now": 403,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 14,
+          "ts": 419.86,
+          "now": 420,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 15,
+          "ts": 436.56,
+          "now": 437,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 16,
+          "ts": 453.38,
+          "now": 453,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 17,
+          "ts": 469.96,
+          "now": 470,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 18,
+          "ts": 486.72,
+          "now": 487,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 19,
+          "ts": 503.52,
+          "now": 504,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        }
+      ],
+      "verdict": {
+        "valid": true,
+        "reasons": [],
+        "compliant": false,
+        "firstIsDestination": false,
+        "offComponents": {
+          "color": true,
+          "background": true
+        },
+        "oldPairIntactFirst": false,
+        "firstOffIndex": 0,
+        "settled": true,
+        "lastOffIndex": 5
+      }
+    },
+    {
+      "id": "nc2-all.r2",
+      "control": "nc2-all",
+      "rule": "transition: all 120ms",
+      "repeat": 2,
+      "nodeWallMs": 333,
+      "rafNative": true,
+      "before": {
+        "color": "rgb(250, 250, 250)",
+        "background": "rgb(10, 80, 160)"
+      },
+      "commitAt": 187,
+      "samples": [
+        {
+          "frame": 1,
+          "ts": 203.24,
+          "now": 204,
+          "color": "rgb(212, 212, 212)",
+          "background": "rgb(48, 100, 140)"
+        },
+        {
+          "frame": 2,
+          "ts": 220.26,
+          "now": 221,
+          "color": "rgb(141, 141, 141)",
+          "background": "rgb(119, 137, 103)"
+        },
+        {
+          "frame": 3,
+          "ts": 236.5,
+          "now": 237,
+          "color": "rgb(88, 88, 88)",
+          "background": "rgb(172, 165, 75)"
+        },
+        {
+          "frame": 4,
+          "ts": 252.78,
+          "now": 253,
+          "color": "rgb(55, 55, 55)",
+          "background": "rgb(205, 182, 58)"
+        },
+        {
+          "frame": 5,
+          "ts": 269.98,
+          "now": 270,
+          "color": "rgb(34, 34, 34)",
+          "background": "rgb(226, 193, 47)"
+        },
+        {
+          "frame": 6,
+          "ts": 286.58,
+          "now": 287,
+          "color": "rgb(24, 24, 24)",
+          "background": "rgb(236, 198, 42)"
+        },
+        {
+          "frame": 7,
+          "ts": 303.3,
+          "now": 304,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 8,
+          "ts": 319.98,
+          "now": 320,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 9,
+          "ts": 336.7,
+          "now": 337,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 10,
+          "ts": 353.38,
+          "now": 353,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 11,
+          "ts": 370.06,
+          "now": 370,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 12,
+          "ts": 386.74,
+          "now": 387,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 13,
+          "ts": 403.54,
+          "now": 404,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 14,
+          "ts": 420.22,
+          "now": 420,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 15,
+          "ts": 436.84,
+          "now": 437,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 16,
+          "ts": 453.3,
+          "now": 454,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 17,
+          "ts": 470.3,
+          "now": 471,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 18,
+          "ts": 487.02,
+          "now": 487,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        }
+      ],
+      "verdict": {
+        "valid": true,
+        "reasons": [],
+        "compliant": false,
+        "firstIsDestination": false,
+        "offComponents": {
+          "color": true,
+          "background": true
+        },
+        "oldPairIntactFirst": false,
+        "firstOffIndex": 0,
+        "settled": true,
+        "lastOffIndex": 5
+      }
+    },
+    {
+      "id": "nc2-all.r3",
+      "control": "nc2-all",
+      "rule": "transition: all 120ms",
+      "repeat": 3,
+      "nodeWallMs": 343,
+      "rafNative": true,
+      "before": {
+        "color": "rgb(250, 250, 250)",
+        "background": "rgb(10, 80, 160)"
+      },
+      "commitAt": 178,
+      "samples": [
+        {
+          "frame": 1,
+          "ts": 193.02,
+          "now": 193,
+          "color": "rgb(212, 212, 212)",
+          "background": "rgb(48, 100, 140)"
+        },
+        {
+          "frame": 2,
+          "ts": 209.6,
+          "now": 210,
+          "color": "rgb(143, 143, 143)",
+          "background": "rgb(117, 136, 104)"
+        },
+        {
+          "frame": 3,
+          "ts": 226.3,
+          "now": 227,
+          "color": "rgb(88, 88, 88)",
+          "background": "rgb(172, 165, 75)"
+        },
+        {
+          "frame": 4,
+          "ts": 243.08,
+          "now": 243,
+          "color": "rgb(54, 54, 54)",
+          "background": "rgb(206, 182, 58)"
+        },
+        {
+          "frame": 5,
+          "ts": 259.76,
+          "now": 260,
+          "color": "rgb(34, 34, 34)",
+          "background": "rgb(226, 193, 47)"
+        },
+        {
+          "frame": 6,
+          "ts": 276.42,
+          "now": 277,
+          "color": "rgb(24, 24, 24)",
+          "background": "rgb(236, 198, 42)"
+        },
+        {
+          "frame": 7,
+          "ts": 293.1,
+          "now": 293,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 8,
+          "ts": 309.84,
+          "now": 310,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 9,
+          "ts": 326.42,
+          "now": 327,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 10,
+          "ts": 343.12,
+          "now": 344,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 11,
+          "ts": 359.84,
+          "now": 360,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 12,
+          "ts": 376.62,
+          "now": 378,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 13,
+          "ts": 393.1,
+          "now": 394,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 14,
+          "ts": 409.98,
+          "now": 411,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 15,
+          "ts": 426.58,
+          "now": 427,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 16,
+          "ts": 443.3,
+          "now": 443,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 17,
+          "ts": 459.88,
+          "now": 461,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 18,
+          "ts": 476.56,
+          "now": 477,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 19,
+          "ts": 493.38,
+          "now": 494,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        }
+      ],
+      "verdict": {
+        "valid": true,
+        "reasons": [],
+        "compliant": false,
+        "firstIsDestination": false,
+        "offComponents": {
+          "color": true,
+          "background": true
+        },
+        "oldPairIntactFirst": false,
+        "firstOffIndex": 0,
+        "settled": true,
+        "lastOffIndex": 5
+      }
+    },
+    {
+      "id": "nc3-color.r1",
+      "control": "nc3-color",
+      "rule": "transition: color 120ms",
+      "repeat": 1,
+      "nodeWallMs": 346,
+      "rafNative": true,
+      "before": {
+        "color": "rgb(250, 250, 250)",
+        "background": "rgb(10, 80, 160)"
+      },
+      "commitAt": 180,
+      "samples": [
+        {
+          "frame": 1,
+          "ts": 196.08,
+          "now": 196,
+          "color": "rgb(210, 210, 210)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 2,
+          "ts": 212.24,
+          "now": 213,
+          "color": "rgb(142, 142, 142)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 3,
+          "ts": 229.32,
+          "now": 230,
+          "color": "rgb(86, 86, 86)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 4,
+          "ts": 245.9,
+          "now": 246,
+          "color": "rgb(53, 53, 53)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 5,
+          "ts": 262.14,
+          "now": 262,
+          "color": "rgb(34, 34, 34)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 6,
+          "ts": 278.74,
+          "now": 279,
+          "color": "rgb(24, 24, 24)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 7,
+          "ts": 295.5,
+          "now": 295,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 8,
+          "ts": 312.16,
+          "now": 312,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 9,
+          "ts": 328.92,
+          "now": 329,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 10,
+          "ts": 345.56,
+          "now": 346,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 11,
+          "ts": 362.26,
+          "now": 363,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 12,
+          "ts": 378.88,
+          "now": 379,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 13,
+          "ts": 395.32,
+          "now": 396,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 14,
+          "ts": 412.22,
+          "now": 412,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 15,
+          "ts": 428.9,
+          "now": 429,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 16,
+          "ts": 445.62,
+          "now": 446,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 17,
+          "ts": 462.38,
+          "now": 463,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 18,
+          "ts": 479.1,
+          "now": 479,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 19,
+          "ts": 495.88,
+          "now": 496,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        }
+      ],
+      "verdict": {
+        "valid": true,
+        "reasons": [],
+        "compliant": false,
+        "firstIsDestination": false,
+        "offComponents": {
+          "color": true,
+          "background": false
+        },
+        "oldPairIntactFirst": false,
+        "firstOffIndex": 0,
+        "settled": true,
+        "lastOffIndex": 5
+      }
+    },
+    {
+      "id": "nc3-color.r2",
+      "control": "nc3-color",
+      "rule": "transition: color 120ms",
+      "repeat": 2,
+      "nodeWallMs": 341,
+      "rafNative": true,
+      "before": {
+        "color": "rgb(250, 250, 250)",
+        "background": "rgb(10, 80, 160)"
+      },
+      "commitAt": 191,
+      "samples": [
+        {
+          "frame": 1,
+          "ts": 206.88,
+          "now": 208,
+          "color": "rgb(212, 212, 212)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 2,
+          "ts": 223.72,
+          "now": 226,
+          "color": "rgb(141, 141, 141)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 3,
+          "ts": 240.24,
+          "now": 241,
+          "color": "rgb(88, 88, 88)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 4,
+          "ts": 257.02,
+          "now": 257,
+          "color": "rgb(54, 54, 54)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 5,
+          "ts": 273.6,
+          "now": 274,
+          "color": "rgb(34, 34, 34)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 6,
+          "ts": 290.88,
+          "now": 291,
+          "color": "rgb(24, 24, 24)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 7,
+          "ts": 306.98,
+          "now": 307,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 8,
+          "ts": 323.9,
+          "now": 324,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 9,
+          "ts": 340.44,
+          "now": 341,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 10,
+          "ts": 357.52,
+          "now": 357,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 11,
+          "ts": 373.94,
+          "now": 374,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 12,
+          "ts": 390.3,
+          "now": 390,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 13,
+          "ts": 407,
+          "now": 407,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 14,
+          "ts": 420.86,
+          "now": 424,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 15,
+          "ts": 440.38,
+          "now": 441,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 16,
+          "ts": 457.1,
+          "now": 457,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 17,
+          "ts": 473.8,
+          "now": 474,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 18,
+          "ts": 490.64,
+          "now": 491,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        }
+      ],
+      "verdict": {
+        "valid": true,
+        "reasons": [],
+        "compliant": false,
+        "firstIsDestination": false,
+        "offComponents": {
+          "color": true,
+          "background": false
+        },
+        "oldPairIntactFirst": false,
+        "firstOffIndex": 0,
+        "settled": true,
+        "lastOffIndex": 5
+      }
+    },
+    {
+      "id": "nc3-color.r3",
+      "control": "nc3-color",
+      "rule": "transition: color 120ms",
+      "repeat": 3,
+      "nodeWallMs": 351,
+      "rafNative": true,
+      "before": {
+        "color": "rgb(250, 250, 250)",
+        "background": "rgb(10, 80, 160)"
+      },
+      "commitAt": 186,
+      "samples": [
+        {
+          "frame": 1,
+          "ts": 200.28,
+          "now": 201,
+          "color": "rgb(213, 213, 213)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 2,
+          "ts": 217,
+          "now": 217,
+          "color": "rgb(143, 143, 143)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 3,
+          "ts": 233.6,
+          "now": 234,
+          "color": "rgb(88, 88, 88)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 4,
+          "ts": 250.38,
+          "now": 251,
+          "color": "rgb(54, 54, 54)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 5,
+          "ts": 266.96,
+          "now": 268,
+          "color": "rgb(34, 34, 34)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 6,
+          "ts": 283.78,
+          "now": 284,
+          "color": "rgb(24, 24, 24)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 7,
+          "ts": 300.46,
+          "now": 301,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 8,
+          "ts": 315.3,
+          "now": 318,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 9,
+          "ts": 333.82,
+          "now": 334,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 10,
+          "ts": 350.44,
+          "now": 350,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 11,
+          "ts": 367.14,
+          "now": 367,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 12,
+          "ts": 383.82,
+          "now": 384,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 13,
+          "ts": 400.5,
+          "now": 400,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 14,
+          "ts": 418.04,
+          "now": 418,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 15,
+          "ts": 434.12,
+          "now": 434,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 16,
+          "ts": 450.5,
+          "now": 451,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 17,
+          "ts": 467.14,
+          "now": 468,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 18,
+          "ts": 483.78,
+          "now": 484,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 19,
+          "ts": 500.62,
+          "now": 501,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        }
+      ],
+      "verdict": {
+        "valid": true,
+        "reasons": [],
+        "compliant": false,
+        "firstIsDestination": false,
+        "offComponents": {
+          "color": true,
+          "background": false
+        },
+        "oldPairIntactFirst": false,
+        "firstOffIndex": 0,
+        "settled": true,
+        "lastOffIndex": 5
+      }
+    },
+    {
+      "id": "nc4-background-longhand.r1",
+      "control": "nc4-background-longhand",
+      "rule": "transition: background-color 120ms",
+      "repeat": 1,
+      "nodeWallMs": 354,
+      "rafNative": true,
+      "before": {
+        "color": "rgb(250, 250, 250)",
+        "background": "rgb(10, 80, 160)"
+      },
+      "commitAt": 186,
+      "samples": [
+        {
+          "frame": 1,
+          "ts": 200.68,
+          "now": 201,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(63, 108, 132)"
+        },
+        {
+          "frame": 2,
+          "ts": 217.26,
+          "now": 218,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(133, 144, 96)"
+        },
+        {
+          "frame": 3,
+          "ts": 234,
+          "now": 235,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(182, 170, 70)"
+        },
+        {
+          "frame": 4,
+          "ts": 250.76,
+          "now": 251,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(212, 185, 55)"
+        },
+        {
+          "frame": 5,
+          "ts": 267.44,
+          "now": 268,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(229, 194, 46)"
+        },
+        {
+          "frame": 6,
+          "ts": 284.08,
+          "now": 285,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(238, 199, 41)"
+        },
+        {
+          "frame": 7,
+          "ts": 300.78,
+          "now": 301,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 8,
+          "ts": 317.68,
+          "now": 318,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 9,
+          "ts": 334.14,
+          "now": 335,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 10,
+          "ts": 350.84,
+          "now": 352,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 11,
+          "ts": 367.62,
+          "now": 369,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 12,
+          "ts": 384.14,
+          "now": 384,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 13,
+          "ts": 400.86,
+          "now": 401,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 14,
+          "ts": 417.56,
+          "now": 418,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 15,
+          "ts": 434.2,
+          "now": 435,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 16,
+          "ts": 450.82,
+          "now": 451,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 17,
+          "ts": 467.5,
+          "now": 468,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 18,
+          "ts": 484.14,
+          "now": 485,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 19,
+          "ts": 500.92,
+          "now": 502,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        }
+      ],
+      "verdict": {
+        "valid": true,
+        "reasons": [],
+        "compliant": false,
+        "firstIsDestination": false,
+        "offComponents": {
+          "color": false,
+          "background": true
+        },
+        "oldPairIntactFirst": false,
+        "firstOffIndex": 0,
+        "settled": true,
+        "lastOffIndex": 5
+      }
+    },
+    {
+      "id": "nc4-background-longhand.r2",
+      "control": "nc4-background-longhand",
+      "rule": "transition: background-color 120ms",
+      "repeat": 2,
+      "nodeWallMs": 348,
+      "rafNative": true,
+      "before": {
+        "color": "rgb(250, 250, 250)",
+        "background": "rgb(10, 80, 160)"
+      },
+      "commitAt": 189,
+      "samples": [
+        {
+          "frame": 1,
+          "ts": 203.74,
+          "now": 204,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(48, 100, 140)"
+        },
+        {
+          "frame": 2,
+          "ts": 221,
+          "now": 221,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(120, 137, 103)"
+        },
+        {
+          "frame": 3,
+          "ts": 237.18,
+          "now": 237,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(173, 165, 75)"
+        },
+        {
+          "frame": 4,
+          "ts": 254.52,
+          "now": 255,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(207, 183, 57)"
+        },
+        {
+          "frame": 5,
+          "ts": 270.9,
+          "now": 271,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(226, 193, 47)"
+        },
+        {
+          "frame": 6,
+          "ts": 287.86,
+          "now": 288,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(237, 198, 42)"
+        },
+        {
+          "frame": 7,
+          "ts": 303.78,
+          "now": 304,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 8,
+          "ts": 321.08,
+          "now": 321,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 9,
+          "ts": 337.22,
+          "now": 338,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 10,
+          "ts": 353.78,
+          "now": 354,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 11,
+          "ts": 370.6,
+          "now": 371,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 12,
+          "ts": 387.28,
+          "now": 387,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 13,
+          "ts": 403.86,
+          "now": 404,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 14,
+          "ts": 420.56,
+          "now": 421,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 15,
+          "ts": 437.14,
+          "now": 437,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 16,
+          "ts": 454.04,
+          "now": 454,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 17,
+          "ts": 470.6,
+          "now": 472,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 18,
+          "ts": 487.3,
+          "now": 488,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 19,
+          "ts": 503.94,
+          "now": 504,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        }
+      ],
+      "verdict": {
+        "valid": true,
+        "reasons": [],
+        "compliant": false,
+        "firstIsDestination": false,
+        "offComponents": {
+          "color": false,
+          "background": true
+        },
+        "oldPairIntactFirst": false,
+        "firstOffIndex": 0,
+        "settled": true,
+        "lastOffIndex": 5
+      }
+    },
+    {
+      "id": "nc4-background-longhand.r3",
+      "control": "nc4-background-longhand",
+      "rule": "transition: background-color 120ms",
+      "repeat": 3,
+      "nodeWallMs": 334,
+      "rafNative": true,
+      "before": {
+        "color": "rgb(250, 250, 250)",
+        "background": "rgb(10, 80, 160)"
+      },
+      "commitAt": 185,
+      "samples": [
+        {
+          "frame": 1,
+          "ts": 200.58,
+          "now": 201,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(48, 100, 140)"
+        },
+        {
+          "frame": 2,
+          "ts": 217.22,
+          "now": 217,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(118, 136, 104)"
+        },
+        {
+          "frame": 3,
+          "ts": 234.1,
+          "now": 235,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(173, 165, 75)"
+        },
+        {
+          "frame": 4,
+          "ts": 250.76,
+          "now": 251,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(206, 182, 58)"
+        },
+        {
+          "frame": 5,
+          "ts": 267.5,
+          "now": 269,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(226, 193, 47)"
+        },
+        {
+          "frame": 6,
+          "ts": 284.14,
+          "now": 285,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(236, 198, 42)"
+        },
+        {
+          "frame": 7,
+          "ts": 300.86,
+          "now": 302,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 8,
+          "ts": 317.52,
+          "now": 318,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 9,
+          "ts": 334.14,
+          "now": 334,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 10,
+          "ts": 350.86,
+          "now": 352,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 11,
+          "ts": 367.68,
+          "now": 369,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 12,
+          "ts": 384.14,
+          "now": 385,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 13,
+          "ts": 400.82,
+          "now": 402,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 14,
+          "ts": 417.36,
+          "now": 417,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 15,
+          "ts": 434.18,
+          "now": 435,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 16,
+          "ts": 450.86,
+          "now": 451,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 17,
+          "ts": 467.54,
+          "now": 468,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 18,
+          "ts": 484.14,
+          "now": 485,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        }
+      ],
+      "verdict": {
+        "valid": true,
+        "reasons": [],
+        "compliant": false,
+        "firstIsDestination": false,
+        "offComponents": {
+          "color": false,
+          "background": true
+        },
+        "oldPairIntactFirst": false,
+        "firstOffIndex": 0,
+        "settled": true,
+        "lastOffIndex": 5
+      }
+    },
+    {
+      "id": "nc4-background-shorthand.r1",
+      "control": "nc4-background-shorthand",
+      "rule": "transition: background 120ms",
+      "repeat": 1,
+      "nodeWallMs": 344,
+      "rafNative": true,
+      "before": {
+        "color": "rgb(250, 250, 250)",
+        "background": "rgb(10, 80, 160)"
+      },
+      "commitAt": 183,
+      "samples": [
+        {
+          "frame": 1,
+          "ts": 196.76,
+          "now": 197,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(48, 100, 140)"
+        },
+        {
+          "frame": 2,
+          "ts": 213.48,
+          "now": 213,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(118, 136, 104)"
+        },
+        {
+          "frame": 3,
+          "ts": 230.1,
+          "now": 231,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(172, 165, 75)"
+        },
+        {
+          "frame": 4,
+          "ts": 246.88,
+          "now": 247,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(206, 182, 58)"
+        },
+        {
+          "frame": 5,
+          "ts": 263.46,
+          "now": 263,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(226, 193, 47)"
+        },
+        {
+          "frame": 6,
+          "ts": 280.18,
+          "now": 281,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(236, 198, 42)"
+        },
+        {
+          "frame": 7,
+          "ts": 296.82,
+          "now": 297,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 8,
+          "ts": 313.64,
+          "now": 314,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 9,
+          "ts": 330.26,
+          "now": 331,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 10,
+          "ts": 346.94,
+          "now": 348,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 11,
+          "ts": 363.76,
+          "now": 364,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 12,
+          "ts": 380.4,
+          "now": 381,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 13,
+          "ts": 397.06,
+          "now": 398,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 14,
+          "ts": 413.82,
+          "now": 415,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 15,
+          "ts": 430.34,
+          "now": 431,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 16,
+          "ts": 446.94,
+          "now": 447,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 17,
+          "ts": 463.74,
+          "now": 465,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 18,
+          "ts": 480.48,
+          "now": 481,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 19,
+          "ts": 497.16,
+          "now": 497,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        }
+      ],
+      "verdict": {
+        "valid": true,
+        "reasons": [],
+        "compliant": false,
+        "firstIsDestination": false,
+        "offComponents": {
+          "color": false,
+          "background": true
+        },
+        "oldPairIntactFirst": false,
+        "firstOffIndex": 0,
+        "settled": true,
+        "lastOffIndex": 5
+      }
+    },
+    {
+      "id": "nc4-background-shorthand.r2",
+      "control": "nc4-background-shorthand",
+      "rule": "transition: background 120ms",
+      "repeat": 2,
+      "nodeWallMs": 339,
+      "rafNative": true,
+      "before": {
+        "color": "rgb(250, 250, 250)",
+        "background": "rgb(10, 80, 160)"
+      },
+      "commitAt": 192,
+      "samples": [
+        {
+          "frame": 1,
+          "ts": 207.14,
+          "now": 207,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(47, 99, 141)"
+        },
+        {
+          "frame": 2,
+          "ts": 224.18,
+          "now": 225,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(119, 137, 103)"
+        },
+        {
+          "frame": 3,
+          "ts": 240.56,
+          "now": 241,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(172, 165, 75)"
+        },
+        {
+          "frame": 4,
+          "ts": 258.04,
+          "now": 258,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(207, 183, 57)"
+        },
+        {
+          "frame": 5,
+          "ts": 273.8,
+          "now": 275,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(226, 193, 47)"
+        },
+        {
+          "frame": 6,
+          "ts": 290.54,
+          "now": 291,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(236, 198, 42)"
+        },
+        {
+          "frame": 7,
+          "ts": 307.18,
+          "now": 307,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 8,
+          "ts": 323.92,
+          "now": 324,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 9,
+          "ts": 340.66,
+          "now": 341,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 10,
+          "ts": 357.32,
+          "now": 357,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 11,
+          "ts": 373.72,
+          "now": 375,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 12,
+          "ts": 390.66,
+          "now": 391,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 13,
+          "ts": 407.36,
+          "now": 408,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 14,
+          "ts": 423.96,
+          "now": 425,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 15,
+          "ts": 440.38,
+          "now": 442,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 16,
+          "ts": 457.36,
+          "now": 457,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 17,
+          "ts": 474.04,
+          "now": 475,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 18,
+          "ts": 490.74,
+          "now": 491,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 19,
+          "ts": 507.44,
+          "now": 508,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        }
+      ],
+      "verdict": {
+        "valid": true,
+        "reasons": [],
+        "compliant": false,
+        "firstIsDestination": false,
+        "offComponents": {
+          "color": false,
+          "background": true
+        },
+        "oldPairIntactFirst": false,
+        "firstOffIndex": 0,
+        "settled": true,
+        "lastOffIndex": 5
+      }
+    },
+    {
+      "id": "nc4-background-shorthand.r3",
+      "control": "nc4-background-shorthand",
+      "rule": "transition: background 120ms",
+      "repeat": 3,
+      "nodeWallMs": 346,
+      "rafNative": true,
+      "before": {
+        "color": "rgb(250, 250, 250)",
+        "background": "rgb(10, 80, 160)"
+      },
+      "commitAt": 205,
+      "samples": [
+        {
+          "frame": 1,
+          "ts": 219.22,
+          "now": 220,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(48, 100, 140)"
+        },
+        {
+          "frame": 2,
+          "ts": 236.08,
+          "now": 237,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(119, 137, 103)"
+        },
+        {
+          "frame": 3,
+          "ts": 252.64,
+          "now": 253,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(173, 165, 75)"
+        },
+        {
+          "frame": 4,
+          "ts": 268.48,
+          "now": 270,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(205, 182, 58)"
+        },
+        {
+          "frame": 5,
+          "ts": 286.14,
+          "now": 287,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(226, 193, 47)"
+        },
+        {
+          "frame": 6,
+          "ts": 302.82,
+          "now": 304,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(236, 198, 42)"
+        },
+        {
+          "frame": 7,
+          "ts": 319.88,
+          "now": 321,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 8,
+          "ts": 336.12,
+          "now": 337,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 9,
+          "ts": 352.76,
+          "now": 354,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 10,
+          "ts": 369.56,
+          "now": 370,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 11,
+          "ts": 386.42,
+          "now": 387,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 12,
+          "ts": 402.8,
+          "now": 403,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 13,
+          "ts": 419.72,
+          "now": 421,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 14,
+          "ts": 436.18,
+          "now": 437,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 15,
+          "ts": 452.84,
+          "now": 453,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 16,
+          "ts": 469.5,
+          "now": 470,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 17,
+          "ts": 486.22,
+          "now": 487,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 18,
+          "ts": 502.9,
+          "now": 503,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 19,
+          "ts": 519.54,
+          "now": 520,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        }
+      ],
+      "verdict": {
+        "valid": true,
+        "reasons": [],
+        "compliant": false,
+        "firstIsDestination": false,
+        "offComponents": {
+          "color": false,
+          "background": true
+        },
+        "oldPairIntactFirst": false,
+        "firstOffIndex": 0,
+        "settled": true,
+        "lastOffIndex": 5
+      }
+    },
+    {
+      "id": "nc5-delay.r1",
+      "control": "nc5-delay",
+      "rule": "transition: color 0s 120ms, background-color 0s 120ms",
+      "repeat": 1,
+      "nodeWallMs": 357,
+      "rafNative": true,
+      "before": {
+        "color": "rgb(250, 250, 250)",
+        "background": "rgb(10, 80, 160)"
+      },
+      "commitAt": 194,
+      "samples": [
+        {
+          "frame": 1,
+          "ts": 208.68,
+          "now": 210,
+          "color": "rgb(250, 250, 250)",
+          "background": "rgb(10, 80, 160)"
+        },
+        {
+          "frame": 2,
+          "ts": 225.4,
+          "now": 226,
+          "color": "rgb(250, 250, 250)",
+          "background": "rgb(10, 80, 160)"
+        },
+        {
+          "frame": 3,
+          "ts": 242.18,
+          "now": 242,
+          "color": "rgb(250, 250, 250)",
+          "background": "rgb(10, 80, 160)"
+        },
+        {
+          "frame": 4,
+          "ts": 258.86,
+          "now": 259,
+          "color": "rgb(250, 250, 250)",
+          "background": "rgb(10, 80, 160)"
+        },
+        {
+          "frame": 5,
+          "ts": 275.46,
+          "now": 278,
+          "color": "rgb(250, 250, 250)",
+          "background": "rgb(10, 80, 160)"
+        },
+        {
+          "frame": 6,
+          "ts": 292.18,
+          "now": 293,
+          "color": "rgb(250, 250, 250)",
+          "background": "rgb(10, 80, 160)"
+        },
+        {
+          "frame": 7,
+          "ts": 308.92,
+          "now": 309,
+          "color": "rgb(250, 250, 250)",
+          "background": "rgb(10, 80, 160)"
+        },
+        {
+          "frame": 8,
+          "ts": 325.56,
+          "now": 326,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 9,
+          "ts": 342.26,
+          "now": 343,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 10,
+          "ts": 358.92,
+          "now": 359,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 11,
+          "ts": 375.6,
+          "now": 376,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 12,
+          "ts": 392.28,
+          "now": 392,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 13,
+          "ts": 409.14,
+          "now": 409,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 14,
+          "ts": 425.66,
+          "now": 426,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 15,
+          "ts": 442.34,
+          "now": 443,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 16,
+          "ts": 458.96,
+          "now": 459,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 17,
+          "ts": 475.68,
+          "now": 476,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 18,
+          "ts": 492.44,
+          "now": 493,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 19,
+          "ts": 509.1,
+          "now": 509,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        }
+      ],
+      "verdict": {
+        "valid": true,
+        "reasons": [],
+        "compliant": false,
+        "firstIsDestination": false,
+        "offComponents": {
+          "color": true,
+          "background": true
+        },
+        "oldPairIntactFirst": true,
+        "firstOffIndex": 0,
+        "settled": true,
+        "lastOffIndex": 6
+      }
+    },
+    {
+      "id": "nc5-delay.r2",
+      "control": "nc5-delay",
+      "rule": "transition: color 0s 120ms, background-color 0s 120ms",
+      "repeat": 2,
+      "nodeWallMs": 378,
+      "rafNative": true,
+      "before": {
+        "color": "rgb(250, 250, 250)",
+        "background": "rgb(10, 80, 160)"
+      },
+      "commitAt": 190,
+      "samples": [
+        {
+          "frame": 1,
+          "ts": 206.5,
+          "now": 207,
+          "color": "rgb(250, 250, 250)",
+          "background": "rgb(10, 80, 160)"
+        },
+        {
+          "frame": 2,
+          "ts": 222.64,
+          "now": 223,
+          "color": "rgb(250, 250, 250)",
+          "background": "rgb(10, 80, 160)"
+        },
+        {
+          "frame": 3,
+          "ts": 239.6,
+          "now": 240,
+          "color": "rgb(250, 250, 250)",
+          "background": "rgb(10, 80, 160)"
+        },
+        {
+          "frame": 4,
+          "ts": 256.44,
+          "now": 257,
+          "color": "rgb(250, 250, 250)",
+          "background": "rgb(10, 80, 160)"
+        },
+        {
+          "frame": 5,
+          "ts": 270.5,
+          "now": 273,
+          "color": "rgb(250, 250, 250)",
+          "background": "rgb(10, 80, 160)"
+        },
+        {
+          "frame": 6,
+          "ts": 289.06,
+          "now": 289,
+          "color": "rgb(250, 250, 250)",
+          "background": "rgb(10, 80, 160)"
+        },
+        {
+          "frame": 7,
+          "ts": 305.74,
+          "now": 306,
+          "color": "rgb(250, 250, 250)",
+          "background": "rgb(10, 80, 160)"
+        },
+        {
+          "frame": 8,
+          "ts": 322.52,
+          "now": 322,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 9,
+          "ts": 339.26,
+          "now": 340,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 10,
+          "ts": 356.54,
+          "now": 358,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 11,
+          "ts": 372.52,
+          "now": 373,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 12,
+          "ts": 389.28,
+          "now": 389,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 13,
+          "ts": 406.04,
+          "now": 407,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 14,
+          "ts": 422.62,
+          "now": 423,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 15,
+          "ts": 439.26,
+          "now": 440,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 16,
+          "ts": 456.02,
+          "now": 456,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 17,
+          "ts": 472.64,
+          "now": 473,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 18,
+          "ts": 489.38,
+          "now": 489,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 19,
+          "ts": 506.1,
+          "now": 507,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        }
+      ],
+      "verdict": {
+        "valid": true,
+        "reasons": [],
+        "compliant": false,
+        "firstIsDestination": false,
+        "offComponents": {
+          "color": true,
+          "background": true
+        },
+        "oldPairIntactFirst": true,
+        "firstOffIndex": 0,
+        "settled": true,
+        "lastOffIndex": 6
+      }
+    },
+    {
+      "id": "nc5-delay.r3",
+      "control": "nc5-delay",
+      "rule": "transition: color 0s 120ms, background-color 0s 120ms",
+      "repeat": 3,
+      "nodeWallMs": 343,
+      "rafNative": true,
+      "before": {
+        "color": "rgb(250, 250, 250)",
+        "background": "rgb(10, 80, 160)"
+      },
+      "commitAt": 186,
+      "samples": [
+        {
+          "frame": 1,
+          "ts": 201.7,
+          "now": 202,
+          "color": "rgb(250, 250, 250)",
+          "background": "rgb(10, 80, 160)"
+        },
+        {
+          "frame": 2,
+          "ts": 217.8,
+          "now": 218,
+          "color": "rgb(250, 250, 250)",
+          "background": "rgb(10, 80, 160)"
+        },
+        {
+          "frame": 3,
+          "ts": 234.76,
+          "now": 235,
+          "color": "rgb(250, 250, 250)",
+          "background": "rgb(10, 80, 160)"
+        },
+        {
+          "frame": 4,
+          "ts": 251.18,
+          "now": 251,
+          "color": "rgb(250, 250, 250)",
+          "background": "rgb(10, 80, 160)"
+        },
+        {
+          "frame": 5,
+          "ts": 268.3,
+          "now": 269,
+          "color": "rgb(250, 250, 250)",
+          "background": "rgb(10, 80, 160)"
+        },
+        {
+          "frame": 6,
+          "ts": 284.5,
+          "now": 285,
+          "color": "rgb(250, 250, 250)",
+          "background": "rgb(10, 80, 160)"
+        },
+        {
+          "frame": 7,
+          "ts": 301.12,
+          "now": 301,
+          "color": "rgb(250, 250, 250)",
+          "background": "rgb(10, 80, 160)"
+        },
+        {
+          "frame": 8,
+          "ts": 317.78,
+          "now": 318,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 9,
+          "ts": 334.6,
+          "now": 335,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 10,
+          "ts": 351.18,
+          "now": 351,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 11,
+          "ts": 370.28,
+          "now": 370,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 12,
+          "ts": 388.16,
+          "now": 389,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 13,
+          "ts": 401.46,
+          "now": 403,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 14,
+          "ts": 418,
+          "now": 418,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 15,
+          "ts": 434.7,
+          "now": 435,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 16,
+          "ts": 451.46,
+          "now": 452,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 17,
+          "ts": 468.08,
+          "now": 469,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 18,
+          "ts": 484.64,
+          "now": 485,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        },
+        {
+          "frame": 19,
+          "ts": 501.32,
+          "now": 501,
+          "color": "rgb(20, 20, 20)",
+          "background": "rgb(240, 200, 40)"
+        }
+      ],
+      "verdict": {
+        "valid": true,
+        "reasons": [],
+        "compliant": false,
+        "firstIsDestination": false,
+        "offComponents": {
+          "color": true,
+          "background": true
+        },
+        "oldPairIntactFirst": true,
+        "firstOffIndex": 0,
+        "settled": true,
+        "lastOffIndex": 6
+      }
+    },
+    {
+      "id": "clock-installed",
+      "rafNative": false,
+      "realWaitMs": 300,
+      "pausedCallbacks": 0,
+      "afterRunFor100": [
+        [
+          10016,
+          10016
+        ],
+        [
+          10032,
+          10032
+        ],
+        [
+          10048,
+          10048
+        ],
+        [
+          10064,
+          10064
+        ],
+        [
+          10080,
+          10080
+        ],
+        [
+          10096,
+          10096
+        ]
+      ]
+    }
+  ],
+  "results": [
+    {
+      "id": "real.raf-native",
+      "kind": "assert",
+      "claim": "in every sampling context requestAnimationFrame is the browser's own (no clock installed)",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "real.wall-time",
+      "kind": "assert",
+      "claim": "every run's sample span lies within the real time Node measured around it (no clock ran ahead of real time)",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "clock-control.replaced",
+      "kind": "assert",
+      "claim": "control: with the clock installed and paused, requestAnimationFrame is replaced and no callback runs in 300 ms of real time; runFor(100) runs them",
+      "expected": {
+        "rafNative": false,
+        "pausedCallbacks": 0,
+        "runsAfterRunFor": true
+      },
+      "actual": {
+        "rafNative": false,
+        "pausedCallbacks": 0,
+        "runsAfterRunFor": true
+      },
+      "pass": true
+    },
+    {
+      "id": "clock-control.timestamps",
+      "kind": "observe",
+      "claim": "[rAF timestamp, performance.now()] of the callbacks run by runFor(100), in emulated ms",
+      "actual": [
+        [
+          10016,
+          10016
+        ],
+        [
+          10032,
+          10032
+        ],
+        [
+          10048,
+          10048
+        ],
+        [
+          10064,
+          10064
+        ],
+        [
+          10080,
+          10080
+        ],
+        [
+          10096,
+          10096
+        ]
+      ]
+    },
+    {
+      "id": "compliant.r1.valid",
+      "kind": "assert",
+      "claim": "the run is valid evidence: origin rendered before the commit, at least two samples, all after the commit, strictly increasing frame timestamps, non-decreasing sample times, a span of at least 300 ms, a first sample within 100 ms",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "compliant.r1.detected",
+      "kind": "assert",
+      "claim": "positive control: with no transition, the first sample and every later one equal the destination pair",
+      "expected": {
+        "compliant": true,
+        "firstIsDestination": true
+      },
+      "actual": {
+        "compliant": true,
+        "firstIsDestination": true
+      },
+      "pass": true
+    },
+    {
+      "id": "compliant.r1.cadence",
+      "kind": "observe",
+      "claim": "frames, first-sample latency after the commit (performance.now()), first frame timestamp minus the commit time, frame intervals (ms), off-destination samples",
+      "actual": {
+        "frames": 19,
+        "firstLatency": 16,
+        "firstTsMinusCommit": 15.76,
+        "spanMs": 318,
+        "intervals": [
+          16.94,
+          16.88,
+          16.64,
+          16.02,
+          16.7,
+          16.68,
+          14.38,
+          18.96,
+          16.74,
+          17.04,
+          21.58,
+          19.1,
+          17.7,
+          12.44,
+          13.98,
+          17.32,
+          14.3,
+          18.46
+        ],
+        "oldPairIntactFirst": false,
+        "firstOffIndex": -1,
+        "lastOffIndex": -1
+      }
+    },
+    {
+      "id": "compliant.r2.valid",
+      "kind": "assert",
+      "claim": "the run is valid evidence: origin rendered before the commit, at least two samples, all after the commit, strictly increasing frame timestamps, non-decreasing sample times, a span of at least 300 ms, a first sample within 100 ms",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "compliant.r2.detected",
+      "kind": "assert",
+      "claim": "positive control: with no transition, the first sample and every later one equal the destination pair",
+      "expected": {
+        "compliant": true,
+        "firstIsDestination": true
+      },
+      "actual": {
+        "compliant": true,
+        "firstIsDestination": true
+      },
+      "pass": true
+    },
+    {
+      "id": "compliant.r2.cadence",
+      "kind": "observe",
+      "claim": "frames, first-sample latency after the commit (performance.now()), first frame timestamp minus the commit time, frame intervals (ms), off-destination samples",
+      "actual": {
+        "frames": 18,
+        "firstLatency": 16,
+        "firstTsMinusCommit": 15.9,
+        "spanMs": 301,
+        "intervals": [
+          16.68,
+          16.76,
+          16.62,
+          16.64,
+          16.68,
+          16.78,
+          16.6,
+          16.66,
+          16.68,
+          16.68,
+          16.66,
+          17.16,
+          16.84,
+          16.18,
+          16.56,
+          13.52,
+          20.42
+        ],
+        "oldPairIntactFirst": false,
+        "firstOffIndex": -1,
+        "lastOffIndex": -1
+      }
+    },
+    {
+      "id": "compliant.r3.valid",
+      "kind": "assert",
+      "claim": "the run is valid evidence: origin rendered before the commit, at least two samples, all after the commit, strictly increasing frame timestamps, non-decreasing sample times, a span of at least 300 ms, a first sample within 100 ms",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "compliant.r3.detected",
+      "kind": "assert",
+      "claim": "positive control: with no transition, the first sample and every later one equal the destination pair",
+      "expected": {
+        "compliant": true,
+        "firstIsDestination": true
+      },
+      "actual": {
+        "compliant": true,
+        "firstIsDestination": true
+      },
+      "pass": true
+    },
+    {
+      "id": "compliant.r3.cadence",
+      "kind": "observe",
+      "claim": "frames, first-sample latency after the commit (performance.now()), first frame timestamp minus the commit time, frame intervals (ms), off-destination samples",
+      "actual": {
+        "frames": 19,
+        "firstLatency": 16,
+        "firstTsMinusCommit": 15.16,
+        "spanMs": 317,
+        "intervals": [
+          16.68,
+          16.74,
+          16.72,
+          16.52,
+          16.84,
+          16.74,
+          16.7,
+          16.7,
+          16.56,
+          12.94,
+          20.32,
+          16.68,
+          16.68,
+          16.76,
+          16.68,
+          16.64,
+          16.62,
+          16.9
+        ],
+        "oldPairIntactFirst": false,
+        "firstOffIndex": -1,
+        "lastOffIndex": -1
+      }
+    },
+    {
+      "id": "nc1-combined.r1.valid",
+      "kind": "assert",
+      "claim": "the run is valid evidence: origin rendered before the commit, at least two samples, all after the commit, strictly increasing frame timestamps, non-decreasing sample times, a span of at least 300 ms, a first sample within 100 ms",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "nc1-combined.r1.detected",
+      "kind": "assert",
+      "claim": "negative control (transition: color 120ms, background-color 120ms, border-color 120ms): classified non-compliant through the expected components, and settled on the destination within the span",
+      "expected": {
+        "compliant": false,
+        "offComponents": {
+          "color": true,
+          "background": true
+        },
+        "settled": true
+      },
+      "actual": {
+        "compliant": false,
+        "offComponents": {
+          "color": true,
+          "background": true
+        },
+        "settled": true
+      },
+      "pass": true
+    },
+    {
+      "id": "nc1-combined.r1.cadence",
+      "kind": "observe",
+      "claim": "frames, first-sample latency after the commit (performance.now()), first frame timestamp minus the commit time, frame intervals (ms), off-destination samples",
+      "actual": {
+        "frames": 18,
+        "firstLatency": 16,
+        "firstTsMinusCommit": 15.54,
+        "spanMs": 300,
+        "intervals": [
+          16.62,
+          16.68,
+          16.66,
+          16.66,
+          16.72,
+          16.68,
+          16.7,
+          16.72,
+          16.6,
+          16.72,
+          16.68,
+          16.64,
+          16.76,
+          16.7,
+          16.66,
+          16.68,
+          16.72
+        ],
+        "oldPairIntactFirst": false,
+        "firstOffIndex": 0,
+        "lastOffIndex": 5
+      }
+    },
+    {
+      "id": "nc1-combined.r2.valid",
+      "kind": "assert",
+      "claim": "the run is valid evidence: origin rendered before the commit, at least two samples, all after the commit, strictly increasing frame timestamps, non-decreasing sample times, a span of at least 300 ms, a first sample within 100 ms",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "nc1-combined.r2.detected",
+      "kind": "assert",
+      "claim": "negative control (transition: color 120ms, background-color 120ms, border-color 120ms): classified non-compliant through the expected components, and settled on the destination within the span",
+      "expected": {
+        "compliant": false,
+        "offComponents": {
+          "color": true,
+          "background": true
+        },
+        "settled": true
+      },
+      "actual": {
+        "compliant": false,
+        "offComponents": {
+          "color": true,
+          "background": true
+        },
+        "settled": true
+      },
+      "pass": true
+    },
+    {
+      "id": "nc1-combined.r2.cadence",
+      "kind": "observe",
+      "claim": "frames, first-sample latency after the commit (performance.now()), first frame timestamp minus the commit time, frame intervals (ms), off-destination samples",
+      "actual": {
+        "frames": 19,
+        "firstLatency": 16,
+        "firstTsMinusCommit": 15.56,
+        "spanMs": 316,
+        "intervals": [
+          16.74,
+          16.66,
+          16.7,
+          16.72,
+          16.68,
+          16.6,
+          16.8,
+          16.7,
+          16.72,
+          16.7,
+          16.22,
+          17.26,
+          16.54,
+          16.72,
+          16.58,
+          16.7,
+          16.68,
+          16.76
+        ],
+        "oldPairIntactFirst": false,
+        "firstOffIndex": 0,
+        "lastOffIndex": 5
+      }
+    },
+    {
+      "id": "nc1-combined.r3.valid",
+      "kind": "assert",
+      "claim": "the run is valid evidence: origin rendered before the commit, at least two samples, all after the commit, strictly increasing frame timestamps, non-decreasing sample times, a span of at least 300 ms, a first sample within 100 ms",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "nc1-combined.r3.detected",
+      "kind": "assert",
+      "claim": "negative control (transition: color 120ms, background-color 120ms, border-color 120ms): classified non-compliant through the expected components, and settled on the destination within the span",
+      "expected": {
+        "compliant": false,
+        "offComponents": {
+          "color": true,
+          "background": true
+        },
+        "settled": true
+      },
+      "actual": {
+        "compliant": false,
+        "offComponents": {
+          "color": true,
+          "background": true
+        },
+        "settled": true
+      },
+      "pass": true
+    },
+    {
+      "id": "nc1-combined.r3.cadence",
+      "kind": "observe",
+      "claim": "frames, first-sample latency after the commit (performance.now()), first frame timestamp minus the commit time, frame intervals (ms), off-destination samples",
+      "actual": {
+        "frames": 18,
+        "firstLatency": 16,
+        "firstTsMinusCommit": 15.82,
+        "spanMs": 300,
+        "intervals": [
+          16.7,
+          16.58,
+          16.96,
+          16.6,
+          16.58,
+          16.68,
+          16.68,
+          16.62,
+          16.76,
+          16.66,
+          16.68,
+          16.76,
+          16.6,
+          16.62,
+          16.72,
+          16.78,
+          16.74
+        ],
+        "oldPairIntactFirst": false,
+        "firstOffIndex": 0,
+        "lastOffIndex": 5
+      }
+    },
+    {
+      "id": "nc2-all.r1.valid",
+      "kind": "assert",
+      "claim": "the run is valid evidence: origin rendered before the commit, at least two samples, all after the commit, strictly increasing frame timestamps, non-decreasing sample times, a span of at least 300 ms, a first sample within 100 ms",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "nc2-all.r1.detected",
+      "kind": "assert",
+      "claim": "negative control (transition: all 120ms): classified non-compliant through the expected components, and settled on the destination within the span",
+      "expected": {
+        "compliant": false,
+        "offComponents": {
+          "color": true,
+          "background": true
+        },
+        "settled": true
+      },
+      "actual": {
+        "compliant": false,
+        "offComponents": {
+          "color": true,
+          "background": true
+        },
+        "settled": true
+      },
+      "pass": true
+    },
+    {
+      "id": "nc2-all.r1.cadence",
+      "kind": "observe",
+      "claim": "frames, first-sample latency after the commit (performance.now()), first frame timestamp minus the commit time, frame intervals (ms), off-destination samples",
+      "actual": {
+        "frames": 19,
+        "firstLatency": 16,
+        "firstTsMinusCommit": 15.16,
+        "spanMs": 316,
+        "intervals": [
+          16.68,
+          16.64,
+          16.78,
+          17.86,
+          15.54,
+          17.24,
+          16.56,
+          16.34,
+          17.64,
+          15.92,
+          16.2,
+          16.74,
+          16.56,
+          16.7,
+          16.82,
+          16.58,
+          16.76,
+          16.8
+        ],
+        "oldPairIntactFirst": false,
+        "firstOffIndex": 0,
+        "lastOffIndex": 5
+      }
+    },
+    {
+      "id": "nc2-all.r2.valid",
+      "kind": "assert",
+      "claim": "the run is valid evidence: origin rendered before the commit, at least two samples, all after the commit, strictly increasing frame timestamps, non-decreasing sample times, a span of at least 300 ms, a first sample within 100 ms",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "nc2-all.r2.detected",
+      "kind": "assert",
+      "claim": "negative control (transition: all 120ms): classified non-compliant through the expected components, and settled on the destination within the span",
+      "expected": {
+        "compliant": false,
+        "offComponents": {
+          "color": true,
+          "background": true
+        },
+        "settled": true
+      },
+      "actual": {
+        "compliant": false,
+        "offComponents": {
+          "color": true,
+          "background": true
+        },
+        "settled": true
+      },
+      "pass": true
+    },
+    {
+      "id": "nc2-all.r2.cadence",
+      "kind": "observe",
+      "claim": "frames, first-sample latency after the commit (performance.now()), first frame timestamp minus the commit time, frame intervals (ms), off-destination samples",
+      "actual": {
+        "frames": 18,
+        "firstLatency": 17,
+        "firstTsMinusCommit": 16.24,
+        "spanMs": 300,
+        "intervals": [
+          17.02,
+          16.24,
+          16.28,
+          17.2,
+          16.6,
+          16.72,
+          16.68,
+          16.72,
+          16.68,
+          16.68,
+          16.68,
+          16.8,
+          16.68,
+          16.62,
+          16.46,
+          17,
+          16.72
+        ],
+        "oldPairIntactFirst": false,
+        "firstOffIndex": 0,
+        "lastOffIndex": 5
+      }
+    },
+    {
+      "id": "nc2-all.r3.valid",
+      "kind": "assert",
+      "claim": "the run is valid evidence: origin rendered before the commit, at least two samples, all after the commit, strictly increasing frame timestamps, non-decreasing sample times, a span of at least 300 ms, a first sample within 100 ms",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "nc2-all.r3.detected",
+      "kind": "assert",
+      "claim": "negative control (transition: all 120ms): classified non-compliant through the expected components, and settled on the destination within the span",
+      "expected": {
+        "compliant": false,
+        "offComponents": {
+          "color": true,
+          "background": true
+        },
+        "settled": true
+      },
+      "actual": {
+        "compliant": false,
+        "offComponents": {
+          "color": true,
+          "background": true
+        },
+        "settled": true
+      },
+      "pass": true
+    },
+    {
+      "id": "nc2-all.r3.cadence",
+      "kind": "observe",
+      "claim": "frames, first-sample latency after the commit (performance.now()), first frame timestamp minus the commit time, frame intervals (ms), off-destination samples",
+      "actual": {
+        "frames": 19,
+        "firstLatency": 15,
+        "firstTsMinusCommit": 15.02,
+        "spanMs": 316,
+        "intervals": [
+          16.58,
+          16.7,
+          16.78,
+          16.68,
+          16.66,
+          16.68,
+          16.74,
+          16.58,
+          16.7,
+          16.72,
+          16.78,
+          16.48,
+          16.88,
+          16.6,
+          16.72,
+          16.58,
+          16.68,
+          16.82
+        ],
+        "oldPairIntactFirst": false,
+        "firstOffIndex": 0,
+        "lastOffIndex": 5
+      }
+    },
+    {
+      "id": "nc3-color.r1.valid",
+      "kind": "assert",
+      "claim": "the run is valid evidence: origin rendered before the commit, at least two samples, all after the commit, strictly increasing frame timestamps, non-decreasing sample times, a span of at least 300 ms, a first sample within 100 ms",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "nc3-color.r1.detected",
+      "kind": "assert",
+      "claim": "negative control (transition: color 120ms): classified non-compliant through the expected components, and settled on the destination within the span",
+      "expected": {
+        "compliant": false,
+        "offComponents": {
+          "color": true,
+          "background": false
+        },
+        "settled": true
+      },
+      "actual": {
+        "compliant": false,
+        "offComponents": {
+          "color": true,
+          "background": false
+        },
+        "settled": true
+      },
+      "pass": true
+    },
+    {
+      "id": "nc3-color.r1.cadence",
+      "kind": "observe",
+      "claim": "frames, first-sample latency after the commit (performance.now()), first frame timestamp minus the commit time, frame intervals (ms), off-destination samples",
+      "actual": {
+        "frames": 19,
+        "firstLatency": 16,
+        "firstTsMinusCommit": 16.08,
+        "spanMs": 316,
+        "intervals": [
+          16.16,
+          17.08,
+          16.58,
+          16.24,
+          16.6,
+          16.76,
+          16.66,
+          16.76,
+          16.64,
+          16.7,
+          16.62,
+          16.44,
+          16.9,
+          16.68,
+          16.72,
+          16.76,
+          16.72,
+          16.78
+        ],
+        "oldPairIntactFirst": false,
+        "firstOffIndex": 0,
+        "lastOffIndex": 5
+      }
+    },
+    {
+      "id": "nc3-color.r2.valid",
+      "kind": "assert",
+      "claim": "the run is valid evidence: origin rendered before the commit, at least two samples, all after the commit, strictly increasing frame timestamps, non-decreasing sample times, a span of at least 300 ms, a first sample within 100 ms",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "nc3-color.r2.detected",
+      "kind": "assert",
+      "claim": "negative control (transition: color 120ms): classified non-compliant through the expected components, and settled on the destination within the span",
+      "expected": {
+        "compliant": false,
+        "offComponents": {
+          "color": true,
+          "background": false
+        },
+        "settled": true
+      },
+      "actual": {
+        "compliant": false,
+        "offComponents": {
+          "color": true,
+          "background": false
+        },
+        "settled": true
+      },
+      "pass": true
+    },
+    {
+      "id": "nc3-color.r2.cadence",
+      "kind": "observe",
+      "claim": "frames, first-sample latency after the commit (performance.now()), first frame timestamp minus the commit time, frame intervals (ms), off-destination samples",
+      "actual": {
+        "frames": 18,
+        "firstLatency": 17,
+        "firstTsMinusCommit": 15.88,
+        "spanMs": 300,
+        "intervals": [
+          16.84,
+          16.52,
+          16.78,
+          16.58,
+          17.28,
+          16.1,
+          16.92,
+          16.54,
+          17.08,
+          16.42,
+          16.36,
+          16.7,
+          13.86,
+          19.52,
+          16.72,
+          16.7,
+          16.84
+        ],
+        "oldPairIntactFirst": false,
+        "firstOffIndex": 0,
+        "lastOffIndex": 5
+      }
+    },
+    {
+      "id": "nc3-color.r3.valid",
+      "kind": "assert",
+      "claim": "the run is valid evidence: origin rendered before the commit, at least two samples, all after the commit, strictly increasing frame timestamps, non-decreasing sample times, a span of at least 300 ms, a first sample within 100 ms",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "nc3-color.r3.detected",
+      "kind": "assert",
+      "claim": "negative control (transition: color 120ms): classified non-compliant through the expected components, and settled on the destination within the span",
+      "expected": {
+        "compliant": false,
+        "offComponents": {
+          "color": true,
+          "background": false
+        },
+        "settled": true
+      },
+      "actual": {
+        "compliant": false,
+        "offComponents": {
+          "color": true,
+          "background": false
+        },
+        "settled": true
+      },
+      "pass": true
+    },
+    {
+      "id": "nc3-color.r3.cadence",
+      "kind": "observe",
+      "claim": "frames, first-sample latency after the commit (performance.now()), first frame timestamp minus the commit time, frame intervals (ms), off-destination samples",
+      "actual": {
+        "frames": 19,
+        "firstLatency": 15,
+        "firstTsMinusCommit": 14.28,
+        "spanMs": 315,
+        "intervals": [
+          16.72,
+          16.6,
+          16.78,
+          16.58,
+          16.82,
+          16.68,
+          14.84,
+          18.52,
+          16.62,
+          16.7,
+          16.68,
+          16.68,
+          17.54,
+          16.08,
+          16.38,
+          16.64,
+          16.64,
+          16.84
+        ],
+        "oldPairIntactFirst": false,
+        "firstOffIndex": 0,
+        "lastOffIndex": 5
+      }
+    },
+    {
+      "id": "nc4-background-longhand.r1.valid",
+      "kind": "assert",
+      "claim": "the run is valid evidence: origin rendered before the commit, at least two samples, all after the commit, strictly increasing frame timestamps, non-decreasing sample times, a span of at least 300 ms, a first sample within 100 ms",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "nc4-background-longhand.r1.detected",
+      "kind": "assert",
+      "claim": "negative control (transition: background-color 120ms): classified non-compliant through the expected components, and settled on the destination within the span",
+      "expected": {
+        "compliant": false,
+        "offComponents": {
+          "color": false,
+          "background": true
+        },
+        "settled": true
+      },
+      "actual": {
+        "compliant": false,
+        "offComponents": {
+          "color": false,
+          "background": true
+        },
+        "settled": true
+      },
+      "pass": true
+    },
+    {
+      "id": "nc4-background-longhand.r1.cadence",
+      "kind": "observe",
+      "claim": "frames, first-sample latency after the commit (performance.now()), first frame timestamp minus the commit time, frame intervals (ms), off-destination samples",
+      "actual": {
+        "frames": 19,
+        "firstLatency": 15,
+        "firstTsMinusCommit": 14.68,
+        "spanMs": 316,
+        "intervals": [
+          16.58,
+          16.74,
+          16.76,
+          16.68,
+          16.64,
+          16.7,
+          16.9,
+          16.46,
+          16.7,
+          16.78,
+          16.52,
+          16.72,
+          16.7,
+          16.64,
+          16.62,
+          16.68,
+          16.64,
+          16.78
+        ],
+        "oldPairIntactFirst": false,
+        "firstOffIndex": 0,
+        "lastOffIndex": 5
+      }
+    },
+    {
+      "id": "nc4-background-longhand.r2.valid",
+      "kind": "assert",
+      "claim": "the run is valid evidence: origin rendered before the commit, at least two samples, all after the commit, strictly increasing frame timestamps, non-decreasing sample times, a span of at least 300 ms, a first sample within 100 ms",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "nc4-background-longhand.r2.detected",
+      "kind": "assert",
+      "claim": "negative control (transition: background-color 120ms): classified non-compliant through the expected components, and settled on the destination within the span",
+      "expected": {
+        "compliant": false,
+        "offComponents": {
+          "color": false,
+          "background": true
+        },
+        "settled": true
+      },
+      "actual": {
+        "compliant": false,
+        "offComponents": {
+          "color": false,
+          "background": true
+        },
+        "settled": true
+      },
+      "pass": true
+    },
+    {
+      "id": "nc4-background-longhand.r2.cadence",
+      "kind": "observe",
+      "claim": "frames, first-sample latency after the commit (performance.now()), first frame timestamp minus the commit time, frame intervals (ms), off-destination samples",
+      "actual": {
+        "frames": 19,
+        "firstLatency": 15,
+        "firstTsMinusCommit": 14.74,
+        "spanMs": 315,
+        "intervals": [
+          17.26,
+          16.18,
+          17.34,
+          16.38,
+          16.96,
+          15.92,
+          17.3,
+          16.14,
+          16.56,
+          16.82,
+          16.68,
+          16.58,
+          16.7,
+          16.58,
+          16.9,
+          16.56,
+          16.7,
+          16.64
+        ],
+        "oldPairIntactFirst": false,
+        "firstOffIndex": 0,
+        "lastOffIndex": 5
+      }
+    },
+    {
+      "id": "nc4-background-longhand.r3.valid",
+      "kind": "assert",
+      "claim": "the run is valid evidence: origin rendered before the commit, at least two samples, all after the commit, strictly increasing frame timestamps, non-decreasing sample times, a span of at least 300 ms, a first sample within 100 ms",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "nc4-background-longhand.r3.detected",
+      "kind": "assert",
+      "claim": "negative control (transition: background-color 120ms): classified non-compliant through the expected components, and settled on the destination within the span",
+      "expected": {
+        "compliant": false,
+        "offComponents": {
+          "color": false,
+          "background": true
+        },
+        "settled": true
+      },
+      "actual": {
+        "compliant": false,
+        "offComponents": {
+          "color": false,
+          "background": true
+        },
+        "settled": true
+      },
+      "pass": true
+    },
+    {
+      "id": "nc4-background-longhand.r3.cadence",
+      "kind": "observe",
+      "claim": "frames, first-sample latency after the commit (performance.now()), first frame timestamp minus the commit time, frame intervals (ms), off-destination samples",
+      "actual": {
+        "frames": 18,
+        "firstLatency": 16,
+        "firstTsMinusCommit": 15.58,
+        "spanMs": 300,
+        "intervals": [
+          16.64,
+          16.88,
+          16.66,
+          16.74,
+          16.64,
+          16.72,
+          16.66,
+          16.62,
+          16.72,
+          16.82,
+          16.46,
+          16.68,
+          16.54,
+          16.82,
+          16.68,
+          16.68,
+          16.6
+        ],
+        "oldPairIntactFirst": false,
+        "firstOffIndex": 0,
+        "lastOffIndex": 5
+      }
+    },
+    {
+      "id": "nc4-background-shorthand.r1.valid",
+      "kind": "assert",
+      "claim": "the run is valid evidence: origin rendered before the commit, at least two samples, all after the commit, strictly increasing frame timestamps, non-decreasing sample times, a span of at least 300 ms, a first sample within 100 ms",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "nc4-background-shorthand.r1.detected",
+      "kind": "assert",
+      "claim": "negative control (transition: background 120ms): classified non-compliant through the expected components, and settled on the destination within the span",
+      "expected": {
+        "compliant": false,
+        "offComponents": {
+          "color": false,
+          "background": true
+        },
+        "settled": true
+      },
+      "actual": {
+        "compliant": false,
+        "offComponents": {
+          "color": false,
+          "background": true
+        },
+        "settled": true
+      },
+      "pass": true
+    },
+    {
+      "id": "nc4-background-shorthand.r1.cadence",
+      "kind": "observe",
+      "claim": "frames, first-sample latency after the commit (performance.now()), first frame timestamp minus the commit time, frame intervals (ms), off-destination samples",
+      "actual": {
+        "frames": 19,
+        "firstLatency": 14,
+        "firstTsMinusCommit": 13.76,
+        "spanMs": 314,
+        "intervals": [
+          16.72,
+          16.62,
+          16.78,
+          16.58,
+          16.72,
+          16.64,
+          16.82,
+          16.62,
+          16.68,
+          16.82,
+          16.64,
+          16.66,
+          16.76,
+          16.52,
+          16.6,
+          16.8,
+          16.74,
+          16.68
+        ],
+        "oldPairIntactFirst": false,
+        "firstOffIndex": 0,
+        "lastOffIndex": 5
+      }
+    },
+    {
+      "id": "nc4-background-shorthand.r2.valid",
+      "kind": "assert",
+      "claim": "the run is valid evidence: origin rendered before the commit, at least two samples, all after the commit, strictly increasing frame timestamps, non-decreasing sample times, a span of at least 300 ms, a first sample within 100 ms",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "nc4-background-shorthand.r2.detected",
+      "kind": "assert",
+      "claim": "negative control (transition: background 120ms): classified non-compliant through the expected components, and settled on the destination within the span",
+      "expected": {
+        "compliant": false,
+        "offComponents": {
+          "color": false,
+          "background": true
+        },
+        "settled": true
+      },
+      "actual": {
+        "compliant": false,
+        "offComponents": {
+          "color": false,
+          "background": true
+        },
+        "settled": true
+      },
+      "pass": true
+    },
+    {
+      "id": "nc4-background-shorthand.r2.cadence",
+      "kind": "observe",
+      "claim": "frames, first-sample latency after the commit (performance.now()), first frame timestamp minus the commit time, frame intervals (ms), off-destination samples",
+      "actual": {
+        "frames": 19,
+        "firstLatency": 15,
+        "firstTsMinusCommit": 15.14,
+        "spanMs": 316,
+        "intervals": [
+          17.04,
+          16.38,
+          17.48,
+          15.76,
+          16.74,
+          16.64,
+          16.74,
+          16.74,
+          16.66,
+          16.4,
+          16.94,
+          16.7,
+          16.6,
+          16.42,
+          16.98,
+          16.68,
+          16.7,
+          16.7
+        ],
+        "oldPairIntactFirst": false,
+        "firstOffIndex": 0,
+        "lastOffIndex": 5
+      }
+    },
+    {
+      "id": "nc4-background-shorthand.r3.valid",
+      "kind": "assert",
+      "claim": "the run is valid evidence: origin rendered before the commit, at least two samples, all after the commit, strictly increasing frame timestamps, non-decreasing sample times, a span of at least 300 ms, a first sample within 100 ms",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "nc4-background-shorthand.r3.detected",
+      "kind": "assert",
+      "claim": "negative control (transition: background 120ms): classified non-compliant through the expected components, and settled on the destination within the span",
+      "expected": {
+        "compliant": false,
+        "offComponents": {
+          "color": false,
+          "background": true
+        },
+        "settled": true
+      },
+      "actual": {
+        "compliant": false,
+        "offComponents": {
+          "color": false,
+          "background": true
+        },
+        "settled": true
+      },
+      "pass": true
+    },
+    {
+      "id": "nc4-background-shorthand.r3.cadence",
+      "kind": "observe",
+      "claim": "frames, first-sample latency after the commit (performance.now()), first frame timestamp minus the commit time, frame intervals (ms), off-destination samples",
+      "actual": {
+        "frames": 19,
+        "firstLatency": 15,
+        "firstTsMinusCommit": 14.22,
+        "spanMs": 315,
+        "intervals": [
+          16.86,
+          16.56,
+          15.84,
+          17.66,
+          16.68,
+          17.06,
+          16.24,
+          16.64,
+          16.8,
+          16.86,
+          16.38,
+          16.92,
+          16.46,
+          16.66,
+          16.66,
+          16.72,
+          16.68,
+          16.64
+        ],
+        "oldPairIntactFirst": false,
+        "firstOffIndex": 0,
+        "lastOffIndex": 5
+      }
+    },
+    {
+      "id": "nc5-delay.r1.valid",
+      "kind": "assert",
+      "claim": "the run is valid evidence: origin rendered before the commit, at least two samples, all after the commit, strictly increasing frame timestamps, non-decreasing sample times, a span of at least 300 ms, a first sample within 100 ms",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "nc5-delay.r1.detected",
+      "kind": "assert",
+      "claim": "negative control (transition: color 0s 120ms, background-color 0s 120ms): classified non-compliant through the expected components, and settled on the destination within the span",
+      "expected": {
+        "compliant": false,
+        "offComponents": {
+          "color": true,
+          "background": true
+        },
+        "settled": true
+      },
+      "actual": {
+        "compliant": false,
+        "offComponents": {
+          "color": true,
+          "background": true
+        },
+        "settled": true
+      },
+      "pass": true
+    },
+    {
+      "id": "nc5-delay.r1.old-pair-first",
+      "kind": "assert",
+      "claim": "NC5: the old pair is still intact in the first sample",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "nc5-delay.r1.cadence",
+      "kind": "observe",
+      "claim": "frames, first-sample latency after the commit (performance.now()), first frame timestamp minus the commit time, frame intervals (ms), off-destination samples",
+      "actual": {
+        "frames": 19,
+        "firstLatency": 16,
+        "firstTsMinusCommit": 14.68,
+        "spanMs": 315,
+        "intervals": [
+          16.72,
+          16.78,
+          16.68,
+          16.6,
+          16.72,
+          16.74,
+          16.64,
+          16.7,
+          16.66,
+          16.68,
+          16.68,
+          16.86,
+          16.52,
+          16.68,
+          16.62,
+          16.72,
+          16.76,
+          16.66
+        ],
+        "oldPairIntactFirst": true,
+        "firstOffIndex": 0,
+        "lastOffIndex": 6
+      }
+    },
+    {
+      "id": "nc5-delay.r2.valid",
+      "kind": "assert",
+      "claim": "the run is valid evidence: origin rendered before the commit, at least two samples, all after the commit, strictly increasing frame timestamps, non-decreasing sample times, a span of at least 300 ms, a first sample within 100 ms",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "nc5-delay.r2.detected",
+      "kind": "assert",
+      "claim": "negative control (transition: color 0s 120ms, background-color 0s 120ms): classified non-compliant through the expected components, and settled on the destination within the span",
+      "expected": {
+        "compliant": false,
+        "offComponents": {
+          "color": true,
+          "background": true
+        },
+        "settled": true
+      },
+      "actual": {
+        "compliant": false,
+        "offComponents": {
+          "color": true,
+          "background": true
+        },
+        "settled": true
+      },
+      "pass": true
+    },
+    {
+      "id": "nc5-delay.r2.old-pair-first",
+      "kind": "assert",
+      "claim": "NC5: the old pair is still intact in the first sample",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "nc5-delay.r2.cadence",
+      "kind": "observe",
+      "claim": "frames, first-sample latency after the commit (performance.now()), first frame timestamp minus the commit time, frame intervals (ms), off-destination samples",
+      "actual": {
+        "frames": 19,
+        "firstLatency": 17,
+        "firstTsMinusCommit": 16.5,
+        "spanMs": 317,
+        "intervals": [
+          16.14,
+          16.96,
+          16.84,
+          14.06,
+          18.56,
+          16.68,
+          16.78,
+          16.74,
+          17.28,
+          15.98,
+          16.76,
+          16.76,
+          16.58,
+          16.64,
+          16.76,
+          16.62,
+          16.74,
+          16.72
+        ],
+        "oldPairIntactFirst": true,
+        "firstOffIndex": 0,
+        "lastOffIndex": 6
+      }
+    },
+    {
+      "id": "nc5-delay.r3.valid",
+      "kind": "assert",
+      "claim": "the run is valid evidence: origin rendered before the commit, at least two samples, all after the commit, strictly increasing frame timestamps, non-decreasing sample times, a span of at least 300 ms, a first sample within 100 ms",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "nc5-delay.r3.detected",
+      "kind": "assert",
+      "claim": "negative control (transition: color 0s 120ms, background-color 0s 120ms): classified non-compliant through the expected components, and settled on the destination within the span",
+      "expected": {
+        "compliant": false,
+        "offComponents": {
+          "color": true,
+          "background": true
+        },
+        "settled": true
+      },
+      "actual": {
+        "compliant": false,
+        "offComponents": {
+          "color": true,
+          "background": true
+        },
+        "settled": true
+      },
+      "pass": true
+    },
+    {
+      "id": "nc5-delay.r3.old-pair-first",
+      "kind": "assert",
+      "claim": "NC5: the old pair is still intact in the first sample",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "id": "nc5-delay.r3.cadence",
+      "kind": "observe",
+      "claim": "frames, first-sample latency after the commit (performance.now()), first frame timestamp minus the commit time, frame intervals (ms), off-destination samples",
+      "actual": {
+        "frames": 19,
+        "firstLatency": 16,
+        "firstTsMinusCommit": 15.7,
+        "spanMs": 315,
+        "intervals": [
+          16.1,
+          16.96,
+          16.42,
+          17.12,
+          16.2,
+          16.62,
+          16.66,
+          16.82,
+          16.58,
+          19.1,
+          17.88,
+          13.3,
+          16.54,
+          16.7,
+          16.76,
+          16.62,
+          16.56,
+          16.68
+        ],
+        "oldPairIntactFirst": true,
+        "firstOffIndex": 0,
+        "lastOffIndex": 6
+      }
+    }
+  ],
+  "status": "PASS"
+}

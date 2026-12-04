@@ -1,5 +1,5 @@
 {
-  "task": "009B.1 corrective maintenance and 009B.2",
+  "task": "009B.1 corrective maintenance, 009B.2 and 009B.3",
   "checks": [
     {
       "id": "order.enter-missing-keydown",
@@ -4314,8 +4314,474 @@
           "PASS"
         ]
       ]
+    },
+    {
+      "id": "t4.compliant",
+      "finding": "009B.3",
+      "claim": "a valid run whose every sample is the destination is compliant",
+      "pass": true
+    },
+    {
+      "id": "t4.stale-first",
+      "finding": "009B.3",
+      "claim": "the old pair in the first sample is non-compliant",
+      "pass": true
+    },
+    {
+      "id": "t4.intermediate",
+      "finding": "009B.3",
+      "claim": "an intermediate value in the first sample is non-compliant",
+      "pass": true
+    },
+    {
+      "id": "t4.late-regression",
+      "finding": "009B.3",
+      "claim": "one off-destination sample late in the run is non-compliant",
+      "pass": true
+    },
+    {
+      "id": "t4.color-only",
+      "finding": "009B.3",
+      "claim": "a foreground-only delay is reported on the colour component only",
+      "pass": true
+    },
+    {
+      "id": "t4.not-settled",
+      "finding": "009B.3",
+      "claim": "a run that never reaches the destination is non-compliant and not settled",
+      "pass": true
+    },
+    {
+      "id": "t4.empty",
+      "finding": "009B.3",
+      "claim": "a run with no sample is invalid, never compliant",
+      "pass": true
+    },
+    {
+      "id": "t4.no-samples-field",
+      "finding": "009B.3",
+      "claim": "a run without a samples list is invalid, never compliant",
+      "pass": true
+    },
+    {
+      "id": "t4.one-sample",
+      "finding": "009B.3",
+      "claim": "a single sample is invalid",
+      "pass": true
+    },
+    {
+      "id": "t4.before-commit",
+      "finding": "009B.3",
+      "claim": "a sample taken at or before the commit is invalid",
+      "pass": true
+    },
+    {
+      "id": "t4.no-commit",
+      "finding": "009B.3",
+      "claim": "a run without a commit time is invalid",
+      "pass": true
+    },
+    {
+      "id": "t4.repeated-frame",
+      "finding": "009B.3",
+      "claim": "two samples with the same frame timestamp are invalid (one sample per frame)",
+      "pass": true
+    },
+    {
+      "id": "t4.time-decreases",
+      "finding": "009B.3",
+      "claim": "a sample time that decreases is invalid",
+      "pass": true
+    },
+    {
+      "id": "t4.time-repeats",
+      "finding": "009B.3",
+      "claim": "a repeated whole-millisecond sample time (Firefox) with distinct frame timestamps stays valid",
+      "pass": true
+    },
+    {
+      "id": "t4.short-span",
+      "finding": "009B.3",
+      "claim": "samples spanning less than 300 ms after the commit are invalid",
+      "pass": true
+    },
+    {
+      "id": "t4.late-first-frame",
+      "finding": "009B.3",
+      "claim": "a first sample 100 ms or more after the commit is invalid, so a 120 ms delay cannot pass behind a late frame",
+      "pass": true
+    },
+    {
+      "id": "t4.same-pair",
+      "finding": "009B.3",
+      "claim": "an origin equal to the destination is invalid (a switch that changes nothing proves nothing)",
+      "pass": true
+    },
+    {
+      "id": "t4.one-component",
+      "finding": "009B.3",
+      "claim": "an origin differing in one component only is invalid",
+      "pass": true
+    },
+    {
+      "id": "t4.origin-not-rendered",
+      "finding": "009B.3",
+      "claim": "a run whose origin was not rendered before the commit is invalid, never compliant",
+      "pass": true
+    },
+    {
+      "id": "n1.match",
+      "finding": "009B.3",
+      "claim": "the expected name is a match",
+      "pass": true
+    },
+    {
+      "id": "n1.wrong",
+      "finding": "009B.3",
+      "claim": "an incorrect expected name is a mismatch",
+      "pass": true
+    },
+    {
+      "id": "n1.case",
+      "finding": "009B.3",
+      "claim": "a name differing in case is a mismatch",
+      "pass": true
+    },
+    {
+      "id": "n1.null",
+      "finding": "009B.3",
+      "claim": "a sample with no name is invalid, never a match",
+      "pass": true
+    },
+    {
+      "id": "n1.error",
+      "finding": "009B.3",
+      "claim": "a sample whose source threw is invalid, even with a name",
+      "pass": true
+    },
+    {
+      "id": "n1.missing",
+      "finding": "009B.3",
+      "claim": "a missing sample is invalid",
+      "pass": true
+    },
+    {
+      "id": "n1.non-string",
+      "finding": "009B.3",
+      "claim": "a non-string name is invalid",
+      "pass": true
+    },
+    {
+      "id": "gate.e2e.render-clock.no-record",
+      "finding": "009B.3",
+      "claim": "with no readiness record, probe-render-clock.mjs exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "no readable readiness record: run environment-check.mjs first"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "no readable readiness record: run environment-check.mjs first"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "no readable readiness record: run environment-check.mjs first"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "no readable readiness record: run environment-check.mjs first"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "gate.e2e.accessible-name.no-record",
+      "finding": "009B.3",
+      "claim": "with no readiness record, probe-accessible-name.mjs exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched",
+      "pass": true,
+      "detail": {
+        "status": 1,
+        "routes": [
+          [
+            "chromium-headless-shell",
+            "NOT RUN",
+            "no readable readiness record: run environment-check.mjs first"
+          ],
+          [
+            "chromium-cft",
+            "NOT RUN",
+            "no readable readiness record: run environment-check.mjs first"
+          ],
+          [
+            "firefox",
+            "NOT RUN",
+            "no readable readiness record: run environment-check.mjs first"
+          ],
+          [
+            "webkit",
+            "NOT RUN",
+            "no readable readiness record: run environment-check.mjs first"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "evidence.render-clock",
+      "finding": "009B.3",
+      "claim": "the render-clock summary is PASS on each of the four routes",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          "PASS"
+        ],
+        [
+          "chromium-cft",
+          "PASS"
+        ],
+        [
+          "firefox",
+          "PASS"
+        ],
+        [
+          "webkit",
+          "PASS"
+        ]
+      ]
+    },
+    {
+      "id": "evidence.accessible-name",
+      "finding": "009B.3",
+      "claim": "the accessible-name summary is PASS on both Chromium routes and UNSUPPORTED only for the browser tree on Firefox and WebKit",
+      "pass": true,
+      "detail": [
+        [
+          "chromium-headless-shell",
+          "PASS",
+          []
+        ],
+        [
+          "chromium-cft",
+          "PASS",
+          []
+        ],
+        [
+          "firefox",
+          "UNSUPPORTED",
+          [
+            "tree.unavailable"
+          ]
+        ],
+        [
+          "webkit",
+          "UNSUPPORTED",
+          [
+            "tree.unavailable"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "evidence.render-clock.chromium-headless-shell.frames",
+      "finding": "009B.3",
+      "claim": "every render-clock sampling run of chromium-headless-shell keeps its commit time and, per sample, the frame timestamp, sample time and measured pair",
+      "pass": true,
+      "detail": {
+        "runs": 21,
+        "samples": 386
+      }
+    },
+    {
+      "id": "evidence.accessible-name.chromium-headless-shell.layers",
+      "finding": "009B.3",
+      "claim": "every accessible-name sample of chromium-headless-shell labels its layer, and only Chromium holds browser-tree samples",
+      "pass": true,
+      "detail": [
+        [
+          "before",
+          "Save changes",
+          "Save changes"
+        ],
+        [
+          "after",
+          "Save draft",
+          "Save draft"
+        ],
+        [
+          "before",
+          "Save changes",
+          "Save changes"
+        ],
+        [
+          "after",
+          "Save draft",
+          "Save draft"
+        ],
+        [
+          "before",
+          "Save changes",
+          "Save changes"
+        ],
+        [
+          "after",
+          "Save changes",
+          "Save changes"
+        ]
+      ]
+    },
+    {
+      "id": "evidence.render-clock.chromium-cft.frames",
+      "finding": "009B.3",
+      "claim": "every render-clock sampling run of chromium-cft keeps its commit time and, per sample, the frame timestamp, sample time and measured pair",
+      "pass": true,
+      "detail": {
+        "runs": 21,
+        "samples": 364
+      }
+    },
+    {
+      "id": "evidence.accessible-name.chromium-cft.layers",
+      "finding": "009B.3",
+      "claim": "every accessible-name sample of chromium-cft labels its layer, and only Chromium holds browser-tree samples",
+      "pass": true,
+      "detail": [
+        [
+          "before",
+          "Save changes",
+          "Save changes"
+        ],
+        [
+          "after",
+          "Save draft",
+          "Save draft"
+        ],
+        [
+          "before",
+          "Save changes",
+          "Save changes"
+        ],
+        [
+          "after",
+          "Save draft",
+          "Save draft"
+        ],
+        [
+          "before",
+          "Save changes",
+          "Save changes"
+        ],
+        [
+          "after",
+          "Save changes",
+          "Save changes"
+        ]
+      ]
+    },
+    {
+      "id": "evidence.render-clock.firefox.frames",
+      "finding": "009B.3",
+      "claim": "every render-clock sampling run of firefox keeps its commit time and, per sample, the frame timestamp, sample time and measured pair",
+      "pass": true,
+      "detail": {
+        "runs": 21,
+        "samples": 393
+      }
+    },
+    {
+      "id": "evidence.accessible-name.firefox.layers",
+      "finding": "009B.3",
+      "claim": "every accessible-name sample of firefox labels its layer, and only Chromium holds browser-tree samples",
+      "pass": true,
+      "detail": [
+        [
+          "before",
+          "Save changes",
+          null
+        ],
+        [
+          "after",
+          "Save draft",
+          null
+        ],
+        [
+          "before",
+          "Save changes",
+          null
+        ],
+        [
+          "after",
+          "Save draft",
+          null
+        ],
+        [
+          "before",
+          "Save changes",
+          null
+        ],
+        [
+          "after",
+          "Save changes",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "evidence.render-clock.webkit.frames",
+      "finding": "009B.3",
+      "claim": "every render-clock sampling run of webkit keeps its commit time and, per sample, the frame timestamp, sample time and measured pair",
+      "pass": true,
+      "detail": {
+        "runs": 21,
+        "samples": 409
+      }
+    },
+    {
+      "id": "evidence.accessible-name.webkit.layers",
+      "finding": "009B.3",
+      "claim": "every accessible-name sample of webkit labels its layer, and only Chromium holds browser-tree samples",
+      "pass": true,
+      "detail": [
+        [
+          "before",
+          "Save changes",
+          null
+        ],
+        [
+          "after",
+          "Save draft",
+          null
+        ],
+        [
+          "before",
+          "Save changes",
+          null
+        ],
+        [
+          "after",
+          "Save draft",
+          null
+        ],
+        [
+          "before",
+          "Save changes",
+          null
+        ],
+        [
+          "after",
+          "Save changes",
+          null
+        ]
+      ]
     }
   ],
-  "passed": 231,
-  "total": 231
+  "passed": 269,
+  "total": 269
 }

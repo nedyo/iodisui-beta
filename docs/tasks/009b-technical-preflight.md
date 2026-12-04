@@ -1,6 +1,6 @@
 # 009B — Technical preflight (Button pilot)
 
-**Status** Checkpoint **009B.1 — Browser and tooling preflight: authorized** by the Creative Director on December 3, 2026, extended the same day to the download of the Playwright-managed browser builds and then to [native browser probes](#native-browser-probes-extension). **Completed and accepted** by the Creative Director on December 3, 2026 at `a07e94a` ([decision](../DECISIONS.md#task-009b1-acceptance)). Its corrective maintenance passed an independent Codex review at `4c94f5a`. Checkpoint **009B.2 — Browser emulation and plain JavaScript clock preflight: authorized** by the Creative Director on December 3, 2026; completed, awaiting review ([section](#checkpoint-009b2--browser-emulation-and-plain-javascript-clock-preflight)). Checkpoints 009B.3 and 009B.4 are **proposed, not authorized**. Task 009A is accepted and is not reopened.
+**Status** Checkpoint **009B.1 — Browser and tooling preflight: authorized** by the Creative Director on December 3, 2026, extended the same day to the download of the Playwright-managed browser builds and then to [native browser probes](#native-browser-probes-extension). **Completed and accepted** by the Creative Director on December 3, 2026 at `a07e94a` ([decision](../DECISIONS.md#task-009b1-acceptance)). Its corrective maintenance passed an independent Codex review at `4c94f5a`. Checkpoint **009B.2 — Browser emulation and plain JavaScript clock preflight: authorized** by the Creative Director on December 3, 2026; **completed and accepted** on December 4, 2026 at `c0579f2`, on the final independent Codex PASS ([decision](../DECISIONS.md#task-009b2-acceptance)). Checkpoint **009B.3 — Render clock and accessibility evidence: authorized** by the Creative Director on December 4, 2026; completed, awaiting review ([section](#checkpoint-009b3--render-clock-and-accessibility-evidence)). Checkpoint 009B.4 is **proposed, not authorized**. Task 009A is accepted and is not reopened.
 
 **Owner** Claude Code · **Base** `c2a8b5abb055277be354e02b6079a3f24beda8ca` on `master` · **Proposal** [decision register](../DECISIONS.md#proposed-task-009b-technical-preflight) · **Prerequisites** [Audit 024 §9](../audits/024-task-009a-button-behavior-pilot-contract.md#9-blockers-missing-inputs-and-open-questions) · **Experiment** [`experiments/003-button-preflight/`](../../experiments/003-button-preflight/README.md)
 
@@ -83,10 +83,11 @@ Upgrading Playwright, new npm dependencies, changes to package manifests, lockfi
 2. **Default Chromium.** Playwright's default headless Chromium is Chrome Headless Shell; Chrome for Testing needs `channel: "chromium"`. 009B.2 runs both, as 009B.1 did; they gave the same results.
 3. **Environment.** The browser cache is per user and machine and is not part of the repository; another machine needs the installation command above. The existing token regression suite still drives system Chrome and Firefox; it is unchanged.
 4. **Probe findings for later checkpoints** ([Audit 025 §5](../audits/025-task-009b1-native-browser-probes.md#5-findings)). `onPointerEnter` evidence needs a listener on the element in Chromium and WebKit; Playwright WebKit does not focus buttons on click or tap; WebKit drops an author `box-shadow` on a native-appearance button, so R2's inner band must be checked on the component surface; touch details differ by browser.
+5. **Render-clock and name findings for later work** ([Audit 028 §5](../audits/028-task-009b3-render-clock-and-accessible-name.md#5-findings)). T4 needs a context of its own, because the installed clock replaces `requestAnimationFrame`. Frame cadence can stall, so a run is valid only when its first sample comes under 100 ms after the commit. Firefox reports `performance.now()` in whole milliseconds. A Firefox transition can already be well advanced at the first sample, so the negative controls must keep failing T3 as well as T4. N1 names come from Playwright's DOM computation on every engine, and from the browser's own tree on Chromium only. They are sampled per round trip, not per frame; per-frame N1 sampling is open. No result shows assistive-technology delivery.
 
 ## Checkpoint 009B.2 — Browser emulation and plain JavaScript clock preflight
 
-**Authorized** by the Creative Director on December 3, 2026, after the independent Codex PASS of the 009B.1 corrective maintenance. **Owner** Claude Code · **Base** `4c94f5a5ee9abdb1964df441a45298bf39234cc7` · **Evidence** [Audit 027](../audits/027-task-009b2-emulation-and-clock-preflight.md)
+**Authorized** by the Creative Director on December 3, 2026, after the independent Codex PASS of the 009B.1 corrective maintenance. **Accepted** by the Creative Director on December 4, 2026 at `c0579f2a71e17d175f596b49c3ad4bcee609163e`, on the final independent Codex PASS of Audit 027 §9 ([decision](../DECISIONS.md#task-009b2-acceptance)). **Owner** Claude Code · **Base** `4c94f5a5ee9abdb1964df441a45298bf39234cc7` · **Evidence** [Audit 027](../audits/027-task-009b2-emulation-and-clock-preflight.md)
 
 ### Objective
 
@@ -128,9 +129,49 @@ Readiness passed with no departure. Statuses, from [Audit 027](../audits/027-tas
 
 009B.1 probes: 140/140 on each route, all 764 recorded results reproduced. Self-test 231/231 after the second corrective pass ([Audit 027 §9](../audits/027-task-009b2-emulation-and-clock-preflight.md#9-second-corrective-pass-readiness-derived-from-its-checks): readiness derived from its checks), 149/149 before it. Counts after the corrective pass for the independent Codex FAIL ([Audit 027 §8](../audits/027-task-009b2-emulation-and-clock-preflight.md#8-corrective-pass-after-the-independent-codex-fail)): a fail-closed readiness gate, and the ungated hover marker, `performance.now()` advancement and the observer batch boundaries asserted; the original pass gave 18/18, 13/13 and 82/82. Three corrective runs gave identical results for all 1,018 recorded results. `(hover: none)` matches in a `hasTouch` context on every route and suppresses the gated hover look, while `:hover` itself still matches under the mouse and after a tap. Forced-colours media emulation works on every route; computed colour forcing works on both Chromium routes and Firefox, not on WebKit. The emulated clock, MutationObserver delivery and ordering are deterministic on every route.
 
+## Checkpoint 009B.3 — Render clock and accessibility evidence
+
+**Authorized** by the Creative Director on December 4, 2026, with the acceptance of 009B.2. **Owner** Claude Code · **Base** `c0579f2a71e17d175f596b49c3ad4bcee609163e` · **Evidence** [Audit 028](../audits/028-task-009b3-render-clock-and-accessible-name.md)
+
+### Objective
+
+Two minimal feasibility probes for Audit 024 §9 items 4 and 5: whether T4 can sample on a real render clock, and whether N1 can sample accessible names on every approved route. They establish the tooling, not the T4 or N1 criteria.
+
+### Scope
+
+- **T4, real render clock.** A separate context without the fake clock. Computed styles sampled in real `requestAnimationFrame` callbacks, from the first frame after a synchronous attribute write, for at least 300 ms. A compliant colour switch and non-compliant transitions (the Audit 024 NC1–NC5 rules) as positive and negative controls. Frame timestamps and measured values kept.
+- **N1, accessible-name inspection.** Accessible names of native `#sp1` on all four routes, before and after a controlled name change, with an incorrect-name negative control. Accessible-name evidence is kept apart from actual assistive-technology delivery.
+- Reuse the existing readiness gate, fixture, runner and pinned Playwright. Extend the readiness infrastructure only if a concrete defect blocks execution. Executable evidence, per-route results and measurement limitations are kept.
+
+### Out of scope
+
+React, new dependencies, candidate engines, the full T4 and N1 acceptance suites (the Button, surfaces, modes, states, compositing, contrast, per-frame names through loading), production components, changes to the 009B.1 fixture files, `tokens/`, `src/tokens/`, `tooling/`, the token suites and CI, and 009B.4.
+
+### Acceptance criteria
+
+1. The working tree is clean and `master` equals `origin/master` at the base commit before work starts.
+2. The probes load Playwright from the locked `1.65.1` package; no manifest, lockfile, pin or fixture file changes; the readiness gate is unchanged.
+3. T4: the sampling context has no installed clock, shown against a control context in which the clock is installed; the compliant control is classified compliant and each negative control non-compliant through its components; a run that is not valid evidence is never compliant; every sample's frame timestamp and measured values are kept.
+4. N1: every route reports names before and after the change; incorrect names never match; each sample names its evidence layer; no result is presented as assistive-technology delivery.
+5. Every route reports PASS, FAIL, UNSUPPORTED or NOT RUN per probe; the self-test feeds the new classifiers their failing conditions and shows the gate end to end on both probes.
+
+### Validation
+
+`node experiments/003-button-preflight/scripts/run-probes.mjs` exits 0: readiness, the nine probes and the self-test. Nothing under `tooling/`, `tokens/`, `src/` or `.github/` changes.
+
+### Result
+
+Readiness passed with no departure. Statuses, from [Audit 028](../audits/028-task-009b3-render-clock-and-accessible-name.md):
+
+| Probe | Chromium (shell) | Chromium (CfT) | Firefox | WebKit |
+|---|---|---|---|---|
+| `render-clock` | PASS 48/48 | PASS 48/48 | PASS 48/48 | PASS 48/48 |
+| `accessible-name` | PASS 11/11 | PASS 11/11 | UNSUPPORTED 7/7 (browser tree) | UNSUPPORTED 7/7 (browser tree) |
+
+The 009B.1 and 009B.2 probes reproduce their committed results; self-test 269/269 (38 new). Six full runs gave identical assertions. T4 sampling on the real render clock works on every route: the compliant control and NC1–NC5 are classified correctly by component in 84 of 84 runs, and the installed clock replaces `requestAnimationFrame`, so T4 needs its own context. Frame cadence can stall (250 ms once on Chrome for Testing), so a run counts only when its first sample comes under 100 ms after the commit. Firefox reports `performance.now()` in whole milliseconds. Reliable names on all four routes come from Playwright's own computation over the DOM. The browser's accessibility tree is reachable only on Chromium (CDP), where it agrees with Playwright's computed name. Names are sampled per round trip, not per frame. No result shows assistive-technology delivery.
+
 ## Later checkpoints (proposed, not authorized)
 
-- **009B.3 — Render clock and accessibility evidence** (§9 items 4 and 5) on native buttons.
 - **009B.4 — Candidate versions and React logging** (§9 items 1 and 3). Needs dependency authorization.
 
 The planned files are listed in the [experiment README](../../experiments/003-button-preflight/README.md#planned-experiment-files-not-created-each-needs-authorization-of-its-checkpoint).

@@ -1,0 +1,54 @@
+{
+  "probe": "render-clock",
+  "description": "T4 feasibility: computed colour and background sampled in every requestAnimationFrame on the real clock in a context without the Playwright clock, from the first frame after a synchronous attribute write for at least 300 ms; a compliant switch and NC1-NC5; a control context with the clock installed.",
+  "playwright": "1.65.1",
+  "node": "v24.13.0",
+  "platform": "win32 10.0.26200",
+  "routes": [
+    {
+      "route": "chromium-headless-shell",
+      "browserVersion": "159.0.8154.6",
+      "status": "PASS",
+      "assertions": 48,
+      "passed": 48,
+      "failed": [],
+      "unsupported": [],
+      "observations": 22,
+      "cases": 22
+    },
+    {
+      "route": "chromium-cft",
+      "browserVersion": "159.0.8154.6",
+      "status": "PASS",
+      "assertions": 48,
+      "passed": 48,
+      "failed": [],
+      "unsupported": [],
+      "observations": 22,
+      "cases": 22
+    },
+    {
+      "route": "firefox",
+      "browserVersion": "159.0",
+      "status": "PASS",
+      "assertions": 48,
+      "passed": 48,
+      "failed": [],
+      "unsupported": [],
+      "observations": 22,
+      "cases": 22
+    },
+    {
+      "route": "webkit",
+      "browserVersion": "27.2",
+      "status": "PASS",
+      "assertions": 48,
+      "passed": 48,
+      "failed": [],
+      "unsupported": [],
+      "observations": 22,
+      "cases": 22
+    }
+  ],
+  "allPass": true
+}

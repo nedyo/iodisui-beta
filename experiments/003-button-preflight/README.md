@@ -15,7 +15,7 @@ folder is disposable and is not a production structure.
 | `scripts/environment-check.mjs` | Task 009B.1 readiness only. Launches every engine route through the locked Playwright, loads the fixture, confirms the harness and tokens, and enforces the approved Playwright and browser versions. Writes `evidence/environment.json` |
 | `scripts/lib/approved.mjs` | The approved Playwright, build and route versions, and `checkApproved()` (Audit 026); the shared readiness predicate `routeReady()` used by the environment check and the readiness gate (Audit 027 §9) |
 | `scripts/lib/engines.mjs` | Shared: the managed routes and route filter (unknown names rejected), a fresh context per case, attempt proofs, a one-shot canceller, `ordered()` (every event required), the assert/observe/unsupported recorder, the route verdict and status (PASS, FAIL, UNSUPPORTED, NOT RUN; no case or no assertion fails), the readiness gate (Task 009B.2: a route runs only after a successful readiness record and at its approved launched version) and evidence writing |
-| `scripts/lib/classify.mjs` | Task 009B.2: pure PASS/UNSUPPORTED/FAIL classifiers for hover and forced colours, and the mutation-order comparator, so the self-test can feed them failing records |
+| `scripts/lib/classify.mjs` | Task 009B.2: pure PASS/UNSUPPORTED/FAIL classifiers for hover and forced colours, and the mutation-order comparator, so the self-test can feed them failing records. Task 009B.3: `classifyRenderRun()` (a T4 sample run's validity and compliance) and `nameVerdict()` (match, mismatch or invalid) |
 | `scripts/probe-coordinate-input.mjs` | 2a and touch delivery (2b): `page.mouse` and `page.touchscreen.tap` at hit-tested coordinates on `#ref`, `#sp1`, `#c3`, `#c5`; pointer-enter on each; the enter-listener diagnostic |
 | `scripts/probe-focus-sequence.mjs` | 2d: Tab and Shift+Tab order, `:focus-visible` and the outline at every stop, R1's sequence on `#sp1` and `#c5`; the native-appearance inner-band diagnostic |
 | `scripts/probe-keyboard-activation.mjs` | K2/AD4 natively: Enter on key down, Space on key up, single activation and submitter on `#sp1`, `#sp2`, `#c5`, `#ref`; cancellation controls |
@@ -23,10 +23,12 @@ folder is disposable and is not a production structure.
 | `scripts/probe-touch-hover.mjs` | 009B.2, 2b: `(hover: none)` from `matchMedia` and CSS in a default and a `hasTouch` context, and the `@media (hover: hover)`-gated hover look under mouse input only, with no touch event; a tap control |
 | `scripts/probe-forced-colors.mjs` | 009B.2, 2c: forced colours by `emulateMedia` and by context option, `matchMedia`, the CSS probe, computed colours of an author element and a `forced-color-adjust: none` control, the R2 ring and `#c3`; reset control |
 | `scripts/probe-clock-mutations.mjs` | 009B.2, plain JavaScript groundwork for item 3: `page.clock` installed and paused, `runFor()`, MutationObserver delivery and order, the 99 ms and 100 ms checkpoints, an early end, reproducibility. No `requestAnimationFrame` |
-| `scripts/run-probes.mjs` | Removes the previous readiness record, runs the environment check, the seven probes and the self-test; exit 0 only if all pass (a probe passes when every route is PASS or UNSUPPORTED) |
+| `scripts/probe-render-clock.mjs` | 009B.3, item 4: computed colour and background sampled in every real `requestAnimationFrame` in a context without the Playwright clock, from the first frame after a synchronous attribute write for 300 ms; a compliant control and NC1–NC5, three runs each; a control context with the clock installed |
+| `scripts/probe-accessible-name.mjs` | 009B.3, item 5: the accessible name of `#sp1` before and after a label change and an aria-hidden spinner, with incorrect-name controls; Playwright's computed name on every route, Chromium's accessibility tree through CDP; each sample labels its evidence layer; no assistive-technology delivery |
+| `scripts/run-probes.mjs` | Removes the previous readiness record, runs the environment check, the nine probes and the self-test; exit 0 only if all pass (a probe passes when every route is PASS or UNSUPPORTED) |
 | `scripts/selftest.mjs` | Regression checks for the false-pass conditions of the independent review (Audit 026), and the 009B.2 checks of the readiness gate (end to end in a temporary directory), statuses and classifiers (Audit 027). Writes `evidence/selftest.json`; `evidence/selftest-pre-correction.json` is its result on the evidence accepted before the correction |
 | `evidence/environment.json` | Readiness evidence (no local paths) |
-| `evidence/<route>/<probe>.json`, `evidence/<probe>.summary.json` | Per route: status, cases with attempt proofs, full event traces, `state()` snapshots and checkpoints, every assertion, observation and unsupported capability, and the reason for a NOT RUN. Summary: status and counts per route. Results: [Audit 025](../../docs/audits/025-task-009b1-native-browser-probes.md), [Audit 027](../../docs/audits/027-task-009b2-emulation-and-clock-preflight.md) |
+| `evidence/<route>/<probe>.json`, `evidence/<probe>.summary.json` | Per route: status, cases with attempt proofs, full event traces, `state()` snapshots and checkpoints, every assertion, observation and unsupported capability, and the reason for a NOT RUN. Summary: status and counts per route. Results: [Audit 025](../../docs/audits/025-task-009b1-native-browser-probes.md), [Audit 027](../../docs/audits/027-task-009b2-emulation-and-clock-preflight.md), [Audit 028](../../docs/audits/028-task-009b3-render-clock-and-accessible-name.md) |
 
 The fixture links `../../../src/tokens/tokens.css` read-only. Playwright is loaded from the existing locked package in
 `tooling/tokens/browser/` (`1.65.1`, exact pin and lockfile); this folder has no `package.json`.
@@ -49,15 +51,11 @@ The script exits 0 only when all four builds are in the Playwright cache and eve
 
 The 009B.1 probe extension created `lib/engines.mjs` and the coordinate-input, focus-sequence, keyboard-activation and
 FormData probes; touch delivery is in `probe-coordinate-input.mjs`. Task 009B.2 created `probe-touch-hover.mjs`,
-`probe-forced-colors.mjs`, `probe-clock-mutations.mjs` and `lib/classify.mjs` (above).
+`probe-forced-colors.mjs`, `probe-clock-mutations.mjs` and `lib/classify.mjs`. Task 009B.3 created
+`probe-render-clock.mjs` and `probe-accessible-name.mjs` (above).
 
-| File | Audit 024 §9 item |
-| --- | --- |
-| `scripts/probe-render-clock.mjs` | 4. Whether `requestAnimationFrame` runs on the real clock when the clock is not installed, and is replaced when it is |
-| `scripts/probe-accessibility.mjs` | 5. Accessible name and accessibility evidence available per engine (`ariaSnapshot` and others), on native buttons |
-
-Item 1 (candidate versions) and item 3 (React commits under the emulated clock) need React and the candidate engines,
-which need separate dependency authorization.
+Item 1 (candidate versions) and item 3 (React commits under the emulated clock), checkpoint 009B.4, need React and the
+candidate engines, which need separate dependency authorization.
 
 ## Reproduce
 
@@ -72,7 +70,7 @@ node tooling/tokens/browser/node_modules/playwright/cli.js install chromium fire
 node experiments/003-button-preflight/scripts/environment-check.mjs
 ```
 
-Then run every probe on every route (rewrites `evidence/`; under two minutes). Each route is reported PASS, FAIL,
+Then run every probe on every route (rewrites `evidence/`). Each route is reported PASS, FAIL,
 UNSUPPORTED or NOT RUN per probe; a route without a successful readiness record at the approved versions is NOT RUN. A single probe runs on its own, and
 route or engine names limit it, for example `probe-focus-sequence.mjs webkit`; a limited run rewrites the probe's
 summary with only those routes. An unknown name exits 2 and writes nothing.

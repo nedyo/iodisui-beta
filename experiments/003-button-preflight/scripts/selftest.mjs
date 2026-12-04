@@ -1,5 +1,6 @@
 // Task 009B.1 corrective maintenance: regression checks for the false-pass conditions found by the independent Codex
-// review (PASS WITH FINDINGS). Task 009B.2 adds checks of the readiness gate, the route statuses and the classifiers. Each check feeds the harness logic a condition that used to pass, or reads the probe
+// review (PASS WITH FINDINGS). Task 009B.2 adds checks of the readiness gate, the route statuses and the classifiers;
+// Task 009B.3 adds the render-run and accessible-name classifiers, the gate on its two probes and its evidence. Each check feeds the harness logic a condition that used to pass, or reads the probe
 // evidence, and requires the guarded result. Writes evidence/selftest.json; exit 0 only if every check holds.
 // Run after the probes (run-probes.mjs does), from the workspace root:
 //   node experiments/003-button-preflight/scripts/selftest.mjs
@@ -10,7 +11,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ROUTES, experiment, ordered, readinessBlock, routeVerdict, selectRoutes, versionBlock } from "./lib/engines.mjs";
 import { APPROVED, READINESS_CHECKS, checkApproved, readinessFailures, routeReady } from "./lib/approved.mjs";
-import { EXPECTED_BATCHES, EXPECTED_CLOCK, alphaOf, callbackBatches, classifyForced, classifyTouchHover, clockMatches, isAuthor, isForced, recordsMatchActions } from "./lib/classify.mjs";
+import { EXPECTED_BATCHES, EXPECTED_CLOCK, alphaOf, callbackBatches, classifyForced, classifyRenderRun, classifyTouchHover, clockMatches, isAuthor, isForced, nameVerdict, recordsMatchActions } from "./lib/classify.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const evidenceDir = join(experiment, "evidence");
@@ -338,8 +339,88 @@ check("verdict.positive", 3, "a route with cases and passing assertions passes",
   }
 }
 
+// Task 009B.3: the T4 render-run classifier and the N1 name verdict, each fed the conditions that must not pass; the
+// readiness gate on the two new probes, end to end; and the committed evidence.
+{
+  const F = "009B.3";
+  const O = { color: "rgb(250, 250, 250)", background: "rgb(10, 80, 160)" }, D = { color: "rgb(20, 20, 20)", background: "rgb(240, 200, 40)" };
+  const mk = (n = 20, pair = () => D) => ({ before: O, commitAt: 100, samples: Array.from({ length: n }, (_, i) => ({ frame: i + 1, ts: 110 + 16 * i, now: 116 + 16 * i, ...pair(i) })) });
+  const good = mk();
+  const v = (run, o = O, d = D) => classifyRenderRun(run, o, d, 300);
+  check("t4.compliant", F, "a valid run whose every sample is the destination is compliant", v(good).valid && v(good).compliant && v(good).firstIsDestination);
+  check("t4.stale-first", F, "the old pair in the first sample is non-compliant", (() => { const r = v(mk(20, (i) => i === 0 ? O : D)); return r.valid && !r.compliant && r.oldPairIntactFirst && r.firstOffIndex === 0; })());
+  check("t4.intermediate", F, "an intermediate value in the first sample is non-compliant", (() => { const r = v(mk(20, (i) => i === 0 ? { color: "rgb(100, 100, 100)", background: D.background } : D)); return r.valid && !r.compliant && !r.oldPairIntactFirst; })());
+  check("t4.late-regression", F, "one off-destination sample late in the run is non-compliant", (() => { const r = v(mk(20, (i) => i === 15 ? { ...D, background: O.background } : D)); return !r.compliant && r.firstIsDestination && r.lastOffIndex === 15 && !r.offComponents.color && r.offComponents.background; })());
+  check("t4.color-only", F, "a foreground-only delay is reported on the colour component only", (() => { const r = v(mk(20, (i) => i < 3 ? { ...D, color: O.color } : D)); return !r.compliant && r.offComponents.color && !r.offComponents.background && r.settled; })());
+  check("t4.not-settled", F, "a run that never reaches the destination is non-compliant and not settled", (() => { const r = v(mk(20, () => O)); return !r.compliant && !r.settled; })());
+  check("t4.empty", F, "a run with no sample is invalid, never compliant", (() => { const r = v({ before: O, commitAt: 100, samples: [] }); return !r.valid && !r.compliant; })());
+  check("t4.no-samples-field", F, "a run without a samples list is invalid, never compliant", (() => { const r = v({ before: O, commitAt: 100 }); return !r.valid && !r.compliant; })());
+  check("t4.one-sample", F, "a single sample is invalid", !v({ ...good, samples: [{ ...good.samples[0], now: 420 }] }).valid);
+  check("t4.before-commit", F, "a sample taken at or before the commit is invalid", !v({ ...good, samples: good.samples.map((x, i) => i === 0 ? { ...x, now: 100 } : x) }).valid);
+  check("t4.no-commit", F, "a run without a commit time is invalid", !v({ ...good, commitAt: undefined }).valid);
+  check("t4.repeated-frame", F, "two samples with the same frame timestamp are invalid (one sample per frame)", !v({ ...good, samples: good.samples.map((x, i) => i === 5 ? { ...x, ts: good.samples[4].ts } : x) }).valid);
+  check("t4.time-decreases", F, "a sample time that decreases is invalid", !v({ ...good, samples: good.samples.map((x, i) => i === 5 ? { ...x, now: good.samples[4].now - 1 } : x) }).valid);
+  check("t4.time-repeats", F, "a repeated whole-millisecond sample time (Firefox) with distinct frame timestamps stays valid", v({ ...good, samples: good.samples.map((x, i) => i === 5 ? { ...x, now: good.samples[4].now } : x) }).valid);
+  check("t4.short-span", F, "samples spanning less than 300 ms after the commit are invalid", !v(mk(12)).valid && !v(mk(12)).compliant);
+  check("t4.late-first-frame", F, "a first sample 100 ms or more after the commit is invalid, so a 120 ms delay cannot pass behind a late frame",
+    (() => { const late = { ...good, samples: good.samples.map((x) => ({ ...x, ts: x.ts + 110, now: x.now + 110 })) }; const r = v(late); return !r.valid && !r.compliant; })());
+  check("t4.same-pair", F, "an origin equal to the destination is invalid (a switch that changes nothing proves nothing)", !v(good, D, D).valid);
+  check("t4.one-component", F, "an origin differing in one component only is invalid", !v(good, { ...D, color: O.color }, D).valid);
+  check("t4.origin-not-rendered", F, "a run whose origin was not rendered before the commit is invalid, never compliant", (() => { const r = v({ ...good, before: D }); return !r.valid && !r.compliant; })());
+
+  check("n1.match", F, "the expected name is a match", nameVerdict({ name: "Save changes" }, "Save changes") === "match");
+  check("n1.wrong", F, "an incorrect expected name is a mismatch", nameVerdict({ name: "Save changes" }, "Save change") === "mismatch" && nameVerdict({ name: "Save changes" }, "Cancel") === "mismatch");
+  check("n1.case", F, "a name differing in case is a mismatch", nameVerdict({ name: "Save changes" }, "save changes") === "mismatch");
+  check("n1.null", F, "a sample with no name is invalid, never a match", nameVerdict({ name: null }, "Save changes") === "invalid");
+  check("n1.error", F, "a sample whose source threw is invalid, even with a name", nameVerdict({ name: "Save changes", error: "x" }, "Save changes") === "invalid");
+  check("n1.missing", F, "a missing sample is invalid", nameVerdict(undefined, "Save changes") === "invalid" && nameVerdict(null, "Save changes") === "invalid");
+  check("n1.non-string", F, "a non-string name is invalid", nameVerdict({ name: 0 }, "0") === "invalid");
+
+  // The readiness gate on the new probes: with no readiness record each exits 1, every route NOT RUN, no browser starts.
+  for (const probe of ["render-clock", "accessible-name"]) {
+    const dir = mkdtempSync(join(tmpdir(), "preflight-selftest-"));
+    try {
+      const committed = join(evidenceDir, `${probe}.summary.json`);
+      const before = existsSync(committed) ? statSync(committed).mtimeMs : null;
+      const run = spawnSync(process.execPath, [join(here, `probe-${probe}.mjs`)], { encoding: "utf8", env: { ...process.env, PREFLIGHT_EVIDENCE_DIR: dir } });
+      let s = null; try { s = JSON.parse(readFileSync(join(dir, `${probe}.summary.json`), "utf8")); } catch {}
+      const after = existsSync(committed) ? statSync(committed).mtimeMs : null;
+      check(`gate.e2e.${probe}.no-record`, F, `with no readiness record, probe-${probe}.mjs exits 1, every route is NOT RUN with a reason, no browser starts and the committed evidence is untouched`,
+        run.status === 1 && s?.routes?.length === 4 && s.routes.every((r) => r.status === "NOT RUN" && r.browserVersion === null && typeof r.notRun === "string" && r.notRun.length > 0)
+          && before === after, { status: run.status, routes: s?.routes?.map((r) => [r.route, r.status, r.notRun]) ?? null });
+    } finally { rmSync(dir, { recursive: true, force: true }); }
+  }
+
+  // Evidence: statuses, preserved frame data and layer labels.
+  const read = (p) => JSON.parse(readFileSync(join(evidenceDir, p), "utf8"));
+  checkFn("evidence.render-clock", F, "the render-clock summary is PASS on each of the four routes", () => {
+    const s = read("render-clock.summary.json"); return [s.routes.length === 4 && s.routes.every((r) => r.status === "PASS"), s.routes.map((r) => [r.route, r.status])];
+  });
+  checkFn("evidence.accessible-name", F, "the accessible-name summary is PASS on both Chromium routes and UNSUPPORTED only for the browser tree on Firefox and WebKit", () => {
+    const s = read("accessible-name.summary.json"); const by = Object.fromEntries(s.routes.map((r) => [r.route, r]));
+    return [s.routes.length === 4 && by["chromium-headless-shell"]?.status === "PASS" && by["chromium-cft"]?.status === "PASS"
+      && ["firefox", "webkit"].every((id) => by[id]?.status === "UNSUPPORTED" && JSON.stringify(by[id].unsupported) === JSON.stringify(["tree.unavailable"]) && by[id].failed.length === 0),
+      s.routes.map((r) => [r.route, r.status, r.unsupported])];
+  });
+  for (const r of ROUTES) {
+    checkFn(`evidence.render-clock.${r.id}.frames`, F, `every render-clock sampling run of ${r.id} keeps its commit time and, per sample, the frame timestamp, sample time and measured pair`, () => {
+      const j = read(join(r.id, "render-clock.json")); const runs = j.cases.filter((c) => Array.isArray(c.samples));
+      const ok = runs.length === 21 && runs.every((c) => Number.isFinite(c.commitAt) && c.samples.length >= 2
+        && c.samples.every((x) => Number.isFinite(x.ts) && Number.isFinite(x.now) && typeof x.color === "string" && typeof x.background === "string"));
+      return [ok, { runs: runs.length, samples: runs.reduce((n, c) => n + c.samples.length, 0) }];
+    });
+    checkFn(`evidence.accessible-name.${r.id}.layers`, F, `every accessible-name sample of ${r.id} labels its layer, and only Chromium holds browser-tree samples`, () => {
+      const j = read(join(r.id, "accessible-name.json")); const samples = j.cases.flatMap((c) => c.samples);
+      const chromium = r.engine === "chromium";
+      const ok = samples.length === 6 && samples.every((x) => x.computed?.layer === "computed" && typeof x.computed.name === "string"
+        && (chromium ? x.tree?.layer === "browser-tree" && typeof x.tree.name === "string" : x.tree === null));
+      return [ok, samples.map((x) => [x.label, x.computed?.name, x.tree?.name ?? null])];
+    });
+  }
+}
+
 const failed = checks.filter((c) => !c.pass);
-writeFileSync(join(evidenceDir, "selftest.json"), JSON.stringify({ task: "009B.1 corrective maintenance and 009B.2", checks, passed: checks.length - failed.length, total: checks.length }, null, 2) + "\n");
+writeFileSync(join(evidenceDir, "selftest.json"), JSON.stringify({ task: "009B.1 corrective maintenance, 009B.2 and 009B.3", checks, passed: checks.length - failed.length, total: checks.length }, null, 2) + "\n");
 for (const c of failed) console.log(`FAIL selftest ${c.id}: ${c.claim}`);
 console.log(`${failed.length ? "FAIL" : "PASS"} selftest ${checks.length - failed.length}/${checks.length}`);
 process.exitCode = failed.length ? 1 : 0;

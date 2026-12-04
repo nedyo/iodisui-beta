@@ -1,0 +1,58 @@
+{
+  "probe": "accessible-name",
+  "description": "N1 feasibility: the accessible name of #sp1 sampled before and after a controlled label change, with an aria-hidden control and incorrect-name negative controls; Playwright's computed name on every route, Chromium's accessibility tree through CDP; no assistive-technology delivery observed.",
+  "playwright": "1.65.1",
+  "node": "v24.13.0",
+  "platform": "win32 10.0.26200",
+  "routes": [
+    {
+      "route": "chromium-headless-shell",
+      "browserVersion": "159.0.8154.6",
+      "status": "PASS",
+      "assertions": 11,
+      "passed": 11,
+      "failed": [],
+      "unsupported": [],
+      "observations": 3,
+      "cases": 3
+    },
+    {
+      "route": "chromium-cft",
+      "browserVersion": "159.0.8154.6",
+      "status": "PASS",
+      "assertions": 11,
+      "passed": 11,
+      "failed": [],
+      "unsupported": [],
+      "observations": 3,
+      "cases": 3
+    },
+    {
+      "route": "firefox",
+      "browserVersion": "159.0",
+      "status": "UNSUPPORTED",
+      "assertions": 7,
+      "passed": 7,
+      "failed": [],
+      "unsupported": [
+        "tree.unavailable"
+      ],
+      "observations": 3,
+      "cases": 3
+    },
+    {
+      "route": "webkit",
+      "browserVersion": "27.2",
+      "status": "UNSUPPORTED",
+      "assertions": 7,
+      "passed": 7,
+      "failed": [],
+      "unsupported": [
+        "tree.unavailable"
+      ],
+      "observations": 3,
+      "cases": 3
+    }
+  ],
+  "allPass": true
+}

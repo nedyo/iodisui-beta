@@ -1,6 +1,6 @@
 # Audit 027 — Task 009B.2 browser emulation and plain JavaScript clock preflight
 
-**Status** Completed; corrective passes after the independent Codex FAILs ([§8](#8-corrective-pass-after-the-independent-codex-fail), [§9](#9-second-corrective-pass-readiness-derived-from-its-checks)), awaiting targeted independent verification · **Date** December 3, 2026; §9 December 4, 2026 · **Owner** Claude Code · **Task** [009B.2](../tasks/009b-technical-preflight.md#checkpoint-009b2--browser-emulation-and-plain-javascript-clock-preflight) · **Base** `4c94f5a5ee9abdb1964df441a45298bf39234cc7` · **Experiment** [`experiments/003-button-preflight/`](../../experiments/003-button-preflight/README.md)
+**Status** Completed; corrective passes after the independent Codex FAILs ([§8](#8-corrective-pass-after-the-independent-codex-fail), [§9](#9-second-corrective-pass-readiness-derived-from-its-checks)), verified by the final independent Codex PASS and **accepted** by the Creative Director at `c0579f2` ([§10](#10-final-independent-verification-and-acceptance)) · **Date** December 3, 2026; §9 December 4, 2026 · **Owner** Claude Code · **Task** [009B.2](../tasks/009b-technical-preflight.md#checkpoint-009b2--browser-emulation-and-plain-javascript-clock-preflight) · **Base** `4c94f5a5ee9abdb1964df441a45298bf39234cc7` · **Experiment** [`experiments/003-button-preflight/`](../../experiments/003-button-preflight/README.md)
 
 ## 1. Scope
 
@@ -204,3 +204,7 @@ Against the base `engines.mjs` with the new self-test: **155/231**. The 76 failu
 ### Runs and results
 
 One full run of `run-probes.mjs`, exit 0: readiness passed with no departure; the counts are those of §4 and §8, with no route FAIL or NOT RUN; WebKit stays **UNSUPPORTED** for computed colour forcing; self-test **231/231**. All 1,018 recorded results (764 from 009B.1, 254 from 009B.2) are identical to the committed base evidence, as are every summary's route rows and the readiness record. The probe evidence and the readiness record are left as committed, because only real-time trace timestamps differed in the 009B.1 files; the self-test was rerun against that set (231/231) and its result is the committed `selftest.json`. Findings 1 to 6 of §5 are unchanged.
+
+## 10. Final independent verification and acceptance
+
+Codex's final targeted independent verification of §9 returned **PASS**. On December 4, 2026 the Creative Director accepted Checkpoint 009B.2 at `c0579f2a71e17d175f596b49c3ad4bcee609163e` on the basis of that PASS ([decision](../DECISIONS.md#task-009b2-acceptance)). Code, evidence and results are unchanged by this record.

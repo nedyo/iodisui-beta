@@ -1,0 +1,560 @@
+{
+  "probe": "accessible-name",
+  "route": "chromium-headless-shell",
+  "engine": "chromium",
+  "browserVersion": "159.0.8154.6",
+  "cases": [
+    {
+      "id": "name-change",
+      "change": "function renameLabel() {\r\n  const b = document.getElementById(\"sp1\");\r\n  b.textContent = \"Save draft\";\r\n  return { frames: window.__frames, at: performance.now() };\r\n}",
+      "browserTree": true,
+      "commit": {
+        "frames": 2,
+        "at": 73.59999990463257
+      },
+      "samples": [
+        {
+          "label": "before",
+          "computed": {
+            "source": "ariaSnapshotJSON",
+            "layer": "computed",
+            "role": "button",
+            "name": "Save changes"
+          },
+          "tree": {
+            "source": "Accessibility.getPartialAXTree",
+            "layer": "browser-tree",
+            "role": "button",
+            "ignored": false,
+            "name": "Save changes"
+          },
+          "matches": {
+            "Save changes": [
+              "sp1"
+            ],
+            "Save draft": [],
+            "Save change": [],
+            "Cancel": [
+              "sp2"
+            ],
+            "Save changes now": []
+          },
+          "aomComputedName": null,
+          "sampleMs": 24,
+          "framesSinceCommit": null,
+          "framesDuringSample": 1
+        },
+        {
+          "label": "after",
+          "computed": {
+            "source": "ariaSnapshotJSON",
+            "layer": "computed",
+            "role": "button",
+            "name": "Save draft"
+          },
+          "tree": {
+            "source": "Accessibility.getPartialAXTree",
+            "layer": "browser-tree",
+            "role": "button",
+            "ignored": false,
+            "name": "Save draft"
+          },
+          "matches": {
+            "Save changes": [],
+            "Save draft": [
+              "sp1"
+            ],
+            "Save change": [],
+            "Cancel": [
+              "sp2"
+            ],
+            "Save changes now": []
+          },
+          "aomComputedName": null,
+          "sampleMs": 5,
+          "framesSinceCommit": 0,
+          "framesDuringSample": 0
+        }
+      ],
+      "dom": {
+        "text": "Save draft",
+        "html": "Save draft"
+      }
+    },
+    {
+      "id": "name-change-repeat",
+      "change": "function renameLabel() {\r\n  const b = document.getElementById(\"sp1\");\r\n  b.textContent = \"Save draft\";\r\n  return { frames: window.__frames, at: performance.now() };\r\n}",
+      "browserTree": true,
+      "commit": {
+        "frames": 2,
+        "at": 61.5
+      },
+      "samples": [
+        {
+          "label": "before",
+          "computed": {
+            "source": "ariaSnapshotJSON",
+            "layer": "computed",
+            "role": "button",
+            "name": "Save changes"
+          },
+          "tree": {
+            "source": "Accessibility.getPartialAXTree",
+            "layer": "browser-tree",
+            "role": "button",
+            "ignored": false,
+            "name": "Save changes"
+          },
+          "matches": {
+            "Save changes": [
+              "sp1"
+            ],
+            "Save draft": [],
+            "Save change": [],
+            "Cancel": [
+              "sp2"
+            ],
+            "Save changes now": []
+          },
+          "aomComputedName": null,
+          "sampleMs": 19,
+          "framesSinceCommit": null,
+          "framesDuringSample": 1
+        },
+        {
+          "label": "after",
+          "computed": {
+            "source": "ariaSnapshotJSON",
+            "layer": "computed",
+            "role": "button",
+            "name": "Save draft"
+          },
+          "tree": {
+            "source": "Accessibility.getPartialAXTree",
+            "layer": "browser-tree",
+            "role": "button",
+            "ignored": false,
+            "name": "Save draft"
+          },
+          "matches": {
+            "Save changes": [],
+            "Save draft": [
+              "sp1"
+            ],
+            "Save change": [],
+            "Cancel": [
+              "sp2"
+            ],
+            "Save changes now": []
+          },
+          "aomComputedName": null,
+          "sampleMs": 4,
+          "framesSinceCommit": 0,
+          "framesDuringSample": 0
+        }
+      ],
+      "dom": {
+        "text": "Save draft",
+        "html": "Save draft"
+      }
+    },
+    {
+      "id": "hidden-spinner",
+      "change": "function addHiddenSpinner() {\r\n  const s = document.createElement(\"span\");\r\n  s.setAttribute(\"aria-hidden\", \"true\");\r\n  s.textContent = \"Loading\";\r\n  document.getElementById(\"sp1\").prepend(s);\r\n  return { frames: window.__frames, at: performance.now() };\r\n}",
+      "browserTree": true,
+      "commit": {
+        "frames": 2,
+        "at": 55.5
+      },
+      "samples": [
+        {
+          "label": "before",
+          "computed": {
+            "source": "ariaSnapshotJSON",
+            "layer": "computed",
+            "role": "button",
+            "name": "Save changes"
+          },
+          "tree": {
+            "source": "Accessibility.getPartialAXTree",
+            "layer": "browser-tree",
+            "role": "button",
+            "ignored": false,
+            "name": "Save changes"
+          },
+          "matches": {
+            "Save changes": [
+              "sp1"
+            ],
+            "Save draft": [],
+            "Save change": [],
+            "Cancel": [
+              "sp2"
+            ],
+            "Save changes now": []
+          },
+          "aomComputedName": null,
+          "sampleMs": 18,
+          "framesSinceCommit": null,
+          "framesDuringSample": 1
+        },
+        {
+          "label": "after",
+          "computed": {
+            "source": "ariaSnapshotJSON",
+            "layer": "computed",
+            "role": "button",
+            "name": "Save changes"
+          },
+          "tree": {
+            "source": "Accessibility.getPartialAXTree",
+            "layer": "browser-tree",
+            "role": "button",
+            "ignored": false,
+            "name": "Save changes"
+          },
+          "matches": {
+            "Save changes": [
+              "sp1"
+            ],
+            "Save draft": [],
+            "Save change": [],
+            "Cancel": [
+              "sp2"
+            ],
+            "Save changes now": []
+          },
+          "aomComputedName": null,
+          "sampleMs": 5,
+          "framesSinceCommit": 0,
+          "framesDuringSample": 0
+        }
+      ],
+      "dom": {
+        "text": "LoadingSave changes",
+        "html": "<span aria-hidden=\"true\">Loading</span>Save changes"
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "computed.before",
+      "kind": "assert",
+      "claim": "before the change, the computed name of #sp1 is the original label text, as a button",
+      "expected": {
+        "verdict": "match",
+        "role": "button"
+      },
+      "actual": {
+        "verdict": "match",
+        "role": "button"
+      },
+      "pass": true
+    },
+    {
+      "id": "computed.after",
+      "kind": "assert",
+      "claim": "after the label change, the computed name is the new label text",
+      "expected": "match",
+      "actual": "match",
+      "pass": true
+    },
+    {
+      "id": "computed.after-not-stale",
+      "kind": "assert",
+      "claim": "negative control: after the change, the sample no longer equals the original name",
+      "expected": "mismatch",
+      "actual": "mismatch",
+      "pass": true
+    },
+    {
+      "id": "computed.wrong-names",
+      "kind": "assert",
+      "claim": "negative control: each incorrect name is a mismatch, before and after the change",
+      "expected": [
+        "mismatch",
+        "mismatch",
+        "mismatch",
+        "mismatch",
+        "mismatch",
+        "mismatch"
+      ],
+      "actual": [
+        "mismatch",
+        "mismatch",
+        "mismatch",
+        "mismatch",
+        "mismatch",
+        "mismatch"
+      ],
+      "pass": true
+    },
+    {
+      "id": "matcher.names",
+      "kind": "assert",
+      "claim": "the role and name matcher finds #sp1 by its current name only (the original before, the new name after), never by an incorrect name, and finds #sp2 by its own name",
+      "expected": {
+        "before": {
+          "Save changes": [
+            "sp1"
+          ],
+          "Save draft": [],
+          "wrongToSp1": [],
+          "Cancel": [
+            "sp2"
+          ]
+        },
+        "after": {
+          "Save changes": [],
+          "Save draft": [
+            "sp1"
+          ],
+          "wrongToSp1": [],
+          "Cancel": [
+            "sp2"
+          ]
+        }
+      },
+      "actual": {
+        "before": {
+          "Save changes": [
+            "sp1"
+          ],
+          "Save draft": [],
+          "wrongToSp1": [],
+          "Cancel": [
+            "sp2"
+          ]
+        },
+        "after": {
+          "Save changes": [],
+          "Save draft": [
+            "sp1"
+          ],
+          "wrongToSp1": [],
+          "Cancel": [
+            "sp2"
+          ]
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "computed.hidden-spinner",
+      "kind": "assert",
+      "claim": "control: an aria-hidden spinner child leaves the computed name unchanged, although the button's text content changed",
+      "expected": {
+        "before": "match",
+        "after": "match",
+        "textChanged": true
+      },
+      "actual": {
+        "before": "match",
+        "after": "match",
+        "textChanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "computed.reproducible",
+      "kind": "assert",
+      "claim": "a repeat in a fresh context gives the same names and matches",
+      "expected": [
+        [
+          "Save changes",
+          "Save changes",
+          {
+            "Save changes": [
+              "sp1"
+            ],
+            "Save draft": [],
+            "Save change": [],
+            "Cancel": [
+              "sp2"
+            ],
+            "Save changes now": []
+          }
+        ],
+        [
+          "Save draft",
+          "Save draft",
+          {
+            "Save changes": [],
+            "Save draft": [
+              "sp1"
+            ],
+            "Save change": [],
+            "Cancel": [
+              "sp2"
+            ],
+            "Save changes now": []
+          }
+        ]
+      ],
+      "actual": [
+        [
+          "Save changes",
+          "Save changes",
+          {
+            "Save changes": [
+              "sp1"
+            ],
+            "Save draft": [],
+            "Save change": [],
+            "Cancel": [
+              "sp2"
+            ],
+            "Save changes now": []
+          }
+        ],
+        [
+          "Save draft",
+          "Save draft",
+          {
+            "Save changes": [],
+            "Save draft": [
+              "sp1"
+            ],
+            "Save change": [],
+            "Cancel": [
+              "sp2"
+            ],
+            "Save changes now": []
+          }
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "id": "tree.before-after",
+      "kind": "assert",
+      "claim": "Chromium's accessibility tree names #sp1 with the original label before and the new label after the change",
+      "expected": {
+        "before": "match",
+        "after": "match",
+        "afterStale": "mismatch",
+        "role": "button",
+        "ignored": false
+      },
+      "actual": {
+        "before": "match",
+        "after": "match",
+        "afterStale": "mismatch",
+        "role": "button",
+        "ignored": false
+      },
+      "pass": true
+    },
+    {
+      "id": "tree.wrong-names",
+      "kind": "assert",
+      "claim": "negative control: each incorrect name is a mismatch in the accessibility tree",
+      "expected": [
+        "mismatch",
+        "mismatch",
+        "mismatch",
+        "mismatch",
+        "mismatch",
+        "mismatch"
+      ],
+      "actual": [
+        "mismatch",
+        "mismatch",
+        "mismatch",
+        "mismatch",
+        "mismatch",
+        "mismatch"
+      ],
+      "pass": true
+    },
+    {
+      "id": "tree.hidden-spinner",
+      "kind": "assert",
+      "claim": "control: the aria-hidden spinner child leaves the accessibility-tree name unchanged",
+      "expected": [
+        "match",
+        "match"
+      ],
+      "actual": [
+        "match",
+        "match"
+      ],
+      "pass": true
+    },
+    {
+      "id": "layers.agree",
+      "kind": "assert",
+      "claim": "the computed name and Chromium's accessibility-tree name agree at every sample",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "layers",
+      "kind": "observe",
+      "claim": "the evidence layer of each source; assistive-technology delivery is not observed by any of them",
+      "actual": {
+        "computed": "Playwright accessible-name computation over the DOM (injected script); not the browser accessibility tree; not assistive-technology delivery",
+        "browserTree": "browser accessibility tree (Chromium, CDP Accessibility.getPartialAXTree); not assistive-technology delivery",
+        "assistiveTechnology": "not observed"
+      }
+    },
+    {
+      "id": "aom.computedName",
+      "kind": "observe",
+      "claim": "Element.computedName (AOM), per sample: not exposed without flags",
+      "actual": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "id": "timing",
+      "kind": "observe",
+      "claim": "per sample: [case.sample, ms to read the name(s), real frames between the change and the sample, real frames during the sample]",
+      "actual": [
+        [
+          "name-change.before",
+          24,
+          null,
+          1
+        ],
+        [
+          "name-change.after",
+          5,
+          0,
+          0
+        ],
+        [
+          "name-change-repeat.before",
+          19,
+          null,
+          1
+        ],
+        [
+          "name-change-repeat.after",
+          4,
+          0,
+          0
+        ],
+        [
+          "hidden-spinner.before",
+          18,
+          null,
+          1
+        ],
+        [
+          "hidden-spinner.after",
+          5,
+          0,
+          0
+        ]
+      ]
+    }
+  ],
+  "status": "PASS"
+}
