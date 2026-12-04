@@ -108,7 +108,8 @@ export const EXPECTED_BATCHES = [[0, ["mount"]], [100, ["saving"]], [110, ["c.te
 // samples: [{ frame, ts, now, color, background }] } where before is the pair read just before the commit point, commitAt
 // is performance.now() at the synchronous attribute write, ts is the requestAnimationFrame timestamp and now is
 // performance.now() inside the callback. origin and destination: { color, background }.
-// valid: the run is usable evidence: origin and destination differ in both components, the origin pair was rendered
+// valid: the run is usable evidence: every colour reading (origin, destination, the pre-commit read and each sample's
+// foreground and background) is a non-blank string, origin and destination differ in both components, the origin pair was rendered
 // before the commit, there are at least two samples, every sample was taken after the commit, frame timestamps strictly
 // increase (one sample per frame), sample times never decrease, and the samples span at least minSpanMs after the
 // commit. Sample times may repeat: Firefox reports performance.now() in whole milliseconds, and two catch-up frames
@@ -117,21 +118,28 @@ export const EXPECTED_BATCHES = [[0, ["mount"]], [100, ["saving"]], [110, ["c.te
 // cannot pass behind a late first frame. A run that is not valid is never classified compliant.
 // compliant: the first sample and every later one equal the destination pair exactly (T4).
 export const pairEquals = (a, b) => !!a && !!b && a.color === b.color && a.background === b.background;
+// A colour reading counts only as a non-blank string: a missing, empty or whitespace-only value is no measurement, so a
+// blank sample can never stand in for an off-destination component (Codex review of 009B.3 at 76ae9f5).
+const readable = (v) => typeof v === "string" && v.trim() !== "";
+export const pairReadable = (p) => !!p && readable(p.color) && readable(p.background);
 export function classifyRenderRun(run, origin, destination, minSpanMs = 300, maxFirstLatencyMs = 100) {
   const reasons = [];
   const s = Array.isArray(run?.samples) ? run.samples : [];
+  if (!pairReadable(origin) || !pairReadable(destination)) reasons.push("the origin or destination pair has a missing or blank colour");
+  if (!pairReadable(run?.before)) reasons.push("the pre-commit read has a missing or blank colour");
+  if (s.some((x) => !pairReadable(x))) reasons.push("a sample has a missing or blank colour reading");
   if (!origin || !destination || origin.color === destination.color || origin.background === destination.background)
     reasons.push("origin and destination do not differ in both components");
   if (!pairEquals(run?.before, origin)) reasons.push("the origin pair was not rendered before the commit");
   if (s.length < 2) reasons.push("fewer than two samples");
   if (!Number.isFinite(run?.commitAt)) reasons.push("no commit time");
-  if (s.some((x) => !(Number.isFinite(x.now) && x.now > run?.commitAt))) reasons.push("a sample was not taken after the commit");
-  if (s.some((x, i) => !Number.isFinite(x.ts) || (i > 0 && !(x.ts > s[i - 1].ts)))) reasons.push("frame timestamps do not strictly increase");
-  if (s.some((x, i) => i > 0 && !(x.now >= s[i - 1].now))) reasons.push("sample times decrease");
-  if (!(s.length && s.at(-1).now - run.commitAt >= minSpanMs)) reasons.push(`the samples span less than ${minSpanMs} ms after the commit`);
-  if (!(s.length && s[0].now - run.commitAt < maxFirstLatencyMs)) reasons.push(`the first sample came ${maxFirstLatencyMs} ms or more after the commit`);
+  if (s.some((x) => !(Number.isFinite(x?.now) && x.now > run?.commitAt))) reasons.push("a sample was not taken after the commit");
+  if (s.some((x, i) => !Number.isFinite(x?.ts) || (i > 0 && !(x.ts > s[i - 1]?.ts)))) reasons.push("frame timestamps do not strictly increase");
+  if (s.some((x, i) => i > 0 && !(x?.now >= s[i - 1]?.now))) reasons.push("sample times decrease");
+  if (!(s.length && s.at(-1)?.now - run.commitAt >= minSpanMs)) reasons.push(`the samples span less than ${minSpanMs} ms after the commit`);
+  if (!(s.length && s[0]?.now - run.commitAt < maxFirstLatencyMs)) reasons.push(`the first sample came ${maxFirstLatencyMs} ms or more after the commit`);
   const valid = reasons.length === 0;
-  const stale = s.map((x) => ({ color: x.color !== destination?.color, background: x.background !== destination?.background }));
+  const stale = s.map((x) => ({ color: x?.color !== destination?.color, background: x?.background !== destination?.background }));
   const firstOff = stale.findIndex((x) => x.color || x.background);
   return {
     valid, reasons,

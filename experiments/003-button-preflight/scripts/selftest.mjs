@@ -367,6 +367,22 @@ check("verdict.positive", 3, "a route with cases and passing assertions passes",
   check("t4.same-pair", F, "an origin equal to the destination is invalid (a switch that changes nothing proves nothing)", !v(good, D, D).valid);
   check("t4.one-component", F, "an origin differing in one component only is invalid", !v(good, { ...D, color: O.color }, D).valid);
   check("t4.origin-not-rendered", F, "a run whose origin was not rendered before the commit is invalid, never compliant", (() => { const r = v({ ...good, before: D }); return !r.valid && !r.compliant; })());
+  // Codex review of 009B.3 at 76ae9f5: a blank first foreground followed by the destination pair was valid, foreground-only
+  // non-compliant and settled, which met NC3's assertion without measuring a foreground transition. Missing, empty or
+  // whitespace-only readings in any sample, in the pre-commit read, or in the expected pairs make the run invalid.
+  const blanks = { missing: undefined, empty: "", whitespace: " \t" };
+  const withSample = (i, k, val) => ({ ...good, samples: good.samples.map((x, j) => { if (j !== i) return x; const y = { ...x, [k]: val }; if (val === undefined) delete y[k]; return y; }) });
+  for (const [b, val] of Object.entries(blanks)) {
+    check(`t4.blank-first-fg.${b}`, F, `a ${b} first foreground reading, then the destination pair, is invalid, never compliant, and not reported as a foreground-only transition`,
+      (() => { const r = v(withSample(0, "color", val)); return !r.valid && !r.compliant && r.reasons.includes("a sample has a missing or blank colour reading"); })());
+    check(`t4.blank-first-bg.${b}`, F, `a ${b} first background reading, then the destination pair, is invalid, never compliant`, (() => { const r = v(withSample(0, "background", val)); return !r.valid && !r.compliant; })());
+    check(`t4.blank-later.${b}`, F, `a ${b} foreground reading in a later sample is invalid`, !v(withSample(7, "color", val)).valid);
+    check(`t4.blank-before.${b}`, F, `a ${b} colour in the pre-commit read is invalid, even when the origin is blank in the same component`,
+      !v({ ...good, before: { ...O, color: val } }).valid && !v({ ...good, before: { ...O, color: val } }, { ...O, color: val }, D).valid);
+    check(`t4.blank-expected.${b}`, F, `a ${b} colour in the origin or destination pair is invalid`, !v(good, { ...O, background: val }, D).valid && !v(good, O, { ...D, color: val }).valid);
+  }
+  check("t4.null-sample", F, "a null sample in the list is invalid", !v({ ...good, samples: good.samples.map((x, i) => i === 3 ? null : x) }).valid);
+  check("t4.non-string-reading", F, "a non-string colour reading is invalid", !v(withSample(0, "color", 0)).valid);
 
   check("n1.match", F, "the expected name is a match", nameVerdict({ name: "Save changes" }, "Save changes") === "match");
   check("n1.wrong", F, "an incorrect expected name is a mismatch", nameVerdict({ name: "Save changes" }, "Save change") === "mismatch" && nameVerdict({ name: "Save changes" }, "Cancel") === "mismatch");

@@ -5,12 +5,16 @@
 //   computed   Playwright's own accessible-name computation over the DOM (locator.ariaSnapshotJSON(), and the role
 //              and name matcher getByRole). It runs in Playwright's injected script on every engine; it is not the
 //              browser's accessibility tree.
-//   browser-tree  The browser's accessibility tree: Chromium only, through CDP Accessibility.getPartialAXTree. It is
-//              what Chromium exposes to platform accessibility APIs. Playwright 1.65.1 offers no equivalent for Firefox or
-//              WebKit (page.accessibility is gone), so that capability is UNSUPPORTED there.
+//   browser-tree  Chromium's internal accessibility tree, through CDP Accessibility.getPartialAXTree: Chromium only. It
+//              is not platform accessibility API exposure (UIA, IAccessible2, AX), which is not observed. Playwright
+//              1.65.1 offers no equivalent for Firefox or WebKit (page.accessibility is gone), so that capability is
+//              UNSUPPORTED there.
 //   Neither layer is assistive-technology delivery: no screen reader or platform accessibility API is queried, and
 //   what a screen reader announces is not observed.
-// Each sample also records the real frames that passed while it was taken: sampling is by round trip, not per frame.
+// Each sample is a round trip, not a per-frame reading. It starts with a requestAnimationFrame callback count, times
+// only the ariaSnapshotJSON() read and, on Chromium, the CDP read (sampleMs), and ends with a second callback count.
+// The role and name matcher and Element.computedName are read afterwards, outside the timed and counted window.
+// Callback counts are not rendered-frame counts.
 //   node experiments/003-button-preflight/scripts/probe-accessible-name.mjs [route-or-engine ...]
 import { openFixture, playwrightVersion, runProbe } from "./lib/engines.mjs";
 import { nameVerdict } from "./lib/classify.mjs";

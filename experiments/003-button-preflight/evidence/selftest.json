@@ -4430,6 +4430,108 @@
       "pass": true
     },
     {
+      "id": "t4.blank-first-fg.missing",
+      "finding": "009B.3",
+      "claim": "a missing first foreground reading, then the destination pair, is invalid, never compliant, and not reported as a foreground-only transition",
+      "pass": true
+    },
+    {
+      "id": "t4.blank-first-bg.missing",
+      "finding": "009B.3",
+      "claim": "a missing first background reading, then the destination pair, is invalid, never compliant",
+      "pass": true
+    },
+    {
+      "id": "t4.blank-later.missing",
+      "finding": "009B.3",
+      "claim": "a missing foreground reading in a later sample is invalid",
+      "pass": true
+    },
+    {
+      "id": "t4.blank-before.missing",
+      "finding": "009B.3",
+      "claim": "a missing colour in the pre-commit read is invalid, even when the origin is blank in the same component",
+      "pass": true
+    },
+    {
+      "id": "t4.blank-expected.missing",
+      "finding": "009B.3",
+      "claim": "a missing colour in the origin or destination pair is invalid",
+      "pass": true
+    },
+    {
+      "id": "t4.blank-first-fg.empty",
+      "finding": "009B.3",
+      "claim": "a empty first foreground reading, then the destination pair, is invalid, never compliant, and not reported as a foreground-only transition",
+      "pass": true
+    },
+    {
+      "id": "t4.blank-first-bg.empty",
+      "finding": "009B.3",
+      "claim": "a empty first background reading, then the destination pair, is invalid, never compliant",
+      "pass": true
+    },
+    {
+      "id": "t4.blank-later.empty",
+      "finding": "009B.3",
+      "claim": "a empty foreground reading in a later sample is invalid",
+      "pass": true
+    },
+    {
+      "id": "t4.blank-before.empty",
+      "finding": "009B.3",
+      "claim": "a empty colour in the pre-commit read is invalid, even when the origin is blank in the same component",
+      "pass": true
+    },
+    {
+      "id": "t4.blank-expected.empty",
+      "finding": "009B.3",
+      "claim": "a empty colour in the origin or destination pair is invalid",
+      "pass": true
+    },
+    {
+      "id": "t4.blank-first-fg.whitespace",
+      "finding": "009B.3",
+      "claim": "a whitespace first foreground reading, then the destination pair, is invalid, never compliant, and not reported as a foreground-only transition",
+      "pass": true
+    },
+    {
+      "id": "t4.blank-first-bg.whitespace",
+      "finding": "009B.3",
+      "claim": "a whitespace first background reading, then the destination pair, is invalid, never compliant",
+      "pass": true
+    },
+    {
+      "id": "t4.blank-later.whitespace",
+      "finding": "009B.3",
+      "claim": "a whitespace foreground reading in a later sample is invalid",
+      "pass": true
+    },
+    {
+      "id": "t4.blank-before.whitespace",
+      "finding": "009B.3",
+      "claim": "a whitespace colour in the pre-commit read is invalid, even when the origin is blank in the same component",
+      "pass": true
+    },
+    {
+      "id": "t4.blank-expected.whitespace",
+      "finding": "009B.3",
+      "claim": "a whitespace colour in the origin or destination pair is invalid",
+      "pass": true
+    },
+    {
+      "id": "t4.null-sample",
+      "finding": "009B.3",
+      "claim": "a null sample in the list is invalid",
+      "pass": true
+    },
+    {
+      "id": "t4.non-string-reading",
+      "finding": "009B.3",
+      "claim": "a non-string colour reading is invalid",
+      "pass": true
+    },
+    {
       "id": "n1.match",
       "finding": "009B.3",
       "claim": "the expected name is a match",
@@ -4644,7 +4746,7 @@
       "pass": true,
       "detail": {
         "runs": 21,
-        "samples": 364
+        "samples": 369
       }
     },
     {
@@ -4692,7 +4794,7 @@
       "pass": true,
       "detail": {
         "runs": 21,
-        "samples": 393
+        "samples": 388
       }
     },
     {
@@ -4740,7 +4842,7 @@
       "pass": true,
       "detail": {
         "runs": 21,
-        "samples": 409
+        "samples": 408
       }
     },
     {
@@ -4782,6 +4884,6 @@
       ]
     }
   ],
-  "passed": 269,
-  "total": 269
+  "passed": 286,
+  "total": 286
 }

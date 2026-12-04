@@ -126,14 +126,14 @@ await runProbe("render-clock",
     for (const { control, r } of runs) {
       const v = classifyRenderRun(r, ORIGIN, DESTINATION, SPAN_MS);
       r.verdict = v;
-      rec.assert(`${r.id}.valid`, "the run is valid evidence: origin rendered before the commit, at least two samples, all after the commit, strictly increasing frame timestamps, non-decreasing sample times, a span of at least 300 ms, a first sample within 100 ms",
+      rec.assert(`${r.id}.valid`, "the run is valid evidence: every colour reading non-blank, origin rendered before the commit, at least two samples, all after the commit, strictly increasing frame timestamps, non-decreasing sample times, a span of at least 300 ms, a first sample within 100 ms",
         [], v.reasons);
       if (control.compliant) {
         rec.assert(`${r.id}.detected`, "positive control: with no transition, the first sample and every later one equal the destination pair",
           { compliant: true, firstIsDestination: true }, { compliant: v.compliant, firstIsDestination: v.firstIsDestination });
       } else {
-        rec.assert(`${r.id}.detected`, `negative control (${control.rule}): classified non-compliant through the expected components, and settled on the destination within the span`,
-          { compliant: false, offComponents: control.off, settled: true }, { compliant: v.compliant, offComponents: v.offComponents, settled: v.settled });
+        rec.assert(`${r.id}.detected`, `negative control (${control.rule}): on a valid run, classified non-compliant through the expected components, and settled on the destination within the span`,
+          { valid: true, compliant: false, offComponents: control.off, settled: true }, { valid: v.valid, compliant: v.compliant, offComponents: v.offComponents, settled: v.settled });
         if (control.oldPairIntactFirst) rec.assert(`${r.id}.old-pair-first`, "NC5: the old pair is still intact in the first sample", true, v.oldPairIntactFirst);
       }
       const intervals = r.samples.slice(1).map((s, i) => round(s.ts - r.samples[i].ts));
