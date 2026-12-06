@@ -590,6 +590,11 @@ check("verdict.positive", 3, "a route with cases and passing assertions passes",
     swap(m, "click", "pointerdown", "mousedown"); m.inputs.click.trace.unshift(["pointerdown", "cand", false, "mouse", false]); }, "AD3trace", ["click"]);
   dep("blocked-implicit-order", "an implicit submission in C5 whose cancelled click on SP1 precedes the trusted keydown on #field, after an untrusted keydown there (passed before this correction)", c5, (m) => {
     const t = m.inputs.implicit.trace, c = t.splice(t.findIndex((e) => e[0] === "click" && e[1] === "cand"), 1)[0]; t.unshift(["keydown", "field", false, "Enter", false], c); }, "AD3trace", ["implicit"]);
+  // Codex review at 7a63aee: the cancellation was not bound to the input's own single keydown.
+  dep("blocked-enter-second-keydown", "Enter in C5 whose trusted keydown is not cancelled, with a second trusted, cancelled Enter keydown after the keyup as the only cancellation (passed before this correction)", c5, (m) => {
+    edit(m, "enter", "keydown", (e) => { e[2] = false; }); m.inputs.enter.trace.push(["keydown", "cand", true, "Enter", true]); }, "AD3trace", ["enter"]);
+  dep("blocked-space-second-keydown", "Space in C5 whose trusted keydown is not cancelled, with a second trusted, cancelled Space keydown after the keyup as the only cancellation (passed before this correction)", c5, (m) => {
+    edit(m, "space", "keydown", (e) => { e[2] = false; }); m.inputs.space.trace.push(["keydown", "cand", true, " ", true]); }, "AD3trace", ["space"]);
   dep("enter-onclick-late", "Enter whose onClick runs only after key up, while the DOM click and submit come on key down (passed before this correction)", c0, (m) => { m.inputs.enter.onClickAfterDown = 0; }, "activation", ["enter"]);
   dep("space-onclick-early", "Space whose onClick runs on key down, while the DOM click and submit wait for key up (passed before this correction)", c0, (m) => { m.inputs.space.onClickAfterDown = 1; }, "activation", ["space"]);
   inv("keys-unreached-c0", "C0 whose Enter and Space were skipped because Tab missed the button (passed before this correction: activation met)", c0, (m) => { m.tab.forward = false; m.tab.reverse = false; m.inputs.enter = { attempted: false }; m.inputs.space = { attempted: false }; });

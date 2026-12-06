@@ -6072,6 +6072,40 @@
       }
     },
     {
+      "id": "capability.departs.blocked-enter-second-keydown",
+      "finding": "009B.4 Chunk 3",
+      "claim": "Enter in C5 whose trusted keydown is not cancelled, with a second trusted, cancelled Enter keydown after the keyup as the only cancellation (passed before this correction): AD3trace departs through enter",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "enter"
+        ],
+        "details": {
+          "enter": [
+            "2 trusted keydowns, not 1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "capability.departs.blocked-space-second-keydown",
+      "finding": "009B.4 Chunk 3",
+      "claim": "Space in C5 whose trusted keydown is not cancelled, with a second trusted, cancelled Space keydown after the keyup as the only cancellation (passed before this correction): AD3trace departs through space",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "space"
+        ],
+        "details": {
+          "space": [
+            "2 trusted keydowns, not 1"
+          ]
+        }
+      }
+    },
+    {
       "id": "capability.departs.enter-onclick-late",
       "finding": "009B.4 Chunk 3",
       "claim": "Enter whose onClick runs only after key up, while the DOM click and submit come on key down (passed before this correction): activation departs through enter",
@@ -6291,6 +6325,6 @@
       }
     }
   ],
-  "passed": 379,
-  "total": 379
+  "passed": 381,
+  "total": 381
 }

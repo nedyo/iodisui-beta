@@ -332,13 +332,21 @@ function blockedTraceFailures(exp, k, i, ref) {
     else if (clicks.length && !inOrder(es, pd, ["click", "cand", trusted])) f.push("the click does not follow the pointerdown");
   }
   if (k === "click" || k === "tap") { const x = cancelledClick(); if (x) f.push(x); }
+  // One Enter or Space attempt is exactly one trusted keydown and one trusted keyup of that key on the button, in that
+  // order, and the cancellation (or the click that follows) is bound to that keydown. An additional or ambiguous matching
+  // key event departs. (Codex review at 7a63aee: an uncancelled keydown passed when a second trusted, cancelled keydown
+  // of the same key supplied the cancellation.)
   if (k === "enter" || k === "space") {
-    const key = KEYS[k], kd = ["keydown", "cand", keyed(key)], ku = ["keyup", "cand", keyed(key)];
-    if (!inOrder(es, kd)) f.push("no trusted keydown");
-    if (!inOrder(es, ku)) f.push("no trusted keyup");
-    else if (!inOrder(es, kd, ku)) f.push("the keyup does not follow the keydown");
-    if (clicks.length === 0) { if (!es.some((e) => e.type === "keydown" && e.target === "cand" && keyed(key)(e) && e.prevented)) f.push("no click follows, but the trusted keydown is not cancelled"); }
-    else { const x = cancelledClick(); if (x) f.push(x); else if (!inOrder(es, kd, ["click", "cand", trusted])) f.push("the click does not follow the trusted keydown"); }
+    const key = KEYS[k], own = (type) => es.filter((e) => e.type === type && e.target === "cand" && keyed(key)(e));
+    const kds = own("keydown"), kus = own("keyup");
+    if (kds.length !== 1) f.push(kds.length ? `${kds.length} trusted keydowns, not 1` : "no trusted keydown");
+    if (kus.length !== 1) f.push(kus.length ? `${kus.length} trusted keyups, not 1` : "no trusted keyup");
+    if (kds.length === 1 && kus.length === 1) {
+      const kd = es.indexOf(kds[0]);
+      if (es.indexOf(kus[0]) < kd) f.push("the keyup does not follow the keydown");
+      if (clicks.length === 0) { if (!kds[0].prevented) f.push("no click follows, but the trusted keydown is not cancelled"); }
+      else { const x = cancelledClick(); if (x) f.push(x); else if (es.indexOf(clicks[0]) < kd) f.push("the click does not follow the trusted keydown"); }
+    }
   }
   if (k === "implicit") {
     const kd = ["keydown", "field", keyed("Enter")];
