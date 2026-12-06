@@ -129,6 +129,7 @@ function summarize(l, target, down = null) {
       note: fd.has(s.withSubmitter, "note", "x"), intentWithoutSubmitter: fd.hasKey(s.withoutSubmitter, "intent"), submitterError: s.submitterError })),
     clicksAfterDown: down ? down.events.filter((e) => e.type === "click" && e.target === target).length : null,
     submitsAfterDown: down ? down.submits.length : null,
+    onClickAfterDown: down ? down.handlers.filter((x) => x.target === target && x.handler === "onClick").length : null,
     // Delivered events in order: [type, target, final defaultPrevented, pointerType or key, isTrusted].
     trace: l.events.filter((e) => e.type !== "focus" && e.type !== "blur").map((e) => [e.type, e.target, e.defaultPrevented, e.pointerType || e.key || null, e.trusted]),
     handlerOrder: l.handlers.filter((x) => x.target === target).map((x) => x.handler),
@@ -384,7 +385,14 @@ const summary = await runProbe("candidate-capabilities",
         { root: c.ad1.snapshot.cand.tag, buttons: c.ad1.snapshot.buttonsInF, refIsRoot: c.ad1.snapshot.refIsCand, refIsButton: c.ad1.snapshot.refIsButton, forwarded: c.ad1.forwarded });
       rec.assert(`${id}.N2`, `${id}: an omitted type renders type="button", and #plain never submits by click, Enter or Space`,
         { type: "button", click: 0, enter: 0, space: 0 }, { type: c.ad1.snapshot.plain.type, click: c.plain.click.submits?.length, enter: c.plain.enter.submits?.length, space: c.plain.space.submits?.length });
-      rec.assert(`${id}.C0`, `${id} C0: every input activates once with SP1 as submitter (Enter on key down, Space on key up)`, "meets", classifyCandidateRow(measured("C0", c.configs.C0)).criteria.activation?.status);
+      // React Aria's usePress invokes onClick from its capturing keyup listener (triggerSyntheticClick), so Enter's DOM
+      // click and submit come on key down and its onClick on key up: a K2 departure on Enter only (Audit 030 §10).
+      const c0 = classifyCandidateRow(measured("C0", c.configs.C0)).criteria.activation;
+      rec.assert(`${id}.C0`, id === "rac"
+        ? "rac C0: every input activates once with SP1 as submitter, Enter's click and submit on key down and Space's on key up; Enter's onClick runs on key up (K2 departs on Enter only)"
+        : `${id} C0: every input activates once with SP1 as submitter (Enter on key down, Space on key up, onClick included)`,
+        id === "rac" ? { status: "departs", details: { enter: ["onClick ran 0 times after Enter key down, not 1"] } } : { status: "meets", details: {} },
+        { status: c0?.status, details: c0?.details ?? {} });
       rec.assert(`${id}.C3.disabled`, `${id} C3: native disabled and data-disabled on the button, skipped by Tab, no activation or submit`,
         { disabled: true, dataDisabled: true, ariaDisabled: false, tab: false, activation: "meets" },
         { disabled: Object.hasOwn(c.configs.C3.attrs, "disabled"), dataDisabled: Object.hasOwn(c.configs.C3.attrs, "data-disabled"), ariaDisabled: Object.hasOwn(c.configs.C3.attrs, "aria-disabled"),

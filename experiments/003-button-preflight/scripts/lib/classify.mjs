@@ -213,11 +213,13 @@ export function classifyReactL2(run, label = "Saving") {
 // approximates (§4.3, AD2–AD4, K1, D1, D2, F2–F4). Pure, so the self-test can feed it failing records. The result is a
 // capability classification, not a probe verdict: "meets" or "departs" per criterion, or "n/a", with the reasons per
 // input in `details`. A run is invalid, and classifies nothing, when an attempted input lacks its attempt proof or its
-// event trace, a focusable configuration skipped a key input, or (in a natively disabled row) the native reference's
-// click or tap is missing, unproven or has no trace: missing evidence is never classified as meeting a criterion.
+// event trace, Enter or Space was not attempted in a row other than C3 and C4, the key-down counts of an enabled row are
+// missing, or (in a natively disabled row) the native reference's click or tap is missing, unproven or has no trace:
+// missing evidence is never classified as meeting a criterion.
 // m: { row, attrs, tab: { forward, reverse }, inputs: { click, tap, enter, space, implicit }, reference?: { click, tap } };
 // each input: { attempted, proof, trace, onClick, onPress, guarded: { onMouseDown, onPointerDown, onKeyDown, onKeyUp },
-//   submits: [{ form, submitter, intent, note, intentWithoutSubmitter, submitterError }], clicksAfterDown, submitsAfterDown };
+//   submits: [{ form, submitter, intent, note, intentWithoutSubmitter, submitterError }], clicksAfterDown, submitsAfterDown,
+//   onClickAfterDown };
 // trace: the delivered events in order, each [type, target, defaultPrevented, pointerType or key, isTrusted]. Each
 // reference input: { attempted, proof, trace } measured on the native reference (#ref) with the row's mirrored attributes.
 // (Codex review of Chunk 3 at 38ba81f: the earlier version skipped implicit submission in AD3, accepted a missing click
@@ -277,13 +279,16 @@ function enabledFailures(k, i) {
     f.push("no trusted pointerdown (mouse), mousedown, click sequence");
   if (k === "tap" && !inOrder(es, ["pointerdown", "cand", pointer("touch")], ["click", "cand", trusted]))
     f.push("no trusted pointerdown (touch), click sequence");
+  // K2: the DOM click, the submit and onClick each on key down for Enter, and none of them before key up for Space.
   if (k === "enter") {
     if (!inOrder(es, ["keydown", "cand", keyed("Enter")], ["click", "cand", trusted], ["keyup", "cand", keyed("Enter")])) f.push("no trusted keydown, click, keyup sequence");
     if (i.clicksAfterDown !== 1 || i.submitsAfterDown !== 1) f.push("Enter did not activate on key down");
+    if (i.onClickAfterDown !== 1) f.push(`onClick ran ${i.onClickAfterDown} times after Enter key down, not 1`);
   }
   if (k === "space") {
     if (!inOrder(es, ["keydown", "cand", keyed(" ")], ["keyup", "cand", keyed(" ")], ["click", "cand", trusted])) f.push("no trusted keydown, keyup, click sequence");
     if (i.clicksAfterDown !== 0 || i.submitsAfterDown !== 0) f.push("Space activated before key up");
+    if (i.onClickAfterDown !== 0) f.push(`onClick ran ${i.onClickAfterDown} times after Space key down, not 0`);
   }
   if (k === "implicit" && !inOrder(es, ["keydown", "field", keyed("Enter")], ["click", "cand", trusted], ["submit", "F"]))
     f.push("no trusted keydown on #field, implicit click on SP1, submit sequence");
@@ -310,27 +315,36 @@ function blockedTraceFailures(exp, k, i, ref) {
     if (!trusted(clicks[0])) return "the click is not trusted";
     return null;
   };
+  // Every order check uses the same trusted, typed events as the presence checks, so an untrusted or unrelated event
+  // (another pointer type, another key) can neither complete a sequence nor supply its cancellation.
+  // (Codex review of the corrective pass at 0180923: a keyup before the keydown, or an untrusted Escape keydown
+  // supplying the cancellation, passed.)
   if (k === "click") {
-    if (!inOrder(es, ["pointerdown", "cand", pointer("mouse")])) f.push("no trusted pointerdown (mouse)");
-    if (!inOrder(es, ["mousedown", "cand", trusted])) f.push("no trusted mousedown");
-    if (!inOrder(es, ["pointerdown", "cand"], ["mousedown", "cand"], ["click", "cand"]) && on(es, "mousedown", "cand").length && clicks.length) f.push("pointerdown, mousedown, click out of order");
+    const pd = ["pointerdown", "cand", pointer("mouse")], md = ["mousedown", "cand", trusted];
+    if (!inOrder(es, pd)) f.push("no trusted pointerdown (mouse)");
+    if (!inOrder(es, md)) f.push("no trusted mousedown");
+    else if (!inOrder(es, pd, md)) f.push("the mousedown does not follow the pointerdown");
+    else if (clicks.length && !inOrder(es, pd, md, ["click", "cand", trusted])) f.push("the click does not follow the pointerdown and mousedown");
   }
   if (k === "tap") {
-    if (!inOrder(es, ["pointerdown", "cand", pointer("touch")])) f.push("no trusted pointerdown (touch)");
-    if (clicks.length && !inOrder(es, ["pointerdown", "cand"], ["click", "cand"])) f.push("pointerdown, click out of order");
+    const pd = ["pointerdown", "cand", pointer("touch")];
+    if (!inOrder(es, pd)) f.push("no trusted pointerdown (touch)");
+    else if (clicks.length && !inOrder(es, pd, ["click", "cand", trusted])) f.push("the click does not follow the pointerdown");
   }
   if (k === "click" || k === "tap") { const x = cancelledClick(); if (x) f.push(x); }
   if (k === "enter" || k === "space") {
-    const key = KEYS[k];
-    if (!inOrder(es, ["keydown", "cand", keyed(key)])) f.push("no trusted keydown");
-    if (!inOrder(es, ["keyup", "cand", keyed(key)])) f.push("no trusted keyup");
-    if (clicks.length === 0) { if (!on(es, "keydown", "cand").some((e) => e.prevented)) f.push("no click follows, but the keydown is not cancelled"); }
-    else { const x = cancelledClick(); if (x) f.push(x); else if (!inOrder(es, ["keydown", "cand"], ["click", "cand"])) f.push("the click does not follow the keydown"); }
+    const key = KEYS[k], kd = ["keydown", "cand", keyed(key)], ku = ["keyup", "cand", keyed(key)];
+    if (!inOrder(es, kd)) f.push("no trusted keydown");
+    if (!inOrder(es, ku)) f.push("no trusted keyup");
+    else if (!inOrder(es, kd, ku)) f.push("the keyup does not follow the keydown");
+    if (clicks.length === 0) { if (!es.some((e) => e.type === "keydown" && e.target === "cand" && keyed(key)(e) && e.prevented)) f.push("no click follows, but the trusted keydown is not cancelled"); }
+    else { const x = cancelledClick(); if (x) f.push(x); else if (!inOrder(es, kd, ["click", "cand", trusted])) f.push("the click does not follow the trusted keydown"); }
   }
   if (k === "implicit") {
-    if (!inOrder(es, ["keydown", "field", keyed("Enter")])) f.push("no trusted keydown on #field");
+    const kd = ["keydown", "field", keyed("Enter")];
+    if (!inOrder(es, kd)) f.push("no trusted keydown on #field");
     const x = cancelledClick(); if (x) f.push(x.replace("on the button", "on SP1"));
-    else if (!inOrder(es, ["keydown", "field"], ["click", "cand"])) f.push("the click on SP1 does not follow the keydown");
+    else if (!inOrder(es, kd, ["click", "cand", trusted])) f.push("the click on SP1 does not follow the trusted keydown");
   }
   return f;
 }
@@ -344,10 +358,18 @@ export function classifyCandidateRow(m) {
     if (!inputs[k]?.attempted) reasons.push(`${k}: not attempted`);
     else if (inputs[k].proof !== true) reasons.push(`${k}: attempt proof missing`);
   }
+  // Enter and Space are not applicable only in the natively disabled rows (Audit 024 AD3 table). In every other row the
+  // key's attempt proof (the button is document.activeElement) is required, so a key skipped because Tab missed the
+  // button makes the run invalid instead of leaving activation, D1, D2 or the AD3 trace to the other inputs.
+  // (Codex review of the corrective pass at 0180923: C0 classified activation as meeting with Enter and Space skipped.)
   for (const k of ["enter", "space"]) {
     const i = inputs[k];
     if (i?.attempted && i.proof !== true) reasons.push(`${k}: attempt proof missing`);
-    if (m.tab?.forward === true && !i?.attempted) reasons.push(`${k}: the button is reachable by Tab but the key was not attempted`);
+    if (focusable && !i?.attempted) reasons.push(`${k}: not attempted in a row whose button must take focus (the attempt proof does not hold)`);
+    else if (m.tab?.forward === true && !i?.attempted) reasons.push(`${k}: the button is reachable by Tab but the key was not attempted`);
+    // K2's onClick timing: the onClick count after key down, beside the click and submit counts after key down.
+    if (exp.available && i?.attempted && !["clicksAfterDown", "submitsAfterDown", "onClickAfterDown"].every((n) => Number.isInteger(i[n])))
+      reasons.push(`${k}: the click, submit and onClick counts after key down are not all recorded`);
   }
   for (const [k, i] of Object.entries(inputs)) if (i?.attempted && !traceReadable(i.trace)) reasons.push(`${k}: event trace missing or without defaultPrevented and isTrusted`);
   if (exp.attr === "disabled") {
@@ -401,7 +423,7 @@ export function classifyCandidateRow(m) {
 // with its native reference inputs (r.reference) in natively disabled rows.
 export const candidateMeasurement = (row, r) => ({ row, attrs: r.attrs, tab: { forward: r.tab.reached.forward, reverse: r.tab.reached.reverse },
   inputs: Object.fromEntries(Object.entries(r.inputs).map(([k, i]) => [k, { attempted: i.attempted, proof: i.proof, trace: i.trace, onClick: i.onClick, onPress: i.onPress,
-    guarded: i.guarded, submits: i.submits, clicksAfterDown: i.clicksAfterDown, submitsAfterDown: i.submitsAfterDown }])),
+    guarded: i.guarded, submits: i.submits, clicksAfterDown: i.clicksAfterDown, submitsAfterDown: i.submitsAfterDown, onClickAfterDown: i.onClickAfterDown }])),
   ...(r.reference ? { reference: Object.fromEntries(Object.entries(r.reference).map(([k, i]) => [k, { attempted: i.attempted, proof: i.proof, trace: i.trace }])) } : {}) });
 
 // AD5: a candidate's focus and pseudo-class states against the native reference at the same steps of the same sequence.

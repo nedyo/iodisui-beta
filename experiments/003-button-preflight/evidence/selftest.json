@@ -5323,7 +5323,7 @@
       "claim": "a button reached by Tab whose Space was not attempted: the measurement is invalid and classifies nothing",
       "pass": true,
       "detail": [
-        "space: the button is reachable by Tab but the key was not attempted"
+        "space: not attempted in a row whose button must take focus (the attempt proof does not hold)"
       ]
     },
     {
@@ -5807,8 +5807,7 @@
         ],
         "details": {
           "tap": [
-            "no trusted pointerdown (touch)",
-            "pointerdown, click out of order"
+            "no trusted pointerdown (touch)"
           ]
         }
       }
@@ -5859,7 +5858,7 @@
         ],
         "details": {
           "space": [
-            "no click follows, but the keydown is not cancelled"
+            "no click follows, but the trusted keydown is not cancelled"
           ]
         }
       }
@@ -5986,6 +5985,154 @@
           ]
         }
       }
+    },
+    {
+      "id": "capability.departs.blocked-keyup-first",
+      "finding": "009B.4 Chunk 3",
+      "claim": "Enter in C5 with the keyup before the keydown (passed before this correction): AD3trace departs through enter",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "enter"
+        ],
+        "details": {
+          "enter": [
+            "the keyup does not follow the keydown"
+          ]
+        }
+      }
+    },
+    {
+      "id": "capability.departs.blocked-space-keyup-first",
+      "finding": "009B.4 Chunk 3",
+      "claim": "Space in C5 with the keyup before the keydown (passed before this correction): AD3trace departs through space",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "space"
+        ],
+        "details": {
+          "space": [
+            "the keyup does not follow the keydown"
+          ]
+        }
+      }
+    },
+    {
+      "id": "capability.departs.blocked-escape-cancels",
+      "finding": "009B.4 Chunk 3",
+      "claim": "Enter in C5 whose keydown is not cancelled, with an untrusted, cancelled Escape keydown as the only cancellation (passed before this correction): AD3trace departs through enter",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "enter"
+        ],
+        "details": {
+          "enter": [
+            "no click follows, but the trusted keydown is not cancelled"
+          ]
+        }
+      }
+    },
+    {
+      "id": "capability.departs.blocked-click-order",
+      "finding": "009B.4 Chunk 3",
+      "claim": "a mouse click in C5 whose trusted mousedown precedes the trusted pointerdown, with an untrusted pointerdown before both (passed before this correction): AD3trace departs through click",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "click"
+        ],
+        "details": {
+          "click": [
+            "the mousedown does not follow the pointerdown"
+          ]
+        }
+      }
+    },
+    {
+      "id": "capability.departs.blocked-implicit-order",
+      "finding": "009B.4 Chunk 3",
+      "claim": "an implicit submission in C5 whose cancelled click on SP1 precedes the trusted keydown on #field, after an untrusted keydown there (passed before this correction): AD3trace departs through implicit",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "implicit"
+        ],
+        "details": {
+          "implicit": [
+            "the click on SP1 does not follow the trusted keydown"
+          ]
+        }
+      }
+    },
+    {
+      "id": "capability.departs.enter-onclick-late",
+      "finding": "009B.4 Chunk 3",
+      "claim": "Enter whose onClick runs only after key up, while the DOM click and submit come on key down (passed before this correction): activation departs through enter",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "enter"
+        ],
+        "details": {
+          "enter": [
+            "onClick ran 0 times after Enter key down, not 1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "capability.departs.space-onclick-early",
+      "finding": "009B.4 Chunk 3",
+      "claim": "Space whose onClick runs on key down, while the DOM click and submit wait for key up (passed before this correction): activation departs through space",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "space"
+        ],
+        "details": {
+          "space": [
+            "onClick ran 1 times after Space key down, not 0"
+          ]
+        }
+      }
+    },
+    {
+      "id": "capability.invalid.keys-unreached-c0",
+      "finding": "009B.4 Chunk 3",
+      "claim": "C0 whose Enter and Space were skipped because Tab missed the button (passed before this correction: activation met): the measurement is invalid and classifies nothing",
+      "pass": true,
+      "detail": [
+        "enter: not attempted in a row whose button must take focus (the attempt proof does not hold)",
+        "space: not attempted in a row whose button must take focus (the attempt proof does not hold)"
+      ]
+    },
+    {
+      "id": "capability.invalid.keys-unreached-c5",
+      "finding": "009B.4 Chunk 3",
+      "claim": "C5 whose Enter and Space were skipped because Tab missed the button (passed before this correction: D1, D2 and the AD3 trace met): the measurement is invalid and classifies nothing",
+      "pass": true,
+      "detail": [
+        "enter: not attempted in a row whose button must take focus (the attempt proof does not hold)",
+        "space: not attempted in a row whose button must take focus (the attempt proof does not hold)"
+      ]
+    },
+    {
+      "id": "capability.invalid.no-onclick-after-down",
+      "finding": "009B.4 Chunk 3",
+      "claim": "Enter in C0 without its onClick count after key down: the measurement is invalid and classifies nothing",
+      "pass": true,
+      "detail": [
+        "enter: the click, submit and onClick counts after key down are not all recorded"
+      ]
     },
     {
       "id": "capability.departs.state-c5",
@@ -6144,6 +6291,6 @@
       }
     }
   ],
-  "passed": 369,
-  "total": 369
+  "passed": 379,
+  "total": 379
 }

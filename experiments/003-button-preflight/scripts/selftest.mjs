@@ -580,6 +580,21 @@ check("verdict.positive", 3, "a route with cases and passing assertions passes",
   dep("disabled-extra-mousedown", "a natively disabled row delivering a mousedown the native reference does not", c3, (m) => { m.inputs.click.trace.splice(1, 0, ["mousedown", "cand", false, null, true]); }, "AD3trace", ["click"]);
   dep("disabled-implicit-click", "an implicit-submission click on a natively disabled SP1 (passed before the correction: implicit submission was skipped)", c3, (m) => { m.inputs.implicit.trace.splice(1, 0, ["click", "cand", true, null, true]); }, "AD3trace", ["implicit"]);
   dep("disabled-implicit-submit", "an implicit submission of F in a natively disabled row (React Aria C4's type switch)", c3, (m) => { m.inputs.implicit.submits = [{ form: "F", submitter: null, intent: false }]; m.inputs.implicit.trace.splice(1, 0, ["submit", "F", true, null, true]); }, "AD3trace", ["implicit"]);
+  // Codex review of the corrective pass at 0180923: key and pointer order, event provenance and onClick timing.
+  const swap = (m, k, a, b) => { const t = m.inputs[k].trace, i = t.findIndex((e) => e[0] === a && e[1] === "cand"), j = t.findIndex((e) => e[0] === b && e[1] === "cand"); [t[i], t[j]] = [t[j], t[i]]; };
+  dep("blocked-keyup-first", "Enter in C5 with the keyup before the keydown (passed before this correction)", c5, (m) => { swap(m, "enter", "keydown", "keyup"); }, "AD3trace", ["enter"]);
+  dep("blocked-space-keyup-first", "Space in C5 with the keyup before the keydown (passed before this correction)", c5, (m) => { swap(m, "space", "keydown", "keyup"); }, "AD3trace", ["space"]);
+  dep("blocked-escape-cancels", "Enter in C5 whose keydown is not cancelled, with an untrusted, cancelled Escape keydown as the only cancellation (passed before this correction)", c5, (m) => {
+    edit(m, "enter", "keydown", (e) => { e[2] = false; }); m.inputs.enter.trace.unshift(["keydown", "cand", true, "Escape", false]); }, "AD3trace", ["enter"]);
+  dep("blocked-click-order", "a mouse click in C5 whose trusted mousedown precedes the trusted pointerdown, with an untrusted pointerdown before both (passed before this correction)", c5, (m) => {
+    swap(m, "click", "pointerdown", "mousedown"); m.inputs.click.trace.unshift(["pointerdown", "cand", false, "mouse", false]); }, "AD3trace", ["click"]);
+  dep("blocked-implicit-order", "an implicit submission in C5 whose cancelled click on SP1 precedes the trusted keydown on #field, after an untrusted keydown there (passed before this correction)", c5, (m) => {
+    const t = m.inputs.implicit.trace, c = t.splice(t.findIndex((e) => e[0] === "click" && e[1] === "cand"), 1)[0]; t.unshift(["keydown", "field", false, "Enter", false], c); }, "AD3trace", ["implicit"]);
+  dep("enter-onclick-late", "Enter whose onClick runs only after key up, while the DOM click and submit come on key down (passed before this correction)", c0, (m) => { m.inputs.enter.onClickAfterDown = 0; }, "activation", ["enter"]);
+  dep("space-onclick-early", "Space whose onClick runs on key down, while the DOM click and submit wait for key up (passed before this correction)", c0, (m) => { m.inputs.space.onClickAfterDown = 1; }, "activation", ["space"]);
+  inv("keys-unreached-c0", "C0 whose Enter and Space were skipped because Tab missed the button (passed before this correction: activation met)", c0, (m) => { m.tab.forward = false; m.tab.reverse = false; m.inputs.enter = { attempted: false }; m.inputs.space = { attempted: false }; });
+  inv("keys-unreached-c5", "C5 whose Enter and Space were skipped because Tab missed the button (passed before this correction: D1, D2 and the AD3 trace met)", c5, (m) => { m.tab.forward = false; m.tab.reverse = false; m.inputs.enter = { attempted: false }; m.inputs.space = { attempted: false }; });
+  inv("no-onclick-after-down", "Enter in C0 without its onClick count after key down", c0, (m) => { delete m.inputs.enter.onClickAfterDown; });
   dep("state-c5", "native disabled in C5", c5, (m) => { m.attrs.disabled = ""; }, "AD2", ["state-attribute"]);
   dep("data-c5", "no data-disabled in C5", c5, (m) => { delete m.attrs["data-disabled"]; }, "AD2", ["data-disabled"]);
   dep("tab-c5", "C5 not reached by Shift+Tab", c5, (m) => { m.tab.reverse = false; }, "K1", ["shift-tab"]);
