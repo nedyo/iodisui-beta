@@ -141,6 +141,7 @@ Behavior engine selection and integration boundaries remain [unresolved](#unreso
 - **Unresolved:** runtime feasibility of the fixture and its tooling, production accessibility validation, and behavior engine selection.
 - The four ADR-0031 Spinner paths remain a known source gap. The opaque inner focus band remains an unresolved design-review question. The Phase 0C obligations remain open.
 - No implementation, dependency installation, runtime experiment or engine selection is authorized.
+- Audit 024 was later amended for the comparative pilot by [Amendment 1](audits/024-task-009a-button-behavior-pilot-contract.md#11-amendment-1--comparative-pilot-contract-rulings-pd-1pd-7) on December 6, 2026 ([rulings](#button-comparative-pilot-contract-rulings-pd-1pd-7)); this acceptance and its record are unchanged.
 
 ## Task 009B.1 acceptance
 
@@ -193,7 +194,7 @@ Behavior engine selection and integration boundaries remain [unresolved](#unreso
 **Approved.** On December 6, 2026 the Creative Director formally accepted Chunk 3 of Checkpoint 009B.4, Candidate Capabilities, as completed, at `88bd7755224113a3854def102cc1cc5b9d11d742`, on the final independent Codex verdict at `88bd775`: PASS, Chunk 3 is ready for acceptance, with all three targeted checks passed. The previous targeted Codex verdict at `7a63aee` was "Hold Chunk 3 acceptance at `7a63aee`.", on an Enter and Space cancellation-provenance false pass corrected at `88bd775`. Earlier reviews: PASS WITH FINDINGS at `38ba81f`, and a hold at `0180923` on keyboard classifier gaps, each corrected. [Brief](tasks/009b-technical-preflight.md#chunk-3--candidate-capabilities-accepted) · [Audit 030 §10–§11](audits/030-task-009b4-candidate-capabilities.md#11-final-independent-verification-and-acceptance) · [Task record](PROJECT_HISTORY.md#task-009b4-chunk-3-candidate-capabilities)
 
 - Accept the candidate capability evidence of Audit 030: `candidate-capabilities` PASS 41/41 on all four routes, two runs per route identical, self-test 381/381. React Aria Components 1.23.0 and Base UI 1.9.0 from built-in props only, with native HTML within React 19.3.1 as the control; the capability comparison (§4), the adapter responsibilities AD1–AD7 (§5) and the findings (§6).
-- **Unresolved, preserved:** the contract decisions of [Audit 030 §7](audits/030-task-009b4-candidate-capabilities.md#7-material-blockers-for-the-comparative-pilot): React Aria `isPending` against Q3 and D1/F4; AD5 equality for pointer focus and `:active` in unavailable rows; AD3's expected trace where every input is blocked; the candidates' added `tabindex="0"`; D2 glue for every candidate but Base UI; React Aria's Enter `onClick` on key up against K2; and the measurement prerequisites carried forward from Audit 029 §6. Acceptance rules on none of them.
+- **Unresolved, preserved:** the contract decisions of [Audit 030 §7](audits/030-task-009b4-candidate-capabilities.md#7-material-blockers-for-the-comparative-pilot): React Aria `isPending` against Q3 and D1/F4; AD5 equality for pointer focus and `:active` in unavailable rows; AD3's expected trace where every input is blocked; the candidates' added `tabindex="0"`; D2 glue for every candidate but Base UI; React Aria's Enter `onClick` on key up against K2; and the measurement prerequisites carried forward from Audit 029 §6. Acceptance rules on none of them. (Ruled later on December 6, 2026: [PD-1–PD-7](#button-comparative-pilot-contract-rulings-pd-1pd-7).)
 - Carry forward the measurement limitations of Audit 030 §8: glue and the Base UI loading mapping are inferred, not tested; announcement sources are inventoried in the DOM only; names from Playwright's DOM computation per round trip; no candidate commit observation; headless Windows, Playwright WebKit not Safari, emulated touch.
 - Audit 024 is unchanged. No behavior engine is selected and no Audit 024 criterion has been run as a pilot criterion.
 
@@ -204,6 +205,64 @@ Behavior engine selection and integration boundaries remain [unresolved](#unreso
 - The preflight prerequisites of [Audit 024 §9](audits/024-task-009a-button-behavior-pilot-contract.md#9-blockers-missing-inputs-and-open-questions) are addressed within the limits recorded in Audits 025–030.
 - **Button Comparative Pilot: pending** the Audit 030 §7 contract decisions and explicit Creative Director authorization. Not authorized and not started.
 - **Unresolved:** behavior engine selection, runtime feasibility of the full Audit 024 fixture with candidate adapters, and production accessibility validation.
+- The Audit 030 §7 contract decisions were ruled later the same day: see [Button Comparative Pilot contract rulings](#button-comparative-pilot-contract-rulings-pd-1pd-7).
+
+## Button Comparative Pilot contract rulings (PD-1–PD-7)
+
+**Approved.** On December 6, 2026 the Creative Director approved seven rulings on the material blockers of [Audit 030 §7](audits/030-task-009b4-candidate-capabilities.md#7-material-blockers-for-the-comparative-pilot). They are recorded as [Audit 024 Amendment 1 (§11)](audits/024-task-009a-button-behavior-pilot-contract.md#11-amendment-1--comparative-pilot-contract-rulings-pd-1pd-7), which governs the Button Comparative Pilot where it differs from Audit 024 §1–§10. Documentation only. Task 009A is not reopened, no criterion is added, removed or weakened, no behavior engine is selected, and the pilot is not authorized.
+
+- **PD-1 (adapter ownership; §7 item 1).**
+  - Candidate-specific adapter logic is permitted without weakening functional requirements.
+  - React Aria's adapter does not use `isPending`; it owns the unavailable behavior of C1, C2, C5 and C6: attributes, activation blocking and guarded-handler suppression.
+  - Every candidate is evaluated against AD1–AD7 with the classes *supplied*, *glue* and *conflict*. Conflict means overriding or bypassing library behavior and carries greater negative weight than additive glue. No numerical weights or line-count limits.
+  - React Aria's engineering value is evaluated jointly with PD-6.
+  - Failing to block activation and the guarded handlers while preserving the required focusability is a FAIL.
+  - [Audit 024 §11.2, §11.7](audits/024-task-009a-button-behavior-pilot-contract.md#112-evaluation-framework-pd-1-pd-5)
+- **PD-2 (focus and native pseudo-states; item 2).**
+  - AD5's strict native-reference equality stays in the enabled rows.
+  - In the unavailable rows, `:hover` and `:active` may differ only where the approved appearance, accessibility and functional behavior stay intact.
+  - Pointer interaction may keep the previously focused element instead of reproducing the native reference's pointer focus.
+  - Keyboard focusability, the required focus retention across state changes, native `:focus-visible` and the complete ring are preserved.
+  - Every deviation is recorded.
+  - [Audit 024 §11.4](audits/024-task-009a-button-behavior-pilot-contract.md#114-focus-and-native-pseudo-states-pd-2-pd-4)
+- **PD-3 (event trace and functional outcome; item 3).**
+  - In C1–C6, outcome-based acceptance replaces AD3's mandatory event-sequence equality: a valid attempt proof, zero activations, zero submissions, zero guarded-handler calls, and the unguarded handlers as D2 requires.
+  - A missing attempt proof invalidates the run.
+  - Complete traces are kept as diagnostic evidence.
+  - Enabled-row requirements are unchanged.
+  - [Audit 024 §11.3](audits/024-task-009a-button-behavior-pilot-contract.md#113-unavailable-rows-outcomes-not-traces-pd-3-pd-5)
+- **PD-4 (added `tabindex`; item 4).**
+  - The consequences of `tabindex="0"` are evaluated, not its presence.
+  - Enabled-row departures it causes must be corrected; unresolved ones fail AD5. PD-2 applies to the unavailable rows.
+  - Browser-specific hacks are prohibited.
+  - Bypassing library behavior is conflict.
+  - Feasibility of removal is unverified.
+- **PD-5 (guarded event handlers; item 5).**
+  - D2 is unchanged.
+  - Candidate-specific handler suppression is permitted.
+  - Blocking logic stays outside the shared wrapper.
+  - Contributions are classified under PD-1.
+- **PD-6 (Enter activation; item 6).**
+  - K2 is preserved: Enter on key down, Space on key up, exactly once.
+  - An isolated native-click alternative to React Aria's `usePress` activation is permitted. Bypassing `usePress` is conflict.
+  - It requires evidence of no duplicate activation, correct form submission and complete unavailable-state blocking.
+  - Feasibility is unverified.
+  - [Audit 024 §11.5](audits/024-task-009a-button-behavior-pilot-contract.md#115-enter-activation-pd-6)
+- **PD-7 (measurement prerequisites; item 7).**
+  - [Audit 029 §6](audits/029-task-009b4-react-runtime-preflight.md#6-limitations) is carried forward: explicit adapter commit boundaries, and explicit treatment of candidate-internal or unmarked mutations. Delivery attribution is not proof of mutation origin.
+  - AD6's document-wide inventory runs throughout L1–L2f.
+  - React Aria's generated-id normalization is reused.
+  - These are addressed within the comparative pilot, not by another preflight.
+  - Insufficient evidence must not produce a PASS.
+  - [Audit 024 §11.6](audits/024-task-009a-button-behavior-pilot-contract.md#116-measurement-prerequisites-pd-7)
+- **Acceptance framework.** One candidate-neutral framework for the pilot: [Audit 024 §11.8](audits/024-task-009a-button-behavior-pilot-contract.md#118-comparative-pilot-acceptance-framework).
+- **Unchanged.**
+  - The Q1–Q8 resolutions, D2 and K2.
+  - The enabled-row requirements.
+  - Audit 024 §1–§10 as accepted at `f370111`.
+  - Audit 030's evidence and findings.
+- **Unresolved.** Behavior engine selection, runtime feasibility of the full fixture with candidate adapters (including PD-4 removal and PD-6), and production accessibility validation.
+- **Button Comparative Pilot: pending** separate, explicit Creative Director authorization. Not started.
 
 ## Approved repository workflow
 
@@ -238,7 +297,7 @@ Behavior engine selection and integration boundaries remain [unresolved](#unreso
 
 - Behavior engine selection and integration boundaries.
 - Runtime feasibility of the Task 009A Button fixture and its tooling, to be assessed by [Task 009B](#proposed-task-009b-technical-preflight). The browsers, tooling and native baselines were established in [Checkpoint 009B.1](#task-009b1-acceptance), the emulation and plain JavaScript clock capabilities in [Checkpoint 009B.2](#task-009b2-acceptance), the real render clock and accessible-name sampling in [Checkpoint 009B.3](#task-009b3-acceptance) ([consolidated outcome](tasks/009b-technical-preflight.md#consolidated-outcome-of-009b1009b3)), React commit and mutation logging under the emulated clock in [Checkpoint 009B.4 Chunk 2](#task-009b4-chunk-2-acceptance), and the candidates' built-in Button capabilities in [Chunk 3](#task-009b4-chunk-3-acceptance). Feasibility of the full fixture with candidate adapters is not established; it belongs to the Button Comparative Pilot.
-- The Audit 030 §7 contract decisions for the Button Comparative Pilot ([Audit 030 §7](audits/030-task-009b4-candidate-capabilities.md#7-material-blockers-for-the-comparative-pilot)). The pilot is pending these decisions and explicit Creative Director authorization.
+- Feasibility, within the Button Comparative Pilot, of the adapter responses the [PD-1–PD-7 rulings](#button-comparative-pilot-contract-rulings-pd-1pd-7) permit: removing or neutralizing the candidates' `tabindex` (PD-4), React Aria's native-click activation (PD-6) and its adapter-owned unavailable behavior (PD-1). The Audit 030 §7 contract decisions themselves were ruled on December 6, 2026. The pilot is pending explicit Creative Director authorization.
 - Production accessibility validation: real assistive technology, axe, real Safari and real forced-colours modes ([Audit 024 §8](audits/024-task-009a-button-behavior-pilot-contract.md#8-exclusions-and-deferred-evidence)).
 - Selection and scope of a reference implementation.
 - The complete contract for authoring future tokens, beyond the frozen-snapshot alias profile accepted in Phase 2.

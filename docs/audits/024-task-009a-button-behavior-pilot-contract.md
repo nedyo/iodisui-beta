@@ -7,11 +7,14 @@
 - **Method** Targeted reads of the approved legacy Button specification and the directly relevant ADRs and reviews, and a targeted search of `src/tokens/tokens.css` for the properties Button consumes. No component, runtime experiment, dependency, token, Figma or legacy change. No test in this audit has been run: every verification method below is a design.
 - **Revisions** The first assessment was reported to the Creative Director in chat. Codex reassessed it as **FAIL**: three blockers and several verification clarifications (§2). The Creative Director accepted the Codex findings, the Q1–Q8 resolutions (§3) and the reduction to three parameterized specimens. A Codex corrective verification of this audit at `2508fd7` found four remaining blockers and four clarifications (§2.1); the Creative Director authorized documentation-only corrections, applied here. Four targeted assertion corrections at `2fa90b9` follow (§2.2). This audit is the complete corrected assessment.
 - **Acceptance** **Accepted** by the Creative Director on December 3, 2026 at `f370111ee40e76f1a5f3b36a27d1b38c6195853d`, after the final independent Codex PASS with no remaining material blockers ([decision](../DECISIONS.md#task-009a-acceptance)). The acceptance covers the contract as written; it runs no criterion and establishes no runtime feasibility.
+- **Amendment 1** December 6, 2026: the Creative Director's contract rulings PD-1–PD-7 on [Audit 030 §7](030-task-009b4-candidate-capabilities.md#7-material-blockers-for-the-comparative-pilot), recorded in [§11](#11-amendment-1--comparative-pilot-contract-rulings-pd-1pd-7) ([decision](../DECISIONS.md#button-comparative-pilot-contract-rulings-pd-1pd-7)). §1–§10 are preserved as accepted at `f370111`; for the Button Comparative Pilot, §11 governs where it differs from them. Documentation only: no criterion run, Task 009A not reopened, no engine selected, the pilot not authorized.
 - **Legacy references** Citations refer to the read-only legacy checkout `E:\Dev Vibe\iodisUI` at `8ec83455c018ecb914affea4132c95381e7f85e0`. Line numbers are at that revision.
 
 ## Verdict
 
 Button is suitable for a small, standalone behavior-engine experiment. This audit defines one fixture of three parameterized specimens, the same for the three candidates: native HTML within React, React Aria Components and Base UI. It defines 41 testable criteria, five negative controls for colour transitions, and seven adapter responsibilities, AD1–AD7, each with its own mandatory assertion. The fixture compares standalone activation, form behavior, focus, loading and the adapter work each candidate needs. It does not select an engine, commit to a public API, or change any approved legacy contract: the pilot-specific resolutions in §3 decide only how this pilot reads the contract.
+
+Amendment 1 (§11) records the approved rulings PD-1–PD-7 for the comparative pilot. It adds and removes no criterion; it changes how AD3 and AD5 are accepted in the unavailable rows, how adapter contributions are classified, and the pilot's measurement prerequisites.
 
 ## 1. Sources
 
@@ -187,6 +190,8 @@ Everything in the shared layer is identical for the three candidates and is fixt
 
 **Adapter responsibilities** (candidate-specific). Each is recorded per candidate as *supplied by the engine*, *adapter glue*, or *not achievable*, with the glue's size and any conflict. Each also has a mandatory assertion, so that the shared layer cannot absorb the work and a candidate difference stays observable:
 
+> **Amended for the comparative pilot** ([§11](#11-amendment-1--comparative-pilot-contract-rulings-pd-1pd-7)): contributions are classified as *supplied*, *glue* or *conflict* (§11.2, PD-1, PD-5); AD3 in C1–C6 is accepted by outcome (§11.3, PD-3); AD4 admits a native-click activation alternative for React Aria (§11.5, PD-6); AD5 permits recorded differences in C1–C6 and governs the added `tabindex` (§11.4, PD-2, PD-4); AD6 and the L2 measurements carry the prerequisites of §11.6 (PD-7). The table below is preserved as accepted.
+
 | ID | Responsibility | Assertion | Criteria |
 |---|---|---|---|
 | AD1 | Render exactly one native `<button>` as the root. `ref` is that button. Forward `type`, `name`, `value`, `id`, `className`, `aria-label`, `data-*` and the root hooks to it | **Probe run:** SP1 with `id="sp1"`, `className="probe"`, `aria-label="Save changes"`, `data-testid="sp1"` and `data-probe="1"`, besides its fixed `type`, `name` and `value`. Each attribute is present on the native button with exactly the passed value (`class` contains `probe`), together with `data-variant`, `data-size` and, in C1 and C2, `data-loading`, and none of them is on `surface` or any other element | A1, A4, N2 |
@@ -199,6 +204,8 @@ Everything in the shared layer is identical for the three candidates and is fixt
 
 **AD3 expected event traces.** Delivered events by input and combined-state row. In every unavailable row the adapter invokes no guarded handler, whether or not the browser delivers the native event. "Cancelled" means the event ends with `defaultPrevented` true.
 
+> **Amended for the comparative pilot** ([§11.3](#113-unavailable-rows-outcomes-not-traces-pd-3-pd-5)): in C1–C6 the delivered events in this table are diagnostic, not acceptance conditions; acceptance is by attempt proof and outcome. The C0, C7 column stays mandatory, unchanged.
+
 | Input | Attempt proof | C0, C7 | C1, C2, C5, C6 (`aria-disabled`) | C3, C4 (native `disabled`) |
 |---|---|---|---|---|
 | Mouse click on the button | The step's page coordinates hit-test to the button or a descendant (`document.elementFromPoint`) | `pointerdown`, `mousedown` and one `click` on the button, then one `submit` with `submitter` = SP1; `onPointerDown`, `onMouseDown` and `onClick` invoked once each | `pointerdown`, `mousedown` and `click` delivered to the button; the `click` is cancelled; no `submit` | No `click` and no `submit`. `pointerdown` and `mousedown` equal those of the native reference in the same browser: a browser may deliver or suppress them |
@@ -210,6 +217,8 @@ Everything in the shared layer is identical for the three candidates and is fixt
 ## 6. Acceptance criteria
 
 All are mandatory contracts for the pilot. Sources cite the legacy specification (`spec`) by section, or an ADR.
+
+> **Amendment 1** ([§11.1](#111-traceability)): no criterion below is added, removed or weakened. The rulings change the adapter assertions that serve D1, D2, F4 (AD3), K2, P1, F2, F3 (AD4), R1, P1, P2 (AD5), and L2g, N3 (AD6), and the measurement prerequisites of L1–L2g; §11.1 lists each reference.
 
 ### Anatomy and semantics
 
@@ -361,3 +370,124 @@ Recorded per candidate and compared, not passed or failed:
 - No criterion has been run, and no part of the tooling was checked. Feasibility is a prerequisite of the implementation preflight (§9).
 - The legacy specification was written with Base UI behavior in mind. §3 reads it for this pilot without changing it; a future engine decision may need its own specification revision.
 - Contrast minima in T4 come from the specification's pair table; the ratios themselves come from the token contrast report and are not recomputed here.
+
+## 11. Amendment 1 — Comparative pilot contract rulings (PD-1–PD-7)
+
+- **Date** December 6, 2026
+- **Approved by** the Creative Director: rulings PD-1–PD-7 on the material blockers of [Audit 030 §7](030-task-009b4-candidate-capabilities.md#7-material-blockers-for-the-comparative-pilot). [Decision](../DECISIONS.md#button-comparative-pilot-contract-rulings-pd-1pd-7)
+- **Recorded by** Claude Code, documentation only, on base `daf8942ea3a0a538511fd250b81ab4e926bf3c5e`. No criterion was run, no adapter written, no research or preflight done.
+- **Precedence.** §1–§10 are preserved as accepted at `f370111`, with their review history (§2) and the Q1–Q8 resolutions (§3). This section applies to the Button Comparative Pilot. Where it differs from §1–§10, it governs. No ruling conflicts with Q1–Q8.
+- **Not changed.** No criterion is added, removed or weakened, and the count stays 41. The specimens, rows C0–C7, negative controls NC1–NC5, browsers and the native-control rule (§4.1) are unchanged. No legacy specification or ADR changes. Task 009A is not reopened, no behavior engine is selected, and the comparative pilot is not authorized.
+
+### 11.1 Traceability
+
+| Ruling | Audit 030 §7 item | Amends in this audit | Criteria served (unchanged) |
+|---|---|---|---|
+| PD-1 Adapter ownership | 1 | §5: the classification of adapter contributions (§11.2); React Aria's unavailable rows (§11.7) | AD1–AD7 assertions; every criterion they serve |
+| PD-2 Focus and native pseudo-states | 2 | AD5 in C1–C6 (§11.4) | R1, P1, P2; K1, L1, R2 preserved |
+| PD-3 Event trace and functional outcome | 3 | AD3's assertion and its expected-trace table in C1–C6 (§11.3) | D1, D2, F4 |
+| PD-4 Added `tabindex` | 4 | AD5: consequences of the attribute (§11.4) | R1, P1, P2 |
+| PD-5 Guarded event handlers | 5 | AD3: ownership of handler suppression (§11.3); classification (§11.2) | D2 |
+| PD-6 Enter activation | 6 | AD4: a native-click alternative for React Aria (§11.5) | K2, P1, F2, F3 |
+| PD-7 Measurement prerequisites | 7 | §4.5 harness, AD6 and the L2 evidence (§11.6) | L1, L2a–L2g, N3 |
+
+Enabled-row requirements (C0, C7, and SP2) are unchanged by every ruling: the AD3 table's C0, C7 column, AD4's trace and AD5's strict equality stay mandatory there.
+
+### 11.2 Evaluation framework (PD-1, PD-5)
+
+Replaces §5's classification of each responsibility as *supplied by the engine*, *adapter glue* or *not achievable*, with the glue's size and any conflict. Recorded here before any implementation.
+
+- **Every candidate**, the native control included, is evaluated against AD1–AD7. Each contribution to a responsibility is recorded as one of:
+  - ***supplied***: the candidate's built-in behavior meets the assertion without adapter code;
+  - ***glue***: additive adapter code that meets the assertion without overriding or bypassing the candidate's behavior;
+  - ***conflict***: adapter code that overrides or bypasses the candidate's behavior to meet the assertion.
+- A responsibility may combine contributions. Each is recorded with what it does and, for a conflict, which library behavior it overrides or bypasses.
+- **Weighting.** Conflict carries greater negative weight than additive glue in the comparison. No numerical weight, score, line-count limit or size threshold applies; where the size of glue is recorded, it is descriptive. The comparison is qualitative and reported to the Creative Director.
+- **Requirements are not weakened.** Candidate-specific adapter logic is permitted, but the assertions and criteria are the same for every candidate. A failed assertion is a FAIL whatever the contributions; §5's *not achievable* is recorded as that failure. Failing to block activation and the guarded handlers in C1–C6 while preserving the focusability K1 requires (C1, C2, C5, C6) is a FAIL.
+- **Ownership (PD-5).** Handler suppression may be candidate-specific and is adapter code. The blocking logic stays outside the shared wrapper: AD3's static check of the shared source (no blocking, `preventDefault` or `stopPropagation`) is unchanged. Adapter contributions to AD3 are classified as above.
+
+### 11.3 Unavailable rows: outcomes, not traces (PD-3, PD-5)
+
+In C1–C6, this replaces AD3's requirement that the delivered events match the expected trace. For each input of the AD3 table (mouse click, touch tap, Enter and Space on the button, and Enter in `#field`), a run meets AD3 only when all of these hold:
+
+1. **Valid attempt proof**, as defined in the AD3 table and taken before the step. A missing proof makes the run invalid, never a pass. Enter and Space on the button stay not applicable in C3 and C4, where the button cannot take focus (K1).
+2. **Zero activations:** `onClick` is never invoked (D1).
+3. **Zero submissions** of form `F`, including implicit submission (D1, F4).
+4. **Zero guarded-handler calls:** `onClick`, `onMouseDown`, `onPointerDown`, `onKeyDown` and `onKeyUp` each run zero times (D2).
+5. **Correct unguarded-handler behavior under D2:** `onFocus` and `onBlur` run in C1, C2, C5 and C6; `onPointerEnter` runs in C1, C2, C5 and C6 and is recorded, not asserted, in C3 and C4.
+
+Which native events reach the button, their order and which of them are cancelled are not acceptance conditions in C1–C6. The complete trace of §5 is still recorded for every run as diagnostic evidence: the attempted input and its proof; the delivered events with target, `isTrusted` and final `defaultPrevented`; and the handlers the adapter received and invoked.
+
+D2 is unchanged. In C0 and C7, AD3's C0, C7 column and AD4's trace remain mandatory.
+
+### 11.4 Focus and native pseudo-states (PD-2, PD-4)
+
+Replaces AD5's assertion as follows.
+
+- **Enabled rows (C0, C7).** Unchanged: at every step of R1's sequence and of P1, `document.activeElement` and the matches of `:focus-visible`, `:hover` and `:active` equal the native reference's at the same step in the same browser.
+- **Unavailable rows (C1–C6)**, including R1's sequence repeated in C5 and C6. AD5's equality applies with two permitted differences:
+  - **`:hover` and `:active`** may differ from the native reference only where, at that step, the approved appearance, accessibility and functional behavior remain intact: the computed look is the row's approved look (D4: the variant's default in C1 and C2, the disabled look in C3–C6), `surface` has no press scale (P2), the ring follows R1 and is complete (R2), and §11.3's outcomes hold.
+  - **Pointer focus.** At a pointer step, `document.activeElement` may remain the element that had focus before the step, instead of the native reference's pointer-focus result.
+- **Preserved without exception:** keyboard focusability (K1); the focus retention across state changes that L1 and R1's last step require; native `:focus-visible`, with the ring present exactly when it matches (R1); and the complete ring in C1, C2, C5 and C6 (R2).
+- **Recording.** Every deviation from the native reference, permitted or not, is recorded per candidate, browser, row and step.
+- **Added `tabindex` (PD-4).** An added `tabindex="0"` is evaluated by its consequences, not its presence.
+  - In C0 and C7, a departure from the native reference caused by the attribute must be corrected by the adapter. An unresolved departure fails AD5.
+  - In C1–C6, the rules above apply.
+  - No browser-specific workaround is permitted: the adapter's code path is the same in every browser.
+  - A correction that overrides or bypasses the candidate's behavior, removal of the candidate's `tabindex` included, is *conflict* (§11.2). Whether removal is feasible is unverified.
+
+### 11.5 Enter activation (PD-6)
+
+- K2 is unchanged: Enter activates on key down and Space on key up, each exactly once. AD4's assertion is unchanged.
+- For React Aria, the adapter may take activation from the native `click`, as an isolated alternative to `usePress` activation. Bypassing `usePress` is *conflict* (§11.2).
+- The alternative counts only with evidence of all three:
+  - no duplicate activation: exactly one `onClick` per activation for every input in C0 and C7, and for the keys on SP2;
+  - correct form submission (F1–F3);
+  - complete unavailable-state blocking in C1–C6 (§11.3).
+- Its feasibility is unverified.
+
+### 11.6 Measurement prerequisites (PD-7)
+
+Addressed within the comparative pilot, not by another preflight:
+
+1. **Commit boundaries.** [Audit 029 §6](029-task-009b4-react-runtime-preflight.md#6-limitations) is carried forward. The pilot marks the adapter boundary's commits explicitly. It states how it treats mutations from candidate-internal or otherwise unmarked commits and records that treatment with its evidence. Delivery of a mutation to the observer with a commit is not proof of the mutation's origin, and no L2 result may rest on it as such.
+2. **Announcement inventory.** AD6's document-wide inventory (L2g: at initial mount and at every mutation) runs for every candidate throughout L1–L2f.
+3. **Generated ids.** React Aria's per-page id prefix (`react-aria<random>-`) is normalized with the existing Task 009B.4 Chunk 3 normalization (`canonical()` in `experiments/003-button-preflight/scripts/probe-candidate-capabilities.mjs`).
+4. **Fail closed.** Insufficient evidence never produces a PASS. A criterion whose required evidence is missing, or rests on an attribution the evidence cannot support, is not a pass.
+
+### 11.7 Candidate-specific rulings
+
+These apply the framework to the evidence of [Audit 030](030-task-009b4-candidate-capabilities.md). They do not change any criterion and judge no candidate in advance.
+
+- **React Aria Components.**
+  - The adapter does not use `isPending`, which conflicts with Q3 and AD6 and with D1 and F4 (Audit 030 §6 finding 5).
+  - The adapter owns the unavailable behavior of C1, C2, C5 and C6: the §4.3 attributes and `data-disabled` (AD2), activation blocking and guarded-handler suppression (AD3).
+  - Activation may follow §11.5.
+  - React Aria's engineering value is evaluated jointly under PD-1 and PD-6: what the candidate supplies, weighed against the glue and conflict its adapter needs.
+- **All candidates.**
+  - Guarded-handler suppression follows §11.3 and PD-5, including withholding `onPointerDown` where React invokes it on a natively disabled button (Audit 030 §6 finding 3).
+  - The added `tabindex` follows §11.4 (Audit 030 §6 findings 1, 7).
+  - Measured blocking mechanisms that depart from the written AD3 trace (Audit 030 §6 finding 4) are assessed under §11.3.
+  - Pointer-focus and `:active` differences in unavailable rows are assessed under §11.4.
+
+### 11.8 Comparative pilot acceptance framework
+
+For every candidate, native HTML within React, React Aria Components and Base UI alike:
+
+1. **The same contract.** The specimens, rows C0–C7, the 41 criteria, NC1–NC5, the AD1–AD7 assertions as amended here, and the browsers of §4.1. No criterion differs by candidate.
+2. **Valid evidence only.** Results are recorded per criterion, candidate, browser and row. A criterion passes only on valid runs with complete required evidence. A missing attempt proof invalidates the run (§11.3), and insufficient evidence is never a pass (§11.6). §4.1's rules for conditions a browser cannot emulate, and for browser findings shown identically by the native control, are unchanged.
+3. **Enabled rows (C0, C7, SP2).** Unchanged, including the AD3 and AD4 traces, AD5's strict equality and K2.
+4. **Unavailable rows (C1–C6).** AD3 is accepted by outcome (§11.3) and AD5 with its permitted, recorded differences (§11.4).
+5. **Adapter record.** Each AD1–AD7 contribution per candidate is *supplied*, *glue* or *conflict* (§11.2), with deviations (§11.4) and diagnostic traces (§11.3) kept as evidence.
+6. **Comparison.** The pilot reports pass and fail per criterion together with the adapter record. Conflict weighs more negatively than glue, without numerical weights. The pilot selects no engine; the Creative Director decides.
+
+### 11.9 Still open
+
+- **Feasibility, unverified:** removing or neutralizing the candidates' `tabindex` (PD-4); React Aria's native-click activation (PD-6); adapter-owned unavailable behavior for React Aria (PD-1); Base UI's loading rows through `disabled` and `focusableWhenDisabled` (an Audit 030 inference).
+- **Unresolved:** behavior engine selection, production accessibility validation, and the opaque inner focus band (§9).
+- **Not authorized:** the Button Comparative Pilot, which needs separate, explicit authorization.
+- Audit 030's evidence, findings and §7 text are unchanged.
+- **Interpretations for Creative Director confirmation.** Recorded at the drafting of this amendment; none decides a new contract question.
+  - PD-2's permission to keep the previously focused element on pointer interaction is read as applying to the unavailable rows only (§11.4). The enabled rows keep strict AD5 equality, which PD-2 and PD-4 both require.
+  - PD-3 requires the complete trace to be kept but does not say whether a run without it is invalid. §11.3 requires the trace but makes it no acceptance condition.
+  - No ruling covers Base UI's `aria-disabled="false"` in C7 (Audit 030 §6 finding 8). It stays a departure under N4 and AD2 as written.

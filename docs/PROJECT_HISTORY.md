@@ -325,3 +325,19 @@ Dated entries appended after the archive above, when a task's detail leaves the 
 - **Outcome.** The Audit 024 §9 preflight prerequisites are addressed within their recorded limits: managed browser routes and a fail-closed readiness gate; native input, focus and submission baselines; `(hover: none)` and forced-colours emulation; plain JavaScript and React clock, commit and mutation logging; real render-clock sampling; accessible-name sampling; and the candidates' built-in Button capabilities.
 - **Carried forward.** The Audit 030 §7 contract decisions; the limitations of Audits 025–030; the Phase 0C obligations. Unresolved: behavior engine selection, runtime feasibility of the full fixture with candidate adapters, production accessibility validation.
 - **Follow-up.** None authorized. The Button Comparative Pilot is pending the contract decisions and explicit Creative Director authorization.
+
+### Button Comparative Pilot contract rulings
+
+**December 6, 2026. Recorded; awaiting Creative Director acceptance.** The Creative Director approved the rulings PD-1–PD-7 on the material blockers of [Audit 030 §7](audits/030-task-009b4-candidate-capabilities.md#7-material-blockers-for-the-comparative-pilot) and authorized their recording as a documentation-only task. Owner Claude Code; base commit `daf8942`. Evidence: [Audit 024 Amendment 1 (§11)](audits/024-task-009a-button-behavior-pilot-contract.md#11-amendment-1--comparative-pilot-contract-rulings-pd-1pd-7). [Decision](DECISIONS.md#button-comparative-pilot-contract-rulings-pd-1pd-7)
+
+- **Objective.** Record the approved rulings and turn them into one unambiguous, candidate-neutral acceptance framework for the Button Comparative Pilot, without reopening Tasks 009A or 009B.
+- **Outcome.**
+  - Audit 024 §1–§10 are preserved as accepted at `f370111`, with marked pointers to Amendment 1 (§11), which governs the pilot where it differs from them.
+  - The amendment records the *supplied*, *glue* and *conflict* evaluation of AD1–AD7, with conflict weighted more negatively and no numerical weights (PD-1, PD-5).
+  - AD3 is accepted by outcome in C1–C6, with traces kept as diagnostics (PD-3).
+  - AD5 keeps strict equality in the enabled rows and permits recorded `:hover`, `:active` and pointer-focus differences in the unavailable rows, with the added `tabindex` judged by its consequences (PD-2, PD-4).
+  - A native-click activation alternative is permitted for React Aria, as conflict (PD-6).
+  - The pilot's measurement prerequisites are fail closed (PD-7).
+  - No criterion is added, removed or weakened. The 41 criteria, Q1–Q8, D2 and K2 are unchanged. Audit 030's evidence is unchanged, with a ruling note at §7.
+- **Carried forward.** Unverified feasibility of `tabindex` removal (PD-4), React Aria's native-click activation (PD-6), React Aria's adapter-owned unavailable behavior (PD-1) and Base UI's inferred loading rows. Unresolved: behavior engine selection and production accessibility validation.
+- **Follow-up.** None authorized. The Button Comparative Pilot needs separate, explicit authorization.
