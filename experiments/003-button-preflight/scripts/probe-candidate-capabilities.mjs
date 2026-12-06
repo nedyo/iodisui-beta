@@ -9,7 +9,9 @@
 //   base    C0 {}, C3 { disabled }, C5 { disabled, focusableWhenDisabled }, C7 { focusableWhenDisabled }   (no loading)
 // Per configuration, each in a fresh context: Tab and Shift+Tab; mouse click and touch tap at hit-tested coordinates;
 // Enter and Space on the button (key down and key up as separate steps) when Tab reaches it; Enter in #field (implicit
-// submission). The type-omitted #plain: click, Enter, Space. AD1: the probe attributes and the ref. AD5: focus and
+// submission). In the natively disabled rows (C3, C4), a mouse click and a touch tap on the native reference #ref with
+// the row's mirrored attributes, the oracle for AD3's pointerdown and mousedown (Audit 024 AD3 table; Codex review of
+// Chunk 3). The type-omitted #plain: click, Enter, Space. AD1: the probe attributes and the ref. AD5: focus and
 // pseudo-class states at each step of one sequence, candidate against the native reference with the row's mirrored
 // disabled and aria-disabled attributes only.
 // AD6 and AD7: state changes, focused and not, with the announcement-source inventory, the node handle and Playwright's
@@ -26,7 +28,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { evidenceDir, fd, runProbe } from "./lib/engines.mjs";
-import { classifyCandidateRow, compareToReference } from "./lib/classify.mjs";
+import { candidateMeasurement, classifyCandidateRow, compareToReference } from "./lib/classify.mjs";
 import { CANDIDATES, buildCandidates, candidatePageUrl, runtimeDir } from "../runtime/build.mjs";
 
 const PINS = { react: "19.3.1", "react-dom": "19.3.1", "react-aria-components": "1.23.0", "@base-ui/react": "1.9.0", esbuild: "0.28.2" };
@@ -127,7 +129,8 @@ function summarize(l, target, down = null) {
       note: fd.has(s.withSubmitter, "note", "x"), intentWithoutSubmitter: fd.hasKey(s.withoutSubmitter, "intent"), submitterError: s.submitterError })),
     clicksAfterDown: down ? down.events.filter((e) => e.type === "click" && e.target === target).length : null,
     submitsAfterDown: down ? down.submits.length : null,
-    trace: l.events.filter((e) => e.type !== "focus" && e.type !== "blur").map((e) => [e.type, e.target, e.defaultPrevented, e.pointerType || e.key || null]),
+    // Delivered events in order: [type, target, final defaultPrevented, pointerType or key, isTrusted].
+    trace: l.events.filter((e) => e.type !== "focus" && e.type !== "blur").map((e) => [e.type, e.target, e.defaultPrevented, e.pointerType || e.key || null, e.trusted]),
     handlerOrder: l.handlers.filter((x) => x.target === target).map((x) => x.handler),
   };
 }
@@ -136,6 +139,8 @@ async function inputCase(browser, candidate, config, input, target = "cand") {
   const touch = input === "tap";
   const { context, page, errors } = await open(browser, candidate, config, { touch });
   try {
+    // The native reference takes the row's rendered disabled and aria-disabled before the input (AD3, natively disabled rows).
+    if (target === "ref") await cap(page, "mirrorRef");
     if (input === "click" || input === "tap") {
       if (!touch) await page.mouse.move(NEUTRAL.x, NEUTRAL.y);
       const c = await cap(page, "centre", target);
@@ -254,6 +259,7 @@ async function runAll(browser) {
       void page;
       const r = { config, attrs: mounted.cand.attrs, type: mounted.cand.type, tab: await tabCase(browser, candidate, config), inputs: {} };
       for (const input of INPUTS) r.inputs[input] = await inputCase(browser, candidate, config, input);
+      if (config.disabled) r.reference = { click: await inputCase(browser, candidate, config, "click", "ref"), tap: await inputCase(browser, candidate, config, "tap", "ref") };
       c.configs[row] = r;
     }
     for (const input of ["click", "enter", "space"]) c.plain[input] = await inputCase(browser, candidate, {}, input, "plain");
@@ -268,9 +274,7 @@ async function runAll(browser) {
 }
 
 // ---- Classification: the capability matrix of one run ----
-const measured = (row, r) => ({ row, attrs: r.attrs, tab: { forward: r.tab.reached.forward, reverse: r.tab.reached.reverse },
-  inputs: Object.fromEntries(Object.entries(r.inputs).map(([k, i]) => [k, { attempted: i.attempted, proof: i.proof, onClick: i.onClick, onPress: i.onPress,
-    guarded: i.guarded, clicks: i.clicks, submits: i.submits, clicksAfterDown: i.clicksAfterDown }])) });
+const measured = candidateMeasurement;
 const AD1_EXPECTED = { id: ["cand"], class: ["cand"], ariaLabel: ["cand"], testid: ["cand"], probe: ["cand"], name: ["cand"], value: ["cand"] };
 function matrix(run) {
   const m = {};
@@ -288,7 +292,8 @@ function matrix(run) {
         extraRootAttributes: Object.keys(s.cand.attrs).filter((k) => !["id", "type", "name", "value", "class", "aria-label", "data-testid", "data-probe"].includes(k)).sort() },
       N2: { plainType: c.ad1.snapshot.plain.type },
       F1: Object.fromEntries(Object.entries(c.plain).map(([k, i]) => [k, i.attempted ? { proof: i.proof, submits: i.submits?.length ?? null, onClick: i.onClick ?? null } : { attempted: false }])),
-      rows: Object.fromEntries(Object.entries(rows).map(([row, v]) => [row, v.valid ? Object.fromEntries(Object.entries(v.criteria).map(([k, x]) => [k, x.status === "departs" ? `departs: ${x.failures.join(", ")}` : x.status])) : { invalid: v.reasons }])),
+      rows: Object.fromEntries(Object.entries(rows).map(([row, v]) => [row, v.valid ? Object.fromEntries(Object.entries(v.criteria).map(([k, x]) => [k, x.status === "departs"
+        ? `departs: ${x.failures.map((f) => (x.details?.[f] ? `${f} (${x.details[f].join("; ")})` : f)).join(", ")}` : x.status])) : { invalid: v.reasons }])),
       AD5: Object.fromEntries(Object.entries(ad5).map(([row, v]) => [row, v.valid ? (v.diffs.length ? v.diffs.map((d) => `${d.step}.${d.field}: ${d.candidate} (reference ${d.reference})`) : "identical") : "invalid"])),
       AD6: { sourcesObserved: sourcesSeen.length, inventoryEntries: c.toggles.reduce((n, t) => n + t.inventory.length, 0),
         byToggle: Object.fromEntries(c.toggles.map((t) => [t.id, t.inventory.filter((e) => e.kind === "inserted").map((e) => `${e.source.role ?? e.source.tag}${e.source.ariaLive ? `/${e.source.ariaLive}` : ""}`)])) },
@@ -340,6 +345,7 @@ const summary = await runProbe("candidate-capabilities",
     for (const [id, c] of Object.entries(A)) {
       for (const [row, r] of Object.entries(c.configs)) {
         for (const [input, i] of Object.entries(r.inputs)) if (i.attempted && !i.proof) rec.invalid(`attempt.${id}.${row}.${input}`, "the input's attempt proof holds", i.attempt);
+        for (const [input, i] of Object.entries(r.reference ?? {})) if (!i.attempted || !i.proof) rec.invalid(`attempt.${id}.${row}.reference.${input}`, "the input on the native reference is attempted with its proof", i.attempt);
       }
       for (const [input, i] of Object.entries(c.plain)) if (!i.attempted || !i.proof) rec.invalid(`attempt.${id}.plain.${input}`, "the input on #plain is attempted with its proof", i.attempt);
       for (const [row, q] of Object.entries(c.sequences)) for (const s of [q.cand, q.ref]) {

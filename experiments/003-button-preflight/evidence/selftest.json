@@ -5175,9 +5175,68 @@
     {
       "id": "capability.base",
       "finding": "009B.4 Chunk 3",
-      "claim": "the committed native C0 and Base UI C5 measurements classify as valid and meeting every criterion (the base of the conditions below)",
+      "claim": "the committed native C0 measurement meets every criterion and native C3 meets activation, K1 and the AD3 trace (it departs AD2 and D2 as measured); the committed Base UI C5 measurement meets every criterion except AD3's mouse-click trace, for the missing mousedown, and meets it with a mousedown added (the base of the conditions below)",
       "pass": true,
       "detail": [
+        {
+          "valid": true,
+          "reasons": [],
+          "criteria": {
+            "AD2": {
+              "status": "meets",
+              "failures": []
+            },
+            "K1": {
+              "status": "meets",
+              "failures": []
+            },
+            "activation": {
+              "status": "meets",
+              "failures": [],
+              "details": {}
+            },
+            "D2": {
+              "status": "n/a",
+              "failures": []
+            },
+            "AD3trace": {
+              "status": "n/a",
+              "failures": []
+            }
+          }
+        },
+        {
+          "valid": true,
+          "reasons": [],
+          "criteria": {
+            "AD2": {
+              "status": "departs",
+              "failures": [
+                "data-disabled"
+              ]
+            },
+            "K1": {
+              "status": "meets",
+              "failures": []
+            },
+            "activation": {
+              "status": "meets",
+              "failures": []
+            },
+            "D2": {
+              "status": "departs",
+              "failures": [
+                "click",
+                "tap"
+              ]
+            },
+            "AD3trace": {
+              "status": "meets",
+              "failures": [],
+              "details": {}
+            }
+          }
+        },
         {
           "valid": true,
           "reasons": [],
@@ -5195,12 +5254,19 @@
               "failures": []
             },
             "D2": {
-              "status": "n/a",
+              "status": "meets",
               "failures": []
             },
             "AD3trace": {
-              "status": "n/a",
-              "failures": []
+              "status": "departs",
+              "failures": [
+                "click"
+              ],
+              "details": {
+                "click": [
+                  "no trusted mousedown"
+                ]
+              }
             }
           }
         },
@@ -5226,7 +5292,8 @@
             },
             "AD3trace": {
               "status": "meets",
-              "failures": []
+              "failures": [],
+              "details": {}
             }
           }
         }
@@ -5278,6 +5345,42 @@
       ]
     },
     {
+      "id": "capability.invalid.no-trace",
+      "finding": "009B.4 Chunk 3",
+      "claim": "an attempted input without its event trace: the measurement is invalid and classifies nothing",
+      "pass": true,
+      "detail": [
+        "implicit: event trace missing or without defaultPrevented and isTrusted"
+      ]
+    },
+    {
+      "id": "capability.invalid.trace-untrusted-unknown",
+      "finding": "009B.4 Chunk 3",
+      "claim": "a trace entry without isTrusted (the pre-correction trace shape): the measurement is invalid and classifies nothing",
+      "pass": true,
+      "detail": [
+        "click: event trace missing or without defaultPrevented and isTrusted"
+      ]
+    },
+    {
+      "id": "capability.invalid.no-reference",
+      "finding": "009B.4 Chunk 3",
+      "claim": "a natively disabled row without the native reference's tap: the measurement is invalid and classifies nothing",
+      "pass": true,
+      "detail": [
+        "reference tap: not measured on the native reference with its attempt proof and trace"
+      ]
+    },
+    {
+      "id": "capability.invalid.reference-proof",
+      "finding": "009B.4 Chunk 3",
+      "claim": "a natively disabled row whose native reference click lacks its attempt proof: the measurement is invalid and classifies nothing",
+      "pass": true,
+      "detail": [
+        "reference click: not measured on the native reference with its attempt proof and trace"
+      ]
+    },
+    {
       "id": "capability.departs.double",
       "finding": "009B.4 Chunk 3",
       "claim": "two onClick for one mouse click: activation departs through click",
@@ -5286,7 +5389,12 @@
         "status": "departs",
         "failures": [
           "click"
-        ]
+        ],
+        "details": {
+          "click": [
+            "onClick ran 2 times, not 1"
+          ]
+        }
       }
     },
     {
@@ -5298,7 +5406,12 @@
         "status": "departs",
         "failures": [
           "enter"
-        ]
+        ],
+        "details": {
+          "enter": [
+            "Enter did not activate on key down"
+          ]
+        }
       }
     },
     {
@@ -5310,7 +5423,12 @@
         "status": "departs",
         "failures": [
           "space"
-        ]
+        ],
+        "details": {
+          "space": [
+            "Space activated before key up"
+          ]
+        }
       }
     },
     {
@@ -5322,7 +5440,13 @@
         "status": "departs",
         "failures": [
           "implicit"
-        ]
+        ],
+        "details": {
+          "implicit": [
+            "submitter is not SP1",
+            "FormData(form, submitter) lacks intent=save"
+          ]
+        }
       }
     },
     {
@@ -5334,7 +5458,201 @@
         "status": "departs",
         "failures": [
           "tap"
-        ]
+        ],
+        "details": {
+          "tap": [
+            "0 submits, not 1"
+          ]
+        }
+      }
+    },
+    {
+      "id": "capability.departs.untrusted-click",
+      "finding": "009B.4 Chunk 3",
+      "claim": "an untrusted click (passed before the correction): activation departs through click",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "click"
+        ],
+        "details": {
+          "click": [
+            "the click is not trusted",
+            "no trusted pointerdown (mouse), mousedown, click sequence"
+          ]
+        }
+      }
+    },
+    {
+      "id": "capability.departs.untrusted-implicit",
+      "finding": "009B.4 Chunk 3",
+      "claim": "an untrusted implicit-submission click (passed before the correction): activation departs through implicit",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "implicit"
+        ],
+        "details": {
+          "implicit": [
+            "the click is not trusted",
+            "no trusted keydown on #field, implicit click on SP1, submit sequence"
+          ]
+        }
+      }
+    },
+    {
+      "id": "capability.departs.cancelled-click",
+      "finding": "009B.4 Chunk 3",
+      "claim": "a cancelled click with a submit (passed before the correction): activation departs through tap",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "tap"
+        ],
+        "details": {
+          "tap": [
+            "the click is cancelled"
+          ]
+        }
+      }
+    },
+    {
+      "id": "capability.departs.formdata-control",
+      "finding": "009B.4 Chunk 3",
+      "claim": "FormData(form) without submitter that has intent (passed before the correction): activation departs through implicit",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "implicit"
+        ],
+        "details": {
+          "implicit": [
+            "FormData(form) without submitter is not the control (has intent)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "capability.departs.formdata-note",
+      "finding": "009B.4 Chunk 3",
+      "claim": "FormData(form, submitter) without note=x (passed before the correction): activation departs through click",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "click"
+        ],
+        "details": {
+          "click": [
+            "FormData(form, submitter) lacks note=x"
+          ]
+        }
+      }
+    },
+    {
+      "id": "capability.departs.formdata-form",
+      "finding": "009B.4 Chunk 3",
+      "claim": "a submit of a form other than F (passed before the correction): activation departs through space",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "space"
+        ],
+        "details": {
+          "space": [
+            "submit not from form F"
+          ]
+        }
+      }
+    },
+    {
+      "id": "capability.departs.enter-submit-late",
+      "finding": "009B.4 Chunk 3",
+      "claim": "Enter whose submit comes only after key up (passed before the correction): activation departs through enter",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "enter"
+        ],
+        "details": {
+          "enter": [
+            "Enter did not activate on key down"
+          ]
+        }
+      }
+    },
+    {
+      "id": "capability.departs.enter-no-keydown",
+      "finding": "009B.4 Chunk 3",
+      "claim": "Enter with no keydown on the button (passed before the correction): activation departs through enter",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "enter"
+        ],
+        "details": {
+          "enter": [
+            "no trusted keydown, click, keyup sequence"
+          ]
+        }
+      }
+    },
+    {
+      "id": "capability.departs.space-no-keyup",
+      "finding": "009B.4 Chunk 3",
+      "claim": "Space with no keyup on the button (passed before the correction): activation departs through space",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "space"
+        ],
+        "details": {
+          "space": [
+            "no trusted keydown, keyup, click sequence"
+          ]
+        }
+      }
+    },
+    {
+      "id": "capability.departs.click-no-mousedown",
+      "finding": "009B.4 Chunk 3",
+      "claim": "a mouse click with no mousedown (passed before the correction): activation departs through click",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "click"
+        ],
+        "details": {
+          "click": [
+            "no trusted pointerdown (mouse), mousedown, click sequence"
+          ]
+        }
+      }
+    },
+    {
+      "id": "capability.departs.implicit-no-onclick",
+      "finding": "009B.4 Chunk 3",
+      "claim": "an implicit submission that invokes no onClick (passed before the correction): activation departs through implicit",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "implicit"
+        ],
+        "details": {
+          "implicit": [
+            "onClick ran 0 times, not 1"
+          ]
+        }
       }
     },
     {
@@ -5418,7 +5736,166 @@
         "status": "departs",
         "failures": [
           "click"
-        ]
+        ],
+        "details": {
+          "click": [
+            "the click is not cancelled"
+          ]
+        }
+      }
+    },
+    {
+      "id": "capability.departs.implicit-uncancelled",
+      "finding": "009B.4 Chunk 3",
+      "claim": "an implicit-submission click on SP1 not cancelled in C5 (passed before the correction: implicit submission was skipped): AD3trace departs through implicit",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "implicit"
+        ],
+        "details": {
+          "implicit": [
+            "the click is not cancelled"
+          ]
+        }
+      }
+    },
+    {
+      "id": "capability.departs.implicit-no-click",
+      "finding": "009B.4 Chunk 3",
+      "claim": "no implicit-submission click on SP1 in C5 (passed before the correction): AD3trace departs through implicit",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "implicit"
+        ],
+        "details": {
+          "implicit": [
+            "0 clicks on SP1, not 1 cancelled click"
+          ]
+        }
+      }
+    },
+    {
+      "id": "capability.departs.missing-click",
+      "finding": "009B.4 Chunk 3",
+      "claim": "a mouse click in C5 that delivers no click (passed before the correction): AD3trace departs through click",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "click"
+        ],
+        "details": {
+          "click": [
+            "0 clicks on the button, not 1 cancelled click"
+          ]
+        }
+      }
+    },
+    {
+      "id": "capability.departs.missing-pointerdown",
+      "finding": "009B.4 Chunk 3",
+      "claim": "a tap in C5 that delivers no pointerdown (passed before the correction): AD3trace departs through tap",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "tap"
+        ],
+        "details": {
+          "tap": [
+            "no trusted pointerdown (touch)",
+            "pointerdown, click out of order"
+          ]
+        }
+      }
+    },
+    {
+      "id": "capability.departs.missing-mousedown",
+      "finding": "009B.4 Chunk 3",
+      "claim": "a mouse click in C5 that delivers no mousedown (passed before the correction): AD3trace departs through click",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "click"
+        ],
+        "details": {
+          "click": [
+            "no trusted mousedown"
+          ]
+        }
+      }
+    },
+    {
+      "id": "capability.departs.missing-keyup",
+      "finding": "009B.4 Chunk 3",
+      "claim": "Enter in C5 that delivers no keyup (passed before the correction): AD3trace departs through enter",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "enter"
+        ],
+        "details": {
+          "enter": [
+            "no trusted keyup"
+          ]
+        }
+      }
+    },
+    {
+      "id": "capability.departs.key-uncancelled-no-click",
+      "finding": "009B.4 Chunk 3",
+      "claim": "Space in C5 whose keydown is not cancelled and is followed by no click (passed before the correction): AD3trace departs through space",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "space"
+        ],
+        "details": {
+          "space": [
+            "no click follows, but the keydown is not cancelled"
+          ]
+        }
+      }
+    },
+    {
+      "id": "capability.departs.key-click-uncancelled",
+      "finding": "009B.4 Chunk 3",
+      "claim": "Enter in C5 followed by an uncancelled click: AD3trace departs through enter",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "enter"
+        ],
+        "details": {
+          "enter": [
+            "the click is not cancelled"
+          ]
+        }
+      }
+    },
+    {
+      "id": "capability.departs.untrusted-pointerdown",
+      "finding": "009B.4 Chunk 3",
+      "claim": "an untrusted pointerdown in C5 (passed before the correction): AD3trace departs through tap",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "tap"
+        ],
+        "details": {
+          "tap": [
+            "no trusted pointerdown (touch)"
+          ]
+        }
       }
     },
     {
@@ -5430,7 +5907,84 @@
         "status": "departs",
         "failures": [
           "click"
-        ]
+        ],
+        "details": {
+          "click": [
+            "a click reached the natively disabled button"
+          ]
+        }
+      }
+    },
+    {
+      "id": "capability.departs.disabled-cancelled-down",
+      "finding": "009B.4 Chunk 3",
+      "claim": "a natively disabled row cancelling the pointerdown the native reference delivers uncancelled (Base UI C3; passed before the correction): AD3trace departs through click, tap",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "click",
+          "tap"
+        ],
+        "details": {
+          "click": [
+            "pointerdown/mousedown pointerdown(mouse, cancelled), native reference pointerdown(mouse)"
+          ],
+          "tap": [
+            "pointerdown/mousedown pointerdown(touch, cancelled), native reference pointerdown(touch)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "capability.departs.disabled-extra-mousedown",
+      "finding": "009B.4 Chunk 3",
+      "claim": "a natively disabled row delivering a mousedown the native reference does not: AD3trace departs through click",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "click"
+        ],
+        "details": {
+          "click": [
+            "pointerdown/mousedown pointerdown(mouse) mousedown(-), native reference pointerdown(mouse)"
+          ]
+        }
+      }
+    },
+    {
+      "id": "capability.departs.disabled-implicit-click",
+      "finding": "009B.4 Chunk 3",
+      "claim": "an implicit-submission click on a natively disabled SP1 (passed before the correction: implicit submission was skipped): AD3trace departs through implicit",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "implicit"
+        ],
+        "details": {
+          "implicit": [
+            "a click reached the natively disabled button"
+          ]
+        }
+      }
+    },
+    {
+      "id": "capability.departs.disabled-implicit-submit",
+      "finding": "009B.4 Chunk 3",
+      "claim": "an implicit submission of F in a natively disabled row (React Aria C4's type switch): AD3trace departs through implicit",
+      "pass": true,
+      "detail": {
+        "status": "departs",
+        "failures": [
+          "implicit"
+        ],
+        "details": {
+          "implicit": [
+            "a submit was delivered"
+          ]
+        }
       }
     },
     {
@@ -5590,6 +6144,6 @@
       }
     }
   ],
-  "passed": 341,
-  "total": 341
+  "passed": 369,
+  "total": 369
 }

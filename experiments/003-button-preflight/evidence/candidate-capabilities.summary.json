@@ -3,7 +3,7 @@
   "description": "Button capabilities of React Aria Components 1.23.0 and Base UI 1.9.0, with native HTML within React 19.3.1 as the control, from built-in props only: root, ref and attribute forwarding; default type and form submission; disabled and focusable-disabled behavior; keyboard, pointer and touch activation; focus and pseudo-class states against the native reference; pending behavior and announcement sources; node identity. Two complete runs per route.",
   "playwright": "1.65.1",
   "node": "v24.13.0",
-  "platform": "win32 10.0.26200",
+  "platform": "win32 10.0.26300",
   "routes": [
     {
       "route": "chromium-headless-shell",

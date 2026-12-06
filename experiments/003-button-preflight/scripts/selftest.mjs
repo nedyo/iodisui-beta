@@ -13,7 +13,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { ROUTES, experiment, ordered, readinessBlock, routeVerdict, selectRoutes, versionBlock } from "./lib/engines.mjs";
 import { APPROVED, READINESS_CHECKS, checkApproved, readinessFailures, routeReady } from "./lib/approved.mjs";
-import { EXPECTED_BATCHES, EXPECTED_CLOCK, alphaOf, callbackBatches, classifyCandidateRow, classifyForced, classifyReactL2, compareToReference, classifyRenderRun, insertedNodes, classifyTouchHover, clockMatches, isAuthor, isForced, nameVerdict, recordsMatchActions } from "./lib/classify.mjs";
+import { EXPECTED_BATCHES, EXPECTED_CLOCK, alphaOf, callbackBatches, candidateMeasurement, classifyCandidateRow, classifyForced, classifyReactL2, compareToReference, classifyRenderRun, insertedNodes, classifyTouchHover, clockMatches, isAuthor, isForced, nameVerdict, recordsMatchActions } from "./lib/classify.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const evidenceDir = join(experiment, "evidence");
@@ -502,23 +502,31 @@ check("verdict.positive", 3, "a route with cases and passing assertions passes",
 }
 
 // Task 009B.4 Chunk 3: the candidate row classifier and the reference comparator fed every condition that must not
-// classify as meeting, starting from committed measurements (native C0, Base UI C5); the readiness gate on the new
-// probe, end to end; and the committed evidence.
+// classify as meeting, starting from committed measurements (native C0 and C3, Base UI C5), including the false passes
+// the Codex review of Chunk 3 reproduced at 38ba81f; the readiness gate on the new probe, end to end; and the committed
+// evidence.
 {
   const F = "009B.4 Chunk 3";
   const read = (p) => JSON.parse(readFileSync(join(evidenceDir, p), "utf8"));
   let run = null;
   try { run = read("chromium-cft/candidate-capabilities.json").cases.find((x) => x.id === "run-a").candidates; } catch {}
-  const measured = (row, r) => ({ row, attrs: r.attrs, tab: { forward: r.tab.reached.forward, reverse: r.tab.reached.reverse },
-    inputs: Object.fromEntries(Object.entries(r.inputs).map(([k, i]) => [k, { attempted: i.attempted, proof: i.proof, onClick: i.onClick, onPress: i.onPress,
-      guarded: i.guarded, clicks: i.clicks, submits: i.submits, clicksAfterDown: i.clicksAfterDown }])) });
-  const c0 = run && measured("C0", run.native.configs.C0), c5 = run && measured("C5", run.base.configs.C5);
+  const measured = candidateMeasurement;
+  const c0 = run && measured("C0", run.native.configs.C0), c5raw = run && measured("C5", run.base.configs.C5), c3 = run && measured("C3", run.native.configs.C3);
   const mut = (base, f) => { const r = structuredClone(base); f(r); return r; };
   const crit = (m, k) => classifyCandidateRow(m).criteria[k];
-  checkFn("capability.base", F, "the committed native C0 and Base UI C5 measurements classify as valid and meeting every criterion (the base of the conditions below)", () => {
-    const a = classifyCandidateRow(c0), b = classifyCandidateRow(c5);
+  // Trace edits: drop the events of a type on a target, or change them.
+  const drop = (m, k, type, target = "cand") => { m.inputs[k].trace = m.inputs[k].trace.filter((e) => !(e[0] === type && e[1] === target)); };
+  const edit = (m, k, type, f, target = "cand") => { for (const e of m.inputs[k].trace) if (e[0] === type && e[1] === target) f(e); };
+  // Base UI C5 as measured departs AD3's written mouse-click trace only (its pointerdown cancellation suppresses mousedown).
+  // c5 adds a trusted mousedown after the pointerdown, so that the conditions below start from a row meeting everything.
+  const c5 = c5raw && mut(c5raw, (m) => { const t = m.inputs.click.trace; t.splice(t.findIndex((e) => e[0] === "pointerdown") + 1, 0, ["mousedown", "cand", false, null, true]); });
+  checkFn("capability.base", F, "the committed native C0 measurement meets every criterion and native C3 meets activation, K1 and the AD3 trace (it departs AD2 and D2 as measured); the committed Base UI C5 measurement meets every criterion except AD3's mouse-click trace, for the missing mousedown, and meets it with a mousedown added (the base of the conditions below)", () => {
+    const a = classifyCandidateRow(c0), n3 = classifyCandidateRow(c3), raw = classifyCandidateRow(c5raw), b = classifyCandidateRow(c5);
     const all = (v) => v.valid && Object.values(v.criteria).every((x) => x.status !== "departs");
-    return [all(a) && all(b), [a, b]];
+    const rawOk = raw.valid && Object.entries(raw.criteria).every(([k, x]) => (k === "AD3trace" ? x.status === "departs" && JSON.stringify(x.failures) === '["click"]'
+      && JSON.stringify(x.details.click) === '["no trusted mousedown"]' : x.status !== "departs"));
+    const n3ok = n3.valid && ["activation", "K1", "AD3trace"].every((k) => n3.criteria[k]?.status === "meets");
+    return [all(a) && n3ok && all(b) && rawOk, [a, n3, raw, b]];
   });
   const inv = (id, claim, base, f) => checkFn(`capability.invalid.${id}`, F, `${claim}: the measurement is invalid and classifies nothing`, () => {
     const v = classifyCandidateRow(mut(base, f)); return [v.valid === false && Object.keys(v.criteria).length === 0, v.reasons]; });
@@ -529,20 +537,49 @@ check("verdict.positive", 3, "a route with cases and passing assertions passes",
   inv("key-skipped", "a button reached by Tab whose Space was not attempted", c5, (m) => { m.inputs.space = { attempted: false }; });
   inv("no-tab", "no Tab result", c0, (m) => { delete m.tab.reverse; });
   inv("row", "an unknown row", c0, (m) => { m.row = "C9"; });
+  inv("no-trace", "an attempted input without its event trace", c5, (m) => { delete m.inputs.implicit.trace; });
+  inv("trace-untrusted-unknown", "a trace entry without isTrusted (the pre-correction trace shape)", c0, (m) => { m.inputs.click.trace = m.inputs.click.trace.map((e) => e.slice(0, 4)); });
+  inv("no-reference", "a natively disabled row without the native reference's tap", c3, (m) => { delete m.reference.tap; });
+  inv("reference-proof", "a natively disabled row whose native reference click lacks its attempt proof", c3, (m) => { m.reference.click.proof = false; });
   dep("double", "two onClick for one mouse click", c0, (m) => { m.inputs.click.onClick = 2; }, "activation", ["click"]);
   dep("enter-on-up", "Enter activating on key up", c0, (m) => { m.inputs.enter.clicksAfterDown = 0; }, "activation", ["enter"]);
   dep("space-on-down", "Space activating on key down", c0, (m) => { m.inputs.space.clicksAfterDown = 1; }, "activation", ["space"]);
   dep("submitter", "an implicit submission without SP1 as submitter", c0, (m) => { m.inputs.implicit.submits[0].submitter = null; m.inputs.implicit.submits[0].intent = false; }, "activation", ["implicit"]);
   dep("no-submit", "a tap that submits nothing", c0, (m) => { m.inputs.tap.submits = []; }, "activation", ["tap"]);
+  // Codex review of Chunk 3 at 38ba81f: enabled activation conditions that passed before the correction.
+  dep("untrusted-click", "an untrusted click (passed before the correction)", c0, (m) => { edit(m, "click", "click", (e) => { e[4] = false; }); }, "activation", ["click"]);
+  dep("untrusted-implicit", "an untrusted implicit-submission click (passed before the correction)", c0, (m) => { edit(m, "implicit", "click", (e) => { e[4] = false; }); }, "activation", ["implicit"]);
+  dep("cancelled-click", "a cancelled click with a submit (passed before the correction)", c0, (m) => { edit(m, "tap", "click", (e) => { e[2] = true; }); }, "activation", ["tap"]);
+  dep("formdata-control", "FormData(form) without submitter that has intent (passed before the correction)", c0, (m) => { m.inputs.implicit.submits[0].intentWithoutSubmitter = true; }, "activation", ["implicit"]);
+  dep("formdata-note", "FormData(form, submitter) without note=x (passed before the correction)", c0, (m) => { m.inputs.click.submits[0].note = false; }, "activation", ["click"]);
+  dep("formdata-form", "a submit of a form other than F (passed before the correction)", c0, (m) => { m.inputs.space.submits[0].form = "G"; }, "activation", ["space"]);
+  dep("enter-submit-late", "Enter whose submit comes only after key up (passed before the correction)", c0, (m) => { m.inputs.enter.submitsAfterDown = 0; }, "activation", ["enter"]);
+  dep("enter-no-keydown", "Enter with no keydown on the button (passed before the correction)", c0, (m) => { drop(m, "enter", "keydown"); }, "activation", ["enter"]);
+  dep("space-no-keyup", "Space with no keyup on the button (passed before the correction)", c0, (m) => { drop(m, "space", "keyup"); }, "activation", ["space"]);
+  dep("click-no-mousedown", "a mouse click with no mousedown (passed before the correction)", c0, (m) => { drop(m, "click", "mousedown"); }, "activation", ["click"]);
+  dep("implicit-no-onclick", "an implicit submission that invokes no onClick (passed before the correction)", c0, (m) => { m.inputs.implicit.onClick = 0; }, "activation", ["implicit"]);
   dep("state-c0", "aria-disabled=\"false\" in C0", c0, (m) => { m.attrs["aria-disabled"] = "false"; }, "AD2", ["state-attribute"]);
   dep("data-c0", "data-disabled in C0", c0, (m) => { m.attrs["data-disabled"] = ""; }, "AD2", ["data-disabled"]);
   dep("tab-c0", "C0 not reached by Tab", c0, (m) => { m.tab.forward = false; }, "K1", ["tab"]);
   dep("blocked-submit", "a submit in C5", c5, (m) => { m.inputs.implicit.submits = [{ submitter: null, intent: false }]; }, "activation", ["implicit"]);
   dep("blocked-press", "onPress in C5", c5, (m) => { m.inputs.enter.onPress = 1; }, "activation", ["enter"]);
   dep("guarded", "onPointerDown invoked in C5", c5, (m) => { m.inputs.tap.guarded.onPointerDown = 1; }, "D2", ["tap"]);
-  dep("uncancelled", "a click delivered and not cancelled in C5", c5, (m) => { m.inputs.click.clicks = [{ defaultPrevented: false }]; }, "AD3trace", ["click"]);
-  dep("disabled-click", "a click delivered in a natively disabled row", c5, (m) => { m.row = "C3"; m.attrs = { disabled: "", "data-disabled": "" }; m.tab = { forward: false, reverse: false };
-    m.inputs.enter = { attempted: false }; m.inputs.space = { attempted: false }; m.inputs.tap.clicks = []; m.inputs.click.clicks = [{ defaultPrevented: true }]; }, "AD3trace", ["click"]);
+  dep("uncancelled", "a click delivered and not cancelled in C5", c5, (m) => { edit(m, "click", "click", (e) => { e[2] = false; }); }, "AD3trace", ["click"]);
+  // Codex review of Chunk 3 at 38ba81f: AD3 trace conditions that passed before the correction.
+  dep("implicit-uncancelled", "an implicit-submission click on SP1 not cancelled in C5 (passed before the correction: implicit submission was skipped)", c5, (m) => { edit(m, "implicit", "click", (e) => { e[2] = false; }); }, "AD3trace", ["implicit"]);
+  dep("implicit-no-click", "no implicit-submission click on SP1 in C5 (passed before the correction)", c5, (m) => { drop(m, "implicit", "click"); }, "AD3trace", ["implicit"]);
+  dep("missing-click", "a mouse click in C5 that delivers no click (passed before the correction)", c5, (m) => { drop(m, "click", "click"); }, "AD3trace", ["click"]);
+  dep("missing-pointerdown", "a tap in C5 that delivers no pointerdown (passed before the correction)", c5, (m) => { drop(m, "tap", "pointerdown"); }, "AD3trace", ["tap"]);
+  dep("missing-mousedown", "a mouse click in C5 that delivers no mousedown (passed before the correction)", c5, (m) => { drop(m, "click", "mousedown"); }, "AD3trace", ["click"]);
+  dep("missing-keyup", "Enter in C5 that delivers no keyup (passed before the correction)", c5, (m) => { drop(m, "enter", "keyup"); }, "AD3trace", ["enter"]);
+  dep("key-uncancelled-no-click", "Space in C5 whose keydown is not cancelled and is followed by no click (passed before the correction)", c5, (m) => { edit(m, "space", "keydown", (e) => { e[2] = false; }); }, "AD3trace", ["space"]);
+  dep("key-click-uncancelled", "Enter in C5 followed by an uncancelled click", c5, (m) => { m.inputs.enter.trace.splice(1, 0, ["click", "cand", false, null, true]); }, "AD3trace", ["enter"]);
+  dep("untrusted-pointerdown", "an untrusted pointerdown in C5 (passed before the correction)", c5, (m) => { edit(m, "tap", "pointerdown", (e) => { e[4] = false; }); }, "AD3trace", ["tap"]);
+  dep("disabled-click", "a click delivered in a natively disabled row", c3, (m) => { m.inputs.click.trace.push(["click", "cand", true, "mouse", true]); }, "AD3trace", ["click"]);
+  dep("disabled-cancelled-down", "a natively disabled row cancelling the pointerdown the native reference delivers uncancelled (Base UI C3; passed before the correction)", c3, (m) => { edit(m, "click", "pointerdown", (e) => { e[2] = true; }); edit(m, "tap", "pointerdown", (e) => { e[2] = true; }); }, "AD3trace", ["click", "tap"]);
+  dep("disabled-extra-mousedown", "a natively disabled row delivering a mousedown the native reference does not", c3, (m) => { m.inputs.click.trace.splice(1, 0, ["mousedown", "cand", false, null, true]); }, "AD3trace", ["click"]);
+  dep("disabled-implicit-click", "an implicit-submission click on a natively disabled SP1 (passed before the correction: implicit submission was skipped)", c3, (m) => { m.inputs.implicit.trace.splice(1, 0, ["click", "cand", true, null, true]); }, "AD3trace", ["implicit"]);
+  dep("disabled-implicit-submit", "an implicit submission of F in a natively disabled row (React Aria C4's type switch)", c3, (m) => { m.inputs.implicit.submits = [{ form: "F", submitter: null, intent: false }]; m.inputs.implicit.trace.splice(1, 0, ["submit", "F", true, null, true]); }, "AD3trace", ["implicit"]);
   dep("state-c5", "native disabled in C5", c5, (m) => { m.attrs.disabled = ""; }, "AD2", ["state-attribute"]);
   dep("data-c5", "no data-disabled in C5", c5, (m) => { delete m.attrs["data-disabled"]; }, "AD2", ["data-disabled"]);
   dep("tab-c5", "C5 not reached by Shift+Tab", c5, (m) => { m.tab.reverse = false; }, "K1", ["shift-tab"]);
