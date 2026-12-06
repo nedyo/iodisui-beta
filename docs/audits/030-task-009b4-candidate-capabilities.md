@@ -1,6 +1,6 @@
 # Audit 030 — Task 009B.4 Chunk 3 candidate capabilities
 
-**Status** Completed; independent Codex review PASS WITH FINDINGS at `38ba81f`, two medium findings corrected; targeted verification at `0180923` held acceptance on remaining keyboard gaps, corrected; targeted verification at `7a63aee` found a remaining Enter and Space cancellation-provenance false pass, corrected (§10); awaiting targeted independent verification · **Date** December 4, 2026 · **Owner** Claude Code · **Task** [009B.4 Chunk 3](../tasks/009b-technical-preflight.md#chunk-3--candidate-capabilities-authorized) · **Base** `edb6d26ac3824de5c52d9ae6890ed6241fbf6ca8` (authorization recorded at `4aaf9e5`) · **Experiment** [`experiments/003-button-preflight/`](../../experiments/003-button-preflight/README.md)
+**Status** Completed and accepted by the Creative Director on December 6, 2026 at `88bd775`, closing the Task 009B Technical Preflight (§11). Independent Codex review PASS WITH FINDINGS at `38ba81f`, two medium findings corrected; targeted verification at `0180923` held acceptance on remaining keyboard gaps, corrected; targeted verification at `7a63aee` held acceptance on a remaining Enter and Space cancellation-provenance false pass, corrected (§10); final targeted verification at `88bd775`: PASS (§11). The contract decisions of §7 remain unresolved · **Date** December 4, 2026; accepted December 6, 2026 · **Owner** Claude Code · **Task** [009B.4 Chunk 3](../tasks/009b-technical-preflight.md#chunk-3--candidate-capabilities-accepted) · **Base** `edb6d26ac3824de5c52d9ae6890ed6241fbf6ca8` (authorization recorded at `4aaf9e5`) · **Experiment** [`experiments/003-button-preflight/`](../../experiments/003-button-preflight/README.md)
 
 ## 1. Scope
 
@@ -77,6 +77,8 @@ Classification per Audit 024 §5: *supplied* by the candidate's built-in props, 
 9. **React Aria invokes `onClick` for Enter on key up** in C0, on every route. The native `click` and the submit of `F` happen on key down, as natively, but `usePress` ignores that trusted keyboard `click` while a keyboard press is in progress and calls `onPress` and then `onClick` from its capturing `keyup` listener (`usePress.mjs`, `onKeyUp` → `triggerSyntheticClick`). K2 requires one `onClick` after Enter's key down. Space, click, tap and implicit submission meet. Found by the second corrective pass (§10); the earlier classifier checked only the DOM `click` and `submit` timing.
 
 ## 7. Material blockers for the comparative pilot
+
+**Unresolved at acceptance** (§11). Each item needs a Creative Director ruling before any comparative pilot. Accepting Chunk 3 rules on none of them and selects no behavior engine.
 
 1. **React Aria pending.** The pilot cannot use `isPending` under Q3 and D1/F4. It must decide whether React Aria's L, C2, C5 and C6 rows are built from adapter-owned blocking around `usePress`, and how large that glue may be before the candidate counts as failing AD2 and AD3.
 2. **AD5 in unavailable rows.** R1 runs its sequence in C5 and C6, and AD5 requires equality with the native reference, while Q5 asserts no fixed outcome for pointer focus. Base UI's blocking changes pointer focus and Space `:active` in C5 (measured; §4). A ruling is needed on whether AD5 equality applies to pointer focus and `:active` in unavailable rows.
@@ -167,7 +169,7 @@ All exit 0. The readiness record, the native probe evidence and the Chunk 2 evid
 
 ### Third review of the second corrective pass
 
-**Outcome.** The targeted independent Codex verification at `7a63aee` found one remaining AD3 cancellation-provenance false pass, for Enter and Space, and required the corresponding corrections to §2 and §10. The other second-pass corrections were not reopened.
+**Verdict.** The targeted independent Codex verification at `7a63aeeaa8c733553cc45d3092a39ef75e241fa9` returned: "Hold Chunk 3 acceptance at `7a63aee`." It found one remaining AD3 cancellation-provenance false pass, for Enter and Space, and required the corresponding corrections to §2 and §10. The other second-pass corrections were not reopened.
 
 **Finding.** In an `aria-disabled` row, a blocked Enter or Space trace met AD3 when its trusted `keydown` was not cancelled and no `click` followed, provided a second trusted, cancelled `keydown` of the same key was present: the cancellation check accepted any trusted `keydown` of the key on the button, not the input's own. §2 and the second review's key rule and scope claim stated that the cancellation was bound to the input's `keydown`, which held only for a single `keydown`.
 
@@ -176,3 +178,18 @@ All exit 0. The readiness record, the native probe evidence and the Chunk 2 evid
 **Reclassification, no browser rerun.** The committed `run-a` measurements of all four routes, 40 configurations, were reclassified with the corrected classifier and with the classifier at `7a63aee`. Both give exactly the committed capability matrix: no classification changed, and every attempted Enter and Space in the committed evidence has exactly one trusted `keydown` and one trusted `keyup` on the button. The probe evidence, the summary and the capability matrix are unchanged.
 
 **Self-test.** 381/381, of which 68 are Chunk 3 checks; this pass adds 2, both departures: C5 Enter and C5 Space whose trusted `keydown` is not cancelled, with a second trusted, cancelled `keydown` of the same key after the `keyup`. Both were confirmed to classify as meeting under the classifier at `7a63aee`.
+
+## 11. Final independent verification and acceptance
+
+**Verdict.** The final targeted independent Codex verification of the third corrective pass, at `88bd7755224113a3854def102cc1cc5b9d11d742`, returned **PASS**: Chunk 3 is ready for acceptance. All three targeted checks passed.
+
+**Acceptance.** On December 6, 2026 the Creative Director formally accepted Task 009B.4 Chunk 3, Candidate Capabilities, at `88bd775`, and closed the entire Task 009B Technical Preflight ([decision](../DECISIONS.md#task-009b4-chunk-3-acceptance)).
+
+**Closure.** Documentation only. Nothing was rerun; the code, the probe evidence, the capability matrix and the results of §3 are those at `88bd775`. Audit 024 is unchanged.
+
+**Preserved, not resolved.**
+
+- The contract decisions of §7, items 1–7, remain unresolved and need Creative Director rulings before any comparative pilot. No criterion of Audit 024 is weakened to fit either candidate.
+- The measurement limitations of §8 stand, with the replay limits of the reviews in §10 and the carried-forward limits of Audit 029 §6.
+- No behavior engine is selected. No Audit 024 criterion has been run as a pilot criterion.
+- The Button Comparative Pilot is pending those contract decisions and explicit Creative Director authorization. It is not started.
