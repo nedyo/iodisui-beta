@@ -1,0 +1,71 @@
+/* iodisUI Link — inline appearance, same tab.
+ *
+ * Markup:  <a class="io-link" href="…"><span class="io-link__label">Label</span></a>
+ * Requires: src/tokens/tokens.css loaded first. Mode, brand, density and surface come from the
+ *           consumer (data-mode / data-brand / data-density on <html>, data-surface on any ancestor);
+ *           this file has no mode, brand, density or surface selectors (ADR-0005).
+ * Figma:    iodisUI Beta, component set 188:119 "Link", variant appearance=inline, direction=none,
+ *           newTab=false (see DESIGN.md).
+ * Contract: legacy specs/components/link.md (approved 2026-12-01), shared rules S2, S4, S6;
+ *           ADR-0010 (focus recipe), ADR-0012 (motion), ADR-0036, ADR-0038, ADR-0041.
+ * Origin:   promoted from experiments/001-native-link/fixture/link.css (Phase 0C pilot), unchanged in behaviour.
+ */
+
+/* Container: the <a>. No fill, border or padding; it inherits the surrounding font. */
+.io-link {
+  color: var(--io-context-link-default);
+  text-decoration: none; /* the underline belongs to the label only */
+  border-radius: var(--io-radius-inline); /* focus shape (ADR-0036) */
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone; /* every wrapped fragment gets its own closed focus band */
+  overflow-wrap: anywhere;
+  hyphens: manual;
+  transition: color var(--io-motion-duration-fast) var(--io-motion-easing-standard); /* colour only (S4) */
+}
+
+/* Label: carries the underline and the inline weight. */
+.io-link__label {
+  font-weight: var(--io-context-link-inline-weight, inherit); /* PAGE: `initial` -> inherit (ADR-0041) */
+  text-decoration-line: underline;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: from-font;
+  text-underline-offset: auto;
+  text-decoration-skip-ink: auto;
+}
+
+/* One weight per label (ADR-0041). */
+.io-link__label * {
+  font-weight: inherit !important;
+}
+
+/* Precedence (S4): pressed, hover, default. Hover only where hover exists; pressed uses the hover colour. */
+@media (hover: hover) {
+  .io-link:hover {
+    color: var(--io-context-link-hover);
+  }
+}
+
+.io-link:active {
+  color: var(--io-context-link-hover);
+}
+
+/* Focus (S2, ADR-0010): outline = outer band, box-shadow = inner band; instant, never animated. */
+.io-link:focus-visible {
+  outline: var(--io-stroke-focus-outer) solid var(--io-context-focus-outer);
+  outline-offset: var(--io-stroke-focus-inner);
+  box-shadow: 0 0 0 var(--io-stroke-focus-inner) var(--io-color-focus-inner);
+}
+
+/* Forced colours: LinkText on text and underline; outer band only. The inner shadow is removed explicitly
+ * because WebKit's forced-colors emulation still paints author box-shadows (Audit 003). */
+@media (forced-colors: active) {
+  .io-link,
+  .io-link:hover,
+  .io-link:active {
+    color: LinkText;
+  }
+
+  .io-link:focus-visible {
+    box-shadow: none;
+  }
+}

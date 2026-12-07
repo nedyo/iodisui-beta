@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="bg" data-brand="iodis" data-density="default">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Заявка за достъп</title>
+  <script>
+    // Example only: ?mode=light|dark sets data-mode on <html> (ADR-0005). Without it, prefers-color-scheme applies.
+    (function () {
+      var m = new URLSearchParams(location.search).get("mode");
+      if (m === "light" || m === "dark") document.documentElement.setAttribute("data-mode", m);
+    })();
+  </script>
+  <link rel="stylesheet" href="../../src/tokens/tokens.css">
+  <link rel="stylesheet" href="../../src/components/link.css">
+  <link rel="stylesheet" href="page.css">
+</head>
+<body>
+  <main>
+    <h1>Заявка за достъп</h1>
+
+    <!-- Body/M: Figma PAGE specimen 189:676 -->
+    <p id="p-terms">Преди да изпратиш заявката, прочети <a class="io-link" id="link-terms" href="terms.html"><span class="io-link__label">условията за ползване</span></a> и виж какво се променя през 2027 г.</p>
+
+    <!-- Body/M Strong: Figma PAGE specimen 189:677. On PAGE the link inherits the paragraph weight (ADR-0041). -->
+    <p id="p-terms-strong" class="text-strong">Преди да изпратиш заявката, прочети <a class="io-link" id="link-terms-strong" href="terms.html"><span class="io-link__label">условията за ползване</span></a> и виж какво се променя през 2027 г.</p>
+  </main>
+</body>
+</html>

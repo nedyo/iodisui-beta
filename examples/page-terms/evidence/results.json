@@ -1,0 +1,590 @@
+{
+  "date": "2026-12-07T19:03:37.140Z",
+  "engines": {
+    "chromium": {
+      "version": "159.0.8154.6",
+      "checks": [
+        {
+          "label": "light default colour = Figma context/link/default #482ec7",
+          "pass": true,
+          "detail": "#482ec7"
+        },
+        {
+          "label": "light label underlined",
+          "pass": true,
+          "detail": "underline"
+        },
+        {
+          "label": "light Body/M typography inherited (16px / 24px)",
+          "pass": true,
+          "detail": [
+            "16px",
+            "24px"
+          ]
+        },
+        {
+          "label": "light font-family declares Sofia Sans first (rendered face not asserted)",
+          "pass": true,
+          "detail": "\"Sofia Sans\", system-ui, sans-serif"
+        },
+        {
+          "label": "light PAGE weight inherits Body/M (400)",
+          "pass": true,
+          "detail": [
+            "400",
+            "400"
+          ]
+        },
+        {
+          "label": "light PAGE weight inherits Body/M Strong (600)",
+          "pass": true,
+          "detail": [
+            "600",
+            "600"
+          ]
+        },
+        {
+          "label": "light no focus ring at rest",
+          "pass": true,
+          "detail": [
+            "none",
+            "none"
+          ]
+        },
+        {
+          "label": "light hover colour = Figma context/link/hover #201a59",
+          "pass": true,
+          "detail": "#201a59"
+        },
+        {
+          "label": "light pressed colour = hover colour",
+          "pass": true,
+          "detail": "#201a59"
+        },
+        {
+          "label": "light Tab reaches the link",
+          "pass": true,
+          "detail": "link-terms"
+        },
+        {
+          "label": "light :focus-visible on keyboard focus",
+          "pass": true,
+          "detail": true
+        },
+        {
+          "label": "light outer band #5a3ff0, 2px, offset 2px (total 4px)",
+          "pass": true,
+          "detail": [
+            "#5a3ff0",
+            "solid",
+            "2px",
+            "2px"
+          ]
+        },
+        {
+          "label": "light inner band #ffffff, 2px",
+          "pass": true,
+          "detail": "rgb(255, 255, 255) 0px 0px 0px 2px"
+        },
+        {
+          "label": "light focus keeps default colour",
+          "pass": true,
+          "detail": "#482ec7"
+        },
+        {
+          "label": "light Enter navigates to terms.html in the same tab",
+          "pass": true,
+          "detail": [
+            "terms.html",
+            "Условия за ползване"
+          ]
+        },
+        {
+          "label": "dark default colour = Figma context/link/default #b1b7fe",
+          "pass": true,
+          "detail": "#b1b7fe"
+        },
+        {
+          "label": "dark label underlined",
+          "pass": true,
+          "detail": "underline"
+        },
+        {
+          "label": "dark Body/M typography inherited (16px / 24px)",
+          "pass": true,
+          "detail": [
+            "16px",
+            "24px"
+          ]
+        },
+        {
+          "label": "dark font-family declares Sofia Sans first (rendered face not asserted)",
+          "pass": true,
+          "detail": "\"Sofia Sans\", system-ui, sans-serif"
+        },
+        {
+          "label": "dark PAGE weight inherits Body/M (400)",
+          "pass": true,
+          "detail": [
+            "400",
+            "400"
+          ]
+        },
+        {
+          "label": "dark PAGE weight inherits Body/M Strong (600)",
+          "pass": true,
+          "detail": [
+            "600",
+            "600"
+          ]
+        },
+        {
+          "label": "dark no focus ring at rest",
+          "pass": true,
+          "detail": [
+            "none",
+            "none"
+          ]
+        },
+        {
+          "label": "dark hover colour = Figma context/link/hover #e9ebfe",
+          "pass": true,
+          "detail": "#e9ebfe"
+        },
+        {
+          "label": "dark pressed colour = hover colour",
+          "pass": true,
+          "detail": "#e9ebfe"
+        },
+        {
+          "label": "dark Tab reaches the link",
+          "pass": true,
+          "detail": "link-terms"
+        },
+        {
+          "label": "dark :focus-visible on keyboard focus",
+          "pass": true,
+          "detail": true
+        },
+        {
+          "label": "dark outer band #7067fe, 2px, offset 2px (total 4px)",
+          "pass": true,
+          "detail": [
+            "#7067fe",
+            "solid",
+            "2px",
+            "2px"
+          ]
+        },
+        {
+          "label": "dark inner band #0e0e10, 2px",
+          "pass": true,
+          "detail": "rgb(14, 14, 16) 0px 0px 0px 2px"
+        },
+        {
+          "label": "dark focus keeps default colour",
+          "pass": true,
+          "detail": "#b1b7fe"
+        },
+        {
+          "label": "dark Enter navigates to terms.html in the same tab",
+          "pass": true,
+          "detail": [
+            "terms.html",
+            "Условия за ползване"
+          ]
+        }
+      ]
+    },
+    "firefox": {
+      "version": "159.0",
+      "checks": [
+        {
+          "label": "light default colour = Figma context/link/default #482ec7",
+          "pass": true,
+          "detail": "#482ec7"
+        },
+        {
+          "label": "light label underlined",
+          "pass": true,
+          "detail": "underline"
+        },
+        {
+          "label": "light Body/M typography inherited (16px / 24px)",
+          "pass": true,
+          "detail": [
+            "16px",
+            "24px"
+          ]
+        },
+        {
+          "label": "light font-family declares Sofia Sans first (rendered face not asserted)",
+          "pass": true,
+          "detail": "Sofia Sans, system-ui, sans-serif"
+        },
+        {
+          "label": "light PAGE weight inherits Body/M (400)",
+          "pass": true,
+          "detail": [
+            "400",
+            "400"
+          ]
+        },
+        {
+          "label": "light PAGE weight inherits Body/M Strong (600)",
+          "pass": true,
+          "detail": [
+            "600",
+            "600"
+          ]
+        },
+        {
+          "label": "light no focus ring at rest",
+          "pass": true,
+          "detail": [
+            "none",
+            "none"
+          ]
+        },
+        {
+          "label": "light hover colour = Figma context/link/hover #201a59",
+          "pass": true,
+          "detail": "#201a59"
+        },
+        {
+          "label": "light pressed colour = hover colour",
+          "pass": true,
+          "detail": "#201a59"
+        },
+        {
+          "label": "light Tab reaches the link",
+          "pass": true,
+          "detail": "link-terms"
+        },
+        {
+          "label": "light :focus-visible on keyboard focus",
+          "pass": true,
+          "detail": true
+        },
+        {
+          "label": "light outer band #5a3ff0, 2px, offset 2px (total 4px)",
+          "pass": true,
+          "detail": [
+            "#5a3ff0",
+            "solid",
+            "2px",
+            "2px"
+          ]
+        },
+        {
+          "label": "light inner band #ffffff, 2px",
+          "pass": true,
+          "detail": "rgb(255, 255, 255) 0px 0px 0px 2px"
+        },
+        {
+          "label": "light focus keeps default colour",
+          "pass": true,
+          "detail": "#482ec7"
+        },
+        {
+          "label": "light Enter navigates to terms.html in the same tab",
+          "pass": true,
+          "detail": [
+            "terms.html",
+            "Условия за ползване"
+          ]
+        },
+        {
+          "label": "dark default colour = Figma context/link/default #b1b7fe",
+          "pass": true,
+          "detail": "#b1b7fe"
+        },
+        {
+          "label": "dark label underlined",
+          "pass": true,
+          "detail": "underline"
+        },
+        {
+          "label": "dark Body/M typography inherited (16px / 24px)",
+          "pass": true,
+          "detail": [
+            "16px",
+            "24px"
+          ]
+        },
+        {
+          "label": "dark font-family declares Sofia Sans first (rendered face not asserted)",
+          "pass": true,
+          "detail": "Sofia Sans, system-ui, sans-serif"
+        },
+        {
+          "label": "dark PAGE weight inherits Body/M (400)",
+          "pass": true,
+          "detail": [
+            "400",
+            "400"
+          ]
+        },
+        {
+          "label": "dark PAGE weight inherits Body/M Strong (600)",
+          "pass": true,
+          "detail": [
+            "600",
+            "600"
+          ]
+        },
+        {
+          "label": "dark no focus ring at rest",
+          "pass": true,
+          "detail": [
+            "none",
+            "none"
+          ]
+        },
+        {
+          "label": "dark hover colour = Figma context/link/hover #e9ebfe",
+          "pass": true,
+          "detail": "#e9ebfe"
+        },
+        {
+          "label": "dark pressed colour = hover colour",
+          "pass": true,
+          "detail": "#e9ebfe"
+        },
+        {
+          "label": "dark Tab reaches the link",
+          "pass": true,
+          "detail": "link-terms"
+        },
+        {
+          "label": "dark :focus-visible on keyboard focus",
+          "pass": true,
+          "detail": true
+        },
+        {
+          "label": "dark outer band #7067fe, 2px, offset 2px (total 4px)",
+          "pass": true,
+          "detail": [
+            "#7067fe",
+            "solid",
+            "2px",
+            "2px"
+          ]
+        },
+        {
+          "label": "dark inner band #0e0e10, 2px",
+          "pass": true,
+          "detail": "rgb(14, 14, 16) 0px 0px 0px 2px"
+        },
+        {
+          "label": "dark focus keeps default colour",
+          "pass": true,
+          "detail": "#b1b7fe"
+        },
+        {
+          "label": "dark Enter navigates to terms.html in the same tab",
+          "pass": true,
+          "detail": [
+            "terms.html",
+            "Условия за ползване"
+          ]
+        }
+      ]
+    },
+    "webkit": {
+      "version": "27.2",
+      "checks": [
+        {
+          "label": "light default colour = Figma context/link/default #482ec7",
+          "pass": true,
+          "detail": "#482ec7"
+        },
+        {
+          "label": "light label underlined",
+          "pass": true,
+          "detail": "underline"
+        },
+        {
+          "label": "light Body/M typography inherited (16px / 24px)",
+          "pass": true,
+          "detail": [
+            "16px",
+            "24px"
+          ]
+        },
+        {
+          "label": "light font-family declares Sofia Sans first (rendered face not asserted)",
+          "pass": true,
+          "detail": "Sofia Sans, system-ui, sans-serif"
+        },
+        {
+          "label": "light PAGE weight inherits Body/M (400)",
+          "pass": true,
+          "detail": [
+            "400",
+            "400"
+          ]
+        },
+        {
+          "label": "light PAGE weight inherits Body/M Strong (600)",
+          "pass": true,
+          "detail": [
+            "600",
+            "600"
+          ]
+        },
+        {
+          "label": "light no focus ring at rest",
+          "pass": true,
+          "detail": [
+            "none",
+            "none"
+          ]
+        },
+        {
+          "label": "light hover colour = Figma context/link/hover #201a59",
+          "pass": true,
+          "detail": "#201a59"
+        },
+        {
+          "label": "light pressed colour = hover colour",
+          "pass": true,
+          "detail": "#201a59"
+        },
+        {
+          "label": "light Tab reaches the link (engine default: not reached)",
+          "pass": null,
+          "detail": ""
+        },
+        {
+          "label": "light :focus-visible on keyboard focus",
+          "pass": true,
+          "detail": true
+        },
+        {
+          "label": "light outer band #5a3ff0, 2px, offset 2px (total 4px)",
+          "pass": true,
+          "detail": [
+            "#5a3ff0",
+            "solid",
+            "2px",
+            "2px"
+          ]
+        },
+        {
+          "label": "light inner band #ffffff, 2px",
+          "pass": true,
+          "detail": "rgb(255, 255, 255) 0px 0px 0px 2px"
+        },
+        {
+          "label": "light focus keeps default colour",
+          "pass": true,
+          "detail": "#482ec7"
+        },
+        {
+          "label": "light Enter navigates to terms.html in the same tab",
+          "pass": true,
+          "detail": [
+            "terms.html",
+            "Условия за ползване"
+          ]
+        },
+        {
+          "label": "dark default colour = Figma context/link/default #b1b7fe",
+          "pass": true,
+          "detail": "#b1b7fe"
+        },
+        {
+          "label": "dark label underlined",
+          "pass": true,
+          "detail": "underline"
+        },
+        {
+          "label": "dark Body/M typography inherited (16px / 24px)",
+          "pass": true,
+          "detail": [
+            "16px",
+            "24px"
+          ]
+        },
+        {
+          "label": "dark font-family declares Sofia Sans first (rendered face not asserted)",
+          "pass": true,
+          "detail": "Sofia Sans, system-ui, sans-serif"
+        },
+        {
+          "label": "dark PAGE weight inherits Body/M (400)",
+          "pass": true,
+          "detail": [
+            "400",
+            "400"
+          ]
+        },
+        {
+          "label": "dark PAGE weight inherits Body/M Strong (600)",
+          "pass": true,
+          "detail": [
+            "600",
+            "600"
+          ]
+        },
+        {
+          "label": "dark no focus ring at rest",
+          "pass": true,
+          "detail": [
+            "none",
+            "none"
+          ]
+        },
+        {
+          "label": "dark hover colour = Figma context/link/hover #e9ebfe",
+          "pass": true,
+          "detail": "#e9ebfe"
+        },
+        {
+          "label": "dark pressed colour = hover colour",
+          "pass": true,
+          "detail": "#e9ebfe"
+        },
+        {
+          "label": "dark Tab reaches the link (engine default: not reached)",
+          "pass": null,
+          "detail": ""
+        },
+        {
+          "label": "dark :focus-visible on keyboard focus",
+          "pass": true,
+          "detail": true
+        },
+        {
+          "label": "dark outer band #7067fe, 2px, offset 2px (total 4px)",
+          "pass": true,
+          "detail": [
+            "#7067fe",
+            "solid",
+            "2px",
+            "2px"
+          ]
+        },
+        {
+          "label": "dark inner band #0e0e10, 2px",
+          "pass": true,
+          "detail": "rgb(14, 14, 16) 0px 0px 0px 2px"
+        },
+        {
+          "label": "dark focus keeps default colour",
+          "pass": true,
+          "detail": "#b1b7fe"
+        },
+        {
+          "label": "dark Enter navigates to terms.html in the same tab",
+          "pass": true,
+          "detail": [
+            "terms.html",
+            "Условия за ползване"
+          ]
+        }
+      ]
+    }
+  }
+}

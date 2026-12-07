@@ -1,0 +1,32 @@
+/* Example page only (PAGE surface, Body/M text). Not part of the Link component: never restyle .io-link here. */
+html {
+  background: var(--io-color-bg-default);
+}
+
+body {
+  margin: 0;
+  padding: 1rem;
+  color: var(--io-color-text-default);
+  background: var(--io-color-bg-default);
+  font-family: var(--io-font-family-text);
+  font-size: var(--io-font-body-md-size);
+  line-height: var(--io-font-body-md-line-height);
+  font-weight: var(--io-font-weight-regular);
+  letter-spacing: var(--io-font-letter-spacing-default);
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: inherit;
+  line-height: inherit;
+  font-weight: var(--io-font-weight-semibold);
+}
+
+p {
+  margin: 0 0 1rem;
+  max-inline-size: 30rem; /* 480px, as the Figma PAGE specimen paragraphs (189:672) */
+}
+
+.text-strong {
+  font-weight: var(--io-font-weight-semibold);
+}
