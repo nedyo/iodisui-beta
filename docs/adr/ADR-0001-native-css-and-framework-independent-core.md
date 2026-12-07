@@ -25,7 +25,7 @@ This beta ADR partially supersedes legacy `decisions/ADR-0005-front-end-stack-an
 
 ## Validation and scope
 
-The Creative Director approved one disposable native HTML/CSS Link experiment. Claude Code owns its implementation. Production components and architecture migration require separate approval. See the [Phase 0B audit](../audits/001-legacy-architecture-audit.md) and [pilot brief](../tasks/002-native-link-pilot.md).
+The Creative Director approved one disposable native HTML/CSS Link experiment. Claude Code owns its implementation. Production components and architecture migration require separate approval. See the [Phase 0B audit](../archive/audits/001-legacy-architecture-audit.md) and [pilot brief](../archive/tasks/002-native-link-pilot.md).
 
 ## Subsequent decisions
 

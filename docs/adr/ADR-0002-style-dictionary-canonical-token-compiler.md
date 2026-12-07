@@ -6,7 +6,7 @@
 
 ## Context
 
-[ADR-0001](ADR-0001-native-css-and-framework-independent-core.md) kept Style Dictionary as a candidate and left the compiler choice open. Phase 1B accepted Style Dictionary `5.8.0` on a reduced fixture ([Audit 010](../audits/010-token-compiler-independent-review.md)). Phase 2 integrated it on the full canonical snapshot ([Audits 011 to 015](../tasks/004-phase-2-token-foundations.md#checkpoints)). [Audit 016](../audits/016-phase-2-independent-review.md) recommended adoption and found a publication blocker in the compiler wrapper. [Audit 017](../audits/017-phase-2-publication-safeguard-corrections.md) corrected it, and [Audit 018](../audits/018-phase-2-publication-corrective-verification.md) verified the correction and found no material blocker within the Phase 2 scope.
+[ADR-0001](ADR-0001-native-css-and-framework-independent-core.md) kept Style Dictionary as a candidate and left the compiler choice open. Phase 1B accepted Style Dictionary `5.8.0` on a reduced fixture ([Audit 010](../archive/audits/010-token-compiler-independent-review.md)). Phase 2 integrated it on the full canonical snapshot ([Audits 011 to 015](../archive/tasks/004-phase-2-token-foundations.md#checkpoints)). [Audit 016](../archive/audits/016-phase-2-independent-review.md) recommended adoption and found a publication blocker in the compiler wrapper. [Audit 017](../archive/audits/017-phase-2-publication-safeguard-corrections.md) corrected it, and [Audit 018](../archive/audits/018-phase-2-publication-corrective-verification.md) verified the correction and found no material blocker within the Phase 2 scope.
 
 ## Decision
 
@@ -21,6 +21,6 @@ Legacy ADR-0006, ADR-0013 and ADR-0038 are at the pinned legacy revision `8ec834
 ## Consequences
 
 - The ADR-0001 provision that left the compiler choice open is resolved by this ADR. The behavior layer, the reference implementation and the other production tooling remain open.
-- Four moderate npm findings in the `style-dictionary → @bundled-es-modules/glob → glob → minimatch` chain stay accepted risks with low exposure in the reviewed build path. [Audit 016 dependency risk](../audits/016-phase-2-independent-review.md#dependency-risk)
+- Four moderate npm findings in the `style-dictionary → @bundled-es-modules/glob → glob → minimatch` chain stay accepted risks with low exposure in the reviewed build path. [Audit 016 dependency risk](../archive/audits/016-phase-2-independent-review.md#dependency-risk)
 - The compiler's integration code, the independent resolver and the browser and custom-media harnesses are maintained with it. The validation-only Playwright and PostCSS pins are not production dependencies.
 - This decision does not authorize CI, a workflow for changing canonical inputs, Figma integration, an application build or production components. Each requires separate authorization.

@@ -59,4 +59,4 @@ An underlined text link inside running text that navigates in the same tab. It t
 | `radius/inline` | `--io-radius-inline` |
 | Body/M Link text style | inherited from the surrounding Body/M text |
 
-Bindings and values were verified in [Audit 020](docs/audits/020-task-007-figma-link-mapping-pilot.md); delivery evidence is in [Audit 032](docs/audits/032-reusable-link-delivery.md). The Figma Body/M Strong specimen (`189:677`) is a styled text range, not a Link instance; an instance always renders weight 400.
+Bindings and values were verified in [Audit 020](docs/archive/audits/020-task-007-figma-link-mapping-pilot.md); delivery evidence is in [Audit 032](docs/archive/audits/032-reusable-link-delivery.md). The Figma Body/M Strong specimen (`189:677`) is a styled text range, not a Link instance; an instance always renders weight 400.

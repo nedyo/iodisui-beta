@@ -1,6 +1,6 @@
 # Experiment 002 — token compiler acceptance pilot (disposable)
 
-Style Dictionary `5.8.0` against the [Audit 007 reduced acceptance fixture](../../docs/audits/007-token-pipeline-independent-review.md#approved-acceptance-fixture). Authorized as an experiment ([task 003](../../docs/tasks/003-token-compiler-acceptance-pilot.md)). This is not production adoption. The dependency is experimental only and this folder is disposable. Report: [Audit 009](../../docs/audits/009-token-compiler-acceptance-pilot.md).
+Style Dictionary `5.8.0` against the [Audit 007 reduced acceptance fixture](../../docs/archive/audits/007-token-pipeline-independent-review.md#approved-acceptance-fixture). Authorized as an experiment ([task 003](../../docs/archive/tasks/003-token-compiler-acceptance-pilot.md)). This is not production adoption. The dependency is experimental only and this folder is disposable. Report: [Audit 009](../../docs/archive/audits/009-token-compiler-acceptance-pilot.md).
 
 ## Layout
 
