@@ -15,6 +15,7 @@ Load the canonical tokens first, then the component CSS. Set brand, density and 
 ```
 
 - `src/tokens/tokens.css` is generated from the canonical DTCG tokens. Never edit it and never hard-code its values.
+- **Load Sofia Sans.** `--io-font-family-text` only names the face; iodisUI does not ship it. Every interface must load the official [Sofia Sans from Google Fonts](https://fonts.google.com/specimen/Sofia+Sans) (the Google Fonts service, or a pinned copy of the official [google/fonts asset](https://github.com/google/fonts/tree/main/ofl/sofiasans) with its licence, as in `examples/page-terms/fonts/`), with Cyrillic and every weight the page uses (at least 400 and 600). Confirm that it renders, not only that it is declared: otherwise a fallback face is shown.
 - Contextual colours come from the surface: the page is the default; `data-surface="info|success|warning|…"` on an ancestor switches link and focus colours and the inline link weight.
 - Page layout CSS (spacing, background, body typography from `--io-font-*` and `--io-color-*` properties) belongs to the page, not to components.
 

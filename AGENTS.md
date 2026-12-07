@@ -4,10 +4,13 @@ iodisUI is an independent, design-led, AI-native design system. Preserve its app
 
 ## Roles
 
+Approved role distribution:
+
 - The Creative Director has final authority over design and architecture and approves significant changes.
-- ChatGPT provides independent design systems advice.
-- Claude Code leads implementation within the approved scope.
-- Codex audits architecture and reviews technical work.
+- Design and product direction: the Creative Director, advised by ChatGPT (independent design systems advice).
+- Routine technical decisions: Claude Code, which leads implementation within the approved scope.
+- Independent technical assessment: Codex, which audits architecture and reviews technical work.
+- Every agent communicates with the Creative Director in Bulgarian. Repository documentation and code stay in English.
 
 ## Session startup
 
