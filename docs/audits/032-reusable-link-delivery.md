@@ -3,7 +3,7 @@
 - **Date** December 7, 2026
 - **Owner** Claude Code. Delivery evidence. This is not an independent review.
 - **Mandate** The Reusable Link delivery task, authorized by the Creative Director on December 7, 2026. Brief: [roadmap §3](../ROADMAP.md#3-immediate-priority--one-deliverable), accepted as the task brief.
-- **Base** `6d97f8fe5b02feb082aa17506667d3edc0402772` on `master` (checkpoint 1, accepted). Implementation commit `7c8cc86`.
+- **Base** `6d97f8fe5b02feb082aa17506667d3edc0402772` on `master` (checkpoint 1, accepted). Implementation `7c8cc86`; interim checkpoint `68a5dd7`, pushed so a fresh agent could see the delivery (§4).
 - **Status** Delivered, awaiting one independent Codex review and Creative Director acceptance.
 - **Reused** The accepted native Link pilot CSS (experiments/001-native-link, Phase 0C), its validator, the canonical `src/tokens/tokens.css`, the validation-only Playwright `1.65.1` pin in `experiments/001-native-link/tooling`, and the Audit 020 Figma mapping. No new dependency, token change, Figma write or global harness.
 
@@ -43,7 +43,18 @@ node examples/page-terms/check.mjs
 
 ## 4. AI reuse demonstration
 
-PENDING
+**Setup.** A fresh Claude Code subagent, with no conversation context, in its own Git worktree of the pushed `master`, received only: “Add another terms-of-use link to the existing PAGE example.” It had the repository as committed, `AGENTS.md` through `CLAUDE.md`, and no component spec. Pushing to `origin` was blocked by a temporary local `pushurl` for the duration, then restored.
+
+**Run 1, invalid.** The worktree was created from `origin/master` (`6d97f8f`), before the delivery was pushed. The agent found no example, `DESIGN.md` or `src/` component, declined to edit the archived pilot fixture (it would change the pilot's evidence and copy undocumented styles), and changed nothing. This tested the wrong revision; it is recorded, not counted.
+
+**Run 2, at `68a5dd7`: passed.**
+
+- **Discovery.** Project state → roadmap §3 → `DESIGN.md`, which gave it the markup and the rules (reuse, no new or inline styles, descriptive label).
+- **Change.** One file, three added lines: a new Body/M paragraph in `examples/page-terms/index.html` with `a.io-link` / `span.io-link__label` to `terms.html`, labelled “условията за ползване”, with a comment that it is not a Figma specimen. No CSS, token, Figma or other file changed. Patch: [`evidence/ai-reuse-demo.patch`](../../examples/page-terms/evidence/ai-reuse-demo.patch).
+- **Independent check (owner).** In Chromium, Firefox and WebKit, Light and Dark: the new link's computed colour, underline, typography, weight, family and focus bands at rest and on focus are identical to `#link-terms`; it has no `style` or `target`; Tab reaches it on the third press (WebKit: engine default, focused by script); `:focus-visible` matches; Enter opens `terms.html` in the same tab. The agent also verified it with a throwaway script and did not rewrite the committed evidence.
+- **Not merged.** The patch is kept as evidence and the example stays at its baseline, so the demonstration can be repeated from the same starting point.
+
+**Caveat.** The roadmap itself names this prompt, so the agent knew a demonstration was planned. It still had to find, read and follow `DESIGN.md` without a supplied spec, which is the outcome under test. One run is a demonstration, not a reliability measure.
 
 ## 5. Limitations and preserved obligations
 

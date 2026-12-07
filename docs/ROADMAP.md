@@ -1,7 +1,7 @@
 # iodisUI — Living Product Roadmap
 
-**Version:** 1.1 · **Verified:** 2026-12-07  
-**Repository:** [nedyo/iodisui-beta](https://github.com/nedyo/iodisui-beta) · `master` · base `20574651584567182053d8f134662c1af51275f3`, plus the adoption change (§7)  
+**Version:** 1.2 · **Verified:** 2026-12-07  
+**Repository:** [nedyo/iodisui-beta](https://github.com/nedyo/iodisui-beta) · `master` · base `68a5dd7`, plus the Reusable Link delivery record (§7)  
 **Status:** Adopted by the Creative Director on 2026-12-07 as the living product roadmap. It summarizes product maturity and priorities; it does not authorize tasks. Operational status and authorization are in [the project state](PROJECT_STATE.md).
 
 ## 1. Purpose
@@ -18,18 +18,18 @@ Measure progress through visible, functional, reusable outcomes, not the number 
 | 01 — Repository Audit & Migration | Foundational audit complete | Legacy baseline and approved decisions preserved. Component migration is not complete. |
 | 02 — Design Tokens & Foundations | Infrastructure accepted | Phase 2, 17 canonical DTCG inputs, generated CSS, minimal token CI, parity baseline of 553 Beta variables / 6 collections / 17 modes. Deferred production validation and authoring workflow remain open. |
 | 03 — Figma Library Architecture | Partially verified | Beta exists; Link mapping verified (Audit 020/021). Broader component bindings, publication and visual equivalence are unverified. |
-| 04 — Engineering & Accessibility | Experimental foundation | Native Link fixture; native HTML Button with minimal unavailable guard accepted within Audit 031 scope. No integrated reusable component delivery in `src/` yet. Production accessibility remains open; WCAG 2.2 AA is the target. |
-| 05 — AI Workflow & Automation | Operational; product reuse unproven | Agent roles, bounded tasks and validation tooling established. No demonstrated end-to-end AI discovery and reuse. |
+| 04 — Engineering & Accessibility | First component delivered, awaiting acceptance | Inline Link in `src/components/link.css` with a working PAGE example, checked in three engines (Audit 032). Native HTML Button with minimal unavailable guard accepted within Audit 031 scope. Production accessibility remains open; WCAG 2.2 AA is the target. |
+| 05 — AI Workflow & Automation | First reuse demonstrated, awaiting acceptance | Agent roles, bounded tasks and validation tooling established. One fresh-agent run discovered and reused Link through `DESIGN.md` (Audit 032 §4); one run, not a reliability measure. |
 | 06 — Design Reviews | Ongoing | Preserve Warm Ground, Sofia Sans, Ink & Signal, contextual surfaces and two-band focus recipe. Visual parity and unresolved coloured-surface focus question remain open. |
-| 07 — DESIGN.md & Distribution | Not delivered | No tracked root DESIGN.md or demonstrated distribution workflow. Registry and Code Connect are not prerequisites for the first slice. |
+| 07 — DESIGN.md & Distribution | Minimal DESIGN.md delivered, awaiting acceptance | Root `DESIGN.md` documents Link and maps it to verified Beta instances. No distribution workflow. Registry and Code Connect are not prerequisites for the first slice. |
 
-**Current position:** Transition from accepted foundations and feasibility experiments to the first integrated product delivery. At the verified revision: zero integrated reusable components in `src/`; zero demonstrated end-to-end AI reuse scenarios. Existing Figma components and experiments are valuable assets, not counted as integrated code deliveries. No completion percentage is assigned.
+**Current position:** The first integrated product delivery, Reusable Link, is delivered and awaiting review and acceptance: one reusable component in `src/` and one demonstrated end-to-end AI reuse scenario, neither yet accepted. Existing Figma components and experiments are valuable assets, not counted as integrated code deliveries. No completion percentage is assigned.
 
 ## 3. Immediate priority — one deliverable
 
 **Reusable Link — Figma → Code → AI → Working UI**
 
-- Status: **Authorized; in progress** (Creative Director, 2026-12-07). Checkpoint 1 (roadmap adoption) accepted. Implementation delivered at `7c8cc86` ([Audit 032](audits/032-reusable-link-delivery.md)). Next action: the fresh-agent AI reuse demonstration. Dialog Pilot scope definition stays pending, not cancelled.
+- Status: **Delivered, awaiting acceptance** (authorized by the Creative Director, 2026-12-07). Checkpoint 1 (roadmap adoption) accepted. Implementation at `7c8cc86`; AI reuse demonstration passed ([Audit 032](audits/032-reusable-link-delivery.md)). Next action: one independent Codex review, then Creative Director acceptance. Dialog Pilot scope definition stays pending, not cancelled.
 - Owner: Claude Code. Independent technical review: Codex. Final acceptance: Creative Director.
 - Why Link: existing native Beta component and PAGE Light/Dark instances, verified token mapping, runnable native HTML/CSS fixture, no global behavior-engine dependency for a same-tab anchor.
 - Deliver: reusable inline Link CSS in `src/`, consuming canonical `src/tokens/tokens.css`; a reproducible PAGE terms-of-use example; minimal root DESIGN.md guidance linked to a verified Beta instance. Preserve the historical experiment and evidence.
@@ -75,3 +75,4 @@ Applied on 2026-12-07 in [AGENTS.md](../AGENTS.md) under **Session startup** and
 
 - 2026-12-07 · `2057465` · **Initial checkpoint.** Foundations accepted; first integrated delivery proposed. No active task; roadmap adoption and Link task authorization pending. Prepared read-only, with no repository or Figma changes.
 - 2026-12-07 · base `2057465`, adoption commit · **Adopted; Reusable Link authorized, in progress.** Roadmap added to the repository, reconciled with the project state, and its maintenance protocol applied to AGENTS.md as checkpoint 1 of the Link delivery task. No product capability changed: zero integrated reusable components in `src/`. Next action: the bounded Link implementation, after Creative Director review of checkpoint 1.
+- 2026-12-07 · implementation `7c8cc86`, evidence Audit 032 · **Reusable Link delivered, awaiting acceptance.** Checkpoint 1 accepted. Inline Link in `src/`, PAGE terms-of-use example, minimal root `DESIGN.md`; Light/Dark Figma comparison, focus, Tab and Enter checked in three engines; one fresh-agent reuse run passed. Sofia Sans rendering and the other Phase 0C obligations stay open. Next action: independent Codex review, then Creative Director acceptance.

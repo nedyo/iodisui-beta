@@ -1,0 +1,14 @@
+diff --git a/examples/page-terms/index.html b/examples/page-terms/index.html
+index c664295..c3df62f 100644
+--- a/examples/page-terms/index.html
++++ b/examples/page-terms/index.html
+@@ -24,6 +24,9 @@
+ 
+     <!-- Body/M Strong: Figma PAGE specimen 189:677. On PAGE the link inherits the paragraph weight (ADR-0041). -->
+     <p id="p-terms-strong" class="text-strong">Преди да изпратиш заявката, прочети <a class="io-link" id="link-terms-strong" href="terms.html"><span class="io-link__label">условията за ползване</span></a> и виж какво се променя през 2027 г.</p>
++
++    <!-- Body/M: a further terms-of-use link reusing the documented Link (DESIGN.md); not a Figma specimen. -->
++    <p id="p-terms-accept">С изпращането на заявката приемаш <a class="io-link" id="link-terms-accept" href="terms.html"><span class="io-link__label">условията за ползване</span></a> на услугата.</p>
+   </main>
+ </body>
+ </html>
