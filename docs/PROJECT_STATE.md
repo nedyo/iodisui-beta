@@ -2,7 +2,7 @@
 
 **Last updated** December 7, 2026 · **Baseline** `master`
 
-Operational checkpoint for agents. The full narrative of Phases 0A to 2 is in the [project history](PROJECT_HISTORY.md), evidence is in the [audits](audits/), and decisions are in the [decision register](DECISIONS.md) and the [ADRs](adr/).
+Operational checkpoint for agents. Product-level progress and priorities are in [the roadmap](ROADMAP.md). The full narrative of Phases 0A to 2 is in the [project history](PROJECT_HISTORY.md), evidence is in the [audits](audits/), and decisions are in the [decision register](DECISIONS.md) and the [ADRs](adr/).
 
 ## Status
 
@@ -25,18 +25,19 @@ Operational checkpoint for agents. The full narrative of Phases 0A to 2 is in th
   - System-wide engine selection waits for a Dialog pilot.
   - [Manifesto principle 13](MANIFESTO.md#non-negotiable-principles): standard interaction mechanisms are delegated to the browser or mature libraries wherever sufficient. WCAG 2.2 AA is kept.
 - **Button Minimal Behavior Engine Experiment: completed and accepted** on December 7, 2026 at `ffd089b`, after an independent Codex PASS WITH FINDINGS with no material blockers. `button-engine` PASS 85/85 on all four routes, self-test 381/381. Native HTML with a minimal unavailable-state guard is the implementation foundation for Button. Base UI and React Aria remain candidates for complex components. Codex's non-blocking finding (the transition probe records state attributes without asserting them, and exercises partial-recovery click and implicit submission while unfocused) is recorded, not corrected. [Acceptance](DECISIONS.md#button-minimal-behavior-engine-experiment-acceptance) · [Audit 031](audits/031-button-minimal-behavior-engine-experiment.md) · [Task record](PROJECT_HISTORY.md#button-minimal-behavior-engine-strategy-and-experiment)
+- **Living product roadmap: adopted** on December 7, 2026 as [docs/ROADMAP.md](ROADMAP.md), with its maintenance protocol applied to [AGENTS.md](../AGENTS.md). The **Reusable Link** delivery ([roadmap §3](ROADMAP.md#3-immediate-priority--one-deliverable)) is authorized as the immediate priority; Dialog Pilot scope definition stays pending, not cancelled. [Decision](DECISIONS.md#living-product-roadmap-adoption)
 - Phases 0C, 1B and 2 and Tasks 005, 006, 007, 008, 009A and 009B (all checkpoints) and the Button Minimal Behavior Engine Experiment are closed. The Amendment 1 task is closed as superseded.
 
 ## Active task
 
 | Field | Value |
 |---|---|
-| Task | None active. Last task: **Button Minimal Behavior Engine Experiment** ([scope and outcome](PROJECT_HISTORY.md#button-minimal-behavior-engine-strategy-and-experiment)), completed and accepted, with its documentation-only acceptance closure |
-| Owner | Claude Code (last task) |
-| Status | Completed and accepted on December 7, 2026 at `ffd089b2cada962eae00af2cde3d809f673856ab` |
-| Base commit | `ffd089b2cada962eae00af2cde3d809f673856ab` (acceptance closure) |
-| Done | Formal acceptance and Codex's non-blocking finding recorded in [Audit 031 §10](audits/031-button-minimal-behavior-engine-experiment.md#10-independent-review-and-acceptance), the [decision register](DECISIONS.md#button-minimal-behavior-engine-experiment-acceptance), the [history](PROJECT_HISTORY.md#button-minimal-behavior-engine-strategy-and-experiment) and this checkpoint. No code change and no rerun. Deferred validation obligations preserved |
-| Next step | Dialog Pilot scope definition, pending Creative Director authorization. Not started |
+| Task | **Reusable Link — Figma → Code → AI → Working UI**. Brief: [roadmap §3](ROADMAP.md#3-immediate-priority--one-deliverable) (deliverables, demonstration, verification, stopping condition and exclusions), not duplicated in `docs/tasks/`. Previous task: [Button Minimal Behavior Engine Experiment](PROJECT_HISTORY.md#button-minimal-behavior-engine-strategy-and-experiment), completed and accepted |
+| Owner | Claude Code. Independent review: Codex. Acceptance: Creative Director |
+| Status | Authorized by the Creative Director on December 7, 2026; in progress |
+| Base commit | `20574651584567182053d8f134662c1af51275f3` |
+| Done | Checkpoint 1, documentation only: [the roadmap](ROADMAP.md) adopted and reconciled with this checkpoint, its maintenance protocol made mandatory in [AGENTS.md](../AGENTS.md), and the adoption recorded in the [decision register](DECISIONS.md#living-product-roadmap-adoption). No code, token or Figma change |
+| Next step | Bounded Link implementation per roadmap §3, after Creative Director review of checkpoint 1. Not started |
 | Blockers | None |
 
 - **Unresolved design-review question.** The opaque inner focus band on coloured surfaces ([decision register](DECISIONS.md#unresolved-design-review-questions)). The approved focus recipe is unchanged.
@@ -45,7 +46,8 @@ Operational checkpoint for agents. The full narrative of Phases 0A to 2 is in th
 ## Authorization boundaries
 
 - Work only inside an authorized task. The Creative Director approves significant design and architecture changes.
-- **Not authorized:** any implementation task, including Figma Library Architecture beyond advisory work, CI beyond Task 006 (browser and custom-media suites, branch protection), the workflow for changing canonical inputs, Figma integration or writes, application or component work, and any change to `tokens/`, `src/tokens/` or the dependency pins. The Task 009B.4 experimental pins are approved only inside `experiments/003-button-preflight/runtime/`, which the Button Minimal Behavior Engine Experiment reuses unchanged.
+- **Authorized:** the Reusable Link delivery, only within [roadmap §3](ROADMAP.md#3-immediate-priority--one-deliverable) and its exclusions (no Figma writes or publishing, Code Connect, Dialog, Button, new dependencies, token input or artifact changes, global harnesses or other components), one bounded checkpoint at a time.
+- **Not authorized:** any other implementation task, including Figma Library Architecture beyond advisory work, CI beyond Task 006 (browser and custom-media suites, branch protection), the workflow for changing canonical inputs, Figma integration or writes, application or component work, and any change to `tokens/`, `src/tokens/` or the dependency pins. The Task 009B.4 experimental pins are approved only inside `experiments/003-button-preflight/runtime/`, which the Button Minimal Behavior Engine Experiment reuses unchanged.
 - Figma writes need an approved task that explicitly targets iodisUI Beta and verifies the IDs, aliases, dependencies and mappings in the [reference index](REFERENCES.md#figma-references-and-migration-target).
 - `.references/` and the legacy checkout `E:\Dev Vibe\iodisUI` (pinned `8ec83455c018ecb914affea4132c95381e7f85e0`) are read-only.
 
@@ -85,11 +87,11 @@ The Creative Director closed Phase 0C (native Link pilot, [Audit 005](audits/005
 
 ## Decisions in force
 
-Approved: native CSS and CSS Custom Properties as the framework-independent core ([ADR-0001](adr/ADR-0001-native-css-and-framework-independent-core.md)); the token repository structure, tracked artifacts and `px` shadow geometry; Style Dictionary `5.8.0` and the Audit 016 conventions; validation-only Playwright `1.65.1`, PostCSS `8.5.34`, `postcss-custom-media` `12.0.4` and `@csstools/postcss-global-data` `4.0.0`. Approved on December 7, 2026: the [Button Minimal Behavior Engine strategy](DECISIONS.md#button-minimal-behavior-engine-strategy) and the [experiment acceptance](DECISIONS.md#button-minimal-behavior-engine-experiment-acceptance). Native HTML with a minimal unavailable-state guard is the implementation foundation for Button. Base UI and React Aria remain candidates for complex components; React Aria is excluded from further Button experiments. WCAG 2.2 AA remains the target. Audit 024 is a regression inventory, and manifesto principle 13 applies. The PD-1–PD-7 rulings are preserved but superseded. Unresolved: system-wide behavior engine (pending the Dialog pilot), the relevance review of Audit 024's regression requirements, production accessibility validation, reference implementation, package boundaries and migration sequence, the production build for `media.css`, the input-change workflow, the future token-authoring contract, Figma-to-code mapping and a registry. See the [decision register](DECISIONS.md).
+Approved: native CSS and CSS Custom Properties as the framework-independent core ([ADR-0001](adr/ADR-0001-native-css-and-framework-independent-core.md)); the token repository structure, tracked artifacts and `px` shadow geometry; Style Dictionary `5.8.0` and the Audit 016 conventions; validation-only Playwright `1.65.1`, PostCSS `8.5.34`, `postcss-custom-media` `12.0.4` and `@csstools/postcss-global-data` `4.0.0`. Approved on December 7, 2026: the [living product roadmap](DECISIONS.md#living-product-roadmap-adoption), with Reusable Link as the immediate priority; the [Button Minimal Behavior Engine strategy](DECISIONS.md#button-minimal-behavior-engine-strategy) and the [experiment acceptance](DECISIONS.md#button-minimal-behavior-engine-experiment-acceptance). Native HTML with a minimal unavailable-state guard is the implementation foundation for Button. Base UI and React Aria remain candidates for complex components; React Aria is excluded from further Button experiments. WCAG 2.2 AA remains the target. Audit 024 is a regression inventory, and manifesto principle 13 applies. The PD-1–PD-7 rulings are preserved but superseded. Unresolved: system-wide behavior engine (pending the Dialog pilot), the relevance review of Audit 024's regression requirements, production accessibility validation, reference implementation, package boundaries and migration sequence, the production build for `media.css`, the input-change workflow, the future token-authoring contract, Figma-to-code mapping and a registry. See the [decision register](DECISIONS.md).
 
 ## Pending work needing authorization
 
-Dialog Pilot scope definition, then the Dialog pilot that will inform system-wide behavior engine selection; the relevance review of Audit 024's regression requirements; production Button implementation and its accessibility validation, as separate work, including the pre-production re-verification of [Audit 031 §7](audits/031-button-minimal-behavior-engine-experiment.md#7-recommendation-for-button). The Button Comparative Pilot is superseded and will not be run. CI provisioning for the browser and custom-media suites and branch protection, the workflow for changing canonical inputs, Figma integration (including any implementation arising from the Figma Library Architecture advisory workstream), and application and component readiness.
+Dialog Pilot scope definition (pending, not cancelled, behind the authorized Reusable Link delivery), then the Dialog pilot that will inform system-wide behavior engine selection; the relevance review of Audit 024's regression requirements; production Button implementation and its accessibility validation, as separate work, including the pre-production re-verification of [Audit 031 §7](audits/031-button-minimal-behavior-engine-experiment.md#7-recommendation-for-button). The Button Comparative Pilot is superseded and will not be run. CI provisioning for the browser and custom-media suites and branch protection, the workflow for changing canonical inputs, Figma integration (including any implementation arising from the Figma Library Architecture advisory workstream), and application and component readiness.
 
 ## Environment and references
 

@@ -317,6 +317,14 @@ Behavior engine selection and integration boundaries remain [unresolved](#unreso
 - **Preserved, not resolved.** The Audit 031 §8 limitations; the pre-production re-verification of Audit 031 §7 against the relevant Audit 024 regression inventory items, after their relevance review; production accessibility validation; the Phase 0C obligations.
 - **Next.** Dialog Pilot scope definition, pending Creative Director authorization. Not started.
 
+## Living product roadmap adoption
+
+**Approved.** On December 7, 2026 the Creative Director adopted [the roadmap](ROADMAP.md) as the living product roadmap.
+
+- **Roles of the documents.** The roadmap is the product-level progress reference; [the project state](PROJECT_STATE.md) remains the operational checkpoint and the authority on task authorization. The roadmap cannot authorize a task or override an approved decision.
+- **Maintenance.** Mandatory for every agent under [AGENTS.md](../AGENTS.md#tasks-and-handoff) and the roadmap's [maintenance protocol](ROADMAP.md#4-permanent-maintenance-protocol). Strategic changes need Creative Director approval.
+- **Priority.** The Reusable Link delivery ([roadmap §3](ROADMAP.md#3-immediate-priority--one-deliverable)) is authorized as the immediate priority, owned by Claude Code, and includes this adoption as its first checkpoint; no separate administrative phase. Dialog Pilot scope definition remains pending, not cancelled. No accepted work is reopened.
+
 ## Approved repository workflow
 
 - Synchronize the workspace with the private GitHub repository [nedyo/iodisui-beta](https://github.com/nedyo/iodisui-beta) as `origin`. All agents follow the [repository synchronization rules](../AGENTS.md#repository-synchronization): no force-pushes, no history rewrites, no automatic conflict resolution, and commits limited to authorized, validated, task-related changes.

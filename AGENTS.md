@@ -11,7 +11,8 @@ iodisUI is an independent, design-led, AI-native design system. Preserve its app
 
 ## Session startup
 
-- Read only this file and [the project state](docs/PROJECT_STATE.md). The project state gives the status, active task, authorization boundaries, blockers and outstanding obligations.
+- Read only this file, [the project state](docs/PROJECT_STATE.md) and [the roadmap](docs/ROADMAP.md). The project state is the operational checkpoint: status, active task, authorization boundaries, blockers and outstanding obligations. The roadmap is the product-level progress reference; it is not task authorization and cannot override an approved decision.
+- At the start of every substantial session, reconcile the roadmap's priority, active task, owner, authorization and evidence against the latest repository state, and report any discrepancy. If live repository access fails, report the last verified revision and do not assume a snapshot is current.
 - Retrieve the rest only when the task needs it: [the manifesto](docs/MANIFESTO.md) for design or architecture judgments, [the decision register](docs/DECISIONS.md) and [ADRs](docs/adr/) when touching a decided area, [audits](docs/audits/) for evidence, [the project history](docs/PROJECT_HISTORY.md) for past narrative, and [the reference index](docs/REFERENCES.md) for external sources.
 - Treat `.references/` as read-only research material and do not index it recursively. Load only the external skills the task needs.
 
@@ -27,7 +28,8 @@ iodisUI is an independent, design-led, AI-native design system. Preserve its app
 - **Briefs.** A brief states the objective, scope, out of scope, acceptance criteria and validation. Every authorized task has one in the repository: a multi-checkpoint brief as `docs/tasks/NNN-name.md`, or, for a small task, a concise summary of its scope, acceptance criteria and validation in the project state's *Active task* table.
 - **Ownership.** The authorized task owner maintains the checkpoint. Read-only reviewers and advisors report findings to the Creative Director and do not modify repository files.
 - **Handoff.** The owner updates the project state's *Active task* table whenever the scope, status, blockers or next action materially changes, and at the end of every session, finished or not: owner, status, base commit, what is done, the next step and blockers. Keep the project state a short checkpoint: put evidence in an audit, and move superseded task detail to a dated entry in the project history.
-- **Completion.** The owner updates the project state and any other affected documentation, then reports the changed files, validation results, branch, commit hash, push status and unresolved issues. A reviewer reports findings only. Stop and await acceptance.
+- **Roadmap.** Mandatory for every agent. The owner checks the roadmap at every handoff and, in the same change as the project state, updates it whenever verified product capability, accepted deliverables, approved priorities or material blockers change, following [its maintenance protocol](docs/ROADMAP.md#4-permanent-maintenance-protocol). Do not modify unchanged content. Read-only reviewers and advisors report discrepancies and proposed updates; they do not write. Strategic or other significant roadmap changes need Creative Director approval.
+- **Completion.** The owner updates the project state, the roadmap where affected, and any other affected documentation, then reports the changed files, validation results, branch, commit hash, push status and unresolved issues. A reviewer reports findings only. Stop and await acceptance.
 
 ## Repository synchronization
 
