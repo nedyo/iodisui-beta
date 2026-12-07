@@ -29,7 +29,7 @@ Measure progress through visible, functional, reusable outcomes, not the number 
 
 **Reusable Link — Figma → Code → AI → Working UI**
 
-- Status: **Authorized; in progress** (Creative Director, 2026-12-07). Checkpoint 1, roadmap adoption and its maintenance protocol, is done. Next action: the bounded Link implementation, after Creative Director review of checkpoint 1. Dialog Pilot scope definition stays pending, not cancelled.
+- Status: **Authorized; in progress** (Creative Director, 2026-12-07). Checkpoint 1 (roadmap adoption) accepted. Implementation delivered at `7c8cc86` ([Audit 032](audits/032-reusable-link-delivery.md)). Next action: the fresh-agent AI reuse demonstration. Dialog Pilot scope definition stays pending, not cancelled.
 - Owner: Claude Code. Independent technical review: Codex. Final acceptance: Creative Director.
 - Why Link: existing native Beta component and PAGE Light/Dark instances, verified token mapping, runnable native HTML/CSS fixture, no global behavior-engine dependency for a same-tab anchor.
 - Deliver: reusable inline Link CSS in `src/`, consuming canonical `src/tokens/tokens.css`; a reproducible PAGE terms-of-use example; minimal root DESIGN.md guidance linked to a verified Beta instance. Preserve the historical experiment and evidence.

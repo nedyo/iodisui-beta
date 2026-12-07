@@ -34,10 +34,10 @@ Operational checkpoint for agents. Product-level progress and priorities are in 
 |---|---|
 | Task | **Reusable Link — Figma → Code → AI → Working UI**. Brief: [roadmap §3](ROADMAP.md#3-immediate-priority--one-deliverable) (deliverables, demonstration, verification, stopping condition and exclusions), not duplicated in `docs/tasks/`. Previous task: [Button Minimal Behavior Engine Experiment](PROJECT_HISTORY.md#button-minimal-behavior-engine-strategy-and-experiment), completed and accepted |
 | Owner | Claude Code. Independent review: Codex. Acceptance: Creative Director |
-| Status | Authorized by the Creative Director on December 7, 2026; in progress |
+| Status | Authorized by the Creative Director on December 7, 2026; checkpoint 1 accepted; implementation delivered, AI reuse demonstration in progress |
 | Base commit | `20574651584567182053d8f134662c1af51275f3` |
-| Done | Checkpoint 1, documentation only: [the roadmap](ROADMAP.md) adopted and reconciled with this checkpoint, its maintenance protocol made mandatory in [AGENTS.md](../AGENTS.md), and the adoption recorded in the [decision register](DECISIONS.md#living-product-roadmap-adoption). No code, token or Figma change |
-| Next step | Bounded Link implementation per roadmap §3, after Creative Director review of checkpoint 1. Not started |
+| Done | Checkpoint 1 (roadmap adoption), accepted. Implementation at `7c8cc86`: [`src/components/link.css`](../src/components/link.css), the PAGE terms-of-use example [`examples/page-terms/`](../examples/page-terms/) with its check (Chromium 30/30, Firefox 30/30, WebKit 28/28 + 2 engine defaults) and Figma comparison, and the root [`DESIGN.md`](../DESIGN.md). Evidence: [Audit 032](audits/032-reusable-link-delivery.md) |
+| Next step | Fresh-agent AI reuse demonstration (roadmap §3), then one independent Codex review and Creative Director acceptance |
 | Blockers | None |
 
 - **Unresolved design-review question.** The opaque inner focus band on coloured surfaces ([decision register](DECISIONS.md#unresolved-design-review-questions)). The approved focus recipe is unchanged.
