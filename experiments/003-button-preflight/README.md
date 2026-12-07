@@ -34,6 +34,8 @@ structure.
 | `runtime/src/native-fixture.jsx`, `runtime/fixture.html` | 009B.4: native `<button>` and a status sibling that shows its label 100 ms after the commit that mounts it; `window.__react` commit log (layout-effect marks taking each commit's mutations), outside log, pending-work state and checkpoints. Variants `?delay=N`, `?outside=1` for negative controls |
 | `scripts/probe-react-commits.mjs` | 009B.4, item 3: builds the bundle, then React commit and mutation logging under the installed, paused clock with verified flushing of pending React work; L2b and L2c shapes at exactly 99 and 100 ms; negative controls; reproducibility per route and across routes; real-clock isolation with React loaded. Not in `run-probes.mjs` |
 | `scripts/probe-candidate-capabilities.mjs` | 009B.4 Chunk 3: builds the candidate bundles and runs the static no-glue check, then per candidate and configuration: AD1 attributes and `ref`; default `type`; Tab; click, tap, Enter, Space and implicit submission with attempt proofs, and click and tap on the native reference in C3 and C4; the AD5 sequence against the native reference; state changes with node identity, focus, announcement sources and computed names. Two complete runs per route; the capability matrix compared across routes. Not in `run-probes.mjs`. Results: [Audit 030](../../docs/audits/030-task-009b4-candidate-capabilities.md) |
+| `runtime/src/candidate-native-guard.jsx`, `runtime/src/candidate-base-loading.jsx` | Button Minimal Behavior Engine Experiment (December 7, 2026). Native HTML with the smallest unavailable-state guard, and Base UI with loading mapped through `disabled` and `focusableWhenDisabled`. Both run in the unchanged shared harness, with every added behavior line marked `glue:`. `build.mjs --engine` builds them (`ENGINE_CANDIDATES`), with minified and gzip sizes |
+| `scripts/probe-button-engine.mjs` | The same experiment, rows C0, C1, C4, C5 and C7 and their state changes and recovery. It asserts exactly-once activation, blocking (implicit submission included), focusability, focus retention, the stable name, no announcement source and recovery. Traces are diagnostics only. Two runs per route. Not in `run-probes.mjs`. Results: [Audit 031](../../docs/audits/031-button-minimal-behavior-engine-experiment.md) |
 | `scripts/run-probes.mjs` | Removes the previous readiness record, runs the environment check, the nine probes and the self-test; exit 0 only if all pass (a probe passes when every route is PASS or UNSUPPORTED) |
 | `scripts/selftest.mjs` | Regression checks for the false-pass conditions of the independent review (Audit 026), and the 009B.2 checks of the readiness gate (end to end in a temporary directory), statuses and classifiers (Audit 027), then the 009B.3 and 009B.4 classifiers, gates and evidence. Writes `evidence/selftest.json`; `evidence/selftest-pre-correction.json` is its result on the evidence accepted before the correction |
 | `evidence/environment.json` | Readiness evidence (no local paths) |
@@ -58,7 +60,7 @@ The script exits 0 only when all four builds are in the Playwright cache and eve
 
 ## Planned experiment files (not created; each needs authorization of its checkpoint)
 
-None. The Button Comparative Pilot (candidate adapters and the Audit 024 criteria) is not authorized.
+None. The Button Comparative Pilot is superseded (December 7, 2026) and will not be run.
 
 ## Reproduce
 
@@ -101,4 +103,12 @@ node experiments/003-button-preflight/scripts/probe-react-commits.mjs
 
 ```powershell
 node experiments/003-button-preflight/scripts/selftest.mjs
+```
+
+### Button Minimal Behavior Engine Experiment
+
+After the runtime install and the readiness check:
+
+```powershell
+node experiments/003-button-preflight/scripts/probe-button-engine.mjs
 ```

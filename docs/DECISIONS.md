@@ -209,6 +209,8 @@ Behavior engine selection and integration boundaries remain [unresolved](#unreso
 
 ## Button Comparative Pilot contract rulings (PD-1–PD-7)
 
+> **Superseded strategy, December 7, 2026.** The comparative pilot these rulings served is superseded by the [Button Minimal Behavior Engine strategy](#button-minimal-behavior-engine-strategy). The documentation task that recorded them was closed as superseded, not accepted. The rulings, Audit 024 Amendment 1 and all their evidence are preserved as historical records and govern no active pilot.
+
 **Approved.** On December 6, 2026 the Creative Director approved seven rulings on the material blockers of [Audit 030 §7](audits/030-task-009b4-candidate-capabilities.md#7-material-blockers-for-the-comparative-pilot). They are recorded as [Audit 024 Amendment 1 (§11)](audits/024-task-009a-button-behavior-pilot-contract.md#11-amendment-1--comparative-pilot-contract-rulings-pd-1pd-7), which governs the Button Comparative Pilot where it differs from Audit 024 §1–§10. Documentation only. Task 009A is not reopened, no criterion is added, removed or weakened, no behavior engine is selected, and the pilot is not authorized.
 
 - **PD-1 (adapter ownership; §7 item 1).**
@@ -264,6 +266,44 @@ Behavior engine selection and integration boundaries remain [unresolved](#unreso
 - **Unresolved.** Behavior engine selection, runtime feasibility of the full fixture with candidate adapters (including PD-4 removal and PD-6), and production accessibility validation.
 - **Button Comparative Pilot: pending** separate, explicit Creative Director authorization. Not started.
 
+## Button Minimal Behavior Engine strategy
+
+**Approved.** On December 7, 2026 the Creative Director approved this decision after a joint strategic assessment by Codex, Claude Code and ChatGPT. It supersedes the Button Comparative Pilot strategy.
+
+- **Pilot task closed.** The pending documentation task for [PD-1–PD-7](#button-comparative-pilot-contract-rulings-pd-1pd-7) (Audit 024 Amendment 1) is closed as superseded, not accepted. The Button Comparative Pilot will not be run.
+- **Preserved.**
+  - [Audit 024](audits/024-task-009a-button-behavior-pilot-contract.md), PD-1–PD-7 and all historical evidence, Audits 025–030 included, are preserved.
+  - Audit 024 is now a **regression inventory**, not an engine-selection gate. Each of its regression requirements remains subject to a later relevance review.
+- **Button.**
+  - Native HTML is the **provisional** implementation choice.
+  - Base UI remains the comparative candidate.
+  - React Aria Components is excluded from further Button experiments and remains a candidate for complex components.
+- **System-wide.** Behavior engine selection remains **unresolved**, pending a future Dialog pilot, which is not authorized.
+- **Principle.** iodisUI owns design and functional requirements. Standard interaction mechanisms are delegated to the browser or to mature libraries wherever they are sufficient ([manifesto principle 13](MANIFESTO.md#non-negotiable-principles)).
+- **Accessibility target.** WCAG 2.2 AA is unchanged.
+- **Authorized with it.** The [Button Minimal Behavior Engine Experiment](#button-minimal-behavior-engine-experiment): native HTML with the smallest unavailable-state guard in C1 and C5, and Base UI with loading mapped through `disabled` and `focusableWhenDisabled`. It reuses the existing candidate-capabilities runtime, pins and browser infrastructure, with no new harness, dependency or preflight, no production component, no full 41-criterion suite, no Dialog pilot and no engine selection.
+
+## Button Minimal Behavior Engine Experiment
+
+**Completed, awaiting independent Codex review and Creative Director acceptance.** December 7, 2026. Owner Claude Code; base commit `fe974f6`. Evidence: [Audit 031](audits/031-button-minimal-behavior-engine-experiment.md).
+
+- **Result.** `button-engine` PASS 85/85 on all four routes. Two runs per route identical; outcome matrix identical across routes; self-test 381/381 unchanged.
+- **Both configurations meet every gate.**
+  - Exactly-once activation with the correct submitter and payload when enabled.
+  - Zero activation, submission and guarded-handler calls when unavailable, implicit submission included.
+  - Keyboard focusability, with `:focus-visible`.
+  - Focus retained across loading on and off and across focusable-disabled and its recovery.
+  - The stable name "Save changes".
+  - No added announcement source.
+  - Exact recovery, including Audit 024 D5's partial update.
+- **Comparison.**
+  - The native guard is 7 marked glue lines with no dependency.
+  - Base UI needs 2 marked glue lines. It adds 2,802 bytes minified and gzipped and one runtime dependency with 8 transitive packages.
+  - It also keeps its `tabindex="0"` and cancelled-`pointerdown` differences. Correcting the `tabindex` consequence in the enabled rows would be conflict.
+  - No conflict code was needed in this scope.
+- **Recommendation (proposed, for Creative Director decision).** Confirm native HTML as Button's implementation choice and keep Base UI as the comparative candidate for components where native HTML is not sufficient. [Audit 031 §7](audits/031-button-minimal-behavior-engine-experiment.md#7-recommendation-for-button)
+- **Unchanged.** No production component, no engine selected, no WCAG conformance claimed.
+
 ## Approved repository workflow
 
 - Synchronize the workspace with the private GitHub repository [nedyo/iodisui-beta](https://github.com/nedyo/iodisui-beta) as `origin`. All agents follow the [repository synchronization rules](../AGENTS.md#repository-synchronization): no force-pushes, no history rewrites, no automatic conflict resolution, and commits limited to authorized, validated, task-related changes.
@@ -295,9 +335,9 @@ Behavior engine selection and integration boundaries remain [unresolved](#unreso
 
 ## Unresolved technical decisions
 
-- Behavior engine selection and integration boundaries.
-- Runtime feasibility of the Task 009A Button fixture and its tooling, to be assessed by [Task 009B](#proposed-task-009b-technical-preflight). The browsers, tooling and native baselines were established in [Checkpoint 009B.1](#task-009b1-acceptance), the emulation and plain JavaScript clock capabilities in [Checkpoint 009B.2](#task-009b2-acceptance), the real render clock and accessible-name sampling in [Checkpoint 009B.3](#task-009b3-acceptance) ([consolidated outcome](tasks/009b-technical-preflight.md#consolidated-outcome-of-009b1009b3)), React commit and mutation logging under the emulated clock in [Checkpoint 009B.4 Chunk 2](#task-009b4-chunk-2-acceptance), and the candidates' built-in Button capabilities in [Chunk 3](#task-009b4-chunk-3-acceptance). Feasibility of the full fixture with candidate adapters is not established; it belongs to the Button Comparative Pilot.
-- Feasibility, within the Button Comparative Pilot, of the adapter responses the [PD-1–PD-7 rulings](#button-comparative-pilot-contract-rulings-pd-1pd-7) permit: removing or neutralizing the candidates' `tabindex` (PD-4), React Aria's native-click activation (PD-6) and its adapter-owned unavailable behavior (PD-1). The Audit 030 §7 contract decisions themselves were ruled on December 6, 2026. The pilot is pending explicit Creative Director authorization.
+- Behavior engine selection and integration boundaries, system-wide: pending a future Dialog pilot (not authorized). For Button, native HTML is the provisional choice ([strategy](#button-minimal-behavior-engine-strategy)).
+- Runtime feasibility of the Task 009A Button fixture and its tooling, to be assessed by [Task 009B](#proposed-task-009b-technical-preflight). The browsers, tooling and native baselines were established in [Checkpoint 009B.1](#task-009b1-acceptance), the emulation and plain JavaScript clock capabilities in [Checkpoint 009B.2](#task-009b2-acceptance), the real render clock and accessible-name sampling in [Checkpoint 009B.3](#task-009b3-acceptance) ([consolidated outcome](tasks/009b-technical-preflight.md#consolidated-outcome-of-009b1009b3)), React commit and mutation logging under the emulated clock in [Checkpoint 009B.4 Chunk 2](#task-009b4-chunk-2-acceptance), and the candidates' built-in Button capabilities in [Chunk 3](#task-009b4-chunk-3-acceptance). Feasibility of the full fixture with candidate adapters is not established. The Button Comparative Pilot it belonged to is superseded ([strategy](#button-minimal-behavior-engine-strategy)), and Audit 024 is a regression inventory.
+- The adapter responses the [PD-1–PD-7 rulings](#button-comparative-pilot-contract-rulings-pd-1pd-7) permitted remain unverified: removing or neutralizing the candidates' `tabindex` (PD-4), React Aria's native-click activation (PD-6) and its adapter-owned unavailable behavior (PD-1). The pilot they served is superseded. Base UI's loading mapping is verified in [Audit 031](audits/031-button-minimal-behavior-engine-experiment.md).
 - Production accessibility validation: real assistive technology, axe, real Safari and real forced-colours modes ([Audit 024 §8](audits/024-task-009a-button-behavior-pilot-contract.md#8-exclusions-and-deferred-evidence)).
 - Selection and scope of a reference implementation.
 - The complete contract for authoring future tokens, beyond the frozen-snapshot alias profile accepted in Phase 2.

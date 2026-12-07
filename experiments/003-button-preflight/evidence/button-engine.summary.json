@@ -1,0 +1,64 @@
+{
+  "probe": "button-engine",
+  "description": "Button Minimal Behavior Engine Experiment: native HTML within React 19.3.1 with the smallest unavailable-state guard, and Base UI 1.9.0 with loading mapped through disabled and focusableWhenDisabled. One submit button and one text field; enabled, loading, focusable-disabled, disabled-over-loading and recovery. Two complete runs per route.",
+  "playwright": "1.65.1",
+  "node": "v24.13.0",
+  "platform": "win32 10.0.26300",
+  "routes": [
+    {
+      "route": "chromium-headless-shell",
+      "browserVersion": "159.0.8154.6",
+      "status": "PASS",
+      "assertions": 85,
+      "passed": 85,
+      "failed": [],
+      "unsupported": [],
+      "observations": 7,
+      "cases": 4
+    },
+    {
+      "route": "chromium-cft",
+      "browserVersion": "159.0.8154.6",
+      "status": "PASS",
+      "assertions": 85,
+      "passed": 85,
+      "failed": [],
+      "unsupported": [],
+      "observations": 7,
+      "cases": 4
+    },
+    {
+      "route": "firefox",
+      "browserVersion": "159.0",
+      "status": "PASS",
+      "assertions": 85,
+      "passed": 85,
+      "failed": [],
+      "unsupported": [],
+      "observations": 7,
+      "cases": 4
+    },
+    {
+      "route": "webkit",
+      "browserVersion": "27.2",
+      "status": "PASS",
+      "assertions": 85,
+      "passed": 85,
+      "failed": [],
+      "unsupported": [],
+      "observations": 7,
+      "cases": 4
+    }
+  ],
+  "allPass": true,
+  "crossRoute": {
+    "routes": [
+      "chromium-headless-shell",
+      "chromium-cft",
+      "firefox",
+      "webkit"
+    ],
+    "identicalMatrix": true,
+    "differences": []
+  }
+}

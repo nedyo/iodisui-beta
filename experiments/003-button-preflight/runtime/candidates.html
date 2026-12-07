@@ -8,10 +8,10 @@
 <body>
 <main><div id="root"></div></main>
 <script>
-// ?c=native|rac|base selects one candidate bundle; no other bundle is loaded.
+// ?c=native|rac|base|native-guard|base-loading selects one candidate bundle; no other bundle is loaded.
 (() => {
   const c = new URLSearchParams(location.search).get("c");
-  if (!["native", "rac", "base"].includes(c)) throw new Error("unknown candidate " + c);
+  if (!["native", "rac", "base", "native-guard", "base-loading"].includes(c)) throw new Error("unknown candidate " + c);
   const s = document.createElement("script");
   s.src = "dist/candidate-" + c + ".js";
   document.body.append(s);

@@ -30,6 +30,8 @@ iodisUI is an independent, design-led, AI-native design system connecting design
 
 12. **Human design authority.** Significant design and architecture decisions require Creative Director approval.
 
+13. **Delegated interaction mechanics.** iodisUI owns its design and functional requirements. Standard interaction mechanisms are delegated to the browser or to mature libraries wherever they are sufficient. iodisUI implements custom behavior only where they are not, and keeps it minimal and verified. Approved by the Creative Director on December 7, 2026 ([decision](DECISIONS.md#button-minimal-behavior-engine-strategy)).
+
 ## External ecosystem policy
 
 - Practical UI: primary external design reference.

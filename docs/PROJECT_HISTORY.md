@@ -328,7 +328,7 @@ Dated entries appended after the archive above, when a task's detail leaves the 
 
 ### Button Comparative Pilot contract rulings
 
-**December 6, 2026. Recorded; awaiting Creative Director acceptance.** The Creative Director approved the rulings PD-1–PD-7 on the material blockers of [Audit 030 §7](audits/030-task-009b4-candidate-capabilities.md#7-material-blockers-for-the-comparative-pilot) and authorized their recording as a documentation-only task. Owner Claude Code; base commit `daf8942`. Evidence: [Audit 024 Amendment 1 (§11)](audits/024-task-009a-button-behavior-pilot-contract.md#11-amendment-1--comparative-pilot-contract-rulings-pd-1pd-7). [Decision](DECISIONS.md#button-comparative-pilot-contract-rulings-pd-1pd-7)
+**December 6, 2026. Recorded; closed as superseded, not accepted, on December 7, 2026** by the [Button Minimal Behavior Engine strategy](DECISIONS.md#button-minimal-behavior-engine-strategy). Recorded at `fe974f6`. The Creative Director approved the rulings PD-1–PD-7 on the material blockers of [Audit 030 §7](audits/030-task-009b4-candidate-capabilities.md#7-material-blockers-for-the-comparative-pilot) and authorized their recording as a documentation-only task. Owner Claude Code; base commit `daf8942`. Evidence: [Audit 024 Amendment 1 (§11)](audits/024-task-009a-button-behavior-pilot-contract.md#11-amendment-1--comparative-pilot-contract-rulings-pd-1pd-7). [Decision](DECISIONS.md#button-comparative-pilot-contract-rulings-pd-1pd-7)
 
 - **Objective.** Record the approved rulings and turn them into one unambiguous, candidate-neutral acceptance framework for the Button Comparative Pilot, without reopening Tasks 009A or 009B.
 - **Outcome.**
@@ -340,4 +340,23 @@ Dated entries appended after the archive above, when a task's detail leaves the 
   - The pilot's measurement prerequisites are fail closed (PD-7).
   - No criterion is added, removed or weakened. The 41 criteria, Q1–Q8, D2 and K2 are unchanged. Audit 030's evidence is unchanged, with a ruling note at §7.
 - **Carried forward.** Unverified feasibility of `tabindex` removal (PD-4), React Aria's native-click activation (PD-6), React Aria's adapter-owned unavailable behavior (PD-1) and Base UI's inferred loading rows. Unresolved: behavior engine selection and production accessibility validation.
-- **Follow-up.** None authorized. The Button Comparative Pilot needs separate, explicit authorization.
+- **Follow-up.** The Button Comparative Pilot was never authorized and is superseded (below).
+
+### Button Minimal Behavior Engine strategy and experiment
+
+**December 7, 2026. Strategy approved; experiment completed, awaiting independent Codex review and Creative Director acceptance.** The Creative Director approved the strategy after a joint assessment by Codex, Claude Code and ChatGPT, and authorized the experiment. Owner Claude Code; base commit `fe974f6`. Evidence: [Audit 031](audits/031-button-minimal-behavior-engine-experiment.md). [Strategy](DECISIONS.md#button-minimal-behavior-engine-strategy) · [Experiment](DECISIONS.md#button-minimal-behavior-engine-experiment)
+
+- **Strategy.**
+  - The comparative pilot is superseded, and the Amendment 1 task is closed as superseded, not accepted.
+  - Audit 024, PD-1–PD-7 and all evidence are preserved. Audit 024 becomes a regression inventory, subject to a later relevance review.
+  - For Button, native HTML is the provisional choice and Base UI the comparative candidate. React Aria is excluded from further Button experiments and remains a candidate for complex components.
+  - System-wide engine selection waits for a Dialog pilot.
+  - Manifesto principle 13 records the delegation principle. WCAG 2.2 AA is kept.
+- **Objective.** Close two evidence gaps on the existing runtime and harness: native HTML with the smallest unavailable-state guard, and Base UI with loading through `disabled` and `focusableWhenDisabled`.
+- **Outcome.**
+  - `button-engine` PASS 85/85 on all four routes; two runs per route identical; cross-route matrix identical; self-test 381/381.
+  - Both configurations meet every gate.
+  - The native guard is 7 marked glue lines with no dependency. Base UI needs 2, adds 2.8 KB minified and gzipped and one runtime dependency (8 transitive packages), and keeps its `tabindex="0"` and cancelled-`pointerdown` differences.
+  - No conflict code was needed in this scope.
+- **Recommendation.** Confirm native HTML for Button; keep Base UI as the comparative candidate.
+- **Carried forward.** Audit 031 §8 limitations; production accessibility validation; system-wide engine selection; the Phase 0C obligations.
