@@ -1,9 +1,90 @@
 {
-  "date": "2026-12-07T19:03:37.140Z",
+  "date": "2026-12-07T19:25:20.848Z",
   "engines": {
     "chromium": {
       "version": "159.0.8154.6",
       "checks": [
+        {
+          "label": "light Sofia Sans faces loaded from the pinned asset",
+          "pass": true,
+          "detail": [
+            "loaded"
+          ]
+        },
+        {
+          "label": "light text renders in Sofia Sans (Body/M 400, Body/M Strong 600, comparison label)",
+          "pass": true,
+          "detail": [
+            {
+              "sel": "#p-terms",
+              "weight": "400",
+              "pass": true,
+              "widths": [
+                673.5,
+                673.5,
+                825.73
+              ]
+            },
+            {
+              "sel": "#p-terms-strong",
+              "weight": "600",
+              "pass": true,
+              "widths": [
+                726.28,
+                726.28,
+                892.95
+              ]
+            },
+            {
+              "sel": "#link-terms .io-link__label",
+              "weight": "400",
+              "pass": true,
+              "widths": [
+                118.55,
+                118.55,
+                134.42
+              ]
+            }
+          ]
+        },
+        {
+          "label": "light Chromium platform font = Sofia Sans (custom) for both paragraphs and labels",
+          "pass": true,
+          "detail": {
+            "#p-terms": [
+              {
+                "familyName": "Sofia Sans",
+                "postScriptName": "SofiaSans",
+                "isCustomFont": true,
+                "glyphCount": 71
+              }
+            ],
+            "#link-terms .io-link__label": [
+              {
+                "familyName": "Sofia Sans",
+                "postScriptName": "SofiaSans",
+                "isCustomFont": true,
+                "glyphCount": 14
+              }
+            ],
+            "#p-terms-strong": [
+              {
+                "familyName": "Sofia Sans",
+                "postScriptName": "SofiaSans-SemiBold",
+                "isCustomFont": true,
+                "glyphCount": 71
+              }
+            ],
+            "#link-terms-strong .io-link__label": [
+              {
+                "familyName": "Sofia Sans",
+                "postScriptName": "SofiaSans-SemiBold",
+                "isCustomFont": true,
+                "glyphCount": 21
+              }
+            ]
+          }
+        },
         {
           "label": "light default colour = Figma context/link/default #482ec7",
           "pass": true,
@@ -23,7 +104,7 @@
           ]
         },
         {
-          "label": "light font-family declares Sofia Sans first (rendered face not asserted)",
+          "label": "light font-family declares Sofia Sans first",
           "pass": true,
           "detail": "\"Sofia Sans\", system-ui, sans-serif"
         },
@@ -100,6 +181,87 @@
           ]
         },
         {
+          "label": "dark Sofia Sans faces loaded from the pinned asset",
+          "pass": true,
+          "detail": [
+            "loaded"
+          ]
+        },
+        {
+          "label": "dark text renders in Sofia Sans (Body/M 400, Body/M Strong 600, comparison label)",
+          "pass": true,
+          "detail": [
+            {
+              "sel": "#p-terms",
+              "weight": "400",
+              "pass": true,
+              "widths": [
+                673.5,
+                673.5,
+                825.73
+              ]
+            },
+            {
+              "sel": "#p-terms-strong",
+              "weight": "600",
+              "pass": true,
+              "widths": [
+                726.28,
+                726.28,
+                892.95
+              ]
+            },
+            {
+              "sel": "#link-terms .io-link__label",
+              "weight": "400",
+              "pass": true,
+              "widths": [
+                118.55,
+                118.55,
+                134.42
+              ]
+            }
+          ]
+        },
+        {
+          "label": "dark Chromium platform font = Sofia Sans (custom) for both paragraphs and labels",
+          "pass": true,
+          "detail": {
+            "#p-terms": [
+              {
+                "familyName": "Sofia Sans",
+                "postScriptName": "SofiaSans",
+                "isCustomFont": true,
+                "glyphCount": 71
+              }
+            ],
+            "#link-terms .io-link__label": [
+              {
+                "familyName": "Sofia Sans",
+                "postScriptName": "SofiaSans",
+                "isCustomFont": true,
+                "glyphCount": 14
+              }
+            ],
+            "#p-terms-strong": [
+              {
+                "familyName": "Sofia Sans",
+                "postScriptName": "SofiaSans-SemiBold",
+                "isCustomFont": true,
+                "glyphCount": 71
+              }
+            ],
+            "#link-terms-strong .io-link__label": [
+              {
+                "familyName": "Sofia Sans",
+                "postScriptName": "SofiaSans-SemiBold",
+                "isCustomFont": true,
+                "glyphCount": 21
+              }
+            ]
+          }
+        },
+        {
           "label": "dark default colour = Figma context/link/default #b1b7fe",
           "pass": true,
           "detail": "#b1b7fe"
@@ -118,7 +280,7 @@
           ]
         },
         {
-          "label": "dark font-family declares Sofia Sans first (rendered face not asserted)",
+          "label": "dark font-family declares Sofia Sans first",
           "pass": true,
           "detail": "\"Sofia Sans\", system-ui, sans-serif"
         },
@@ -200,6 +362,49 @@
       "version": "159.0",
       "checks": [
         {
+          "label": "light Sofia Sans faces loaded from the pinned asset",
+          "pass": true,
+          "detail": [
+            "loaded"
+          ]
+        },
+        {
+          "label": "light text renders in Sofia Sans (Body/M 400, Body/M Strong 600, comparison label)",
+          "pass": true,
+          "detail": [
+            {
+              "sel": "#p-terms",
+              "weight": "400",
+              "pass": true,
+              "widths": [
+                673.58,
+                673.58,
+                756.8
+              ]
+            },
+            {
+              "sel": "#p-terms-strong",
+              "weight": "600",
+              "pass": true,
+              "widths": [
+                726.2,
+                726.2,
+                818.4
+              ]
+            },
+            {
+              "sel": "#link-terms .io-link__label",
+              "weight": "400",
+              "pass": true,
+              "widths": [
+                118.55,
+                118.55,
+                123.2
+              ]
+            }
+          ]
+        },
+        {
           "label": "light default colour = Figma context/link/default #482ec7",
           "pass": true,
           "detail": "#482ec7"
@@ -218,7 +423,7 @@
           ]
         },
         {
-          "label": "light font-family declares Sofia Sans first (rendered face not asserted)",
+          "label": "light font-family declares Sofia Sans first",
           "pass": true,
           "detail": "Sofia Sans, system-ui, sans-serif"
         },
@@ -295,6 +500,49 @@
           ]
         },
         {
+          "label": "dark Sofia Sans faces loaded from the pinned asset",
+          "pass": true,
+          "detail": [
+            "loaded"
+          ]
+        },
+        {
+          "label": "dark text renders in Sofia Sans (Body/M 400, Body/M Strong 600, comparison label)",
+          "pass": true,
+          "detail": [
+            {
+              "sel": "#p-terms",
+              "weight": "400",
+              "pass": true,
+              "widths": [
+                673.58,
+                673.58,
+                756.8
+              ]
+            },
+            {
+              "sel": "#p-terms-strong",
+              "weight": "600",
+              "pass": true,
+              "widths": [
+                726.2,
+                726.2,
+                818.4
+              ]
+            },
+            {
+              "sel": "#link-terms .io-link__label",
+              "weight": "400",
+              "pass": true,
+              "widths": [
+                118.55,
+                118.55,
+                123.2
+              ]
+            }
+          ]
+        },
+        {
           "label": "dark default colour = Figma context/link/default #b1b7fe",
           "pass": true,
           "detail": "#b1b7fe"
@@ -313,7 +561,7 @@
           ]
         },
         {
-          "label": "dark font-family declares Sofia Sans first (rendered face not asserted)",
+          "label": "dark font-family declares Sofia Sans first",
           "pass": true,
           "detail": "Sofia Sans, system-ui, sans-serif"
         },
@@ -395,6 +643,49 @@
       "version": "27.2",
       "checks": [
         {
+          "label": "light Sofia Sans faces loaded from the pinned asset",
+          "pass": true,
+          "detail": [
+            "loaded"
+          ]
+        },
+        {
+          "label": "light text renders in Sofia Sans (Body/M 400, Body/M Strong 600, comparison label)",
+          "pass": true,
+          "detail": [
+            {
+              "sel": "#p-terms",
+              "weight": "400",
+              "pass": true,
+              "widths": [
+                673.5,
+                673.5,
+                825.73
+              ]
+            },
+            {
+              "sel": "#p-terms-strong",
+              "weight": "600",
+              "pass": true,
+              "widths": [
+                726.28,
+                726.28,
+                892.95
+              ]
+            },
+            {
+              "sel": "#link-terms .io-link__label",
+              "weight": "400",
+              "pass": true,
+              "widths": [
+                118.55,
+                118.55,
+                134.42
+              ]
+            }
+          ]
+        },
+        {
           "label": "light default colour = Figma context/link/default #482ec7",
           "pass": true,
           "detail": "#482ec7"
@@ -413,7 +704,7 @@
           ]
         },
         {
-          "label": "light font-family declares Sofia Sans first (rendered face not asserted)",
+          "label": "light font-family declares Sofia Sans first",
           "pass": true,
           "detail": "Sofia Sans, system-ui, sans-serif"
         },
@@ -490,6 +781,49 @@
           ]
         },
         {
+          "label": "dark Sofia Sans faces loaded from the pinned asset",
+          "pass": true,
+          "detail": [
+            "loaded"
+          ]
+        },
+        {
+          "label": "dark text renders in Sofia Sans (Body/M 400, Body/M Strong 600, comparison label)",
+          "pass": true,
+          "detail": [
+            {
+              "sel": "#p-terms",
+              "weight": "400",
+              "pass": true,
+              "widths": [
+                673.5,
+                673.5,
+                825.73
+              ]
+            },
+            {
+              "sel": "#p-terms-strong",
+              "weight": "600",
+              "pass": true,
+              "widths": [
+                726.28,
+                726.28,
+                892.95
+              ]
+            },
+            {
+              "sel": "#link-terms .io-link__label",
+              "weight": "400",
+              "pass": true,
+              "widths": [
+                118.55,
+                118.55,
+                134.42
+              ]
+            }
+          ]
+        },
+        {
           "label": "dark default colour = Figma context/link/default #b1b7fe",
           "pass": true,
           "detail": "#b1b7fe"
@@ -508,7 +842,7 @@
           ]
         },
         {
-          "label": "dark font-family declares Sofia Sans first (rendered face not asserted)",
+          "label": "dark font-family declares Sofia Sans first",
           "pass": true,
           "detail": "Sofia Sans, system-ui, sans-serif"
         },

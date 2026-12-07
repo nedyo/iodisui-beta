@@ -19,6 +19,8 @@ const FIGMA = {
   dark: { link: "#b1b7fe", hover: "#e9ebfe", outer: "#7067fe", inner: "#0e0e10", row: "beta-189-203-dark-inline-row.png" },
 };
 
+const FIGMA_LABEL = "Всички проекти"; // the label on the Figma Beta panels 189:57 and 189:203
+
 const hex = (rgb) => {
   const m = rgb.match(/\d+(\.\d+)?/g);
   return m ? "#" + m.slice(0, 3).map((n) => Math.round(+n).toString(16).padStart(2, "0")).join("") : rgb;
@@ -42,6 +44,54 @@ async function runEngine(name) {
       const page = await ctx.newPage();
       const url = pathToFileURL(join(HERE, "index.html")).href + `?mode=${mode}`;
       await page.goto(url);
+      // Sofia Sans comes from the pinned example asset (fonts/README.md). Wait for both weights before any capture.
+      const ensureFace = () => page.evaluate(async () => {
+        // allSettled: a missing or broken asset must fail the checks below, not stop the harness.
+        await Promise.allSettled(["400", "600"].map((w) => document.fonts.load(`${w} 16px "Sofia Sans"`, "Всички условия")));
+        await document.fonts.ready;
+        return [...document.fonts].filter((x) => x.family.replace(/["']/g, "") === "Sofia Sans").map((x) => x.status);
+      });
+      // Comparison only: the first link takes the Figma panel label, so both rows show the same text.
+      const setLabel = () => page.evaluate((t) => { document.querySelector("#link-terms .io-link__label").textContent = t; }, FIGMA_LABEL);
+      // Same text, weight and size with Sofia Sans first and two different fallbacks: equal widths mean every glyph
+      // came from Sofia Sans. The fallback-only width shows that the probe can tell the faces apart.
+      const rendered = () => page.evaluate(() => {
+        const probe = (text, weight, family) => {
+          const s = document.createElement("span");
+          s.style.cssText = `position:absolute;white-space:nowrap;font:${weight} 16px ${family}`;
+          s.textContent = text;
+          document.body.append(s);
+          const w = s.getBoundingClientRect().width;
+          s.remove();
+          return w;
+        };
+        return [["#p-terms", "400"], ["#p-terms-strong", "600"], ["#link-terms .io-link__label", "400"]].map(([sel, w]) => {
+          const t = document.querySelector(sel).textContent.replace(/\s+/g, " ").trim();
+          const a = probe(t, w, '"Sofia Sans", monospace'), b = probe(t, w, '"Sofia Sans", serif'), c = probe(t, w, "monospace");
+          return { sel, weight: w, pass: Math.abs(a - b) < 0.01 && Math.abs(a - c) > 1, widths: [a, b, c].map((x) => +x.toFixed(2)) };
+        });
+      });
+      const faces = await ensureFace();
+      await setLabel();
+      check(`${mode} Sofia Sans faces loaded from the pinned asset`, faces.length > 0 && faces.every((s) => s === "loaded"), faces);
+      const r1 = await rendered();
+      check(`${mode} text renders in Sofia Sans (Body/M 400, Body/M Strong 600, comparison label)`, r1.every((x) => x.pass), r1);
+      if (name === "chromium") {
+        // Chromium reports the face it actually used for each node's text.
+        const cdp = await ctx.newCDPSession(page);
+        await cdp.send("DOM.enable");
+        await cdp.send("CSS.enable");
+        const { root } = await cdp.send("DOM.getDocument");
+        const used = {};
+        for (const sel of ["#p-terms", "#link-terms .io-link__label", "#p-terms-strong", "#link-terms-strong .io-link__label"]) {
+          const { nodeId } = await cdp.send("DOM.querySelector", { nodeId: root.nodeId, selector: sel });
+          used[sel] = (await cdp.send("CSS.getPlatformFontsForNode", { nodeId })).fonts;
+        }
+        const all = Object.values(used).flat();
+        check(`${mode} Chromium platform font = Sofia Sans (custom) for both paragraphs and labels`,
+          Object.values(used).every((u) => u.length) && all.every((x) => x.familyName === "Sofia Sans" && x.isCustomFont), used);
+        await cdp.detach();
+      }
       const read = () => page.evaluate(() => {
         const a = document.querySelector("#link-terms"), l = a.querySelector(".io-link__label");
         const s = getComputedStyle(a), ls = getComputedStyle(l);
@@ -65,7 +115,7 @@ async function runEngine(name) {
       check(`${mode} default colour = Figma context/link/default ${f.link}`, hex(d.color) === f.link, hex(d.color));
       check(`${mode} label underlined`, d.decoration.includes("underline"), d.decoration);
       check(`${mode} Body/M typography inherited (16px / 24px)`, d.size === "16px" && d.lineHeight === "24px", [d.size, d.lineHeight]);
-      check(`${mode} font-family declares Sofia Sans first (rendered face not asserted)`, /^"?Sofia Sans/.test(d.family), d.family);
+      check(`${mode} font-family declares Sofia Sans first`, /^"?Sofia Sans/.test(d.family), d.family);
       check(`${mode} PAGE weight inherits Body/M (400)`, d.weight === d.paraWeight && d.weight === "400", [d.weight, d.paraWeight]);
       check(`${mode} PAGE weight inherits Body/M Strong (600)`, d.strongWeight === d.strongParaWeight && d.strongWeight === "600", [d.strongWeight, d.strongParaWeight]);
       check(`${mode} no focus ring at rest`, d.outlineStyle === "none" && d.boxShadow === "none", [d.outlineStyle, d.boxShadow]);
@@ -87,6 +137,8 @@ async function runEngine(name) {
       await page.waitForTimeout(300);
 
       await page.goto(url);
+      await ensureFace();
+      await setLabel();
       await page.keyboard.press("Tab");
       let k = await read();
       if (k.active === "link-terms") {
@@ -122,7 +174,7 @@ async function runEngine(name) {
         await cmp.setViewportSize({ width: 944, height: 120 });
         await cmp.setContent(`<body style="margin:8px;background:${bg};color:${fg};font:12px system-ui">
           <div>Figma Beta ${mode} — default · hover · pressed · focus</div><img src="data:image/png;base64,${figma}">
-          <div style="margin-top:8px">Code (examples/page-terms, ${out.version})</div><div style="display:flex;gap:24px;padding-left:244px">${cells}</div></body>`);
+          <div style="margin-top:8px">Code (examples/page-terms, Chromium ${out.version}, Sofia Sans 4.101; label set to the Figma panel text)</div><div style="display:grid;grid-template-columns:repeat(4,171px);padding-left:244px">${cells}</div></body>`);
         mkdirSync(join(EVIDENCE, "chromium"), { recursive: true });
         await cmp.screenshot({ path: join(EVIDENCE, `comparison-${mode}.png`), fullPage: true });
         for (const [s, b] of Object.entries(clips)) writeFileSync(join(EVIDENCE, "chromium", `${mode}-${s}.png`), b);

@@ -1,4 +1,14 @@
 /* Example page only (PAGE surface, Body/M text). Not part of the Link component: never restyle .io-link here. */
+
+/* The canonical text face, from a pinned official asset (fonts/README.md). Example only, not a runtime dependency. */
+@font-face {
+  font-family: "Sofia Sans";
+  src: url("fonts/SofiaSans-wght.ttf") format("truetype");
+  font-weight: 1 1000;
+  font-style: normal;
+  font-display: block;
+}
+
 html {
   background: var(--io-color-bg-default);
 }
