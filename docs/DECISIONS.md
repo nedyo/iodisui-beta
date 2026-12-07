@@ -285,7 +285,7 @@ Behavior engine selection and integration boundaries remain [unresolved](#unreso
 
 ## Button Minimal Behavior Engine Experiment
 
-**Completed, awaiting independent Codex review and Creative Director acceptance.** December 7, 2026. Owner Claude Code; base commit `fe974f6`. Evidence: [Audit 031](audits/031-button-minimal-behavior-engine-experiment.md).
+**Completed and accepted** on December 7, 2026 at `ffd089b`: see [Button Minimal Behavior Engine Experiment acceptance](#button-minimal-behavior-engine-experiment-acceptance). The record below is kept as it stood at completion. Owner Claude Code; base commit `fe974f6`. Evidence: [Audit 031](audits/031-button-minimal-behavior-engine-experiment.md).
 
 - **Result.** `button-engine` PASS 85/85 on all four routes. Two runs per route identical; outcome matrix identical across routes; self-test 381/381 unchanged.
 - **Both configurations meet every gate.**
@@ -303,6 +303,19 @@ Behavior engine selection and integration boundaries remain [unresolved](#unreso
   - No conflict code was needed in this scope.
 - **Recommendation (proposed, for Creative Director decision).** Confirm native HTML as Button's implementation choice and keep Base UI as the comparative candidate for components where native HTML is not sufficient. [Audit 031 §7](audits/031-button-minimal-behavior-engine-experiment.md#7-recommendation-for-button)
 - **Unchanged.** No production component, no engine selected, no WCAG conformance claimed.
+
+## Button Minimal Behavior Engine Experiment acceptance
+
+**Approved.** On December 7, 2026 the Creative Director formally accepted [Audit 031](audits/031-button-minimal-behavior-engine-experiment.md) and the experiment as completed, at `ffd089b2cada962eae00af2cde3d809f673856ab`, on the targeted independent Codex verdict: PASS WITH FINDINGS, with no material blockers, and no correction or rerun needed. [Audit 031 §10](audits/031-button-minimal-behavior-engine-experiment.md#10-independent-review-and-acceptance) · [Task record](PROJECT_HISTORY.md#button-minimal-behavior-engine-strategy-and-experiment)
+
+- **Button foundation.** Native HTML with a minimal unavailable-state guard is the implementation foundation for Button. This settles the provisional choice of the [strategy](#button-minimal-behavior-engine-strategy).
+- **Candidates.** Base UI and React Aria remain candidates for complex components.
+- **System-wide.** Behavior engine selection remains **unresolved**, pending the Dialog pilot, which is not authorized.
+- **Accessibility target.** WCAG 2.2 AA remains the target. No conformance is claimed.
+- **Not authorized.** Production Button implementation and production accessibility validation remain separate work, each needing its own authorization.
+- **Non-blocking finding (Codex), recorded and not corrected.** The transition probe checks the inputs it generates and records state attributes without asserting them. During the partial recovery it exercises the click and implicit submission while the button is unfocused. The saved evidence confirms that both configurations enter the expected focusable loading state and stay blocked, and the separate loading cases verify keyboard focus and blocking. Reference: `experiments/003-button-preflight/scripts/probe-button-engine.mjs`, line 191.
+- **Preserved, not resolved.** The Audit 031 §8 limitations; the pre-production re-verification of Audit 031 §7 against the relevant Audit 024 regression inventory items, after their relevance review; production accessibility validation; the Phase 0C obligations.
+- **Next.** Dialog Pilot scope definition, pending Creative Director authorization. Not started.
 
 ## Approved repository workflow
 
@@ -335,7 +348,7 @@ Behavior engine selection and integration boundaries remain [unresolved](#unreso
 
 ## Unresolved technical decisions
 
-- Behavior engine selection and integration boundaries, system-wide: pending a future Dialog pilot (not authorized). For Button, native HTML is the provisional choice ([strategy](#button-minimal-behavior-engine-strategy)).
+- Behavior engine selection and integration boundaries, system-wide: pending a future Dialog pilot (not authorized). For Button, native HTML with a minimal unavailable-state guard is the implementation foundation ([acceptance](#button-minimal-behavior-engine-experiment-acceptance)).
 - Runtime feasibility of the Task 009A Button fixture and its tooling, to be assessed by [Task 009B](#proposed-task-009b-technical-preflight). The browsers, tooling and native baselines were established in [Checkpoint 009B.1](#task-009b1-acceptance), the emulation and plain JavaScript clock capabilities in [Checkpoint 009B.2](#task-009b2-acceptance), the real render clock and accessible-name sampling in [Checkpoint 009B.3](#task-009b3-acceptance) ([consolidated outcome](tasks/009b-technical-preflight.md#consolidated-outcome-of-009b1009b3)), React commit and mutation logging under the emulated clock in [Checkpoint 009B.4 Chunk 2](#task-009b4-chunk-2-acceptance), and the candidates' built-in Button capabilities in [Chunk 3](#task-009b4-chunk-3-acceptance). Feasibility of the full fixture with candidate adapters is not established. The Button Comparative Pilot it belonged to is superseded ([strategy](#button-minimal-behavior-engine-strategy)), and Audit 024 is a regression inventory.
 - The adapter responses the [PD-1–PD-7 rulings](#button-comparative-pilot-contract-rulings-pd-1pd-7) permitted remain unverified: removing or neutralizing the candidates' `tabindex` (PD-4), React Aria's native-click activation (PD-6) and its adapter-owned unavailable behavior (PD-1). The pilot they served is superseded. Base UI's loading mapping is verified in [Audit 031](audits/031-button-minimal-behavior-engine-experiment.md).
 - Production accessibility validation: real assistive technology, axe, real Safari and real forced-colours modes ([Audit 024 §8](audits/024-task-009a-button-behavior-pilot-contract.md#8-exclusions-and-deferred-evidence)).

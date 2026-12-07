@@ -4,6 +4,7 @@
 - **Owner** Claude Code. Implementation evidence. This is not an independent review.
 - **Mandate** The Creative Director approved the [strategic decision](../DECISIONS.md#button-minimal-behavior-engine-strategy) after a joint assessment by Codex, Claude Code and ChatGPT, and authorized this experiment to close two evidence gaps. Its brief is the *Active task* in the [project state](../PROJECT_STATE.md#active-task).
 - **Base** `fe974f6a88e3578a046702be16e14445c7688b84` on `master`, in sync with `origin/master`.
+- **Status** Completed and accepted by the Creative Director on December 7, 2026 at `ffd089b`, after an independent Codex PASS WITH FINDINGS with no material blockers (§10).
 - **Reused** The Task 009B.4 runtime and its exact pins, the build, the four managed Playwright `1.65.1` routes with the readiness gate, the shared measuring harness `capability-harness.jsx` (byte-identical to Chunk 3, asserted), and the Chunk 3 row classifier `classifyCandidateRow`. No new harness, dependency, pin or preflight.
 
 ## 1. Verdict
@@ -186,3 +187,21 @@ node experiments/003-button-preflight/scripts/selftest.mjs
 | `git diff --check` | clean |
 
 Evidence: [`button-engine.summary.json`](../../experiments/003-button-preflight/evidence/button-engine.summary.json) and `evidence/<route>/button-engine.json`.
+
+## 10. Independent review and acceptance
+
+**Verdict.** The targeted independent Codex review of this audit and the experiment at `ffd089b2cada962eae00af2cde3d809f673856ab` returned **PASS WITH FINDINGS**, with no material blockers. Codex confirmed that the experiment can close on Creative Director acceptance, with no correction or rerun needed.
+
+**Non-blocking finding.** The transition probe checks that the inputs it generates were attempted, and records the state attributes without asserting them ([`probe-button-engine.mjs`](../../experiments/003-button-preflight/scripts/probe-button-engine.mjs), line 191). During the partial recovery (C4 → C1 by `disabled: false` alone), it exercises the click and implicit submission while the button is unfocused. The saved evidence confirms that both configurations enter the expected focusable loading state and stay blocked. Keyboard focus and blocking in loading are verified by the separate loading cases (C0 → C1 → C0 and the C1 rows). Recorded, not corrected.
+
+**Acceptance.** On December 7, 2026 the Creative Director formally accepted this audit and the experiment at `ffd089b` ([decision](../DECISIONS.md#button-minimal-behavior-engine-experiment-acceptance)):
+
+- Native HTML with a minimal unavailable-state guard is the implementation foundation for Button.
+- Base UI and React Aria remain candidates for complex components.
+- System-wide behavior engine selection remains unresolved, pending the Dialog pilot.
+- WCAG 2.2 AA remains the accessibility target.
+- Production Button implementation and accessibility validation remain separate, unauthorized work.
+
+**Closure.** Documentation only. Nothing was rerun; the code, the probe evidence and the results of §4 are those at `ffd089b`.
+
+**Preserved, not resolved.** The limitations of §8; the pre-production re-verification of §7 against the relevant Audit 024 regression inventory items, after their relevance review; production accessibility validation; the Phase 0C obligations. No WCAG 2.2 AA conformance is claimed.

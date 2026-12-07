@@ -344,7 +344,7 @@ Dated entries appended after the archive above, when a task's detail leaves the 
 
 ### Button Minimal Behavior Engine strategy and experiment
 
-**December 7, 2026. Strategy approved; experiment completed, awaiting independent Codex review and Creative Director acceptance.** The Creative Director approved the strategy after a joint assessment by Codex, Claude Code and ChatGPT, and authorized the experiment. Owner Claude Code; base commit `fe974f6`. Evidence: [Audit 031](audits/031-button-minimal-behavior-engine-experiment.md). [Strategy](DECISIONS.md#button-minimal-behavior-engine-strategy) · [Experiment](DECISIONS.md#button-minimal-behavior-engine-experiment)
+**December 7, 2026. Strategy approved; experiment completed and accepted at `ffd089b`.** The Creative Director approved the strategy after a joint assessment by Codex, Claude Code and ChatGPT, and authorized the experiment. Owner Claude Code; base commit `fe974f6`. Evidence: [Audit 031](audits/031-button-minimal-behavior-engine-experiment.md). [Strategy](DECISIONS.md#button-minimal-behavior-engine-strategy) · [Experiment](DECISIONS.md#button-minimal-behavior-engine-experiment)
 
 - **Strategy.**
   - The comparative pilot is superseded, and the Amendment 1 task is closed as superseded, not accepted.
@@ -359,4 +359,10 @@ Dated entries appended after the archive above, when a task's detail leaves the 
   - The native guard is 7 marked glue lines with no dependency. Base UI needs 2, adds 2.8 KB minified and gzipped and one runtime dependency (8 transitive packages), and keeps its `tabindex="0"` and cancelled-`pointerdown` differences.
   - No conflict code was needed in this scope.
 - **Recommendation.** Confirm native HTML for Button; keep Base UI as the comparative candidate.
-- **Carried forward.** Audit 031 §8 limitations; production accessibility validation; system-wide engine selection; the Phase 0C obligations.
+- **Review and acceptance.** A targeted independent Codex review returned PASS WITH FINDINGS, with no material blockers and no correction or rerun needed. Its non-blocking finding: the transition probe records state attributes without asserting them, and exercises the click and implicit submission in the partial recovery while the button is unfocused; the saved evidence and the separate loading cases cover the gap. On December 7, 2026 the Creative Director formally accepted Audit 031 at `ffd089b`, closed documentation only. [Acceptance](DECISIONS.md#button-minimal-behavior-engine-experiment-acceptance) · [Audit 031 §10](audits/031-button-minimal-behavior-engine-experiment.md#10-independent-review-and-acceptance)
+  - Native HTML with a minimal unavailable-state guard is the implementation foundation for Button.
+  - Base UI and React Aria remain candidates for complex components.
+  - System-wide engine selection remains unresolved, pending the Dialog pilot. WCAG 2.2 AA remains the target.
+  - Production Button implementation and accessibility validation remain separate, unauthorized work.
+- **Carried forward.** Audit 031 §8 limitations; the pre-production re-verification of Audit 031 §7 after the Audit 024 relevance review; production accessibility validation; system-wide engine selection; the Phase 0C obligations.
+- **Follow-up.** Dialog Pilot scope definition, pending Creative Director authorization.
