@@ -1,5 +1,6 @@
 import "../../../packages/tokens/generated/tokens.css";
 import "../../../packages/css/src/components/link.css";
+import "../../../packages/css/src/components/button.css";
 import "./fonts.css";
 import "./preview.css";
 

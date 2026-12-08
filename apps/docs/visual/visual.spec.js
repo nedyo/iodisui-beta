@@ -9,7 +9,7 @@ const stories = Object.values(index.entries).filter((e) => e.type === "story");
 // Interaction states are driven by a story-name suffix, with real input, like .storybook/test-runner.js.
 async function drive(page, id) {
   if (id.endsWith("--hover") || id.endsWith("--pressed")) {
-    await page.locator(".io-link").first().hover();
+    await page.locator(".io-link, .io-button").first().hover();
     if (id.endsWith("--pressed")) await page.mouse.down();
     await page.waitForTimeout(300); // colour transition
   } else if (id.endsWith("--keyboard-focus")) {

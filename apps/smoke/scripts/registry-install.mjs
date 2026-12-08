@@ -1,4 +1,4 @@
-// Installs @iodis/theme and @iodis/link the way a consumer does (`shadcn add @iodis/...`), from the locally built
+// Installs @iodis/theme, @iodis/link and @iodis/button the way a consumer does (`shadcn add @iodis/...`), from the locally built
 // registry: a throwaway static server exposes registry/dist at /r/ for the @iodis namespace in components.json.
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
@@ -18,7 +18,7 @@ const server = createServer(async (req, res) => {
 await new Promise((resolve) => server.listen(3101, "127.0.0.1", resolve));
 // Async spawn: spawnSync would block the event loop and the server above could not answer shadcn.
 const code = await new Promise((resolve) => {
-  const child = spawn("pnpm", ["exec", "shadcn", "add", "@iodis/theme", "@iodis/link", "--yes", "--overwrite"], { stdio: "inherit" });
+  const child = spawn("pnpm", ["exec", "shadcn", "add", "@iodis/theme", "@iodis/link", "@iodis/button", "--yes", "--overwrite"], { stdio: "inherit" });
   child.on("close", (c) => resolve(c ?? 1));
   child.on("error", () => resolve(1));
 });

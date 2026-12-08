@@ -36,3 +36,17 @@ body {
 .sb-surface .text-strong {
   font-weight: var(--io-font-weight-semibold);
 }
+
+/* Button stories: one row of controls. */
+.sb-surface .sb-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--io-space-gap-md);
+  margin-block-end: var(--io-space-gap-md);
+}
+
+/* A quarter of the prose measure (160px at the default font size), so a button label wraps. */
+.sb-surface .sb-narrow-control {
+  max-inline-size: calc(var(--io-size-container-prose) / 4);
+}
