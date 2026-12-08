@@ -1,5 +1,5 @@
 // Writes status-<check>-<engine>.json for the report: step outcomes plus axe violation count or changed-screenshot count.
-// Usage: node status.mjs <storybook|visual> <engine> key=outcome ...   (run from the repository root)
+// Usage: node status.mjs <storybook|visual|deploy> <engine> key=outcome ...   (run from the repository root)
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 
 const [check, engine, ...pairs] = process.argv.slice(2);
@@ -27,5 +27,6 @@ if (check === "visual") {
   out.status = out.status ?? "failure";
   if (process.env.DIFF_URL) out.diffUrl = process.env.DIFF_URL;
 }
+if (check === "deploy" && process.env.DEPLOY_URL) out.url = process.env.DEPLOY_URL;
 writeFileSync(`status-${check}-${engine}.json`, JSON.stringify(out));
 console.log(out);

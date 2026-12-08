@@ -45,3 +45,4 @@ apps/docs/storybook-static/
 
 # Visual regression run output
 apps/docs/visual-results/
+deploy/site/

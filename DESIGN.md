@@ -21,14 +21,28 @@ Load the canonical tokens first, then the component CSS. Set brand, density and 
 
 ## Install and use Link
 
-The delivery path is proven by `apps/smoke` (Stage 0.5). The registry is built locally (`pnpm run registry:build` → `registry/dist/`); hosting is decided in Stage 0.6, so until then install from the built files.
+The delivery path is proven by `apps/smoke` (Stage 0.5, installs through the `@iodis` namespace). The registry is private: it is hosted on Cloudflare Pages under `/r/` and every request needs a bearer token.
 
 ### React with shadcn (`@iodis` registry)
 
-```sh
-npx shadcn add ./registry/dist/theme.json ./registry/dist/link.json   # until hosting: the locally built files
-# after hosting: npx shadcn add @iodis/theme @iodis/link
+One-time setup in the consuming app. Get the token (`REGISTRY_TOKEN`) and the registry host from the Creative Director; keep the token in `.env.local`, never in git.
+
+```json
+// components.json
+"registries": {
+  "@iodis": {
+    "url": "https://iodisui-beta.pages.dev/r/{name}.json",
+    "headers": { "Authorization": "Bearer ${REGISTRY_TOKEN}" }
+  }
+}
 ```
+
+```sh
+export REGISTRY_TOKEN=...            # or put REGISTRY_TOKEN=... in .env.local
+npx shadcn add @iodis/link           # also installs @iodis/theme (registryDependencies)
+```
+
+The shadcn MCP server reads the same `components.json`, so `@iodis/*` items are available to the AI tools without extra setup. A pull request also publishes its own registry under its preview host (`https://pr-<number>.iodisui-beta.pages.dev/r/{name}.json`) with the same token. A `401` means the token is missing or wrong.
 
 - `@iodis/theme` writes `styles/iodis/theme.css` (canonical tokens and the Tailwind v4 bridge) and `components/iodis-fonts.tsx` (Sofia Sans from Google Fonts).
 - `@iodis/link` writes `components/ui/link.tsx` and depends on `@iodisui/css`, which provides the CSS.

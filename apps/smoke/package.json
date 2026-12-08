@@ -2,9 +2,9 @@
   "name": "@iodisui/smoke",
   "version": "0.0.0",
   "private": true,
-  "description": "Stage 0.5 smoke app: a fresh Next.js + Tailwind v4 app that installs @iodis/theme and @iodis/link from the locally built registry.",
+  "description": "Stage 0.5 smoke app: a fresh Next.js + Tailwind v4 app that installs @iodis/theme and @iodis/link from the locally built registry through the @iodis namespace.",
   "scripts": {
-    "registry:install": "shadcn add ../../registry/dist/theme.json ../../registry/dist/link.json --yes --overwrite",
+    "registry:install": "node scripts/registry-install.mjs",
     "build": "next build",
     "start": "next start -p 3100",
     "test": "playwright test"

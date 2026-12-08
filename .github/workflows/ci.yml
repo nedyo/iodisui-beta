@@ -1,4 +1,4 @@
-# CI for every pull request (Stage 0.4, extended in 0.5 with lint, React tests, registry build and the smoke app): token validation, Storybook build, axe and keyboard tests, page-terms,
+# CI for every pull request (Stage 0.6 adds the Cloudflare Pages deploy job; Stage 0.4, extended in 0.5 with lint, React tests, registry build and the smoke app): token validation, Storybook build, axe and keyboard tests, page-terms,
 # visual regression, gate-guard and the Bulgarian report. No path filters: every check runs on every PR so each can be
 # required in the master ruleset. Merges the former storybook.yml and token-validation.yml; job names are unchanged.
 name: CI
@@ -280,6 +280,69 @@ jobs:
       - name: Playwright check (colour token, focus ring)
         run: pnpm --filter @iodisui/smoke test
 
+  deploy:
+    name: Deploy preview and registry
+    needs: [build, registry]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    outputs:
+      preview_url: ${{ steps.url.outputs.preview_url }}
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      PAGES_PROJECT: iodisui-beta
+      # Pull requests deploy to the branch alias pr-<number>; master is the Pages production branch.
+      PAGES_BRANCH: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || 'master' }}
+    steps:
+      - name: Check for the Cloudflare secrets
+        id: gate
+        run: |
+          if [ -n "$CLOUDFLARE_API_TOKEN" ] && [ -n "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else echo "::warning::Cloudflare secrets are not set (or this is a fork PR): the preview and registry deploy is skipped"; echo "enabled=false" >> "$GITHUB_OUTPUT"; fi
+      - if: ${{ steps.gate.outputs.enabled == 'true' }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - if: ${{ steps.gate.outputs.enabled == 'true' }}
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24.13.0"
+      - if: ${{ steps.gate.outputs.enabled == 'true' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: storybook-static
+          path: apps/docs/storybook-static
+      - if: ${{ steps.gate.outputs.enabled == 'true' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: registry-dist
+          path: registry/dist
+      - name: Assemble the site (Storybook at /, registry at /r/)
+        if: ${{ steps.gate.outputs.enabled == 'true' }}
+        run: node .github/scripts/assemble-site.mjs
+      - name: Deploy to Cloudflare Pages
+        id: deploy
+        if: ${{ steps.gate.outputs.enabled == 'true' }}
+        working-directory: deploy
+        run: npx --yes wrangler@4.171.1 pages deploy site --project-name "$PAGES_PROJECT" --branch "$PAGES_BRANCH" --commit-hash "$HEAD_SHA" --commit-dirty=true
+      - id: url
+        if: ${{ steps.gate.outputs.enabled == 'true' }}
+        run: |
+          if [ "$PAGES_BRANCH" = "master" ]; then echo "preview_url=https://$PAGES_PROJECT.pages.dev" >> "$GITHUB_OUTPUT"
+          else echo "preview_url=https://$PAGES_BRANCH.$PAGES_PROJECT.pages.dev" >> "$GITHUB_OUTPUT"; fi
+      - name: Write status
+        if: ${{ !cancelled() }}
+        env:
+          DEPLOY_URL: ${{ steps.url.outputs.preview_url }}
+        run: node .github/scripts/status.mjs deploy preview state=${{ steps.gate.outputs.enabled == 'true' && steps.deploy.outcome || 'skipped' }}
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: status-deploy-preview
+          path: status-*.json
+
   gate-guard:
     name: gate-guard
     runs-on: ubuntu-latest
@@ -305,7 +368,7 @@ jobs:
   report:
     name: Bulgarian report
     if: ${{ !cancelled() }}
-    needs: [tokens, build, test, visual, lint, react, registry, smoke, gate-guard]
+    needs: [tokens, build, test, visual, lint, react, registry, smoke, deploy, gate-guard]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
