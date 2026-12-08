@@ -10,6 +10,8 @@ on:
     # labeled and unlabeled re-evaluate gate-guard and the report when an approval label is added or removed.
     types: [opened, synchronize, reopened, labeled, unlabeled]
   workflow_dispatch:
+  schedule:
+    - cron: "17 2 * * *" # nightly on master: Visual (webkit) runs only here and opens an issue on failure (#7)
 
 permissions:
   contents: read
@@ -153,10 +155,11 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions: { contents: read, issues: write }
     strategy:
       fail-fast: false
       matrix:
-        engine: [chromium, webkit]
+        engine: ${{ fromJSON(github.event_name == 'schedule' && '["chromium","webkit"]' || '["chromium"]') }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -176,6 +179,9 @@ jobs:
         id: compare
         working-directory: apps/docs
         run: pnpm exec playwright test --project=${{ matrix.engine }} --update-snapshots=none
+      - if: ${{ failure() && github.event_name == 'schedule' }}
+        env: { GH_TOKEN: "${{ github.token }}", RUN: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" }
+        run: gh issue create -R "$GITHUB_REPOSITORY" -t "Nightly Visual (${{ matrix.engine }}) failed" -b "$RUN"
       - name: Upload before, after and diff images
         id: diff
         if: ${{ failure() && steps.compare.outcome == 'failure' }}

@@ -10,7 +10,8 @@ export default defineConfig({
   retries: 0,
   reporter: [["list"], ["json", { outputFile: "visual-results/results.json" }]],
   outputDir: "visual-results/output",
-  expect: { toHaveScreenshot: { maxDiffPixels: 0, animations: "disabled", caret: "hide" } },
+  // threshold 0.01 catches a one-token colour change (the default 0.2 does not); the ratio allows anti-aliasing noise (#7).
+  expect: { toHaveScreenshot: { threshold: 0.01, maxDiffPixelRatio: 0.001, animations: "disabled", caret: "hide" } },
   use: {
     baseURL: "http://127.0.0.1:6006",
     viewport: { width: 720, height: 320 },

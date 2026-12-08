@@ -21,7 +21,7 @@ Read `STATUS.md` and your issue or PR. Also read `DESIGN.md` to use components, 
 - Figma writes only if the issue says so. `.references/` is read-only, never committed.
 
 ## Git
-- Fetch first. Never push to `master`, force-push, rewrite shared history or auto-resolve conflicts: stop and report.
+- Fetch first. Never push to `master`, force-push, rewrite shared history or auto-resolve conflicts (except the append-only lists in `CLAUDE.md`): stop and report.
 - Commit only validated, task-related changes; no secrets, dependencies or caches.
 - Done = PR open, required checks green, `STATUS.md` updated in the same PR.
 
