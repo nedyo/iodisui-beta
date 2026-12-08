@@ -1,0 +1,1 @@
+import{s}from"./shared-BYXpL8-C.js";const e={title:"Components/Button/Ghost on info"},o=s("ghost","info"),r=o.Hover,n=o.Pressed,c=o.KeyboardFocus,d=["Hover","Pressed","KeyboardFocus"];export{r as Hover,c as KeyboardFocus,n as Pressed,d as __namedExportsOrder,e as default};
