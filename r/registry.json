@@ -49,25 +49,6 @@
       "registryDependencies": [
         "@iodis/theme"
       ]
-    },
-    {
-      "name": "button",
-      "type": "registry:ui",
-      "title": "Button",
-      "description": "Native button with variants primary, secondary, ghost and sizes sm, md, lg; type defaults to \"button\"; aria-disabled stays focusable and is guarded. React component over the @iodisui/css markup: button.io-button[data-variant][data-size]. Needs @iodis/theme and @iodisui/css/index.css loaded.",
-      "dependencies": [
-        "@iodisui/css"
-      ],
-      "files": [
-        {
-          "path": "packages/react/src/button.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/button.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "@iodis/theme"
-      ]
     }
   ]
 }

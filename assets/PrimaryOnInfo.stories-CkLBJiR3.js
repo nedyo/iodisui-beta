@@ -1,1 +1,0 @@
-import{s}from"./shared-BYXpL8-C.js";const e={title:"Components/Button/Primary on info"},o=s("primary","info"),t=o.Hover,n=o.Pressed,a=o.KeyboardFocus,i=["Hover","Pressed","KeyboardFocus"];export{t as Hover,a as KeyboardFocus,n as Pressed,i as __namedExportsOrder,e as default};
