@@ -1,15 +1,15 @@
 # iodisUI — STATUS
 
-Updated: 2026-12-08 · `master` @ `bd7fd25`
+Updated: 2026-12-08 · `master` @ `9c745e5`
 
 ## Now
-Stage 0 · Step 0.3 Storybook (`apps/docs`) with Link stories, axe and keyboard tests · PR open for issue #4, awaiting Creative Director review and merge.
+Stage 0 · Step 0.4 visual regression, gate-guard and Bulgarian PR report · PR open for issue #6, awaiting Creative Director review. It needs the labels `gates-approved` and `baselines-approved` (baselines are generated in CI, never locally).
 
 ## Stage 0 steps
 - [x] 0.1 ADR-0003, process files, partial archive, `docs/PLAN.md` (merged, PR #1)
 - [x] 0.2 pnpm workspace: `packages/tokens`, `packages/css` (merged, PR #3)
-- [ ] 0.3 Storybook, Link stories, a11y and keyboard tests (in review; Storybook 10.6.10, see Open obligations)
-- [ ] 0.4 Required CI checks, visual baselines (Linux CI), `gate-guard`, Bulgarian PR report
+- [x] 0.3 Storybook, Link stories, a11y and keyboard tests (merged, PR #5; Storybook 10.6.10, see Open obligations)
+- [ ] 0.4 Required CI checks, visual baselines (Linux CI), `gate-guard`, Bulgarian PR report (in review, PR for #6; one `ci.yml` replaces `storybook.yml` and `token-validation.yml`)
 - [ ] 0.5 `packages/react` Link, `@iodis` registry, Next.js smoke app, Tailwind and Bootstrap bridges
 - [ ] 0.6 Per-PR preview (no GitHub Pages), `master` ruleset steps
 - Agent push identity with code-owner approval: proposal in 0.4 or 0.6
