@@ -29,10 +29,10 @@ add("React тестове (Link)", ok(needs.react?.result));
 add("Registry build (@iodis)", ok(needs.registry?.result));
 add("Smoke приложение (Next.js)", ok(needs.smoke?.result), needs.smoke?.result === "success" ? "" : `[лог](${runUrl})`);
 
-// Preview and registry deploy: ⚠ (not ❌) until the Cloudflare secrets exist, so the report says what is missing.
+// Preview and registry deploy: ⚠ (not ❌) until the repository is public, so the report says why it was skipped.
 const dep = pick("deploy", "preview");
 if (dep?.state === "success") rows.push(`| ✅ | Storybook преглед и @iodis registry | [отвори прегледа](${dep.url}) |`);
-else if (dep?.state === "skipped") rows.push("| ⚠ | Storybook преглед и @iodis registry | пропуснато: липсват Cloudflare secrets (виж стъпките в описанието на PR #10) |");
+else if (dep?.state === "skipped") rows.push("| ⚠ | Storybook преглед и @iodis registry | пропуснато: репото още не е публично или PR е от fork (виж стъпките в описанието на PR) |");
 else add("Storybook преглед и @iodis registry", dep ? false : undefined, dep ? `[лог](${runUrl})` : "");
 
 let axeViolations = 0;

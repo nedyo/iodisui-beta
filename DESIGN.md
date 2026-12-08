@@ -21,28 +21,24 @@ Load the canonical tokens first, then the component CSS. Set brand, density and 
 
 ## Install and use Link
 
-The delivery path is proven by `apps/smoke` (Stage 0.5, installs through the `@iodis` namespace). The registry is private: it is hosted on Cloudflare Pages under `/r/` and every request needs a bearer token.
+The delivery path is proven by `apps/smoke` (Stage 0.5, installs through the `@iodis` namespace). The repository is public and the registry is hosted on GitHub Pages at `https://nedyo.github.io/iodisui-beta/r/{name}.json`. It needs no authentication.
 
 ### React with shadcn (`@iodis` registry)
 
-One-time setup in the consuming app. Get the token (`REGISTRY_TOKEN`) and the registry host from the Creative Director; keep the token in `.env.local`, never in git.
+One-time setup in the consuming app: add the namespace to `components.json`.
 
 ```json
 // components.json
 "registries": {
-  "@iodis": {
-    "url": "https://iodisui-beta.pages.dev/r/{name}.json",
-    "headers": { "Authorization": "Bearer ${REGISTRY_TOKEN}" }
-  }
+  "@iodis": "https://nedyo.github.io/iodisui-beta/r/{name}.json"
 }
 ```
 
 ```sh
-export REGISTRY_TOKEN=...            # or put REGISTRY_TOKEN=... in .env.local
 npx shadcn add @iodis/link           # also installs @iodis/theme (registryDependencies)
 ```
 
-The shadcn MCP server reads the same `components.json`, so `@iodis/*` items are available to the AI tools without extra setup. A pull request also publishes its own registry under its preview host (`https://pr-<number>.iodisui-beta.pages.dev/r/{name}.json`) with the same token. A `401` means the token is missing or wrong.
+The shadcn MCP server reads the same `components.json`, so `@iodis/*` items are available to the AI tools without extra setup. Every pull request also publishes its Storybook at `https://nedyo.github.io/iodisui-beta/pr-<number>/` and its built registry at `.../pr-<number>/r/{name}.json`; `master` publishes the root.
 
 - `@iodis/theme` writes `styles/iodis/theme.css` (canonical tokens and the Tailwind v4 bridge) and `components/iodis-fonts.tsx` (Sofia Sans from Google Fonts).
 - `@iodis/link` writes `components/ui/link.tsx` and depends on `@iodisui/css`, which provides the CSS.

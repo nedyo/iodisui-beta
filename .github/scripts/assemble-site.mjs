@@ -1,4 +1,4 @@
-// Builds deploy/site for Cloudflare Pages: Storybook at /, the built @iodis registry at /r/.
+// Builds deploy/site for GitHub Pages (gh-pages branch): Storybook at /, the built @iodis registry at /r/.
 import { cpSync, rmSync, mkdirSync } from "node:fs";
 
 rmSync("deploy/site", { recursive: true, force: true });
