@@ -1,10 +1,11 @@
-# Regenerates the visual baselines on ubuntu-latest and commits them to the PR branch, only when the PR has the label
-# `baselines-approved` (set by the Creative Director). Baselines are never generated locally.
+# Regenerates the visual baselines on ubuntu-latest and commits them to the PR branch. It runs only at the moment the
+# Creative Director applies the label `baselines-approved`: an approval covers the revision it was given on, not later
+# pushes. To regenerate again, remove the label and add it again. Baselines are never generated locally.
 name: Baselines
 
 on:
   pull_request:
-    types: [opened, synchronize, reopened, labeled]
+    types: [labeled]
 
 permissions:
   contents: read
@@ -21,7 +22,7 @@ jobs:
     name: Regenerate baselines
     # Same-repository PRs only: a fork token cannot push, and fork code must not run with write access.
     if: >-
-      contains(github.event.pull_request.labels.*.name, 'baselines-approved') &&
+      github.event.label.name == 'baselines-approved' &&
       github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 25

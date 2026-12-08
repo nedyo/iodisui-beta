@@ -7,6 +7,8 @@ on:
   push:
     branches: [master]
   pull_request:
+    # labeled and unlabeled re-evaluate gate-guard and the report when an approval label is added or removed.
+    types: [opened, synchronize, reopened, labeled, unlabeled]
   workflow_dispatch:
 
 permissions:
