@@ -16,28 +16,17 @@ export const InlineStrong = { render: () => para("text-strong") };
 
 export const WrapsOverTwoLines = {
   render: () =>
-    `<p style="max-inline-size: 15rem">Преди да изпратиш заявката, прочети ${link()} и виж какво се променя.</p>`,
+    `<p class="sb-narrow">Преди да изпратиш заявката, прочети ${link()} и виж какво се променя.</p>`,
 };
 
 // States. Hover and pressed are driven by the pointer in the play function; focus by the keyboard.
 export const Default = { render: () => para() };
 
-export const Hover = {
-  render: () => para(),
-  play: async ({ canvasElement }) => {
-    const a = within(canvasElement).getByRole("link");
-    await userEvent.hover(a);
-  },
-};
-
-export const Pressed = {
-  render: () => para(),
-  play: async ({ canvasElement }) => {
-    const a = within(canvasElement).getByRole("link");
-    await userEvent.hover(a);
-    a.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
-  },
-};
+// Hover and pressed come from the native :hover and :active pseudo-classes, which a synthetic event cannot
+// trigger. The test runner (.storybook/test-runner.js) drives the real browser pointer for these two stories
+// and asserts the resolved colour.
+export const Hover = { render: () => para(), parameters: { pointerState: "hover" } };
+export const Pressed = { render: () => para(), parameters: { pointerState: "pressed" } };
 
 export const KeyboardFocus = {
   render: () => para(),

@@ -14,7 +14,7 @@ body {
 }
 
 .sb-surface {
-  padding: 1rem;
+  padding: var(--io-space-layout-xs);
   background: var(--io-sb-surface-bg, var(--io-color-bg-default));
 }
 
@@ -24,8 +24,13 @@ body {
 .sb-surface[data-surface="danger"] { --io-sb-surface-bg: var(--io-color-status-danger-surface); }
 
 .sb-surface p {
-  margin: 0 0 1rem;
-  max-inline-size: 30rem;
+  margin: 0 0 var(--io-space-layout-xs);
+  max-inline-size: var(--io-size-container-prose);
+}
+
+/* Half the prose measure, so the paragraph wraps over two lines. */
+.sb-surface .sb-narrow {
+  max-inline-size: calc(var(--io-size-container-prose) / 2);
 }
 
 .sb-surface .text-strong {
