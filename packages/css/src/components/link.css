@@ -29,7 +29,7 @@
   text-decoration-line: underline;
   text-decoration-color: currentColor;
   text-decoration-thickness: from-font;
-  text-underline-offset: auto;
+  text-underline-offset: 1px;
   text-decoration-skip-ink: auto;
 }
 
