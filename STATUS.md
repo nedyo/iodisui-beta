@@ -5,6 +5,9 @@ Updated: 2026-12-08 · `master` @ `a1791c2`
 ## Now
 Stage 0 · Step 0.5 React Link, Tailwind and Bootstrap bridges, `@iodis` registry, Next.js smoke app · PR open for issue #8, awaiting Creative Director review. Changes `.github/**` and lint configs: needs `gates-approved`. The shadcn install step of the smoke job could not be run locally (no access to ui.shadcn.com from the agent sandbox); CI is its first real run.
 
+## Pre-publication check
+Issue #12: `docs/PUBLICATION-CHECK.md`. No secret in history; no blocker. Open for the Creative Director: author e-mail in commit metadata, no LICENSE.
+
 ## Stage 0 steps
 - [x] 0.1 ADR-0003, process files, partial archive, `docs/PLAN.md` (merged, PR #1)
 - [x] 0.2 pnpm workspace: `packages/tokens`, `packages/css` (merged, PR #3)
