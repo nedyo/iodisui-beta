@@ -1,5 +1,5 @@
 // Publishes deploy/site to the gh-pages branch: master at the root (keeps pr-* folders), a PR at pr-<number>/.
-// GitHub Pages serves the gh-pages branch (one-time repository setting). Env: GH_TOKEN, GITHUB_REPOSITORY, PAGES_DIR ("" = root).
+// GitHub Pages serves the gh-pages branch (one-time repository setting). Needs the pages: write permission for the build request. Env: GH_TOKEN, GITHUB_REPOSITORY, PAGES_DIR ("" = root).
 import { execFileSync } from "node:child_process";
 import { cpSync, rmSync, readdirSync, writeFileSync, mkdirSync } from "node:fs";
 
@@ -34,8 +34,17 @@ for (let i = 1; ; i++) {
   try { gitNet(root, ["push", "origin", "HEAD:gh-pages"]); break; }
   catch (err) {
     if (i === 4) throw err;
-    // Another publish landed first: take its commit and retry (the folders we write are ours alone).
-    gitNet(root, ["pull", "--rebase", "-X", "theirs", "origin", "gh-pages"]);
+    // Another publish landed first: replay ours on top. No conflict strategy: a real conflict fails the job (never auto-resolved).
+    gitNet(root, ["pull", "--rebase", "origin", "gh-pages"]);
   }
 }
 console.log(`Published ${PAGES_DIR || "root"} to gh-pages`);
+
+// A push made with GITHUB_TOKEN does not trigger a Pages build (GitHub docs), so request one explicitly.
+// Before Pages is enabled in the repository settings this returns 404: warn, do not fail (enabling Pages builds the branch itself).
+try {
+  execFileSync("gh", ["api", "-X", "POST", `repos/${GITHUB_REPOSITORY}/pages/builds`, "--silent"], { stdio: ["ignore", "pipe", "pipe"], encoding: "utf8", env: process.env });
+  console.log("Requested a GitHub Pages build");
+} catch (err) {
+  console.log(`::warning::Pages build not requested (is Pages enabled with source gh-pages?): ${String(err.stderr || err.message).trim()}`);
+}

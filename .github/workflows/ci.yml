@@ -285,9 +285,10 @@ jobs:
     needs: [build, registry]
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    # Writes only the gh-pages branch (GitHub Pages). One publish at a time so concurrent PRs do not collide.
+    # Writes only the gh-pages branch and requests a Pages build (pushes by GITHUB_TOKEN do not trigger one). One publish at a time so concurrent PRs do not collide.
     permissions:
       contents: write
+      pages: write
     concurrency:
       group: pages-publish
       cancel-in-progress: false
