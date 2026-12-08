@@ -127,16 +127,16 @@ test("media.css holds exactly the five ADR-0013 aliases", () => {
   assert.deepEqual(media.split("\n").filter((l) => l && !l.startsWith("/*")), R.VIEWPORTS.filter((v) => v.lower).map((v) => `@custom-media --io-breakpoint-${v.name} (width >= ${v.lower});`));
 });
 
-test("output guards: src/tokens/ only from the verified canonical inputs; never below it, tokens/ or tooling/tokens/; never a foreign directory", async () => {
+test("output guards: packages/tokens/generated/ only from the verified canonical inputs; never below it, tokens/ or packages/tokens/; never a foreign directory", async () => {
   const copy = join(dir, "tokens-copy");
   cpSync(CANONICAL, copy, { recursive: true });
   const refused = [
     [{ out: GENERATED, provenance: false }, /provenance-verified canonical inputs/], // Phase 2C: the canonical destination needs provenance
     [{ out: GENERATED, tokens: copy }, /provenance-verified canonical inputs/], // and the canonical inputs, not a copy
-    [{ out: join(GENERATED, "nested") }, /below src\/tokens\//],
+    [{ out: join(GENERATED, "nested") }, /below packages\/tokens\/generated\//],
     [{ out: CANONICAL }, /refusing to write into tokens/],
     [{ out: join(CANONICAL, "out") }, /refusing to write into tokens/],
-    [{ out: join(import.meta.dirname, "..", "out") }, /refusing to write into tooling[\\/]tokens/],
+    [{ out: join(import.meta.dirname, "..", "out") }, /refusing to write into packages[\\/]tokens/],
     ...(["win32", "darwin"].includes(process.platform) ? [[{ out: GENERATED.toUpperCase(), provenance: false }, /provenance-verified canonical inputs/]] : []),
   ];
   for (const [options, pattern] of refused) {

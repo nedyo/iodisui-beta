@@ -10,12 +10,12 @@
 // $description is not emitted (no CSS comments), as in the accepted pilot output.
 // Never reads the legacy repository, Figma or a network resource.
 //
-// Usage: node tooling/tokens/compile.mjs --canonical                  build src/tokens/ from tokens/
-//        node tooling/tokens/compile.mjs --check [--out <dir>]        compare <dir> (default src/tokens/) with a fresh
+// Usage: node packages/tokens/compile.mjs --canonical                  build packages/tokens/generated/ from tokens/
+//        node packages/tokens/compile.mjs --check [--out <dir>]        compare <dir> (default packages/tokens/generated/) with a fresh
 //                                                                     build in memory; writes nothing
-//        node tooling/tokens/compile.mjs --out <dir> [--tokens <dir>] build elsewhere, e.g. a temporary directory
+//        node packages/tokens/compile.mjs --out <dir> [--tokens <dir>] build elsewhere, e.g. a temporary directory
 // Exit 0 on success, 1 on any failure. An output directory must not exist, or hold only a previous build's three files;
-// it must not be a symbolic link or junction, and must not resolve into tokens/, tooling/tokens/ or below src/tokens/.
+// it must not be a symbolic link or junction, and must not resolve into tokens/, packages/tokens/ or below packages/tokens/generated/.
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, renameSync, rmSync, rmdirSync, writeFileSync } from "node:fs";
@@ -29,7 +29,7 @@ import { REF, flatten, validateInputs } from "./validate.mjs";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, "..", "..");
 export const CANONICAL = join(ROOT, "tokens");
-export const GENERATED = join(ROOT, "src", "tokens"); // the canonical destination (Phase 2C)
+export const GENERATED = join(ROOT, "packages", "tokens", "generated"); // the canonical destination (Phase 2C)
 export const OUTPUTS = ["tokens.css", "media.css", "properties.json"];
 const SD_VERSION = "5.8.0"; // exact pin (package.json, package-lock.json)
 
@@ -140,7 +140,7 @@ const deepMerge = (a, b) => {
 };
 
 // ---- output safeguards ----
-// src/tokens/ is written only from the verified canonical inputs; tokens/ and tooling/tokens/ are never written; any
+// packages/tokens/generated/ is written only from the verified canonical inputs; tokens/ and packages/tokens/ are never written; any
 // other directory must not exist or hold only a previous build's three files. Paths are compared by their resolved
 // location, with every symbolic link and junction followed (Audit 016), and case-insensitively where the file system
 // usually is. The output itself must not be a link: publication renames the directory entry, not its target.
@@ -167,10 +167,10 @@ function guardOutput(out, tokens, provenance) {
   if (entry && !entry.isDirectory()) stop("output", [`${out} is not a directory`]);
   const real = fold(located(out));
   const inside = (d) => { const r = fold(located(d)); return real === r || real.startsWith(r + sep); };
-  if (inside(GENERATED) && real !== fold(located(GENERATED))) stop("output", [`refusing to write below src/tokens/: the canonical destination is src/tokens/ itself`]);
+  if (inside(GENERATED) && real !== fold(located(GENERATED))) stop("output", [`refusing to write below packages/tokens/generated/: the canonical destination is packages/tokens/generated/ itself`]);
   if (inside(GENERATED) && (fold(resolve(tokens)) !== fold(CANONICAL) || !provenance))
-    stop("output", ["src/tokens/ is written only from the provenance-verified canonical inputs in tokens/"]);
-  const guard = [CANONICAL, HERE].find(inside);
+    stop("output", ["packages/tokens/generated/ is written only from the provenance-verified canonical inputs in tokens/"]);
+  const guard = inside(GENERATED) ? undefined : [CANONICAL, HERE].find(inside); // the generated artifacts live inside the package directory (HERE)
   if (guard) stop("output", [`refusing to write into ${relative(ROOT, guard)}: inputs and tooling are never output locations`]);
   if (entry && readdirSync(out).some((f) => !OUTPUTS.includes(f))) stop("output", [`${out} holds files other than a previous build's outputs`]);
 }
@@ -257,7 +257,7 @@ export async function check({ out = GENERATED, tokens = CANONICAL, provenance = 
 
 export async function build({ tokens = CANONICAL, provenance = true } = {}) {
   if (JSON.parse(readFileSync(join(HERE, "node_modules", "style-dictionary", "package.json"), "utf8")).version !== SD_VERSION)
-    stop("dependency", [`style-dictionary is not the pinned ${SD_VERSION}; run npm ci --prefix tooling/tokens`]);
+    stop("dependency", [`style-dictionary is not the pinned ${SD_VERSION}; run pnpm install --frozen-lockfile`]);
 
   if (provenance) verifyProvenance(tokens);
   const src = readInputs(tokens);
@@ -359,7 +359,7 @@ if (resolve(process.argv[1] ?? "") === fileURLToPath(import.meta.url)) {
   const args = process.argv.slice(2), has = (n) => args.includes(n), opt = (n) => (has(n) ? args[args.indexOf(n) + 1] : undefined);
   const valid = has("--check") ? !has("--canonical") : has("--canonical") !== Boolean(opt("--out"));
   if (!valid || args.some((a, i) => a.startsWith("--") && !["--canonical", "--check", "--out", "--tokens"].includes(a) || (["--out", "--tokens"].includes(a) && !args[i + 1]))) {
-    console.error("usage: node tooling/tokens/compile.mjs --canonical | --check [--out <dir>] | --out <dir> [--tokens <dir>]");
+    console.error("usage: node packages/tokens/compile.mjs --canonical | --check [--out <dir>] | --out <dir> [--tokens <dir>]");
     process.exit(1);
   }
   const tokens = opt("--tokens") ? resolve(opt("--tokens")) : CANONICAL, out = has("--canonical") ? GENERATED : opt("--out");
@@ -372,7 +372,7 @@ if (resolve(process.argv[1] ?? "") === fileURLToPath(import.meta.url)) {
     if (r.warning) console.warn(`WARNING ${r.warning}`);
   } catch (e) {
     console.error(e instanceof CompileError ? `FAIL ${e.message}` : `FAIL ${e.stack}`);
-    if (e.stage === "freshness") console.error("Regenerate with: npm run build --prefix tooling/tokens");
+    if (e.stage === "freshness") console.error("Regenerate with: pnpm --filter @iodisui/tokens build");
     process.exit(1);
   }
 }

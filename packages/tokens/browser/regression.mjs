@@ -1,7 +1,7 @@
-// Phase 2D.2: browser regression validation of the tracked src/tokens/tokens.css in Chromium, Firefox and WebKit.
+// Phase 2D.2: browser regression validation of the tracked packages/tokens/generated/tokens.css in Chromium, Firefox and WebKit.
 //
 // Expected values, attribute fallbacks, viewport ranges and nearest surfaces come only from the independent resolver,
-// through `python -I tooling/tokens/independent/export.py` (provenance first). This harness looks values up and
+// through `python -I packages/tokens/independent/export.py` (provenance first). This harness looks values up and
 // compares; it never reads compiler code, compiler configuration or properties.json.
 //
 // Each engine loads the CSS under test in plain HTML, as served and with its top-level rules reversed, and is checked for:
@@ -22,7 +22,7 @@
 //   plain        values from the markup attributes, over HTTP before any script changes them and from a file:// page
 //   order        computed results are identical with the rules reversed
 //
-// Usage: node tooling/tokens/browser/regression.mjs [--browsers chromium,firefox,webkit] [--css <tokens.css>]
+// Usage: node packages/tokens/browser/regression.mjs [--browsers chromium,firefox,webkit] [--css <tokens.css>]
 //          [--out <report.json>] [--chrome <exe>] [--firefox <exe>] [--deadline <ms>] [--examples <n>]
 //          [--firefox-font-groups <g1,g2>]   (harness self-control only: emulate the default font size in these groups)
 // Exit: 0 every check passed, 1 a check failed, 2 harness error, 3 run deadline exceeded.
@@ -40,7 +40,7 @@ const ROOT = resolve(HERE, "..", "..", "..");
 const args = process.argv.slice(2);
 const opt = (n, d) => (args.includes(n) ? args[args.indexOf(n) + 1] : d);
 const BROWSERS = opt("--browsers", "chromium,firefox,webkit").split(",");
-const CSS = resolve(opt("--css", join(ROOT, "src", "tokens", "tokens.css")));
+const CSS = resolve(opt("--css", join(ROOT, "packages", "tokens", "generated", "tokens.css")));
 const OUT = opt("--out", null);
 const RUN_MS = Number(opt("--deadline", 1800000));
 const MAX_EXAMPLES = Number(opt("--examples", 8));
@@ -75,7 +75,7 @@ function finish(code) {
 
 // ---------- expectations (independent resolver) ----------
 function expectations() {
-  const r = spawnSync(PYTHON, ["-I", join(ROOT, "tooling", "tokens", "independent", "export.py")], { encoding: "utf8", timeout: 120000, maxBuffer: 64 << 20 });
+  const r = spawnSync(PYTHON, ["-I", join(ROOT, "packages", "tokens", "independent", "export.py")], { encoding: "utf8", timeout: 120000, maxBuffer: 64 << 20 });
   if (r.status !== 0) { check("all", "expectations", false, (r.stderr || String(r.error)).trim().slice(-400)); finish(1); }
   return JSON.parse(r.stdout);
 }

@@ -10,11 +10,11 @@ Load the canonical tokens first, then the component CSS. Set brand, density and 
 
 ```html
 <html lang="bg" data-brand="iodis" data-density="default" data-mode="light">
-  <link rel="stylesheet" href="src/tokens/tokens.css">
-  <link rel="stylesheet" href="src/components/link.css">
+  <link rel="stylesheet" href="packages/tokens/generated/tokens.css">
+  <link rel="stylesheet" href="packages/css/src/components/link.css">
 ```
 
-- `src/tokens/tokens.css` is generated from the canonical DTCG tokens. Never edit it and never hard-code its values.
+- `packages/tokens/generated/tokens.css` is generated from the canonical DTCG tokens. Never edit it and never hard-code its values.
 - **Load Sofia Sans.** `--io-font-family-text` only names the face; iodisUI does not ship it. Every interface must load the official [Sofia Sans from Google Fonts](https://fonts.google.com/specimen/Sofia+Sans) (the Google Fonts service, or a pinned copy of the official [google/fonts asset](https://github.com/google/fonts/tree/main/ofl/sofiasans) with its licence, as in `examples/page-terms/fonts/`), with Cyrillic and every weight the page uses (at least 400 and 600). Confirm that it renders, not only that it is declared: otherwise a fallback face is shown.
 - Contextual colours come from the surface: the page is the default; `data-surface="info|success|warning|…"` on an ancestor switches link and focus colours and the inline link weight.
 - Page layout CSS (spacing, background, body typography from `--io-font-*` and `--io-color-*` properties) belongs to the page, not to components.
@@ -30,7 +30,7 @@ Load the canonical tokens first, then the component CSS. Set brand, density and 
 
 An underlined text link inside running text that navigates in the same tab. It takes its font, size and line height from the surrounding text; on the page surface it also inherits the surrounding weight.
 
-**Code:** [`src/components/link.css`](src/components/link.css) · **Example:** [`examples/page-terms/`](examples/page-terms/)
+**Code:** [`packages/css/src/components/link.css`](packages/css/src/components/link.css) · **Example:** [`examples/page-terms/`](examples/page-terms/)
 
 ```html
 <p>Преди да изпратиш заявката, прочети <a class="io-link" href="terms.html"><span class="io-link__label">условията за ползване</span></a> и виж какво се променя през 2027 г.</p>

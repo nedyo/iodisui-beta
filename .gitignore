@@ -36,8 +36,8 @@ secrets/
 Thumbs.db
 
 # Token compiler staging and swap directories, removed after every publication
-/src/tokens.partial-*/
-/src/tokens.previous-*/
+/packages/tokens/generated.partial-*/
+/packages/tokens/generated.previous-*/
 
 # Task 009B.4 generated bundle (rebuilt by the probe)
 experiments/003-button-preflight/runtime/dist/

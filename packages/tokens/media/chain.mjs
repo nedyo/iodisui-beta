@@ -1,5 +1,5 @@
 // Phase 2D.3: the ADR-0013 PostCSS chain, and the only file that loads PostCSS. It uses the exact pins in this package:
-// @csstools/postcss-global-data injects src/tokens/media.css into every file, then postcss-custom-media expands the
+// @csstools/postcss-global-data injects packages/tokens/generated/media.css into every file, then postcss-custom-media expands the
 // aliases. The checks in consume.mjs read the output text with their own parser and never call PostCSS.
 //
 // Builds (minimal model, no application pipeline, approved December 3, 2026):

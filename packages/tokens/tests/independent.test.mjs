@@ -1,4 +1,4 @@
-// Phase 2D: the independent resolver and verifier in tooling/tokens/independent/. These tests do not import the
+// Phase 2D: the independent resolver and verifier in packages/tokens/independent/. These tests do not import the
 // compiler: they run the Python verifier on the tracked artifacts, on mutated scratch copies of the artifacts and on
 // mutated scratch copies of the inputs. Every negative control must fail in its named check group.
 import assert from "node:assert/strict";
@@ -12,7 +12,7 @@ const HERE = import.meta.dirname;
 const ROOT = join(HERE, "..", "..", "..");
 const VERIFY = join(HERE, "..", "independent", "verify.py");
 const TOKENS = join(ROOT, "tokens");
-const ARTIFACTS = join(ROOT, "src", "tokens");
+const ARTIFACTS = join(ROOT, "packages", "tokens", "generated");
 const PYTHON = process.env.PYTHON ?? (process.platform === "win32" ? "python" : "python3");
 
 const dirs = [];

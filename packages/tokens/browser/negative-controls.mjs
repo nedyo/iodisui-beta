@@ -1,12 +1,12 @@
 // Phase 2D.2 negative controls for regression.mjs. Each control applies one regression to a scratch copy of the tracked
-// src/tokens/tokens.css (or, for the harness self-control, weakens the Firefox emulation) and runs the browser suite.
+// packages/tokens/generated/tokens.css (or, for the harness self-control, weakens the Firefox emulation) and runs the browser suite.
 // A control passes only when, in each engine, the run exits as expected, the set of failing check groups equals the
 // expected set exactly, and every recorded failure matches the control's pattern.
 //
 // Retained from the Phase 1B pilot (tests/negative-controls.mjs in experiments/002), adapted to the full snapshot: P1-P8.
 // Added for full-snapshot coverage: N1-N13. Harness self-control: H1.
 //
-// Usage: node tooling/tokens/browser/negative-controls.mjs [--browsers chromium,firefox,webkit] [--only P1,N4]
+// Usage: node packages/tokens/browser/negative-controls.mjs [--browsers chromium,firefox,webkit] [--only P1,N4]
 //          [--out <results.json>] [--jobs <n>]
 // Exit: 0 every control behaved as expected, 1 otherwise.
 import { spawn } from "node:child_process";
@@ -22,7 +22,7 @@ const ENGINES = opt("--browsers", "chromium,firefox,webkit").split(",");
 const ONLY = opt("--only", null)?.split(",");
 const OUT = opt("--out", null);
 const JOBS = Number(opt("--jobs", 3));
-export const CSS = readFileSync(join(ROOT, "src", "tokens", "tokens.css"), "utf8");
+export const CSS = readFileSync(join(ROOT, "packages", "tokens", "generated", "tokens.css"), "utf8");
 
 // Replace `from` once; it must occur exactly `count` times (default 1) and `nth` picks the occurrence. all() replaces
 // every occurrence and requires `count` of them.
@@ -157,7 +157,7 @@ async function main() {
   results.sort((a, b) => a.id.localeCompare(b.id) || a.engine.localeCompare(b.engine));
   const failed = results.filter((r) => r.status !== "pass");
   console.log(`${failed.length ? "FAIL" : "OK"}: ${results.length - failed.length}/${results.length} control runs behaved as expected`);
-  if (OUT) { mkdirSync(dirname(resolve(OUT)), { recursive: true }); writeFileSync(resolve(OUT), JSON.stringify({ baseline: "src/tokens/tokens.css", results }, null, 2) + "\n"); }
+  if (OUT) { mkdirSync(dirname(resolve(OUT)), { recursive: true }); writeFileSync(resolve(OUT), JSON.stringify({ baseline: "packages/tokens/generated/tokens.css", results }, null, 2) + "\n"); }
   process.exit(failed.length ? 1 : 0);
 }
 

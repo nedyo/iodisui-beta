@@ -24,3 +24,11 @@ Read `STATUS.md` and your issue or PR. Also read `DESIGN.md` to use components, 
 - Fetch first. Never push to `master`, force-push, rewrite shared history or auto-resolve conflicts: stop and report.
 - Commit only validated, task-related changes; no secrets, dependencies or caches.
 - Done = PR open, required checks green, `STATUS.md` updated in the same PR.
+
+## Code Review Rules
+- Flag any CSS value that is not an --io-* custom property.
+- Flag stock shadcn/ui styles, themes or composition, and UI library imports other than @iodisui/* and @base-ui/react.
+- Flag changes to CI workflows, test/lint configs or visual baselines that the PR description does not declare under "Checks changed?".
+- Flag edits to generated token files or to tokens/ that the linked issue does not authorize.
+- Flag interactive components without keyboard tests or Storybook stories for every state.
+- Behavior rule: native HTML where the browser provides it; Base UI for overlays, focus management, positioning and typeahead. Flag violations.

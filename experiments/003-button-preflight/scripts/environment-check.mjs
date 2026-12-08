@@ -1,7 +1,7 @@
 // Task 009B.1 environment readiness check. Installs nothing and runs none of the Audit 024 §9 experiments.
 // It also enforces the approved versions (lib/approved.mjs): Playwright 1.65.1 pinned, locked and installed, the
 // expected managed builds, and the browser version each route reports. Any departure exits 1.
-// It loads the existing locked Playwright 1.65.1 from tooling/tokens/browser, launches its managed browser builds,
+// It loads the existing locked Playwright 1.65.1 from packages/tokens/browser, launches its managed browser builds,
 // opens the fixture, and confirms that the harness and the canonical tokens load. Writes evidence/environment.json
 // (no local paths). Usage, from the workspace root:
 //   node experiments/003-button-preflight/scripts/environment-check.mjs
@@ -15,7 +15,7 @@ import { APPROVED, checkApproved, routeReady } from "./lib/approved.mjs";
 const here = dirname(fileURLToPath(import.meta.url));
 const experiment = resolve(here, "..");
 const workspace = resolve(experiment, "../..");
-const packageDir = join(workspace, "tooling/tokens/browser");
+const packageDir = join(workspace, "packages/tokens/browser");
 const req = createRequire(join(packageDir, "package.json"));
 const { chromium, firefox, webkit } = req("playwright");
 

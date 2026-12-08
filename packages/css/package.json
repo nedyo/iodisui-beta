@@ -1,0 +1,7 @@
+{
+  "name": "@iodisui/css",
+  "version": "0.0.0",
+  "private": true,
+  "description": "iodisUI framework-agnostic component CSS. Every value comes from an --io-* custom property.",
+  "files": ["src"]
+}

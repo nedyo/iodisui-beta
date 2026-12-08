@@ -41,8 +41,8 @@ structure.
 | `evidence/environment.json` | Readiness evidence (no local paths) |
 | `evidence/<route>/<probe>.json`, `evidence/<probe>.summary.json` | Per route: status, cases with attempt proofs, full event traces, `state()` snapshots and checkpoints, every assertion, observation and unsupported capability, and the reason for a NOT RUN. Summary: status and counts per route. Results: [Audit 025](../../docs/archive/audits/025-task-009b1-native-browser-probes.md), [Audit 027](../../docs/archive/audits/027-task-009b2-emulation-and-clock-preflight.md), [Audit 028](../../docs/archive/audits/028-task-009b3-render-clock-and-accessible-name.md) |
 
-The fixture links `../../../src/tokens/tokens.css` read-only. Playwright is loaded from the existing locked package in
-`tooling/tokens/browser/` (`1.65.1`, exact pin and lockfile); this folder has no `package.json`.
+The fixture links `../../../packages/tokens/generated/tokens.css` read-only. Playwright is loaded from the existing locked package in
+`packages/tokens/browser/` (`1.65.1`, exact pin and lockfile); this folder has no `package.json`.
 
 ## Engine routes (Task 009B.1)
 
@@ -64,11 +64,11 @@ None. The Button Comparative Pilot is superseded (December 7, 2026) and will not
 
 ## Reproduce
 
-Requirements: Node 22+ (24.13 used) and `npm run browsers:install --prefix tooling/tokens` already run. From the
+Requirements: Node 22+ (24.13 used) and `npm run browsers:install --prefix packages/tokens` already run. From the
 workspace root, install the browser builds with the pinned CLI (no package, lockfile or version change), then check:
 
 ```powershell
-node tooling/tokens/browser/node_modules/playwright/cli.js install chromium firefox webkit
+node packages/tokens/browser/node_modules/playwright/cli.js install chromium firefox webkit
 ```
 
 ```powershell

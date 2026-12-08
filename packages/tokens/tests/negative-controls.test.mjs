@@ -2,7 +2,7 @@
 // before any Style Dictionary run, and leave no output. Provenance controls run the CLI, so the real
 // verify-provenance.py step is exercised; the other controls call compile() with provenance off, because a mutated
 // copy would otherwise stop at the provenance check before reaching the rule under test.
-// Run: node --test tooling/tokens/tests/
+// Run: node --test packages/tokens/tests/
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, readdirSync, rmSync, unlinkSync, writeFileSync } from "node:fs";

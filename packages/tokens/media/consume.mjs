@@ -1,9 +1,9 @@
-// Phase 2D.3: custom-media validation of the tracked src/tokens/media.css (legacy ADR-0013).
+// Phase 2D.3: custom-media validation of the tracked packages/tokens/generated/media.css (legacy ADR-0013).
 //
 // A minimal fixture, not an application build: two authored stylesheets in fixture/ (a global stylesheet and a page CSS
 // Module) use the five @custom-media aliases. chain.mjs runs the ADR-0013 PostCSS chain on them in a development and a
 // production build. Every expectation comes from the independent resolver through
-// `python -I tooling/tokens/independent/export.py` (provenance first): the five alias queries, the viewport ranges of
+// `python -I packages/tokens/independent/export.py` (provenance first): the five alias queries, the viewport ranges of
 // the test widths and the tokens.css grid values. This file reads the output text with its own parser, never calls
 // PostCSS and reads no compiler code or compiler output other than the two tracked artifacts under test.
 //
@@ -24,7 +24,7 @@
 //   dev-prod      the development and production pages compute identical results in every context
 //   author-font   an author font size on <html> does not move the aliased ranges
 //
-// Usage: node tooling/tokens/media/consume.mjs [--browsers chromium,firefox,webkit|none] [--out <report.json>]
+// Usage: node packages/tokens/media/consume.mjs [--browsers chromium,firefox,webkit|none] [--out <report.json>]
 //          [--media <media.css>] [--tokens-css <tokens.css>] [--fixture <dir>] [--chrome <exe>] [--firefox <exe>]
 //          [--deadline <ms>] [--examples <n>]
 //          [--chain <variant>] [--firefox-font-groups <g1,g2>]   (negative controls only)
@@ -42,8 +42,8 @@ const ROOT = resolve(HERE, "..", "..", "..");
 const args = process.argv.slice(2);
 const opt = (n, d) => (args.includes(n) ? args[args.indexOf(n) + 1] : d);
 const BROWSERS = opt("--browsers", "chromium,firefox,webkit").split(",").filter((b) => b && b !== "none");
-const MEDIA = resolve(opt("--media", join(ROOT, "src", "tokens", "media.css")));
-const TOKENS_CSS = resolve(opt("--tokens-css", join(ROOT, "src", "tokens", "tokens.css")));
+const MEDIA = resolve(opt("--media", join(ROOT, "packages", "tokens", "generated", "media.css")));
+const TOKENS_CSS = resolve(opt("--tokens-css", join(ROOT, "packages", "tokens", "generated", "tokens.css")));
 const FIXTURE = resolve(opt("--fixture", join(HERE, "fixture")));
 const VARIANT = opt("--chain", "adr");
 const OUT = opt("--out", null);
@@ -84,7 +84,7 @@ function finish(code) {
 
 // ---------- expectations (independent resolver) ----------
 function expectations() {
-  const r = spawnSync(PYTHON, ["-I", join(ROOT, "tooling", "tokens", "independent", "export.py")], { encoding: "utf8", timeout: 120000, maxBuffer: 64 << 20 });
+  const r = spawnSync(PYTHON, ["-I", join(ROOT, "packages", "tokens", "independent", "export.py")], { encoding: "utf8", timeout: 120000, maxBuffer: 64 << 20 });
   if (r.status !== 0) { check("static", "expectations", false, (r.stderr || String(r.error)).trim().slice(-400)); finish(1); }
   return JSON.parse(r.stdout);
 }
