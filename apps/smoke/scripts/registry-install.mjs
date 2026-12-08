@@ -2,7 +2,7 @@
 // registry: a throwaway static server exposes registry/dist at /r/ for the @iodis namespace in components.json.
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
-import { spawnSync } from "node:child_process";
+import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 
 const dist = fileURLToPath(new URL("../../../registry/dist/", import.meta.url));
@@ -16,6 +16,11 @@ const server = createServer(async (req, res) => {
   }
 });
 await new Promise((resolve) => server.listen(3101, "127.0.0.1", resolve));
-const run = spawnSync("pnpm", ["exec", "shadcn", "add", "@iodis/theme", "@iodis/link", "--yes", "--overwrite"], { stdio: "inherit" });
+// Async spawn: spawnSync would block the event loop and the server above could not answer shadcn.
+const code = await new Promise((resolve) => {
+  const child = spawn("pnpm", ["exec", "shadcn", "add", "@iodis/theme", "@iodis/link", "--yes", "--overwrite"], { stdio: "inherit" });
+  child.on("close", (c) => resolve(c ?? 1));
+  child.on("error", () => resolve(1));
+});
 server.close();
-process.exit(run.status ?? 1);
+process.exit(code);
