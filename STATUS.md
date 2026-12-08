@@ -22,6 +22,7 @@ Stage 0 complete (0.7 recorded in issue #1). The repository is public with e-mai
 Link (inline, `packages/css/src/components/link.css`, `packages/react/src/link.tsx`): accepted 2026-12-07; React wrapper and registry item `@iodis/link` added in 0.5.
 
 ## Decisions (newest first, one line each)
+- 2026-12-08 Visual: `threshold 0.01` + `maxDiffPixelRatio 0.001`; Visual (webkit) runs nightly, not on PRs; agents watch and fix their PRs, keep both sides in append-only lists (#7)
 - 2026-12-08 Repository becomes public after the #12 check; registry and per-PR Storybook preview are hosted on GitHub Pages (`gh-pages` branch, no authentication); `master` is protected by the enforced ruleset
 - 2026-12-08 Token bridges `tailwind.css` and `bootstrap.css` are generated next to the three Audit 011 artifacts; their hashes are unchanged
 - 2026-12-08 Sofia Sans is loaded by an `<IodisFonts />` component (Google Fonts `<link>`), not a CSS `@import url()`, which Tailwind and Turbopack drop
