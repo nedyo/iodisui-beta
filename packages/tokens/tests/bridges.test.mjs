@@ -38,6 +38,8 @@ test("bootstrap.css maps colors, body font, border radius and focus ring on :roo
   for (const bs of ["--bs-body-color", "--bs-body-bg", "--bs-link-color", "--bs-body-font-family", "--bs-border-radius", "--bs-focus-ring-width", "--bs-focus-ring-color"])
     assert.match(css, new RegExp(`${bs}: var\\(--io-`));
   assert.doesNotMatch(css, /#[0-9a-f]{3,8}\b/i);
+  // Every declared value is exactly one var(--io-*): no literal numbers or keywords.
+  for (const line of css.split("\n").filter((l) => /^\s+--bs-/.test(l))) assert.match(line, /^\s+--bs-[a-z-]+: var\(--io-[a-z0-9-]+\);$/, line);
 });
 
 test("a bridge refuses a property list that lacks a mapped property", () => {

@@ -61,5 +61,5 @@ export function bootstrap(props) {
   const have = new Set(props), missing = Object.values(BOOTSTRAP).filter((n) => !have.has(n));
   if (missing.length) throw new Error(`bootstrap bridge references undefined properties: ${missing.join(", ")}`);
   const body = Object.entries(BOOTSTRAP).map(([bs, io]) => `  ${bs}: var(${io});`).join("\n");
-  return `${HEADER}\n:root {\n${body}\n  --bs-focus-ring-opacity: 1;\n}\n`;
+  return `${HEADER}\n:root {\n${body}\n}\n`;
 }

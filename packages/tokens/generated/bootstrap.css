@@ -28,5 +28,4 @@
   --bs-border-radius-pill: var(--io-radius-full);
   --bs-focus-ring-width: var(--io-stroke-focus-outer);
   --bs-focus-ring-color: var(--io-context-focus-outer);
-  --bs-focus-ring-opacity: 1;
 }
