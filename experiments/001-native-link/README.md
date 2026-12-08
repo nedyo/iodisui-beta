@@ -2,7 +2,7 @@
 
 Same-tab inline Link in a PAGE paragraph: iodis brand, Default density, Light and Dark. Semantic HTML, native CSS, and
 custom properties derived from the legacy DTCG snapshots. No framework, no dependencies, no install step. This folder
-is disposable and is not a production structure. Report: [docs/audits/002-native-link-pilot.md](../../docs/audits/002-native-link-pilot.md).
+is disposable and is not a production structure. Report: [docs/audits/002-native-link-pilot.md](../../docs/archive/audits/002-native-link-pilot.md).
 
 ## Layout
 

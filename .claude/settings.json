@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.references/**)",
+      "Read(./**/evidence/**)",
+      "Read(./**/node_modules/**)",
+      "Bash(gh pr merge *)",
+      "Bash(gh pr review *)",
+      "Bash(gh pr edit * --add-label *)",
+      "Bash(gh issue edit * --add-label *)",
+      "Bash(gh api *labels*)",
+      "Bash(gh api *merge*)",
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * --force*)",
+      "Bash(git push * -f *)",
+      "Bash(git push origin master*)",
+      "Bash(git push * HEAD:master*)"
+    ],
+    "ask": [
+      "Read(./docs/archive/**)",
+      "Edit(./.github/**)",
+      "Edit(./**/*-snapshots/**)",
+      "Edit(./**/playwright.config.*)",
+      "Edit(./**/vitest.config.*)",
+      "Edit(./**/.stylelintrc*)",
+      "Edit(./**/stylelint.config.*)",
+      "Edit(./**/eslint.config.*)",
+      "Edit(./.claude/settings.json)"
+    ]
+  }
+}

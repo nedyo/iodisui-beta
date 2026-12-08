@@ -1,5 +1,9 @@
 # iodisUI
 
-iodisUI is an independent, design-led design system. This workspace supports research and incremental migration of approved design decisions and assets.
+iodisUI is an independent, design-led, AI-native design system.
 
-See the [project state](docs/PROJECT_STATE.md) for the current phase and next task. Canonical DTCG token inputs live in `tokens/`, and the generated CSS and property inventory live in `src/tokens/`. See the [token repository structure](docs/architecture/token-repository-structure.md). Local research references live in `.references/`.
+- [STATUS.md](STATUS.md): where the project is and what comes next.
+- [DESIGN.md](DESIGN.md): delivered components and how to use them.
+- [docs/DECISIONS.md](docs/DECISIONS.md) and [ADRs](docs/adr/): active decisions. [docs/PLAN.md](docs/PLAN.md): the plan.
+
+Canonical DTCG token inputs live in `tokens/`, and the generated CSS and property inventory in `src/tokens/` ([structure](docs/architecture/token-repository-structure.md)). Local research references live in `.references/` and are never committed.
