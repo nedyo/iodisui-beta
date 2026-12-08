@@ -45,6 +45,9 @@
           "type": "registry:ui",
           "target": "components/ui/link.tsx"
         }
+      ],
+      "registryDependencies": [
+        "@iodis/theme"
       ]
     }
   ]

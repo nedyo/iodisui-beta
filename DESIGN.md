@@ -21,14 +21,24 @@ Load the canonical tokens first, then the component CSS. Set brand, density and 
 
 ## Install and use Link
 
-The delivery path is proven by `apps/smoke` (Stage 0.5). The registry is built locally (`pnpm run registry:build` → `registry/dist/`); hosting is decided in Stage 0.6, so until then install from the built files.
+The delivery path is proven by `apps/smoke` (Stage 0.5, installs through the `@iodis` namespace). The repository is public and the registry is hosted on GitHub Pages at `https://nedyo.github.io/iodisui-beta/r/{name}.json`. It needs no authentication.
 
 ### React with shadcn (`@iodis` registry)
 
-```sh
-npx shadcn add ./registry/dist/theme.json ./registry/dist/link.json   # until hosting: the locally built files
-# after hosting: npx shadcn add @iodis/theme @iodis/link
+One-time setup in the consuming app: add the namespace to `components.json`.
+
+```json
+// components.json
+"registries": {
+  "@iodis": "https://nedyo.github.io/iodisui-beta/r/{name}.json"
+}
 ```
+
+```sh
+npx shadcn add @iodis/link           # also installs @iodis/theme (registryDependencies)
+```
+
+The shadcn MCP server reads the same `components.json`, so `@iodis/*` items are available to the AI tools without extra setup. Every pull request also publishes its Storybook at `https://nedyo.github.io/iodisui-beta/pr-<number>/` and its built registry at `.../pr-<number>/r/{name}.json`; `master` publishes the root.
 
 - `@iodis/theme` writes `styles/iodis/theme.css` (canonical tokens and the Tailwind v4 bridge) and `components/iodis-fonts.tsx` (Sofia Sans from Google Fonts).
 - `@iodis/link` writes `components/ui/link.tsx` and depends on `@iodisui/css`, which provides the CSS.

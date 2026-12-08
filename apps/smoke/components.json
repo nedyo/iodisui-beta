@@ -5,5 +5,5 @@
   "tsx": true,
   "tailwind": { "config": "", "css": "app/globals.css", "cssVariables": false, "baseColor": "neutral" },
   "aliases": { "components": "@/components", "utils": "@/lib/utils", "ui": "@/components/ui", "lib": "@/lib", "hooks": "@/hooks" },
-  "registries": { "@iodis": "http://localhost:3100/r/{name}.json" }
+  "registries": { "@iodis": "http://127.0.0.1:3101/r/{name}.json" }
 }

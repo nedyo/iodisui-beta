@@ -1,4 +1,4 @@
-# CI for every pull request (Stage 0.4, extended in 0.5 with lint, React tests, registry build and the smoke app): token validation, Storybook build, axe and keyboard tests, page-terms,
+# CI for every pull request (Stage 0.6 adds the GitHub Pages deploy job; Stage 0.4, extended in 0.5 with lint, React tests, registry build and the smoke app): token validation, Storybook build, axe and keyboard tests, page-terms,
 # visual regression, gate-guard and the Bulgarian report. No path filters: every check runs on every PR so each can be
 # required in the master ruleset. Merges the former storybook.yml and token-validation.yml; job names are unchanged.
 name: CI
@@ -280,6 +280,73 @@ jobs:
       - name: Playwright check (colour token, focus ring)
         run: pnpm --filter @iodisui/smoke test
 
+  deploy:
+    name: Deploy preview and registry
+    needs: [build, registry]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Writes only the gh-pages branch and requests a Pages build (pushes by GITHUB_TOKEN do not trigger one). One publish at a time so concurrent PRs do not collide.
+    permissions:
+      contents: write
+      pages: write
+    concurrency:
+      group: pages-publish
+      cancel-in-progress: false
+    outputs:
+      preview_url: ${{ steps.url.outputs.preview_url }}
+    env:
+      # Pull requests publish to pr-<number>/ ; master publishes the site root.
+      PAGES_DIR: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || '' }}
+      REPO_PRIVATE: ${{ github.event.repository.private }}
+      HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name || github.repository }}
+    steps:
+      - name: Check that GitHub Pages can be used
+        id: gate
+        run: |
+          if [ "$REPO_PRIVATE" = "true" ]; then echo "::warning::The repository is not public yet: the preview and registry publish is skipped"; echo "enabled=false" >> "$GITHUB_OUTPUT"
+          elif [ "$HEAD_REPO" != "$GITHUB_REPOSITORY" ]; then echo "::warning::Fork pull request (read-only token): the preview and registry publish is skipped"; echo "enabled=false" >> "$GITHUB_OUTPUT"
+          else echo "enabled=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24.13.0"
+      - if: ${{ steps.gate.outputs.enabled == 'true' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: storybook-static
+          path: apps/docs/storybook-static
+      - if: ${{ steps.gate.outputs.enabled == 'true' }}
+        uses: actions/download-artifact@v4
+        with:
+          name: registry-dist
+          path: registry/dist
+      - name: Assemble the site (Storybook at /, registry at /r/)
+        if: ${{ steps.gate.outputs.enabled == 'true' }}
+        run: node .github/scripts/assemble-site.mjs
+      - name: Publish to the gh-pages branch
+        id: deploy
+        if: ${{ steps.gate.outputs.enabled == 'true' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node .github/scripts/publish-pages.mjs
+      - id: url
+        if: ${{ steps.gate.outputs.enabled == 'true' }}
+        run: |
+          owner="${GITHUB_REPOSITORY_OWNER,,}"; name="${GITHUB_REPOSITORY#*/}"
+          echo "preview_url=https://$owner.github.io/$name/${PAGES_DIR:+$PAGES_DIR/}" >> "$GITHUB_OUTPUT"
+      - name: Write status
+        if: ${{ !cancelled() }}
+        env:
+          DEPLOY_URL: ${{ steps.url.outputs.preview_url }}
+        run: node .github/scripts/status.mjs deploy preview state=${{ steps.gate.outputs.enabled == 'true' && steps.deploy.outcome || 'skipped' }}
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: status-deploy-preview
+          path: status-*.json
+
   gate-guard:
     name: gate-guard
     runs-on: ubuntu-latest
@@ -305,7 +372,7 @@ jobs:
   report:
     name: Bulgarian report
     if: ${{ !cancelled() }}
-    needs: [tokens, build, test, visual, lint, react, registry, smoke, gate-guard]
+    needs: [tokens, build, test, visual, lint, react, registry, smoke, deploy, gate-guard]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
