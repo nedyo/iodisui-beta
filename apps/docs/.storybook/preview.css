@@ -36,6 +36,3 @@ body {
 .sb-surface .text-strong {
   font-weight: var(--io-font-weight-semibold);
 }
-
-/* TEMPORARY proof for #7, reverted in the next commit: one token changed (link default colour = hover colour). */
-.io-link { --io-context-link-default: var(--io-context-link-hover); }
