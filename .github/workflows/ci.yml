@@ -131,7 +131,7 @@ jobs:
           exit 1
       - name: Axe and keyboard tests
         id: axe
-        run: pnpm --filter @iodisui/docs test --browsers ${{ matrix.engine }} --json --outputFile=axe-results.json
+        run: pnpm --filter @iodisui/docs test --browsers ${{ matrix.engine }} 2>&1 | tee axe.log
       - name: Install page-terms tooling
         run: npm ci --prefix experiments/001-native-link/tooling
       - name: Page-terms check

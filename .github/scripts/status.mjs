@@ -6,11 +6,11 @@ const [check, engine, ...pairs] = process.argv.slice(2);
 const out = { check, engine, ...Object.fromEntries(pairs.map((p) => [p.slice(0, p.indexOf("=")), p.slice(p.indexOf("=") + 1)])) };
 
 if (check === "storybook") {
-  // test-storybook (Jest) reports axe-playwright failures as "N accessibility violations were detected".
-  const file = "apps/docs/axe-results.json";
+  // The test log (axe.log, from tee) reports axe-playwright failures as "N accessibility violations were detected".
+  const file = "axe.log";
   out.axeViolations = 0;
   if (existsSync(file)) {
-    const text = JSON.stringify(JSON.parse(readFileSync(file, "utf8")).testResults ?? []);
+    const text = readFileSync(file, "utf8");
     for (const m of text.matchAll(/(\d+) accessibility violations? w/g)) out.axeViolations += Number(m[1]);
   }
 }
