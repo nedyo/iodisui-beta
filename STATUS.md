@@ -1,9 +1,9 @@
 # iodisUI — STATUS
 
-Updated: 2026-12-08 · `master` @ `3dc2c90`
+Updated: 2026-12-08 · `master` @ `92f99b4`
 
 ## Now
-Stage 0 complete (0.7 recorded in issue #1). The repository is public with e-mail-free history; the `master` ruleset is active. Storybook: https://nedyo.github.io/iodisui-beta/ · Registry: https://nedyo.github.io/iodisui-beta/r/link.json. Next is Stage 1: components with Figma review pages.
+Stage 0 complete (0.7 recorded in issue #1). The repository is public with e-mail-free history; the `master` ruleset is active. Storybook: https://nedyo.github.io/iodisui-beta/ · Registry: https://nedyo.github.io/iodisui-beta/r/link.json. Stage 1 has started: 1.1 Button is in review (PR from `ccr-3ed169e2-j5dehg`); its new visual baselines need the `baselines-approved` label.
 
 ## Pre-publication check
 `docs/PUBLICATION-CHECK.md`. No secret in history; published 2026-12-08, e-mail resolved by the history rewrite. Open for the Creative Director: no LICENSE.
@@ -18,10 +18,15 @@ Stage 0 complete (0.7 recorded in issue #1). The repository is public with e-mai
 - [x] 0.7 Move to the fresh public repository, record it (issue #1)
 - Agent push identity with code-owner approval: not needed while only the advisor merges; revisit if that changes (`docs/DECISIONS.md`)
 
+## Stage 1 steps
+- [ ] 1.1 Button: CSS, React, stories, `@iodis/button`, DESIGN.md (in review)
+
 ## Delivered components
 Link (inline, `packages/css/src/components/link.css`, `packages/react/src/link.tsx`): accepted 2026-12-07; React wrapper and registry item `@iodis/link` added in 0.5.
+Button (`packages/css/src/components/button.css`, `packages/react/src/button.tsx`, `@iodis/button`): in review; variants primary/secondary/ghost, sizes sm/md/lg; `danger` and loading not delivered.
 
 ## Decisions (newest first, one line each)
+- 2026-12-08 Button: `aria-disabled` stays focusable and the React guard blocks click and submission; padding subtracts the border width to match Figma's inside strokes; `visual.spec.js` hovers `.io-link, .io-button` (CD-approved)
 - 2026-12-08 Repository becomes public after the #12 check; registry and per-PR Storybook preview are hosted on GitHub Pages (`gh-pages` branch, no authentication); `master` is protected by the enforced ruleset
 - 2026-12-08 Token bridges `tailwind.css` and `bootstrap.css` are generated next to the three Audit 011 artifacts; their hashes are unchanged
 - 2026-12-08 Sofia Sans is loaded by an `<IodisFonts />` component (Google Fonts `<link>`), not a CSS `@import url()`, which Tailwind and Turbopack drop

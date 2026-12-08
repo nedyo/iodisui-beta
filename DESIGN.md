@@ -2,7 +2,7 @@
 
 Guidance for people and AI agents building UI with iodisUI. It lists the components that are delivered in code, how to use them and where each one lives in Figma. Use what is documented here before writing any new styles.
 
-**Status (2026-12-08).** One delivered component: **Link (inline)**, in CSS and in React (`@iodisui/react`, `@iodis/link`). It is a working, reusable deliverable, not a production release. No full accessibility conformance is claimed; WCAG 2.2 AA is the target. Anything not listed here is not delivered in code yet.
+**Status (2026-12-08).** Delivered components: **Link (inline)** and **Button**, in CSS and in React (`@iodisui/react`, `@iodis/link`, `@iodis/button`). It is a working, reusable deliverable, not a production release. No full accessibility conformance is claimed; WCAG 2.2 AA is the target. Anything not listed here is not delivered in code yet.
 
 ## Setup
 
@@ -12,14 +12,15 @@ Load the canonical tokens first, then the component CSS. Set brand, density and 
 <html lang="bg" data-brand="iodis" data-density="default" data-mode="light">
   <link rel="stylesheet" href="packages/tokens/generated/tokens.css">
   <link rel="stylesheet" href="packages/css/src/components/link.css">
+  <link rel="stylesheet" href="packages/css/src/components/button.css">
 ```
 
 - `packages/tokens/generated/tokens.css` is generated from the canonical DTCG tokens. Never edit it and never hard-code its values.
 - **Load Sofia Sans.** `--io-font-family-text` only names the face; iodisUI does not ship it. Every interface must load the official [Sofia Sans from Google Fonts](https://fonts.google.com/specimen/Sofia+Sans) (the Google Fonts service, or a pinned copy of the official [google/fonts asset](https://github.com/google/fonts/tree/main/ofl/sofiasans) with its licence, as in `examples/page-terms/fonts/`), with Cyrillic and every weight the page uses (at least 400 and 600). Confirm that it renders, not only that it is declared: otherwise a fallback face is shown.
-- Contextual colours come from the surface: the page is the default; `data-surface="info|success|warning|…"` on an ancestor switches link and focus colours and the inline link weight.
+- Contextual colours come from the surface: the page is the default; `data-surface="info|success|warning|…"` on an ancestor switches link, button and focus colours and the inline link weight.
 - Page layout CSS (spacing, background, body typography from `--io-font-*` and `--io-color-*` properties) belongs to the page, not to components.
 
-## Install and use Link
+## Install and use Link and Button
 
 The delivery path is proven by `apps/smoke` (Stage 0.5, installs through the `@iodis` namespace). The repository is public and the registry is hosted on GitHub Pages at `https://nedyo.github.io/iodisui-beta/r/{name}.json`. It needs no authentication.
 
@@ -36,6 +37,7 @@ One-time setup in the consuming app: add the namespace to `components.json`.
 
 ```sh
 npx shadcn add @iodis/link           # also installs @iodis/theme (registryDependencies)
+npx shadcn add @iodis/button         # components/ui/button.tsx; same dependencies
 ```
 
 The shadcn MCP server reads the same `components.json`, so `@iodis/*` items are available to the AI tools without extra setup. Every pull request also publishes its Storybook at `https://nedyo.github.io/iodisui-beta/pr-<number>/` and its built registry at `.../pr-<number>/r/{name}.json`; `master` publishes the root.
@@ -119,3 +121,43 @@ An underlined text link inside running text that navigates in the same tab. It t
 | Body/M Link text style | inherited from the surrounding Body/M text |
 
 Bindings and values were verified in [Audit 020](docs/archive/audits/020-task-007-figma-link-mapping-pilot.md); delivery evidence is in [Audit 032](docs/archive/audits/032-reusable-link-delivery.md). The Figma Body/M Strong specimen (`189:677`) is a styled text range, not a Link instance; an instance always renders weight 400.
+
+## Button
+
+Stories live in `apps/docs/stories/button/` (Storybook, `pnpm --filter @iodisui/docs storybook`).
+
+A native `<button>` for an action that does not navigate. Variants `primary` (the main action), `secondary` and `ghost`; sizes `sm`, `md`, `lg`. Size and radius follow density; colours follow the surface.
+
+**Code:** [`packages/css/src/components/button.css`](packages/css/src/components/button.css) · [`packages/react/src/button.tsx`](packages/react/src/button.tsx)
+
+```html
+<button type="button" class="io-button" data-variant="primary" data-size="md">Запази промените</button>
+```
+
+```tsx
+import { Button } from "@/components/ui/button";
+
+<Button onClick={save}>Запази промените</Button>
+<Button variant="secondary" size="sm">Отказ</Button>
+<Button type="submit" aria-disabled={!ready}>Изпрати</Button>
+```
+
+- **Anatomy.** `button.io-button` with the label as its only content. `data-variant` and `data-size` are optional in HTML (primary, md); React always writes both. React props: `variant`, `size`, and every native button prop; `type` defaults to `"button"` (pass `type="submit"` for a form).
+- **Label.** A short verb phrase that says what happens. It stays the same in every state. A long label wraps and the button grows in height.
+- **States.** Default; hover (pointer devices only); pressed; keyboard focus shows the two-band focus ring around the button; unavailable. Colour changes animate; focus does not.
+- **Unavailable.** `disabled` is native: the button leaves the tab order and cannot be activated. `aria-disabled="true"` keeps it focusable (so the user can find it and read why), with the same look. In React, `<Button aria-disabled>` blocks the click handler and form submission, implicit submission included (minimal unavailable-state guard, `docs/DECISIONS.md`). In plain HTML the page must cancel the `click` event itself.
+- **Forced colours.** System button colours, `GrayText` when unavailable, the outer focus band only.
+- **Not delivered.** `danger` variant, loading (Spinner), icons, IconButton, a button that navigates (use Link). Do not approximate them with this component.
+
+**Figma (iodisUI Beta `VJL5k5tsvOXUysEA3pgVNC`).** Page `146:2`, component set `146:909` “Button” (`variant`, `size`, `state`, `loading`); code delivers `variant=primary|secondary|ghost`, `size=sm|md|lg`, `loading=false`. Reference symbols (md, default): primary `146:3`, secondary `146:32`, ghost `146:59`; focus `146:329`; disabled `146:461`.
+
+The variables bound in Figma (read through their code syntax, which is the CSS property):
+
+| Part | CSS custom property |
+|---|---|
+| Fill, label, border by variant and state | `--io-context-action-{primary,secondary,ghost}-*` (bg default, hover, pressed; text; secondary border) |
+| Unavailable | `--io-color-surface-disabled`, `--io-color-text-disabled`, `--io-color-border-disabled` (secondary) |
+| Height and radius | `--io-size-control-{sm,md,lg}`, `--io-radius-control-{sm,md,lg}`; `--io-size-target-min` |
+| Padding sm / md / lg | `--io-space-inset-md` + `-xs` / `-lg` + `-sm` / `-xl` + `-sm`, minus `--io-stroke-default` (Figma strokes are inside) |
+| Label/M text style | `--io-font-label-md-size`, `--io-font-label-md-line-height`, `--io-font-weight-medium` |
+| Focus | as Link: `--io-context-focus-outer`, `--io-color-focus-inner`, `--io-stroke-focus-*` |

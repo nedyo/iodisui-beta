@@ -2,3 +2,4 @@
  * One @import per delivered component; each component file is also available on its own
  * (@iodisui/css/components/<name>.css). */
 @import "./components/link.css";
+@import "./components/button.css";

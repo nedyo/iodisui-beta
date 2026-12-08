@@ -1,0 +1,130 @@
+/* iodisUI Button — native <button>, variants primary / secondary / ghost, sizes sm / md / lg.
+ *
+ * Markup:  <button type="button" class="io-button" data-variant="primary" data-size="md">Label</button>
+ *          data-variant and data-size are optional (primary, md). Unavailable: `disabled` (native, not focusable)
+ *          or `aria-disabled="true"` (stays focusable; the click must be blocked by script, see DESIGN.md).
+ * Requires: tokens.css loaded first. Mode, brand, density and surface come from the consumer (data-mode /
+ *           data-brand / data-density on <html>, data-surface on any ancestor); no such selectors here.
+ * Figma:    iodisUI Beta, page 146:2, component set 146:909 "Button" (variant, size, state).
+ * Sizing:   Figma strokes sit inside the frame, so every padding subtracts the border width.
+ * Private:  --io-button-* properties are internal to this file, not an API; each one is set from an --io-* token.
+ */
+
+.io-button {
+  --io-button-bg: var(--io-context-action-primary-bg-default);
+  --io-button-bg-hover: var(--io-context-action-primary-bg-hover);
+  --io-button-bg-pressed: var(--io-context-action-primary-bg-pressed);
+  --io-button-text: var(--io-context-action-primary-text);
+  --io-button-text-hover: var(--io-context-action-primary-text);
+  --io-button-border: transparent;
+
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--io-space-gap-sm);
+  vertical-align: middle;
+  min-block-size: var(--io-size-control-md);
+  min-inline-size: var(--io-size-target-min);
+  margin: 0;
+  padding-block: calc(var(--io-space-inset-sm) - var(--io-stroke-default));
+  padding-inline: calc(var(--io-space-inset-lg) - var(--io-stroke-default));
+  border: var(--io-stroke-default) solid var(--io-button-border);
+  border-radius: var(--io-radius-control-md);
+  background-color: var(--io-button-bg);
+  color: var(--io-button-text);
+  font-family: var(--io-font-family-text);
+  font-size: var(--io-font-label-md-size);
+  font-weight: var(--io-font-weight-medium);
+  line-height: var(--io-font-label-md-line-height);
+  letter-spacing: var(--io-font-letter-spacing-default);
+  text-align: center;
+  overflow-wrap: anywhere; /* a long label wraps and the button grows in height */
+  transition-property: background-color, border-color, color; /* colour only, focus is never animated */
+  transition-duration: var(--io-motion-duration-fast);
+  transition-timing-function: var(--io-motion-easing-standard);
+}
+
+/* Variants */
+.io-button[data-variant="secondary"] {
+  --io-button-bg: transparent;
+  --io-button-bg-hover: var(--io-context-action-secondary-bg-hover);
+  --io-button-bg-pressed: var(--io-context-action-secondary-bg-pressed);
+  --io-button-text: var(--io-context-action-secondary-text-default);
+  --io-button-text-hover: var(--io-context-action-secondary-text-hover);
+  --io-button-border: var(--io-context-action-secondary-border);
+}
+
+.io-button[data-variant="ghost"] {
+  --io-button-bg: transparent;
+  --io-button-bg-hover: var(--io-context-action-ghost-bg-hover);
+  --io-button-bg-pressed: var(--io-context-action-ghost-bg-pressed);
+  --io-button-text: var(--io-context-action-ghost-text-default);
+  --io-button-text-hover: var(--io-context-action-ghost-text-hover);
+}
+
+/* Sizes (md is the base) */
+.io-button[data-size="sm"] {
+  gap: var(--io-space-gap-xs);
+  min-block-size: var(--io-size-control-sm);
+  padding-block: calc(var(--io-space-inset-xs) - var(--io-stroke-default));
+  padding-inline: calc(var(--io-space-inset-md) - var(--io-stroke-default));
+  border-radius: var(--io-radius-control-sm);
+}
+
+.io-button[data-size="lg"] {
+  min-block-size: var(--io-size-control-lg);
+  padding-inline: calc(var(--io-space-inset-xl) - var(--io-stroke-default));
+  border-radius: var(--io-radius-control-lg);
+}
+
+/* States. Precedence: unavailable, pressed, hover, default. Hover only where hover exists. */
+@media (hover: hover) {
+  .io-button:hover {
+    background-color: var(--io-button-bg-hover);
+    color: var(--io-button-text-hover);
+  }
+}
+
+.io-button:active {
+  background-color: var(--io-button-bg-pressed);
+  color: var(--io-button-text-hover);
+}
+
+.io-button:disabled,
+.io-button[aria-disabled="true"] {
+  border-color: transparent;
+  background-color: var(--io-color-surface-disabled);
+  color: var(--io-color-text-disabled);
+}
+
+.io-button[data-variant="secondary"]:disabled,
+.io-button[data-variant="secondary"][aria-disabled="true"] {
+  border-color: var(--io-color-border-disabled);
+}
+
+/* Focus (ADR-0010 recipe, as in link.css): outline = outer band, box-shadow = inner band; also when
+ * aria-disabled, which stays focusable. */
+.io-button:focus-visible {
+  outline: var(--io-stroke-focus-outer) solid var(--io-context-focus-outer);
+  outline-offset: var(--io-stroke-focus-inner);
+  box-shadow: 0 0 0 var(--io-stroke-focus-inner) var(--io-color-focus-inner);
+}
+
+/* Forced colours: system button colours, a visible border, GrayText when unavailable, outer focus band only
+ * (WebKit's emulation still paints author box-shadows). */
+@media (forced-colors: active) {
+  .io-button {
+    border-color: ButtonText;
+  }
+
+  .io-button:disabled,
+  .io-button[aria-disabled="true"] {
+    border-color: GrayText;
+    color: GrayText;
+  }
+
+  .io-button:focus-visible {
+    box-shadow: none;
+  }
+}
