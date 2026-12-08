@@ -21,7 +21,7 @@ Tool: gitleaks 8 (`git --log-opts=--all`), plus a manual search for token patter
 
 | Item | Where | Class |
 |---|---|---|
-| Author e-mail `15728985+nedyo@users.noreply.github.com`, name "Nedyalko Stoyanov" | commit metadata of 50 commits (author and committer) | **Sensitive-ish**: becomes public and indexable. Not in any file. Cannot be changed without rewriting history. Decision for the Creative Director. |
+| Author e-mail `15728985+nedyo@users.noreply.github.com`, name "Nedyalko Stoyanov" | commit metadata of 50 commits (author and committer) | **Sensitive-ish**: becomes public and indexable. Not in any file. **Resolved before publication:** history was rewritten so that the commit metadata carries only the noreply address, with no personal e-mail (0 occurrences in all objects). |
 | Local paths `E:\Dev Vibe\iodisUI`, `E:\Dev Vibe\iodisUI-beta` | 13 files on `master` (`docs/PLAN.md`, `docs/REFERENCES.md`, archive, history files) | Harmless (reveals drive layout only) |
 | `C:/Users/stoya/AppData/Local/Temp/...`, `/Users/stoya` | `docs/archive/audits/evidence/023-task-008-review/README.md` and its older copy in history | Harmless to low: reveals a Windows user name fragment |
 | Figma file keys `VJL5k5tsvOXUysEA3pgVNC` (Beta), `D1F7NrNW6RbcVEFlZkRuCD`, `O4Zl7Rog77r6MCzweL6z03` | docs, evidence, URLs | Harmless without file access; access is controlled by Figma sharing. Confirm the files are not "anyone with link". |
@@ -34,6 +34,8 @@ No `LICENSE` file and no `license` field in any `package.json`. Once public, the
 - MPL-2.0: file-level copyleft.
 - Source-available / custom licence, or keep unlicensed until the product decision.
 The bundled Sofia Sans stays under OFL regardless. Add `license` to package manifests together with whichever option is chosen.
+
+**Published 2026-12-08** as the fresh public repository `nedyo/iodisui-beta` with e-mail-free history; the old repository is kept privately as `nedyo/iodisui-beta-archive`.
 
 ## Not changed
 No fixes were needed: no secret in the tree. Visibility, licence and history are untouched.

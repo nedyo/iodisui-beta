@@ -1,12 +1,12 @@
 # iodisUI — STATUS
 
-Updated: 2026-12-08 · `master` @ `a1791c2`
+Updated: 2026-12-08 · `master` @ `3dc2c90`
 
 ## Now
-Stage 0 · Step 0.6 Registry hosting and per-PR Storybook preview on GitHub Pages, `master` ruleset spec · PR open for issue #10, awaiting Creative Director review. Changes `.github/**`: needs `gates-approved`. The deploy job skips with a ⚠ until the repository is public (#12 check, then the Creative Director makes it public and sets Pages to the `gh-pages` branch). After publication the advisor applies the `master` ruleset from the PR description; Stage 0 is complete then. Next is Stage 1 components with Figma review.
+Stage 0 complete (0.7 recorded in issue #1). The repository is public with e-mail-free history; the `master` ruleset is active. Storybook: https://nedyo.github.io/iodisui-beta/ · Registry: https://nedyo.github.io/iodisui-beta/r/link.json. Next is Stage 1: components with Figma review pages.
 
 ## Pre-publication check
-Issue #12: `docs/PUBLICATION-CHECK.md`. No secret in history; no blocker. Open for the Creative Director: author e-mail in commit metadata, no LICENSE.
+`docs/PUBLICATION-CHECK.md`. No secret in history; published 2026-12-08, e-mail resolved by the history rewrite. Open for the Creative Director: no LICENSE.
 
 ## Stage 0 steps
 - [x] 0.1 ADR-0003, process files, partial archive, `docs/PLAN.md` (merged, PR #1)
@@ -14,7 +14,8 @@ Issue #12: `docs/PUBLICATION-CHECK.md`. No secret in history; no blocker. Open f
 - [x] 0.3 Storybook, Link stories, a11y and keyboard tests (merged, PR #5; Storybook 10.6.10, see Open obligations)
 - [x] 0.4 Required CI checks, visual baselines (Linux CI), `gate-guard`, Bulgarian PR report (merged; one `ci.yml` replaces `storybook.yml` and `token-validation.yml`)
 - [x] 0.5 `packages/react` Link, `@iodis` registry, Next.js smoke app, Tailwind and Bootstrap bridges (merged, PR #9)
-- [ ] 0.6 Registry hosting, per-PR preview (GitHub Pages), `master` ruleset to apply after publication (in review, PR for #10)
+- [x] 0.6 Registry hosting, per-PR preview (GitHub Pages), `master` ruleset (merged, PR #11 in the archive repository)
+- [x] 0.7 Move to the fresh public repository, record it (issue #1)
 - Agent push identity with code-owner approval: not needed while only the advisor merges; revisit if that changes (`docs/DECISIONS.md`)
 
 ## Delivered components
