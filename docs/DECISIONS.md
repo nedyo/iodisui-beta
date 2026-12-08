@@ -7,6 +7,7 @@ One page. Add one line per decision, newest first within each section, and recor
 **Product and process**
 - 2026-12-07 · Product architecture and delivery process: packages, `@iodis` registry, system-wide behavior rule, Stage 0 dependencies, roles and PR-based acceptance ([ADR-0003](adr/ADR-0003-product-architecture-and-delivery-process.md)).
 - 2026-12-08 · The repository becomes public after the pre-publication check (#12); `master` is protected by the enforced ruleset, applied by the advisor after publication. The `@iodis` registry and the per-PR Storybook preview are hosted on GitHub Pages (`gh-pages` branch, no authentication). Until the repository is public the deploy job skips with a ⚠.
+- 2026-12-08 · Repository moved to a fresh public repo `nedyo/iodisui-beta` with e-mail-free history (noreply identity only); the old repository is archived privately as `nedyo/iodisui-beta-archive`; the `master` ruleset is applied and active.
 - 2026-12-07 · Partial archive: audits, task briefs, history, project state, roadmap and the full register are in `docs/archive/`; `STATUS.md` is the single state file.
 - 2026-12-07 · **Reusable Link accepted** (`packages/css/src/components/link.css`, PAGE example, `DESIGN.md`). It closes the Phase 0C Sofia Sans rendering obligation.
 - 2026-12-07 · Button foundation: native `<button>` with a minimal unavailable-state guard.
@@ -30,7 +31,7 @@ One page. Add one line per decision, newest first within each section, and recor
 - **Design review:** the opaque inner focus band (`--io-color-focus-inner`) on coloured surfaces. The approved focus recipe is unchanged.
 - **Tokens:** keep exact pins and reassess the four moderate npm advisories in the Style Dictionary `glob`/`minimatch` chain. Any build consuming `media.css` must include the ADR-0013 custom-media output check. Source gaps: the four ADR-0031 Spinner paths, `breakpoint.min`, `grid.offset`; the ADR-0038 foreground-pair check needs the colour plan.
 - **Deferred production validation:** additional brands, WebKit at a 32px default font, the browser support floor, a real application build (minification, class hashing, ADR-0014 compatibility lints).
-- **Process:** apply the `master` ruleset after the repository is public (spec in PR #11); agent push identity with code-owner approval is not needed while only the advisor merges. Closed 2026-12-07: the Creative Director confirmed that the Figma plan supports Code Connect.
+- **Process:** closed 2026-12-08: the `master` ruleset is applied and agent push identity with code-owner approval is not needed while only the advisor merges. Closed 2026-12-07: the Creative Director confirmed that the Figma plan supports Code Connect.
 
 ## Still unresolved
 

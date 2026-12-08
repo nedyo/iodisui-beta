@@ -8,6 +8,9 @@
 - Run `pnpm install --frozen-lockfile`, then `pnpm run check` and `pnpm test` (token package) when token paths change.
 - At the end: update `STATUS.md`, push the branch, open the PR with `.github/pull_request_template.md`.
 
+## Git identity
+- Agent commits use `Claude <noreply@anthropic.com>`. Never use or write a personal e-mail in commits or files.
+
 ## Never
 - Merge a PR, approve it, or add or remove labels (including `gates-approved`).
 - Push to `master`, force-push, or edit visual baselines locally (they are generated in CI on Linux).
