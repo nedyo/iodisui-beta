@@ -2,7 +2,7 @@
 
 Guidance for people and AI agents building UI with iodisUI. It lists the components that are delivered in code, how to use them and where each one lives in Figma. Use what is documented here before writing any new styles.
 
-**Status (2026-12-07).** One delivered component: **Link (inline)**. It is a working, reusable deliverable, not a production release. No full accessibility conformance is claimed; WCAG 2.2 AA is the target. Anything not listed here is not delivered in code yet.
+**Status (2026-12-08).** One delivered component: **Link (inline)**, in CSS and in React (`@iodisui/react`, `@iodis/link`). It is a working, reusable deliverable, not a production release. No full accessibility conformance is claimed; WCAG 2.2 AA is the target. Anything not listed here is not delivered in code yet.
 
 ## Setup
 
@@ -19,6 +19,53 @@ Load the canonical tokens first, then the component CSS. Set brand, density and 
 - Contextual colours come from the surface: the page is the default; `data-surface="info|success|warning|…"` on an ancestor switches link and focus colours and the inline link weight.
 - Page layout CSS (spacing, background, body typography from `--io-font-*` and `--io-color-*` properties) belongs to the page, not to components.
 
+## Install and use Link
+
+The delivery path is proven by `apps/smoke` (Stage 0.5). The registry is built locally (`pnpm run registry:build` → `registry/dist/`); hosting is decided in Stage 0.6, so until then install from the built files.
+
+### React with shadcn (`@iodis` registry)
+
+```sh
+npx shadcn add ./registry/dist/theme.json ./registry/dist/link.json   # until hosting: the locally built files
+# after hosting: npx shadcn add @iodis/theme @iodis/link
+```
+
+- `@iodis/theme` writes `styles/iodis/theme.css` (canonical tokens and the Tailwind v4 bridge) and `components/iodis-fonts.tsx` (Sofia Sans from Google Fonts).
+- `@iodis/link` writes `components/ui/link.tsx` and depends on `@iodisui/css`, which provides the CSS.
+
+```css
+/* app/globals.css */
+@import "tailwindcss";
+@import "../styles/iodis/theme.css";
+@import "@iodisui/css/index.css";
+```
+
+```tsx
+// app/layout.tsx: render <IodisFonts /> once inside <head>; set brand, density and mode on <html>
+<html lang="bg" data-brand="iodis" data-density="default" data-mode="light">
+  <head><IodisFonts /></head>
+```
+
+```tsx
+import { Link } from "@/components/ui/link";
+
+<p>Прочети <Link href="/terms">условията за ползване</Link>.</p>
+```
+
+`Link` renders `a.io-link > span.io-link__label` and passes native anchor props (`href`, `rel`, `ref`, event handlers) through. It is for navigation; do not add `onClick` to make it an action.
+
+### Plain HTML
+
+Load `tokens.css`, then `@iodisui/css` (`index.css`, or `components/link.css` alone), and write the markup from the section below. See [Setup](#setup).
+
+### Tailwind v4
+
+`packages/tokens/generated/tailwind.css` is an `@theme inline` block. It clears the default `--color-*`, `--spacing-*` and `--radius-*` namespaces, so `bg-blue-500`, `p-4` and `rounded-lg` do not exist, and maps every `--io-color-*`, `--io-context-*`, `--io-space-*` and `--io-radius-*` property: `bg-bg-default`, `text-text-muted`, `p-layout-md`, `rounded-control-md`, `text-link-default` (colour names follow the property name after `--io-color-`; context ones are `context-…`). Font families: `font-text`, `font-code`. Never edit it; regenerate with `pnpm --filter @iodisui/tokens build`.
+
+### Bootstrap 5.3
+
+Load `bootstrap.css` first, then `packages/tokens/generated/tokens.css`, then `packages/tokens/generated/bootstrap.css`. The bridge sets the Bootstrap `--bs-*` custom properties on `:root` (body colour, background, font, link, border colour, theme colours, border radius, focus ring) to `--io-*` properties. The `--bs-*-rgb` companions and Sass-computed values (tints, shades, `rgba()` shadows) are not mapped, so Bootstrap utilities that use them keep their defaults.
+
 ## Rules for agents
 
 1. Reuse the documented component markup and classes. Do not copy, restyle or re-implement its CSS, and do not add inline styles or local overrides to its classes.
@@ -32,7 +79,7 @@ Stories live in `apps/docs/stories/Link.stories.js` (Storybook, `pnpm --filter @
 
 An underlined text link inside running text that navigates in the same tab. It takes its font, size and line height from the surrounding text; on the page surface it also inherits the surrounding weight.
 
-**Code:** [`packages/css/src/components/link.css`](packages/css/src/components/link.css) · **Example:** [`examples/page-terms/`](examples/page-terms/)
+**Code:** [`packages/css/src/components/link.css`](packages/css/src/components/link.css) · [`packages/react/src/link.tsx`](packages/react/src/link.tsx) · **Example:** [`examples/page-terms/`](examples/page-terms/)
 
 ```html
 <p>Преди да изпратиш заявката, прочети <a class="io-link" href="terms.html"><span class="io-link__label">условията за ползване</span></a> и виж какво се променя през 2027 г.</p>

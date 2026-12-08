@@ -1,0 +1,28 @@
+{
+  "name": "@iodisui/smoke",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Stage 0.5 smoke app: a fresh Next.js + Tailwind v4 app that installs @iodis/theme and @iodis/link from the locally built registry.",
+  "scripts": {
+    "registry:install": "shadcn add ../../registry/dist/theme.json ../../registry/dist/link.json --yes --overwrite",
+    "build": "next build",
+    "start": "next start -p 3100",
+    "test": "playwright test"
+  },
+  "dependencies": {
+    "@iodisui/css": "workspace:*",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@tailwindcss/postcss": "4.3.5",
+    "@types/node": "22.19.1",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "shadcn": "4.24.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3"
+  }
+}

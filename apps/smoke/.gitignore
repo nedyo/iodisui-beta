@@ -1,0 +1,7 @@
+# Written by `pnpm run registry:install` from the built registry; never committed.
+/components/ui/
+/components/iodis-fonts.tsx
+/styles/iodis/
+/.next/
+/next-env.d.ts
+/test-results/

@@ -1,0 +1,51 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "iodis",
+  "homepage": "https://github.com/nedyo/iodisui-beta",
+  "items": [
+    {
+      "name": "theme",
+      "type": "registry:item",
+      "title": "iodisUI theme",
+      "description": "Canonical iodisUI tokens, the Tailwind v4 bridge (default colors, spacing and radius removed) and the Sofia Sans setup.",
+      "files": [
+        {
+          "path": "registry/files/theme.css",
+          "type": "registry:file",
+          "target": "~/styles/iodis/theme.css"
+        },
+        {
+          "path": "registry/files/iodis-fonts.tsx",
+          "type": "registry:file",
+          "target": "~/components/iodis-fonts.tsx"
+        },
+        {
+          "path": "packages/tokens/generated/tokens.css",
+          "type": "registry:file",
+          "target": "~/styles/iodis/tokens.css"
+        },
+        {
+          "path": "packages/tokens/generated/tailwind.css",
+          "type": "registry:file",
+          "target": "~/styles/iodis/tailwind.css"
+        }
+      ]
+    },
+    {
+      "name": "link",
+      "type": "registry:ui",
+      "title": "Link",
+      "description": "Inline link, same tab. React component over the @iodisui/css markup: a.io-link > span.io-link__label. Needs @iodis/theme and @iodisui/css/index.css loaded.",
+      "dependencies": [
+        "@iodisui/css"
+      ],
+      "files": [
+        {
+          "path": "packages/react/src/link.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/link.tsx"
+        }
+      ]
+    }
+  ]
+}

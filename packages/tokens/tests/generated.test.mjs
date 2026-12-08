@@ -6,7 +6,7 @@ import { createHash } from "node:crypto";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, renameSync, rmSync, rmdirSync, statSync, symlinkSync, unlinkSync, writeFileSync } from "node:fs";
 import { basename, dirname, join } from "node:path";
 import { after, before, test } from "node:test";
-import { CANONICAL, CompileError, GENERATED, OUTPUTS, build, check, compile, differences, publish } from "../compile.mjs";
+import { CANONICAL, CompileError, ARTIFACTS, GENERATED, OUTPUTS, build, check, compile, differences, publish } from "../compile.mjs";
 import { get, mutatedInputs, scratch } from "./helpers.mjs";
 
 // The reviewed Phase 2B output (Audit 011). A change here needs explicit justification and approval.
@@ -34,18 +34,18 @@ before(async () => {
 });
 after(() => assert.deepEqual(snapshot(GENERATED), tracked, "packages/tokens/generated/ changed during the tests"));
 
-test("tracked artifacts: exactly the three files, LF only, Audit 011 hashes, 205 properties", () => {
-  assert.deepEqual(readdirSync(GENERATED).sort(), [...OUTPUTS].sort());
-  for (const f of OUTPUTS) {
+test("tracked artifacts: the three reviewed files keep their Audit 011 hashes, plus the two bridges; LF only; 205 properties", () => {
+  assert.deepEqual(readdirSync(GENERATED).sort(), [...ARTIFACTS].sort());
+  for (const f of ARTIFACTS) {
     const bytes = readFileSync(join(GENERATED, f));
-    assert.equal(sha(bytes), AUDIT_011[f], f);
+    if (AUDIT_011[f]) assert.equal(sha(bytes), AUDIT_011[f], f);
     assert.ok(!bytes.includes(13), `${f} contains CR`);
   }
   assert.equal(Object.keys(JSON.parse(readFileSync(join(GENERATED, "properties.json"), "utf8"))).length, 205);
 });
 
 test("a fresh build matches every tracked artifact byte for byte", () => {
-  for (const f of OUTPUTS) assert.ok(Buffer.from(fresh[f], "utf8").equals(readFileSync(join(GENERATED, f))), f);
+  for (const f of ARTIFACTS) assert.ok(Buffer.from(fresh[f], "utf8").equals(readFileSync(join(GENERATED, f))), f);
   assert.deepEqual(differences(GENERATED, fresh), []);
 });
 
@@ -54,6 +54,7 @@ test("CLI --check passes on the tracked artifacts and writes nothing", () => {
   assert.equal(r.status, 0, r.stderr);
   assert.match(r.stdout, /packages\/tokens\/generated\/ matches a fresh build/);
   for (const f of OUTPUTS) assert.match(r.stdout, new RegExp(`${AUDIT_011[f]}  ${f.replace(".", "\\.")}`));
+  for (const f of ARTIFACTS) assert.match(r.stdout, new RegExp(`  [0-9a-f]{64}  ${f.replace(".", "\\.")}`));
   assert.deepEqual(snapshot(GENERATED), tracked);
   assert.deepEqual(readdirSync(dirname(GENERATED)).filter((f) => f.startsWith("generated.")), []); // no staging or backup leftovers
 });

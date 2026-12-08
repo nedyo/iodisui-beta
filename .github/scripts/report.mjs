@@ -24,6 +24,11 @@ const add = (name, good, note = "") => rows.push(`| ${mark(good)} | ${name} | ${
 add("Валидация на токените", ok(needs.tokens?.result), needs.tokens?.result === "success" ? "" : `[лог](${runUrl})`);
 add("Storybook build", ok(needs.build?.result), process.env.STORYBOOK_URL ? `[Storybook артефакт](${process.env.STORYBOOK_URL})` : "");
 
+add("Lint (Stylelint, ESLint)", ok(needs.lint?.result));
+add("React тестове (Link)", ok(needs.react?.result));
+add("Registry build (@iodis)", ok(needs.registry?.result));
+add("Smoke приложение (Next.js)", ok(needs.smoke?.result), needs.smoke?.result === "success" ? "" : `[лог](${runUrl})`);
+
 let axeViolations = 0;
 for (const e of engines) {
   const s = pick("storybook", e);
