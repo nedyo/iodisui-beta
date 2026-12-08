@@ -5,7 +5,7 @@
 ## Every task
 - Work from one issue on its own branch. Use plan mode: show the plan before editing.
 - Run only the fast local checks; heavy suites (visual, all browsers) run in CI.
-- Until the Stage 0 workspace exists, run `npm run check` and `npm test` with `--prefix tooling/tokens` when token paths change.
+- Run `pnpm install --frozen-lockfile`, then `pnpm run check` and `pnpm test` (token package) when token paths change.
 - At the end: update `STATUS.md`, push the branch, open the PR with `.github/pull_request_template.md`.
 
 ## Never

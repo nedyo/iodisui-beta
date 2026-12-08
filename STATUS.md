@@ -1,13 +1,13 @@
 # iodisUI — STATUS
 
-Updated: 2026-12-07 · `master` @ `14c9dd6`
+Updated: 2026-12-08 · `master` @ `df92498`
 
 ## Now
-Stage 0 · Step 0.1 Process and governance · PR open, awaiting Creative Director review and merge.
+Stage 0 · Step 0.2 pnpm workspace (`packages/tokens`, `packages/css`) · PR open for issue #2, awaiting Creative Director review and merge.
 
 ## Stage 0 steps
-- [ ] 0.1 ADR-0003, process files, partial archive, `docs/PLAN.md` (in review)
-- [ ] 0.2 pnpm workspace: `packages/tokens`, `packages/css`
+- [x] 0.1 ADR-0003, process files, partial archive, `docs/PLAN.md` (merged, PR #1)
+- [ ] 0.2 pnpm workspace: `packages/tokens`, `packages/css` (in review)
 - [ ] 0.3 Storybook, Link stories, a11y and keyboard tests
 - [ ] 0.4 Required CI checks, visual baselines (Linux CI), `gate-guard`, Bulgarian PR report
 - [ ] 0.5 `packages/react` Link, `@iodis` registry, Next.js smoke app, Tailwind and Bootstrap bridges
@@ -15,7 +15,7 @@ Stage 0 · Step 0.1 Process and governance · PR open, awaiting Creative Directo
 - Agent push identity with code-owner approval: proposal in 0.4 or 0.6
 
 ## Delivered components
-Link (inline, `src/components/link.css`): accepted 2026-12-07; not yet through the Stage 0 pipeline.
+Link (inline, `packages/css/src/components/link.css`): accepted 2026-12-07; not yet through the Stage 0 pipeline.
 
 ## Decisions (newest first, one line each)
 - 2026-12-07 Product architecture and delivery process (ADR-0003)

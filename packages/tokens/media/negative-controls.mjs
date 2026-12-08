@@ -4,7 +4,7 @@
 // matches the control's pattern. H1 is the 2D.2 harness self-control, repeated here because this check reuses the
 // Firefox default-font emulation.
 //
-// Usage: node tooling/tokens/media/negative-controls.mjs [--browsers chromium,firefox,webkit] [--only M1,M5]
+// Usage: node packages/tokens/media/negative-controls.mjs [--browsers chromium,firefox,webkit] [--only M1,M5]
 //          [--out <results.json>] [--jobs <n>]
 // Exit: 0 every control behaved as expected, 1 otherwise.
 import { spawn } from "node:child_process";
@@ -21,8 +21,8 @@ const ENGINES = opt("--browsers", "chromium,firefox,webkit").split(",");
 const ONLY = opt("--only", null)?.split(",");
 const OUT = opt("--out", null);
 const JOBS = Number(opt("--jobs", 2));
-export const MEDIA = readFileSync(join(ROOT, "src", "tokens", "media.css"), "utf8");
-export const TOKENS_CSS = readFileSync(join(ROOT, "src", "tokens", "tokens.css"), "utf8");
+export const MEDIA = readFileSync(join(ROOT, "packages", "tokens", "generated", "media.css"), "utf8");
+export const TOKENS_CSS = readFileSync(join(ROOT, "packages", "tokens", "generated", "tokens.css"), "utf8");
 export const FIXTURE = join(HERE, "fixture");
 
 // Failures that an unexpanded alias causes in the browser: the engine keeps the alias text, so no aliased rule applies.
@@ -128,7 +128,7 @@ async function main() {
   results.sort((a, b) => a.id.localeCompare(b.id, "en", { numeric: true }) || a.engine.localeCompare(b.engine));
   const failed = results.filter((r) => r.status !== "pass");
   console.log(`${failed.length ? "FAIL" : "OK"}: ${results.length - failed.length}/${results.length} control runs behaved as expected`);
-  if (OUT) { mkdirSync(dirname(resolve(OUT)), { recursive: true }); writeFileSync(resolve(OUT), JSON.stringify({ baseline: "src/tokens/media.css", results }, null, 2) + "\n"); }
+  if (OUT) { mkdirSync(dirname(resolve(OUT)), { recursive: true }); writeFileSync(resolve(OUT), JSON.stringify({ baseline: "packages/tokens/generated/media.css", results }, null, 2) + "\n"); }
   process.exit(failed.length ? 1 : 0);
 }
 

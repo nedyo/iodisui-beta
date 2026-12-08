@@ -1,6 +1,6 @@
-# Generated token artifacts (src/tokens/) must keep the compiler's LF bytes on every platform: no end-of-line
+# Generated token artifacts (packages/tokens/generated/) must keep the compiler's LF bytes on every platform: no end-of-line
 # conversion on add or checkout, so the tracked bytes, a fresh build and the recorded hashes always agree.
-/src/tokens/** -text
+/packages/tokens/generated/** -text
 
 # The Phase 2D.3 custom-media fixture keeps LF bytes too, so the recorded PostCSS output hashes reproduce everywhere.
-/tooling/tokens/media/fixture/** -text
+/packages/tokens/media/fixture/** -text

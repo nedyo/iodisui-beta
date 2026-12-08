@@ -1,5 +1,5 @@
 # Task 006 — minimal token validation CI (Audit 016, convention 2C).
-# Runs the existing fast checks in tooling/tokens/ on an indexed Git checkout. Browser and custom-media
+# Runs the existing fast checks in packages/tokens/ on an indexed Git checkout. Browser and custom-media
 # suites are out of scope and are provisioned separately. The job writes nothing to the repository.
 name: Token validation
 
@@ -8,15 +8,19 @@ on:
     branches: [master]
     paths:
       - "tokens/**"
-      - "src/tokens/**"
-      - "tooling/tokens/**"
+      - "packages/tokens/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
       - ".gitattributes"
       - ".github/workflows/token-validation.yml"
   pull_request:
     paths:
       - "tokens/**"
-      - "src/tokens/**"
-      - "tooling/tokens/**"
+      - "packages/tokens/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
       - ".gitattributes"
       - ".github/workflows/token-validation.yml"
   workflow_dispatch:
@@ -36,7 +40,7 @@ jobs:
     defaults:
       run:
         shell: pwsh
-        working-directory: tooling/tokens
+        working-directory: packages/tokens
     steps:
       - name: Check out (indexed Git checkout)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -53,25 +57,29 @@ jobs:
         with:
           python-version: "3.13.8"
 
+      - name: Enable pnpm (version pinned by packageManager in package.json)
+        working-directory: .
+        run: corepack enable
+
       - name: Record toolchain
         run: |
           node --version
-          npm --version
+          pnpm --version
           python --version
           git --version
           git rev-parse HEAD
 
       - name: Install locked dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
-      - name: Freshness (npm run check)
-        run: npm run check
+      - name: Freshness (pnpm run check)
+        run: pnpm run check
 
-      - name: Independent verification (npm run verify)
-        run: npm run verify
+      - name: Independent verification (pnpm run verify)
+        run: pnpm run verify
 
-      - name: Regression tests (npm test)
-        run: npm test
+      - name: Regression tests (pnpm test)
+        run: pnpm test
 
       - name: Confirm the working tree is unchanged
         if: ${{ !cancelled() }}

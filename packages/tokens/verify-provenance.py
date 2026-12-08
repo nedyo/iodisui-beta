@@ -11,7 +11,7 @@ With --tokens, checks another copy of the directory (the compiler and its tests 
 index check then does not apply, because only the canonical tokens/ directory is tracked.
 
 Usage:
-  python -I tooling/tokens/verify-provenance.py [--legacy <legacy-repo-root>] [--tokens <directory>]
+  python -I packages/tokens/verify-provenance.py [--legacy <legacy-repo-root>] [--tokens <directory>]
 Exits 0 when every check passes, 1 otherwise.
 """
 import json

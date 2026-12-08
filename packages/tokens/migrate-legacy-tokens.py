@@ -5,7 +5,7 @@ legacy repository. Writes the exact blob bytes to tokens/<name> and the provenan
 Nothing is written if any check fails. Verify the result with verify-provenance.py.
 
 Usage:
-  python -I tooling/tokens/migrate-legacy-tokens.py <legacy-repo-root>
+  python -I packages/tokens/migrate-legacy-tokens.py <legacy-repo-root>
 """
 import os
 import sys

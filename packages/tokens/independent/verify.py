@@ -20,7 +20,7 @@ Checks:
 Source gaps (ADR-0031 Spinner) are reported and do not fail the check.
 
 Usage:
-  python -I tooling/tokens/independent/verify.py [--tokens <dir>] [--artifacts <dir>] [--report <file.json>]
+  python -I packages/tokens/independent/verify.py [--tokens <dir>] [--artifacts <dir>] [--report <file.json>]
                                                  [--skip-provenance]
 --skip-provenance is accepted only with a --tokens directory other than the canonical tokens/ (test scratch copies).
 Exits 0 when every check passes, 1 otherwise.
@@ -40,7 +40,7 @@ import resolver  # noqa: E402
 TOOLING = os.path.dirname(HERE)
 ROOT = os.path.dirname(os.path.dirname(TOOLING))
 CANONICAL = os.path.join(ROOT, "tokens")
-ARTIFACTS = os.path.join(ROOT, "src", "tokens")
+ARTIFACTS = os.path.join(ROOT, "packages", "tokens", "generated")
 
 BRAND_VALUES = ("iodis", None, "acme")  # explicit, missing, unknown
 MODE_VALUES = ("light", "dark", None, "sepia")  # explicit, missing, invalid

@@ -1,5 +1,5 @@
-// Phase 2C: the tracked artifacts in src/tokens/, the non-destructive freshness check and safe publication. Every write
-// goes to a scratch directory; src/tokens/ is only read. Publication faults are injected through publish()'s fs argument.
+// Phase 2C: the tracked artifacts in packages/tokens/generated/, the non-destructive freshness check and safe publication. Every write
+// goes to a scratch directory; packages/tokens/generated/ is only read. Publication faults are injected through publish()'s fs argument.
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -32,7 +32,7 @@ before(async () => {
   tracked = snapshot(GENERATED);
   fresh = (await build()).files;
 });
-after(() => assert.deepEqual(snapshot(GENERATED), tracked, "src/tokens/ changed during the tests"));
+after(() => assert.deepEqual(snapshot(GENERATED), tracked, "packages/tokens/generated/ changed during the tests"));
 
 test("tracked artifacts: exactly the three files, LF only, Audit 011 hashes, 205 properties", () => {
   assert.deepEqual(readdirSync(GENERATED).sort(), [...OUTPUTS].sort());
@@ -52,10 +52,10 @@ test("a fresh build matches every tracked artifact byte for byte", () => {
 test("CLI --check passes on the tracked artifacts and writes nothing", () => {
   const r = spawnSync(process.execPath, [COMPILE, "--check"], { encoding: "utf8", timeout: 120000 });
   assert.equal(r.status, 0, r.stderr);
-  assert.match(r.stdout, /src\/tokens\/ matches a fresh build/);
+  assert.match(r.stdout, /packages\/tokens\/generated\/ matches a fresh build/);
   for (const f of OUTPUTS) assert.match(r.stdout, new RegExp(`${AUDIT_011[f]}  ${f.replace(".", "\\.")}`));
   assert.deepEqual(snapshot(GENERATED), tracked);
-  assert.deepEqual(readdirSync(dirname(GENERATED)), ["tokens"]);
+  assert.deepEqual(readdirSync(dirname(GENERATED)).filter((f) => f.startsWith("generated.")), []); // no staging or backup leftovers
 });
 
 test("the freshness check detects modified, CRLF, missing and unexpected artifacts", () => {
@@ -90,7 +90,7 @@ test("CLI --check fails with exit 1 on a modified copy and leaves it unchanged",
   const r = spawnSync(process.execPath, [COMPILE, "--check", "--out", out], { encoding: "utf8", timeout: 120000 });
   assert.equal(r.status, 1);
   assert.match(r.stderr, /FAIL freshness failed:\n  - properties\.json differs from a fresh build/);
-  assert.match(r.stderr, /npm run build --prefix tooling\/tokens/);
+  assert.match(r.stderr, /pnpm --filter @iodisui\/tokens build/);
   assert.deepEqual(snapshot(out), before);
 });
 
@@ -210,15 +210,15 @@ test("Audit 016 reproduction 1: publication never deletes a pre-existing backup-
 });
 
 // Audit 016, blocking reproduction 2: a Windows junction (a directory symbolic link elsewhere) let the CLI publish into a
-// fresh subdirectory of tooling/tokens/. Every protected tree must be refused through an alias, before any build.
+// fresh subdirectory of packages/tokens/. Every protected tree must be refused through an alias, before any build.
 const link = (target, tag) => { const p = join(tmp(tag), "alias"); symlinkSync(target, p, "junction"); links.push(p); return p; };
 const TOOLING = join(import.meta.dirname, "..");
 
-test("Audit 016 reproduction 2: the CLI refuses to publish into tooling/tokens/ through a junction", () => {
+test("Audit 016 reproduction 2: the CLI refuses to publish into packages/tokens/ through a junction", () => {
   const alias = link(TOOLING, "alias-cli"), before = readdirSync(TOOLING).sort();
   const r = spawnSync(process.execPath, [COMPILE, "--out", join(alias, "fresh")], { encoding: "utf8", timeout: 120000 });
   assert.equal(r.status, 1, r.stdout);
-  assert.match(r.stderr, /FAIL output failed:\n  - refusing to write into tooling[\\/]tokens/);
+  assert.match(r.stderr, /FAIL output failed:\n  - refusing to write into packages[\\/]tokens/);
   assert.deepEqual(readdirSync(TOOLING).sort(), before);
   assert.ok(!existsSync(join(TOOLING, "fresh")));
 });
@@ -226,12 +226,12 @@ test("Audit 016 reproduction 2: the CLI refuses to publish into tooling/tokens/ 
 test("protected trees are refused through symbolic links and junctions", async () => {
   const tokens = mutatedInputs(tmp("alias-inputs"), () => {});
   const cases = [
-    ["tooling/tokens/ itself, through an aliased parent", () => join(link(dirname(TOOLING), "a1"), "tokens"), /refusing to write into tooling[\\/]tokens/],
-    ["below tooling/tokens/", () => join(link(TOOLING, "a2"), "tests", "out"), /refusing to write into tooling[\\/]tokens/],
+    ["packages/tokens/ itself, through an aliased parent", () => join(link(dirname(TOOLING), "a1"), "tokens"), /refusing to write into packages[\\/]tokens/],
+    ["below packages/tokens/", () => join(link(TOOLING, "a2"), "tests", "out"), /refusing to write into packages[\\/]tokens/],
     ["tokens/ itself, through an aliased parent", () => join(link(dirname(CANONICAL), "a3"), "tokens"), /refusing to write into tokens/],
     ["below tokens/", () => join(link(CANONICAL, "a4"), "out"), /refusing to write into tokens/],
-    ["below src/tokens/", () => join(link(GENERATED, "a5"), "out"), /refusing to write below src\/tokens\//],
-    ["src/tokens/ from other inputs, through an aliased parent", () => join(link(dirname(GENERATED), "a6"), "tokens"), /src\/tokens\/ is written only from the provenance-verified canonical inputs/],
+    ["below packages/tokens/generated/", () => join(link(GENERATED, "a5"), "out"), /refusing to write below packages\/tokens\/generated\//],
+    ["packages/tokens/generated/ from other inputs, through an aliased parent", () => join(link(dirname(GENERATED), "a6"), basename(GENERATED)), /packages\/tokens\/generated\/ is written only from the provenance-verified canonical inputs/],
     ["an output that is itself a link", () => link(tmp("a7-target"), "a7"), /is a symbolic link or junction/],
     ["a dangling link on the way", () => { const t = tmp("a8-target"), p = link(t, "a8"); rmSync(t, { recursive: true }); return join(p, "out"); }, /link that cannot be resolved/],
   ];

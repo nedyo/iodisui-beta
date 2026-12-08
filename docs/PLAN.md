@@ -11,7 +11,7 @@
 Проектът не е блокиран технически. Блокиран е от **процес, който произвежда доказателства вместо продукт**.
 
 - За 5 дни и 77 commit-а са създадени **~870 KB документация** (34 одита, 8 брифа, регистър на решенията с 63 KB, история с 67 KB), **~700 KB тестов и проб код** и **~10 MB evidence файлове**.
-- Реалният продукт е **един CSS файл от 3,3 KB** (`src/components/link.css`) плюс генерираните токени.
+- Реалният продукт е **един CSS файл от 3,3 KB** (`packages/css/src/components/link.css`) плюс генерираните токени.
 - 50 от 77 commit-а са записи на одити, ревюта и приемания. Само 2 commit-а доставят компонент (`feat` за Link и `fix` за шрифта).
 - Изборът на behavior engine за Button отне **4 дни, 8 одита (024–031, ~250 KB) и 41 критерия за приемане**. Заключението е „използвай нативния `<button>`", а системният избор на engine е отложен за бъдещ „Dialog pilot".
 
@@ -31,8 +31,8 @@
 | Evidence (PNG/JSON) | ~10,4 MB | ~150 | 7 MB само за Button preflight |
 | Тестов, проб и harness код | ~700 KB | ~45 | `experiments/*/scripts`, `tooling/tokens/{browser,independent,media,tests}` |
 | Канонични токени (`tokens/`) | 257 KB | 17 JSON + provenance | **добро** |
-| Генерирани токени (`src/tokens/`) | 45 KB | 3 | **добро** |
-| **Компоненти (`src/components/`)** | **3,3 KB** | **1 CSS** | Link inline |
+| Генерирани токени (`packages/tokens/generated/`) | 45 KB | 3 | **добро** |
+| **Компоненти (`packages/css/src/components/`)** | **3,3 KB** | **1 CSS** | Link inline |
 | Примери (`examples/`) | 20 KB | 4 + шрифт | 1 страница с 2 линка |
 | Root `package.json`, build, пакет, docs сайт, registry, React слой | **няма** | 0 | |
 

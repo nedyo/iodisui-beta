@@ -1,5 +1,5 @@
 // Task 009B.1 probes: shared engine routes, fixture loading, input helpers, assertion recording and evidence writing.
-// Loads the existing locked Playwright 1.65.1 from tooling/tokens/browser. Installs nothing; no package.json here.
+// Loads the existing locked Playwright 1.65.1 from packages/tokens/browser. Installs nothing; no package.json here.
 import { createRequire } from "node:module";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -10,7 +10,7 @@ import { APPROVED, checkApproved, readinessFailures, sameJson } from "./approved
 const here = dirname(fileURLToPath(import.meta.url));
 export const experiment = resolve(here, "../..");
 const workspace = resolve(experiment, "../..");
-const packageDir = join(workspace, "tooling/tokens/browser");
+const packageDir = join(workspace, "packages/tokens/browser");
 const req = createRequire(join(packageDir, "package.json"));
 const { chromium, firefox, webkit } = req("playwright");
 export const playwrightVersion = JSON.parse(readFileSync(req.resolve("playwright/package.json"), "utf8")).version;

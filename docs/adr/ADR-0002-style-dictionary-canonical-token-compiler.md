@@ -2,7 +2,7 @@
 
 **Status** Approved by the Creative Director on December 3, 2026, with the formal acceptance of Phase 2
 
-**Scope** iodisUI Beta token infrastructure: `tokens/`, `tooling/tokens/` and `src/tokens/`
+**Scope** iodisUI Beta token infrastructure: `tokens/`, `packages/tokens/` and `packages/tokens/generated/`
 
 ## Context
 
@@ -10,7 +10,7 @@
 
 ## Decision
 
-- Adopt Style Dictionary `5.8.0` as the canonical build-time compiler from the provenance-verified DTCG inputs in `tokens/` to the generated artifacts in `src/tokens/`. It runs only at build time inside the private package in `tooling/tokens/`. The generated CSS and JSON have no npm runtime dependency.
+- Adopt Style Dictionary `5.8.0` as the canonical build-time compiler from the provenance-verified DTCG inputs in `tokens/` to the generated artifacts in `packages/tokens/generated/`. It runs only at build time inside the private package in `packages/tokens/`. The generated CSS and JSON have no npm runtime dependency.
 - Keep the exact pin and its lockfile. Run the locked `npm audit` periodically. Reassess the pin when pattern-based input is introduced, the dependency chain changes or an advisory affects the reviewed build path. A version change, including npm's proposed move to `5.3.2`, which is a downgrade, needs the full regression evidence and Creative Director approval.
 - Accept the current alias validation rules as a frozen-snapshot compiler profile. They are not the complete contract for authoring future tokens. The ADR-0006 role constraints and their amendments, and the role-to-target correctness of ADR-0038 surfaces, need separate evidence when canonical inputs change. The ADR-0013 Viewport-to-Primitives rule remains an ADR requirement.
 - Accept the single-writer publication model as corrected in Audit 017 and verified in Audit 018. One process at a time publishes a given physical destination. Concurrent writing and durability through power loss are outside the verified contract.
