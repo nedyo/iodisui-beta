@@ -22,6 +22,7 @@ Stage 0 complete (0.7 recorded in issue #1). The repository is public with e-mai
 Link (inline, `packages/css/src/components/link.css`, `packages/react/src/link.tsx`): accepted 2026-12-07; React wrapper and registry item `@iodis/link` added in 0.5.
 
 ## Decisions (newest first, one line each)
+- 2026-12-08 Visual hover/pressed captures wait for conditions (no running animation, settled frame painted, `:active`, Link hover token), not a fixed 300 ms; tolerance stays `maxDiffPixels: 0` (issue #4)
 - 2026-12-08 Repository becomes public after the #12 check; registry and per-PR Storybook preview are hosted on GitHub Pages (`gh-pages` branch, no authentication); `master` is protected by the enforced ruleset
 - 2026-12-08 Token bridges `tailwind.css` and `bootstrap.css` are generated next to the three Audit 011 artifacts; their hashes are unchanged
 - 2026-12-08 Sofia Sans is loaded by an `<IodisFonts />` component (Google Fonts `<link>`), not a CSS `@import url()`, which Tailwind and Turbopack drop
@@ -31,6 +32,9 @@ Link (inline, `packages/css/src/components/link.css`, `packages/react/src/link.t
 
 ## Blockers
 None.
+
+## In review
+- Issue #4: deterministic Link pressed capture (`visual.spec.js` `drive()`); may need a CI baseline regeneration (`baselines-approved`). Overlaps one line with PR #3.
 
 ## Open obligations
 Storybook is pinned to 10.6.10, not 11.x: `@storybook/test-runner` 0.26.1 supports only Storybook ≤10.6 and is marked end-of-support upstream. Decide before 0.4 whether to move to the Vitest addon on Storybook 11.
