@@ -3,5 +3,14 @@
   "version": "0.0.0",
   "private": true,
   "description": "iodisUI framework-agnostic component CSS. Every value comes from an --io-* custom property.",
+  "type": "module",
+  "style": "./src/index.css",
+  "exports": {
+    ".": "./src/index.css",
+    "./index.css": "./src/index.css",
+    "./components/*.css": "./src/components/*.css",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": ["*.css"],
   "files": ["src"]
 }

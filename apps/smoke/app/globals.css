@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@import "../styles/iodis/theme.css"; /* @iodis/theme: tokens, Tailwind bridge */
+@import "@iodisui/css/index.css"; /* component CSS */
+
+body {
+  background: var(--io-color-bg-default);
+  color: var(--io-color-text-default);
+  font-family: var(--io-font-family-text);
+  font-size: var(--io-font-body-md-size);
+  line-height: var(--io-font-body-md-line-height);
+}

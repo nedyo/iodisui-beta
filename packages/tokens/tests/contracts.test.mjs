@@ -8,7 +8,7 @@ import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs"
 import { join } from "node:path";
 import { after, before, test } from "node:test";
 import * as R from "../rules.mjs";
-import { CANONICAL, CompileError, GENERATED, OUTPUTS, compile } from "../compile.mjs";
+import { CANONICAL, CompileError, ARTIFACTS, GENERATED, compile } from "../compile.mjs";
 import { flatten } from "../validate.mjs";
 import { scratch } from "./helpers.mjs";
 
@@ -36,7 +36,7 @@ before(() => {
 after(() => rmSync(dir, { recursive: true, force: true }));
 
 test("repeated builds are byte-identical", () => {
-  for (const f of OUTPUTS) assert.ok(readFileSync(join(dir, "a", f)).equals(readFileSync(join(dir, "b", f))), f);
+  for (const f of ARTIFACTS) assert.ok(readFileSync(join(dir, "a", f)).equals(readFileSync(join(dir, "b", f))), f);
 });
 
 test("blocks, order and selectors (ADR-0006, ADR-0013, ADR-0038)", () => {

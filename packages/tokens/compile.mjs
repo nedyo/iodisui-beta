@@ -4,7 +4,7 @@
 //   2. input validation (validate.mjs), before any Style Dictionary run;
 //   3. Style Dictionary 5.8.0 runs: brand x mode x density, six viewport ranges, five surfaces, strict warnings;
 //   4. iodisUI checks on the resolved tokens: owners, names, surface targets;
-//   5. all three files formatted in memory, then published together (publish()). Nothing is written on any failure,
+//   5. all five files formatted in memory, then published together (publish()). Nothing is written on any failure,
 //      and the previous output is kept until the new one is in place. Publication assumes a single writer per output
 //      directory; see publish() for the paths it allocates and for recovery after an interruption.
 // $description is not emitted (no CSS comments), as in the accepted pilot output.
@@ -23,6 +23,7 @@ import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "nod
 import { fileURLToPath } from "node:url";
 import StyleDictionary from "style-dictionary";
 import { formattedVariables } from "style-dictionary/utils";
+import { bootstrap, tailwind } from "./bridges.mjs";
 import * as R from "./rules.mjs";
 import { REF, flatten, validateInputs } from "./validate.mjs";
 
@@ -30,7 +31,9 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(HERE, "..", "..");
 export const CANONICAL = join(ROOT, "tokens");
 export const GENERATED = join(ROOT, "packages", "tokens", "generated"); // the canonical destination (Phase 2C)
-export const OUTPUTS = ["tokens.css", "media.css", "properties.json"];
+export const OUTPUTS = ["tokens.css", "media.css", "properties.json"]; // the reviewed Phase 2B artifacts (hashes fixed by the tests)
+export const BRIDGES = ["tailwind.css", "bootstrap.css"]; // Stage 0.5 framework bridges, derived from the property names
+export const ARTIFACTS = [...OUTPUTS, ...BRIDGES];
 const SD_VERSION = "5.8.0"; // exact pin (package.json, package-lock.json)
 
 export class CompileError extends Error {
@@ -172,14 +175,14 @@ function guardOutput(out, tokens, provenance) {
     stop("output", ["packages/tokens/generated/ is written only from the provenance-verified canonical inputs in tokens/"]);
   const guard = inside(GENERATED) ? undefined : [CANONICAL, HERE].find(inside); // the generated artifacts live inside the package directory (HERE)
   if (guard) stop("output", [`refusing to write into ${relative(ROOT, guard)}: inputs and tooling are never output locations`]);
-  if (entry && readdirSync(out).some((f) => !OUTPUTS.includes(f))) stop("output", [`${out} holds files other than a previous build's outputs`]);
+  if (entry && readdirSync(out).some((f) => !ARTIFACTS.includes(f))) stop("output", [`${out} holds files other than a previous build's outputs`]);
 }
 
 // ---- publication ----
 // The previous output is never removed before the new one is in place, and publication removes only what it created.
 //   1. Missing parent directories are created; each is recorded.
 //   2. A staging directory <out>.partial-XXXXXX is allocated exclusively next to <out> (mkdtemp never reuses an existing
-//      name) and the three files are created in it, each exclusively.
+//      name) and the artifact files are created in it, each exclusively.
 //   3. If <out> exists, a backup directory <out>.previous-XXXXXX is allocated the same way and <out> is renamed into
 //      it as <out>.previous-XXXXXX/<name>; then the staging directory is renamed to <out>.
 //   4. The backup is removed file by file (only the three output names) and directory by directory, never recursively.
@@ -205,7 +208,7 @@ export function publish(out, files, fs = { mkdirSync, mkdtempSync, renameSync, r
     fs.mkdirSync(parent, { recursive: true });
     stage = fs.mkdtempSync(join(parent, `${name}.partial-`));
     ours.add(basename(stage));
-    for (const f of OUTPUTS) fs.writeFileSync(join(stage, f), files[f], { flag: "wx" });
+    for (const f of ARTIFACTS) fs.writeFileSync(join(stage, f), files[f], { flag: "wx" });
     if (had) {
       backup = fs.mkdtempSync(join(parent, `${name}.previous-`));
       ours.add(basename(backup));
@@ -216,13 +219,13 @@ export function publish(out, files, fs = { mkdirSync, mkdtempSync, renameSync, r
   } catch (e) {
     const problems = [e.message];
     if (moved) try { fs.renameSync(join(backup, name), out); moved = false; } catch (r) { problems.push(`could not restore the previous output, kept in ${join(backup, name)}: ${r.message}`); }
-    const cleanup = [...(stage ? [[stage, OUTPUTS]] : []), ...(backup && !moved ? [[backup]] : []), ...(had ? [] : parents.map((d) => [d]))];
+    const cleanup = [...(stage ? [[stage, ARTIFACTS]] : []), ...(backup && !moved ? [[backup]] : []), ...(had ? [] : parents.map((d) => [d]))];
     for (const [dir, names] of cleanup) try { discard(dir, names); } catch (r) { problems.push(`could not remove ${dir}, left in place: ${r.message}`); }
     if (problems.length === 1) problems.push(had ? "the previous output is unchanged" : "nothing was written");
     stop("publication", problems);
   }
   const warnings = [];
-  if (moved) try { discard(join(backup, name), OUTPUTS); discard(backup); } catch (e) { warnings.push(`published, but could not remove ${backup}: ${e.message}`); }
+  if (moved) try { discard(join(backup, name), ARTIFACTS); discard(backup); } catch (e) { warnings.push(`published, but could not remove ${backup}: ${e.message}`); }
   const earlier = readdirSync(parent).filter((f) => !ours.has(f) && (f.startsWith(`${name}.partial-`) || f.startsWith(`${name}.previous-`)));
   if (earlier.length) warnings.push(`left untouched: ${earlier.sort().join(", ")} in ${parent} (earlier staging or backup directories; see publish() in compile.mjs for recovery)`);
   return warnings.length ? warnings.join("; ") : undefined;
@@ -230,11 +233,11 @@ export function publish(out, files, fs = { mkdirSync, mkdtempSync, renameSync, r
 
 // Byte comparison of a directory with a build in memory: missing, differing and unexpected files.
 export function differences(out, files) {
-  if (!existsSync(out)) return OUTPUTS.map((f) => `${f} is missing`);
+  if (!existsSync(out)) return ARTIFACTS.map((f) => `${f} is missing`);
   return [
-    ...OUTPUTS.map((f) => !existsSync(join(out, f)) ? `${f} is missing`
+    ...ARTIFACTS.map((f) => !existsSync(join(out, f)) ? `${f} is missing`
       : !readFileSync(join(out, f)).equals(Buffer.from(files[f], "utf8")) ? `${f} differs from a fresh build (modified or stale)` : null),
-    ...readdirSync(out).filter((f) => !OUTPUTS.includes(f)).map((f) => `${f} is not a generated artifact`),
+    ...readdirSync(out).filter((f) => !ARTIFACTS.includes(f)).map((f) => `${f} is not a generated artifact`),
   ].filter(Boolean);
 }
 
@@ -351,6 +354,8 @@ export async function build({ tokens = CANONICAL, provenance = true } = {}) {
     "tokens.css": header + order.map((k) => `\n/* ${k} */\n` + css.get(k)).join(""),
     "media.css": header + media + "\n",
     "properties.json": JSON.stringify(props, null, 2) + "\n",
+    "tailwind.css": tailwind(Object.keys(props)),
+    "bootstrap.css": bootstrap(Object.keys(props)),
   };
   return { files, properties: Object.keys(props).length, blocks: order.length, runs: runs.length + viewportRuns.length + surfaceRuns.length };
 }
@@ -368,7 +373,7 @@ if (resolve(process.argv[1] ?? "") === fileURLToPath(import.meta.url)) {
     const r = has("--check") ? await check({ out: out ?? GENERATED, tokens }) : await compile({ out, tokens });
     const rel = relative(ROOT, r.out), where = isAbsolute(rel) || rel.startsWith("..") ? r.out : rel.replaceAll(sep, "/") + "/";
     console.log(`OK: ${r.properties} properties, ${r.blocks} blocks, ${r.runs} Style Dictionary runs; ${where} ${has("--check") ? "matches a fresh build" : r.unchanged ? "already up to date, not rewritten" : "published"}`);
-    for (const f of OUTPUTS) console.log(`  ${sha(r.files[f])}  ${f}`);
+    for (const f of ARTIFACTS) console.log(`  ${sha(r.files[f])}  ${f}`);
     if (r.warning) console.warn(`WARNING ${r.warning}`);
   } catch (e) {
     console.error(e instanceof CompileError ? `FAIL ${e.message}` : `FAIL ${e.stack}`);

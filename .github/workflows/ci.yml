@@ -1,4 +1,4 @@
-# CI for every pull request (Stage 0.4): token validation, Storybook build, axe and keyboard tests, page-terms,
+# CI for every pull request (Stage 0.4, extended in 0.5 with lint, React tests, registry build and the smoke app): token validation, Storybook build, axe and keyboard tests, page-terms,
 # visual regression, gate-guard and the Bulgarian report. No path filters: every check runs on every PR so each can be
 # required in the master ruleset. Merges the former storybook.yml and token-validation.yml; job names are unchanged.
 name: CI
@@ -195,6 +195,91 @@ jobs:
           name: status-visual-${{ matrix.engine }}
           path: status-*.json
 
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24.13.0"
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - name: "Stylelint: packages/css has no literal colours or lengths"
+        run: pnpm run lint:css
+      - name: "ESLint: apps/ imports no UI library except @iodisui/* and @base-ui/react"
+        run: pnpm run lint:apps
+
+  react:
+    name: React tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24.13.0"
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - name: Typecheck
+        run: pnpm run check:react
+      - name: Unit tests
+        run: pnpm run test:react
+
+  registry:
+    name: Registry build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24.13.0"
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - name: Build the @iodis registry with the shadcn CLI
+        run: pnpm run registry:build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: registry-dist
+          path: registry/dist
+          if-no-files-found: error
+
+  smoke:
+    name: Smoke app (Next.js)
+    needs: registry
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24.13.0"
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: registry-dist
+          path: registry/dist
+      - name: Install @iodis/theme and @iodis/link from the built registry
+        working-directory: apps/smoke
+        run: pnpm run registry:install
+      - name: Build
+        run: pnpm --filter @iodisui/smoke build
+      - name: Install browser
+        run: pnpm --filter @iodisui/smoke exec playwright install --with-deps chromium
+      - name: Playwright check (colour token, focus ring)
+        run: pnpm --filter @iodisui/smoke test
+
   gate-guard:
     name: gate-guard
     runs-on: ubuntu-latest
@@ -220,7 +305,7 @@ jobs:
   report:
     name: Bulgarian report
     if: ${{ !cancelled() }}
-    needs: [tokens, build, test, visual, gate-guard]
+    needs: [tokens, build, test, visual, lint, react, registry, smoke, gate-guard]
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

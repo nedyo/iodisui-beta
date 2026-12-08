@@ -2,9 +2,24 @@
   "name": "iodisui",
   "private": true,
   "packageManager": "pnpm@10.28.0",
-  "engines": { "node": ">=22.0.0" },
+  "engines": {
+    "node": ">=22.0.0"
+  },
   "scripts": {
     "check": "pnpm --filter @iodisui/tokens check",
-    "test": "pnpm --filter @iodisui/tokens test"
+    "test": "pnpm --filter @iodisui/tokens test",
+    "lint": "pnpm run lint:css && pnpm run lint:apps",
+    "lint:css": "stylelint \"packages/css/src/**/*.css\"",
+    "lint:apps": "eslint apps",
+    "registry:build": "shadcn build registry/registry.json --output registry/dist",
+    "test:react": "pnpm --filter @iodisui/react test",
+    "check:react": "pnpm --filter @iodisui/react typecheck"
+  },
+  "devDependencies": {
+    "eslint": "10.16.0",
+    "shadcn": "4.24.1",
+    "stylelint": "18.2.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.75.0"
   }
 }

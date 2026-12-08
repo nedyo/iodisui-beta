@@ -1,0 +1,4 @@
+/* iodisUI component CSS entry. Load the tokens first (@iodisui/tokens: generated/tokens.css), then this file.
+ * One @import per delivered component; each component file is also available on its own
+ * (@iodisui/css/components/<name>.css). */
+@import "./components/link.css";

@@ -1,0 +1,5 @@
+/* iodisUI theme: the canonical tokens and the Tailwind v4 bridge. Sofia Sans is loaded by <IodisFonts /> (iodis-fonts.tsx).
+ * Import once in your global CSS, after `@import "tailwindcss"`:  @import "./iodis/theme.css";
+ * Set brand, density and mode on <html>: data-brand="iodis" data-density="default" data-mode="light". */
+@import "./tokens.css";
+@import "./tailwind.css";
