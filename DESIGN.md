@@ -28,6 +28,8 @@ Load the canonical tokens first, then the component CSS. Set brand, density and 
 
 ## Link (inline)
 
+Stories live in `apps/docs/stories/Link.stories.js` (Storybook, `pnpm --filter @iodisui/docs storybook`).
+
 An underlined text link inside running text that navigates in the same tab. It takes its font, size and line height from the surrounding text; on the page surface it also inherits the surrounding weight.
 
 **Code:** [`packages/css/src/components/link.css`](packages/css/src/components/link.css) · **Example:** [`examples/page-terms/`](examples/page-terms/)
