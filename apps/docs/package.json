@@ -7,6 +7,7 @@
   "scripts": {
     "storybook": "storybook dev -p 6006",
     "build": "storybook build -o storybook-static",
+    "test:visual": "playwright test",
     "test": "test-storybook --config-dir .storybook --url http://127.0.0.1:6006 --maxWorkers=2"
   },
   "dependencies": {
@@ -14,6 +15,7 @@
     "@iodisui/tokens": "workspace:*"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.1",
     "@storybook/addon-a11y": "10.6.10",
     "@storybook/html-vite": "10.6.10",
     "@storybook/test-runner": "0.26.1",

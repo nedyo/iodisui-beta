@@ -1,0 +1,250 @@
+# CI for every pull request (Stage 0.4): token validation, Storybook build, axe and keyboard tests, page-terms,
+# visual regression, gate-guard and the Bulgarian report. No path filters: every check runs on every PR so each can be
+# required in the master ruleset. Merges the former storybook.yml and token-validation.yml; job names are unchanged.
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    # labeled and unlabeled re-evaluate gate-guard and the report when an approval label is added or removed.
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  STORYBOOK_DISABLE_TELEMETRY: "1"
+  HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+
+jobs:
+  tokens:
+    name: Check, verify and test
+    runs-on: windows-2025
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: packages/tokens
+    steps:
+      - name: Check out (indexed Git checkout)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node (Phase 2 reviewed version)
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24.13.0"
+
+      - name: Set up Python (Phase 2 reviewed version)
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13.8"
+
+      - name: Enable pnpm (version pinned by packageManager in package.json)
+        working-directory: .
+        run: corepack enable
+
+      - name: Record toolchain
+        run: |
+          node --version
+          pnpm --version
+          python --version
+          git --version
+          git rev-parse HEAD
+
+      - name: Install locked dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Freshness (pnpm run check)
+        run: pnpm run check
+
+      - name: Independent verification (pnpm run verify)
+        run: pnpm run verify
+
+      - name: Regression tests (pnpm test)
+        run: pnpm test
+
+      - name: Confirm the working tree is unchanged
+        if: ${{ !cancelled() }}
+        working-directory: .
+        run: |
+          $changes = git status --porcelain --untracked-files=all
+          if ($changes) { $changes; Write-Error "Validation changed or created repository files"; exit 1 }
+          "Working tree clean"
+
+  build:
+    name: Build Storybook
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      storybook_url: ${{ steps.upload.outputs.artifact-url }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24.13.0"
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @iodisui/docs build
+      - id: upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: storybook-static
+          path: apps/docs/storybook-static
+          if-no-files-found: error
+
+  test:
+    name: Axe, keyboard and page-terms (${{ matrix.engine }})
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, firefox, webkit]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24.13.0"
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: storybook-static
+          path: apps/docs/storybook-static
+      - name: Install browser
+        run: pnpm --filter @iodisui/docs exec playwright install --with-deps ${{ matrix.engine }}
+      - name: Serve Storybook
+        run: |
+          python3 -m http.server 6006 -d apps/docs/storybook-static -b 127.0.0.1 &
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:6006/index.json >/dev/null && exit 0; sleep 1; done
+          exit 1
+      - name: Axe and keyboard tests
+        id: axe
+        run: pnpm --filter @iodisui/docs test --browsers ${{ matrix.engine }} 2>&1 | tee axe.log
+      - name: Install page-terms tooling
+        run: npm ci --prefix experiments/001-native-link/tooling
+      - name: Page-terms check
+        id: terms
+        run: node examples/page-terms/check.mjs ${{ matrix.engine }}
+      - name: Write status
+        if: ${{ !cancelled() }}
+        run: node .github/scripts/status.mjs storybook ${{ matrix.engine }} axe=${{ steps.axe.outcome }} pageTerms=${{ steps.terms.outcome }}
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: status-storybook-${{ matrix.engine }}
+          path: status-*.json
+
+  visual:
+    name: Visual (${{ matrix.engine }})
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        engine: [chromium, webkit]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24.13.0"
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: storybook-static
+          path: apps/docs/storybook-static
+      - name: Install browser
+        run: pnpm --filter @iodisui/docs exec playwright install --with-deps ${{ matrix.engine }}
+      - name: Compare screenshots with the committed baselines
+        id: compare
+        working-directory: apps/docs
+        run: pnpm exec playwright test --project=${{ matrix.engine }} --update-snapshots=none
+      - name: Upload before, after and diff images
+        id: diff
+        if: ${{ failure() && steps.compare.outcome == 'failure' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: visual-diff-${{ matrix.engine }}
+          path: apps/docs/visual-results/output
+          if-no-files-found: ignore
+      - name: Write status
+        if: ${{ !cancelled() }}
+        env:
+          DIFF_URL: ${{ steps.diff.outputs.artifact-url }}
+        run: node .github/scripts/status.mjs visual ${{ matrix.engine }} status=${{ steps.compare.outcome }}
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: status-visual-${{ matrix.engine }}
+          path: status-*.json
+
+  gate-guard:
+    name: gate-guard
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      result: ${{ steps.guard.outputs.result }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24.13.0"
+      - id: guard
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: node .github/scripts/gate-guard.mjs
+
+  report:
+    name: Bulgarian report
+    if: ${{ !cancelled() }}
+    needs: [tokens, build, test, visual, gate-guard]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "24.13.0"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: status-*
+          merge-multiple: true
+          path: status
+      - name: Post or update the report comment
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          NEEDS: ${{ toJSON(needs) }}
+          STORYBOOK_URL: ${{ needs.build.outputs.storybook_url }}
+          STATUS_DIR: status
+        run: node .github/scripts/report.mjs
+
