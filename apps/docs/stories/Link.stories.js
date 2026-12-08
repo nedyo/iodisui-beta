@@ -1,5 +1,3 @@
-import { expect, userEvent, within, waitFor } from "storybook/test";
-
 const label = "условията за ползване";
 const link = (id = "link") =>
   `<a class="io-link" id="${id}" href="#terms"><span class="io-link__label">${label}</span></a>`;
@@ -28,29 +26,11 @@ export const Default = { render: () => para() };
 export const Hover = { render: () => para(), parameters: { pointerState: "hover" } };
 export const Pressed = { render: () => para(), parameters: { pointerState: "pressed" } };
 
-export const KeyboardFocus = {
-  render: () => para(),
-  play: async ({ canvasElement }) => {
-    const a = within(canvasElement).getByRole("link");
-    await userEvent.tab();
-    await expect(a).toHaveFocus();
-    await expect(a.matches(":focus-visible")).toBe(true);
-    const cs = getComputedStyle(a);
-    await expect(cs.outlineStyle).toBe("solid");
-    await expect(parseFloat(cs.outlineWidth)).toBeGreaterThan(0);
-    await expect(cs.boxShadow).not.toBe("none");
-  },
-};
+// Keyboard stories use real key presses from the test runner (.storybook/test-runner.js): synthetic events
+// do not set :focus-visible in every engine.
+export const KeyboardFocus = { render: () => para(), parameters: { keyboard: "focus" } };
 
 export const KeyboardEnterNavigates = {
   render: () => `${para()}<p id="terms">Условия за ползване</p>`,
-  play: async ({ canvasElement }) => {
-    const a = within(canvasElement).getByRole("link");
-    const before = location.hash;
-    await userEvent.tab();
-    await expect(a).toHaveFocus();
-    await userEvent.keyboard("{Enter}");
-    await waitFor(() => expect(location.hash).toBe("#terms"));
-    history.replaceState(null, "", location.pathname + location.search + before);
-  },
+  parameters: { keyboard: "enter" },
 };

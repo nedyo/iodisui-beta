@@ -10,6 +10,7 @@ export default {
   },
   async postVisit(page, context) {
     const { parameters } = await getStoryContext(page, context);
+    if (parameters.keyboard) await assertKeyboard(page, parameters.keyboard);
     if (parameters.pointerState) await assertPointerState(page, parameters.pointerState);
     // 0 violations in every story, in light and dark.
     for (const mode of ["light", "dark"]) {
@@ -47,4 +48,24 @@ async function assertPointerState(page, state) {
     throw new Error("link is not :active while the pointer is down");
   }
   if (state === "pressed") await page.mouse.up();
+}
+
+// Real Tab and Enter: the link is reached, shows the focus ring, and Enter navigates.
+async function assertKeyboard(page, kind) {
+  await page.evaluate(() => { document.activeElement?.blur(); history.replaceState(null, "", location.pathname + location.search); });
+  await page.keyboard.press("Tab");
+  const ring = await page.evaluate(() => {
+    const a = document.querySelector(".io-link");
+    const cs = getComputedStyle(a);
+    return { focused: document.activeElement === a, visible: a.matches(":focus-visible"), outline: cs.outlineStyle, width: parseFloat(cs.outlineWidth), shadow: cs.boxShadow };
+  });
+  if (!ring.focused) throw new Error("Tab did not reach the link");
+  if (!ring.visible || ring.outline !== "solid" || !(ring.width > 0) || ring.shadow === "none") {
+    throw new Error(`focus ring not visible: ${JSON.stringify(ring)}`);
+  }
+  if (kind === "enter") {
+    await page.keyboard.press("Enter");
+    await page.waitForFunction(() => location.hash === "#terms");
+    await page.evaluate(() => history.replaceState(null, "", location.pathname + location.search));
+  }
 }
