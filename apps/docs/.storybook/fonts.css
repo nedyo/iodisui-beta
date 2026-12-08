@@ -1,0 +1,8 @@
+/* The canonical text face, from the pinned official asset (examples/page-terms/fonts/README.md). */
+@font-face {
+  font-family: "Sofia Sans";
+  src: url("../../../examples/page-terms/fonts/SofiaSans-wght.ttf") format("truetype");
+  font-weight: 1 1000;
+  font-style: normal;
+  font-display: block;
+}

@@ -41,3 +41,4 @@ Thumbs.db
 
 # Task 009B.4 generated bundle (rebuilt by the probe)
 experiments/003-button-preflight/runtime/dist/
+apps/docs/storybook-static/

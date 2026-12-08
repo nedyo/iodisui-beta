@@ -1,0 +1,33 @@
+/* Story canvas only: Body/M text on the chosen surface. Not part of any component. */
+html {
+  background: var(--io-color-bg-default);
+}
+
+body {
+  margin: 0;
+  color: var(--io-color-text-default);
+  font-family: var(--io-font-family-text);
+  font-size: var(--io-font-body-md-size);
+  line-height: var(--io-font-body-md-line-height);
+  font-weight: var(--io-font-weight-regular);
+  letter-spacing: var(--io-font-letter-spacing-default);
+}
+
+.sb-surface {
+  padding: 1rem;
+  background: var(--io-sb-surface-bg, var(--io-color-bg-default));
+}
+
+.sb-surface[data-surface="info"] { --io-sb-surface-bg: var(--io-color-status-info-surface); }
+.sb-surface[data-surface="success"] { --io-sb-surface-bg: var(--io-color-status-success-surface); }
+.sb-surface[data-surface="warning"] { --io-sb-surface-bg: var(--io-color-status-warning-surface); }
+.sb-surface[data-surface="danger"] { --io-sb-surface-bg: var(--io-color-status-danger-surface); }
+
+.sb-surface p {
+  margin: 0 0 1rem;
+  max-inline-size: 30rem;
+}
+
+.sb-surface .text-strong {
+  font-weight: var(--io-font-weight-semibold);
+}

@@ -1,0 +1,25 @@
+{
+  "name": "@iodisui/docs",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "iodisUI Storybook: review surface and test harness for components.",
+  "scripts": {
+    "storybook": "storybook dev -p 6006",
+    "build": "storybook build -o storybook-static",
+    "test": "test-storybook --config-dir .storybook --url http://127.0.0.1:6006 --maxWorkers=2"
+  },
+  "dependencies": {
+    "@iodisui/css": "workspace:*",
+    "@iodisui/tokens": "workspace:*"
+  },
+  "devDependencies": {
+    "@storybook/addon-a11y": "10.6.10",
+    "@storybook/html-vite": "10.6.10",
+    "@storybook/test-runner": "0.26.1",
+    "axe-playwright": "2.2.2",
+    "playwright": "1.65.1",
+    "storybook": "10.6.10",
+    "vite": "7.3.8"
+  }
+}
